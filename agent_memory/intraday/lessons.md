@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-11-28. 127107 trials in total: 124429 scored, 2678 rejected, 3 sent to the held-out test, 0 passed it.
+Updated 2026-11-28. 127417 trials in total: 124739 scored, 2678 rejected, 3 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -13,23 +13,23 @@ Updated 2026-11-28. 127107 trials in total: 124429 scored, 2678 rejected, 3 sent
 - robustness 2.21 | folds [2.317, 0.738, 2.456] | 2x costs [2.227, 0.566, 2.212] | 163 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and range_5d > p55 and rvol_30 < p99; hold 120 min; stop 200 bp, target 3R
 - robustness 2.20 | folds [2.317, 0.738, 2.427] | 2x costs [2.227, 0.566, 2.203] | 163 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and range_5d > p55 and rvol_30 < p99; hold 120 min; stop 200 bp, target 1.5R
 - robustness 2.15 | folds [2.317, 0.738, 2.355] | 2x costs [2.227, 0.566, 2.148] | 163 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and range_5d > p55 and rvol_30 < p99; hold 120 min; stop 200 bp, target 2R
-- robustness 2.10 | folds [2.353, 0.654, 2.327] | 2x costs [2.275, 0.495, 2.105] | 153 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p94 and range_5d > p55; hold 120 min
+- robustness 2.11 | folds [2.353, 0.467, 2.332] | 2x costs [2.275, 0.296, 2.111] | 153 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p94 and range_5d > p55; hold 120 min; stop 100 bp, target 2R
 
 ## Features that tend to help (learned weights, 1 = average)
 
-- gap: 2.26
+- gap: 2.27
 - rvol_30: 1.54
 - consol_30: 1.46
 - ret_30: 1.45
 - prev_day_ibs: 1.34
 - range_pos: 1.27
+- range_5d: 1.10
 - vol_ratio: 1.10
-- rv_5d: 1.09
 
 ## Features that tend to hurt
 
-- orb5: 0.87
-- rsi_14d: 0.83
+- orb5: 0.86
+- rsi_14d: 0.84
 - z_20d: 0.79
 - run_10d: 0.77
 - hi20_dist: 0.72
@@ -48,7 +48,7 @@ Updated 2026-11-28. 127107 trials in total: 124429 scored, 2678 rejected, 3 sent
 
 ## Last session
 
-1 rounds x 10 ideas with the evolution proposer in 9s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (3 of 3 this month). Strategies passing the held-out test (BH across all 3 shots ever): 0.
+1 rounds x 10 ideas with the evolution proposer in 12s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (3 of 3 this month). Strategies passing the held-out test (BH across all 3 shots ever): 0.
 
 ## Held-out budget
 
