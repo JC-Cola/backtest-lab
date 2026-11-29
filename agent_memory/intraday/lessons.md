@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-11-29. 146868 trials in total: 144135 scored, 2733 rejected, 3 sent to the held-out test, 0 passed it.
+Updated 2026-11-29. 147288 trials in total: 144555 scored, 2733 rejected, 3 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -21,7 +21,7 @@ Updated 2026-11-29. 146868 trials in total: 144135 scored, 2733 rejected, 3 sent
 - rvol_30: 1.50
 - range_5d: 1.47
 - ret_30: 1.39
-- consol_30: 1.34
+- consol_30: 1.33
 - prev_day_ibs: 1.29
 - range_pos: 1.22
 - vol_ratio: 1.16
