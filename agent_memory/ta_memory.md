@@ -468,7 +468,7 @@ The five-day alpha of plus 5.4 percent shows a sharp near-term rebound, though t
 
 <!-- ENTRY_END -->
 
-[2026-11-18 | SPY | Overweight | pending]
+[2026-11-18 | SPY | Overweight | +1.7% | +0.0% | 5d | resolved:2026-11-27]
 
 DECISION:
 **Rating**: Overweight
@@ -481,9 +481,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The flat five-day alpha of zero percent on a plus 1.7 percent raw return indicates the broader market matched the asset, making this five-day window far too short to judge a three-to-six-month structural thesis. This brief price action neither validates nor invalidates the thesis of buying the 200-day moving average support while respecting institutional distribution warnings. Future analyses involving large-cap index funds should explicitly incorporate near-term macroeconomic catalysts or options expiry dates to better time multi-month swing entries rather than relying solely on moving average bounces.
+
 <!-- ENTRY_END -->
 
-[2026-11-18 | QQQ | Overweight | pending]
+[2026-11-18 | QQQ | Overweight | +0.9% | -0.8% | 5d | resolved:2026-11-27]
 
 DECISION:
 **Rating**: Overweight
@@ -496,9 +499,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of minus zero point eight percent on a zero point nine percent raw return shows the call lagged the broader market, though this five-day window is far too short to judge a three-to-six-month structural thesis. This brief period undercuts the tactical bounce assumption as the index continued to struggle beneath the 200-day moving average. Future analyses of oversold tech dips should wait for confirmed volume inflows rather than front-running Bollinger Band touches during institutional distribution phases.
+
 <!-- ENTRY_END -->
 
-[2026-11-18 | NVDA | Buy | pending]
+[2026-11-18 | NVDA | Buy | +3.1% | +1.4% | 5d | resolved:2026-11-27]
 
 DECISION:
 **Rating**: Buy
@@ -511,9 +517,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 1.4 percent confirms a positive directional start, though this five-day window is far too short to judge a multi-month thesis. This initial bounce supports the valuation-floor argument that an extreme RSI of 21.10 offered an oversold entry despite technical headwinds. A concrete lesson for future analyses is to better integrate macro volatility triggers so that split-tranche deployment schedules match the actual ATR-driven noise floor.
+
 <!-- ENTRY_END -->
 
-[2026-11-18 | PANW | Overweight | pending]
+[2026-11-18 | PANW | Overweight | +1.4% | -0.3% | 5d | resolved:2026-11-27]
 
 DECISION:
 **Rating**: Overweight
@@ -526,9 +535,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of minus 0.3 percent yielded a modest 1.4 percent raw gain, though this five-day window is far too short to judge a three-to-six-month thesis predicated on AI cybersecurity catalysts and free cash flow. This brief price action undercuts the technical concerns regarding the 50-day moving average resistance, as the stock failed to achieve a decisive near-term breakout. Future analyses of high-multiple software names must incorporate shorter-term momentum filters to better time entries around technical resistance zones.
+
 <!-- ENTRY_END -->
 
-[2026-11-18 | UNH | Overweight | pending]
+[2026-11-18 | UNH | Overweight | +6.3% | +4.6% | 5d | resolved:2026-11-27]
 
 DECISION:
 **Rating**: Overweight
@@ -540,6 +552,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of plus 4.6 percent validates the short-term directional call, though this window is far too brief to judge the multi-month thesis. This rapid bounce supports the valuation-driven argument that the sub-30 RSI reflected an exaggerated, liquidity-driven liquidation rather than permanent earnings impairment. Future analyses of oversold healthcare names should incorporate immediate downside hedges, as relying solely on staggered entries leaves capital exposed during active technical breakdowns.
 
 <!-- ENTRY_END -->
 
@@ -964,6 +979,81 @@ DECISION:
 **Investment Thesis**: The investment case is driven by an extreme asymmetry between the stock's fundamental valuation—highlighted by a 2.38 forward P/E and $11.24B in free cash flow—and the significant long-term catalyst of AI demand via the NVDA and Kioxia memory partnership. While the conservative analysts correctly identify the technical breakdown (price significantly below the 50 SMA and 10 EMA), the neutral analyst's balanced proposal of a scaled-in approach addresses the lesson that waiting for a full structural trend reversal often results in missing the initial relief rally in oversold, high-quality assets. We are betting that the fundamental floor established by current AI demand will support a reversal before the technical indicators fully align, but we mitigate the risk of a 'falling knife' by employing a two-tranche entry strategy rather than committing full capital immediately. The thesis will be invalidated if the $77.10 support level is breached, indicating a further deterioration in the structural integrity of the business.
 
 **Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-11-30 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current SPY exposure. The index is trading in a tight range between the 200-day SMA ($731.27) and the 50-day SMA ($756.63); do not increase or decrease position size until a decisive breakout or breakdown occurs. Utilize a stop-loss at $689.81 to manage risk against the elevated $14.78 ATR.
+
+**Investment Thesis**: The market remains locked in a standoff where technical support and momentum indicators are effectively neutralizing one another. While the Aggressive Analyst highlights the resilience of the 200-day moving average and a recovery from oversold RSI levels (24.94 to 47.02) as evidence of a 'coiled spring,' the Conservative and Neutral analysts correctly point out that the negative MACD and the $14.78 ATR signify heavy overhead resistance and institutional distribution. Given the upcoming jobs data and the 4.94% Treasury yield environment, the market lacks the macro tailwinds to validate a breakout above the 50-day moving average, yet the structural floor at the 200-day moving average prevents an outright bearish stance. The thesis remains a 'Hold' because the current reward-to-risk ratio is balanced: buying now risks getting trapped in a consolidation range, while selling risks exiting at the floor of a potential structural recovery. A pivot to 'Overweight' is only justified upon a sustained daily close above $756.63; a pivot to 'Underweight' or 'Sell' is required if the price breaches the 200-day SMA on significant volume.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-11-30 | QQQ | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an Overweight position in QQQ, sizing at 90-100% of a standard allocation to capture tactical mean reversion while respecting structural resistance. Execute entries incrementally to mitigate the high ATR-driven volatility, and maintain a strict stop-loss below the $633.93 support level to protect against structural failure.
+
+**Investment Thesis**: The investment thesis hinges on the successful defense of the $633.93 support level and the bullish divergence in technical momentum indicators (MACD crossover and RSI recovery). While the aggressive analyst's call for a 110-115% position ignores the reality of structural resistance at the 200-day SMA ($683.04) and high volatility (ATR 20.50), the conservative analyst's fear fails to acknowledge the clear institutional accumulation at recent lows. By adopting an Overweight stance—rather than a full 'Buy' or 'Hold'—we balance the compelling tactical upside of a mean-reversion trade with the necessary caution required by the prevailing macro environment of 'higher-for-longer' rates. We will pivot to a full 'Buy' or reduce to 'Neutral' based on whether price action confirms reclamation of the 200-day SMA or violates the recent swing low, respectively.
+
+**Price Target**: 683.04
+
+**Time Horizon**: 1-3 months
+
+<!-- ENTRY_END -->
+
+[2026-11-30 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a long position in NVDA with a standard 1.0x allocation to balance the high valuation upside against the documented $12.45 ATR volatility. Scale into the position upon a confirmed daily close above the 10 EMA ($154.90) to confirm momentum, while maintaining a firm stop-loss at $125.00 to invalidate the trade if institutional support fails.
+
+**Investment Thesis**: The investment thesis is driven by the extreme valuation dislocation, specifically the Forward P/E of 9.19x and PEG ratio of 0.17, which suggest the market has aggressively priced in regulatory and structural risks. While the Aggressive Analyst is correct regarding the valuation anomaly and recent institutional accumulation at the $125 support, the Conservative Analyst provides necessary risk constraints regarding the 2.25 beta and structural overhead. Following the Neutral Analyst's recommendation, we moderate sizing to 1.0x to mitigate the impact of the $12.45 ATR on a high-beta asset. The thesis remains valid so long as the company maintains its fundamental earnings power; a close below $125.00 would invalidate the support level and indicate that institutional accumulation has transitioned back to distribution.
+
+**Price Target**: 202.26
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-11-30 | BE | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an Overweight position in BE to capture the structural AI data center power demand tailwind. Deploy a 0.5x standard allocation, scaling into the position over 2-3 weeks to mitigate the high $21.53 ATR, and set a hard stop-loss near the 200-day moving average area.
+
+**Investment Thesis**: The investment case for BE rests on its transition to profitability and its strategic role as a primary power solution for AI data centers, evidenced by the $367 million Quanta Computer agreement and SpaceX deployment. While the conservative and neutral analysts rightly identify technical resistance below the 50-day and 200-day SMAs (at ~$224) and high trailing valuation metrics (116x P/E), these concerns are secondary to the long-term secular energy constraint bottleneck. The aggressive analyst correctly points to the momentum shift—reclaiming the 10-day EMA and Bollinger Middle Band—as evidence that the market is beginning to price in these fundamental catalysts. We favor an Overweight stance over a full Buy to acknowledge the valid risk of negative free cash flow and insider selling, ensuring we have the flexibility to accumulate during volatility rather than chasing into immediate overhead resistance.
+
+**Price Target**: not provided
+
+**Time Horizon**: 6-12 months
+
+<!-- ENTRY_END -->
+
+[2026-11-30 | CRWD | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a 0.5% to 0.75% portfolio allocation at current levels (~$235.24). Place a firm stop-loss at $204.0 to account for volatility, and scale into the full position only upon a confirmed breakout above the 50 SMA resistance at $244.63.
+
+**Investment Thesis**: The bullish case for CRWD hinges on strong fundamental metrics, specifically $2.08 billion in free cash flow and a strategic, albeit dilutive, acquisition of Zscaler that positions the company to dominate the AI-agent security market. While the conservative argument correctly highlights valuation risks (142x forward P/E) and insider selling, the technical setup confirms a shift in momentum with the reclaim of the 10 EMA and middle Bollinger band. This move justifies a tactical entry, provided the $204.0 support level—which accounts for the $15.23 ATR—remains intact. Failure to hold this support or a reversal at the 50 SMA overhead resistance would invalidate the thesis and necessitate an immediate reduction in exposure.
+
+**Price Target**: 248.93
 
 **Time Horizon**: 3-6 months
 

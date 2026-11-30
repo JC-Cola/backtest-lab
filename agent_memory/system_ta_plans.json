@@ -33,6 +33,36 @@
    "scale": [],
    "status": "closed"
   },
+  "BE": {
+   "date": "2026-11-30",
+   "decision_id": "2026-11-30|BE",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 0.5,
+    "max_total_x": 1.0,
+    "not_executed": [
+     "no stop in the paragraph"
+    ],
+    "notes": [
+     "structural AI data center power demand tailwind"
+    ],
+    "rating": "Overweight",
+    "ref_price": 193.47,
+    "scale_in": [],
+    "side": "long",
+    "stop": null,
+    "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
   "CRM": {
    "date": "2026-11-17",
    "decision_id": "2026-11-17|CRM",
@@ -62,6 +92,52 @@
     "tp": null
    },
    "scale": [],
+   "status": "active"
+  },
+  "CRWD": {
+   "date": "2026-11-30",
+   "decision_id": "2026-11-30|CRWD",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 0.5,
+    "max_total_x": 0.75,
+    "not_executed": [],
+    "notes": [
+     "account for volatility"
+    ],
+    "rating": "Overweight",
+    "ref_price": 235.2,
+    "scale_in": [
+     {
+      "condition": "above",
+      "price": 244.63,
+      "size_x": 0.25,
+      "valid_days": 10
+     }
+    ],
+    "side": "long",
+    "stop": 204.0,
+    "stop_type": "price",
+    "tp": null
+   },
+   "scale": [
+    {
+     "condition": "above",
+     "expires": "2026-12-14",
+     "last_bar": null,
+     "price": 244.63,
+     "size_x": 0.25,
+     "state": "pending",
+     "streak": 0,
+     "valid_days": 10
+    }
+   ],
    "status": "active"
   },
   "CSCO": {
@@ -339,41 +415,36 @@
    "status": "closed"
   },
   "NVDA": {
-   "date": "2026-11-27",
-   "decision_id": "2026-11-27|NVDA",
+   "date": "2026-11-30",
+   "decision_id": "2026-11-30|NVDA",
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": {
-    "at": "2026-11-30T14:30:34+00:00",
-    "ids": [
-     "48d2208e-adcb-4bb1-86f0-4181c2b30588"
-    ],
-    "qty": 14,
-    "stop": 125.53,
-    "tp": null
-   },
+   "placed": null,
    "plan": {
-    "base": 0.2,
+    "base": 0.1,
     "exits": [],
     "horizon": null,
-    "initial_x": 0.5,
+    "initial_x": 1.0,
     "max_total_x": 1.0,
-    "not_executed": [],
-    "notes": [
-     "compelling valuation discount",
-     "ongoing technical volatility"
+    "not_executed": [
+     "scale-in above $154.9: initial entry already uses the 1x allowed"
     ],
-    "rating": "Buy",
-    "ref_price": 150.6,
+    "notes": [
+     "ATR volatility of 12.45",
+     "monitor institutional support"
+    ],
+    "rating": "Overweight",
+    "ref_price": 152.39,
     "scale_in": [],
     "side": "long",
-    "stop": 125.53,
+    "stop": 125.0,
     "stop_type": "price",
     "tp": null
    },
    "scale": [],
-   "status": "active"
+   "status": "active",
+   "waiting_on": "723a728d-47b2-498e-abbb-c8e637843cd8"
   },
   "PANW": {
    "date": "2026-11-18",
@@ -435,13 +506,11 @@
    "status": "closed"
   },
   "QQQ": {
-   "date": "2026-11-27",
-   "decision_id": "2026-11-27|QQQ",
+   "date": "2026-11-30",
+   "decision_id": "2026-11-30|QQQ",
    "exits": [],
-   "log": [
-    "2026-11-30: position closed"
-   ],
-   "opened": true,
+   "log": [],
+   "opened": false,
    "placed": null,
    "plan": {
     "base": 0.1,
@@ -450,25 +519,23 @@
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "initial size 0.5x unverified: using the default 1x",
-     "size cap 1x unverified: ignored",
-     "plan direction 'short' conflicts with the Overweight rating: rating wins",
-     "scale-in above $682.74: initial entry already uses the 1x allowed"
+     "initial size 0.9x unverified: using the default 1x",
+     "size cap 1x unverified: ignored"
     ],
     "notes": [
-     "High volatility",
-     "Capture institutional stabilization"
+     "respecting structural resistance",
+     "mitigate the high ATR-driven volatility"
     ],
     "rating": "Overweight",
-    "ref_price": 650.805,
+    "ref_price": 658.03,
     "scale_in": [],
     "side": "long",
-    "stop": 605.0,
+    "stop": 633.93,
     "stop_type": "price",
     "tp": null
    },
    "scale": [],
-   "status": "closed"
+   "status": "active"
   },
   "SNDK": {
    "date": "2026-11-27",
@@ -510,8 +577,8 @@
    "status": "active"
   },
   "SPY": {
-   "date": "2026-11-27",
-   "decision_id": "2026-11-27|SPY",
+   "date": "2026-11-30",
+   "decision_id": "2026-11-30|SPY",
    "exits": [],
    "log": [],
    "opened": true,
@@ -523,11 +590,10 @@
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "plan direction 'flat' conflicts with the Hold rating: rating wins",
-     "no stop in the paragraph"
+     "stop $689.81 is on the wrong side of $732.13 for a short: skipped"
     ],
     "notes": [
-     "Macro resilience"
+     "elevated ATR"
     ],
     "rating": "Hold",
     "ref_price": 728.86,
