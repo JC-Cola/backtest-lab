@@ -1,9 +1,9 @@
 {
  "label": "shadow · simulated $25k, no orders",
  "started": "2026-11-12",
- "asof": "2026-11-27",
+ "asof": "2026-11-30",
  "start_equity": 25000.0,
- "built": "2026-11-30T15:01:06+00:00",
+ "built": "2026-11-30T22:17:19+00:00",
  "accounts": {
   "momentum-1d": {
    "variant": "momentum-1d",
@@ -12,52 +12,42 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 24632.88,
-   "last_equity": 24745.51,
-   "cash": 4604.78,
-   "invested": 20028.1,
-   "realized": -588.91,
-   "unrealized": 221.79,
+   "equity": 24812.6,
+   "last_equity": 24632.88,
+   "cash": 19577.77,
+   "invested": 14822.26,
+   "realized": -488.27,
+   "unrealized": 300.87,
    "positions": [
     {
-     "symbol": "DE",
+     "symbol": "COHR",
      "side": "long",
-     "notional": 4949.1,
-     "entry_px": 650.2,
-     "price": 654.57,
-     "value": 4982.37,
-     "pl": 30.79,
-     "pl_pct": 0.622
+     "notional": 4926.58,
+     "entry_px": 232.31,
+     "price": 242.76,
+     "value": 5148.19,
+     "pl": 219.15,
+     "pl_pct": 4.448
     },
     {
-     "symbol": "EXE",
+     "symbol": "SNDK",
      "side": "long",
-     "notional": 4949.1,
-     "entry_px": 86.7,
-     "price": 87.44,
-     "value": 4991.34,
-     "pl": 39.77,
-     "pl_pct": 0.804
+     "notional": 4926.58,
+     "entry_px": 90.6,
+     "price": 89.75,
+     "value": 4880.36,
+     "pl": -48.68,
+     "pl_pct": -0.988
     },
     {
-     "symbol": "HPQ",
-     "side": "long",
-     "notional": 4949.1,
-     "entry_px": 31.14,
-     "price": 32.15,
-     "value": 5109.62,
-     "pl": 158.05,
-     "pl_pct": 3.193
-    },
-    {
-     "symbol": "HSY",
-     "side": "long",
-     "notional": 4949.1,
-     "entry_px": 182.65,
-     "price": 182.49,
-     "value": 4944.77,
-     "pl": -6.81,
-     "pl_pct": -0.138
+     "symbol": "VRTX",
+     "side": "short",
+     "notional": 4926.58,
+     "entry_px": 532.46,
+     "price": 518.1,
+     "value": 4793.71,
+     "pl": 130.4,
+     "pl_pct": 2.647
     }
    ],
    "calendar": [
@@ -126,6 +116,12 @@
      "pl": -112.63,
      "pct": -0.46,
      "equity": 24632.88
+    },
+    {
+     "date": "2026-11-30",
+     "pl": 179.72,
+     "pct": 0.73,
+     "equity": 24812.6
     }
    ],
    "history": {
@@ -177,6 +173,10 @@
      [
       1795813200,
       24632.88
+     ],
+     [
+      1796072400,
+      24812.6
      ]
     ],
     "1M": [
@@ -227,13 +227,13 @@
      [
       1795813200,
       24632.88
+     ],
+     [
+      1796072400,
+      24812.6
      ]
     ],
     "1W": [
-     [
-      1795122000,
-      25886.41
-     ],
      [
       1795208400,
       26169.32
@@ -253,21 +253,53 @@
      [
       1795813200,
       24632.88
+     ],
+     [
+      1796072400,
+      24812.6
      ]
     ],
     "1D": [
      [
-      1795640400,
-      24745.51
-     ],
-     [
       1795813200,
       24632.88
+     ],
+     [
+      1796072400,
+      24812.6
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24571.97,
+      "balance_after": 24511.74,
+      "realized_pnl": -60.23,
+      "action": "Close long position for symbol HSY at price 180.61 (entered 2026-11-27 at 182.65, $4,949)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24527.65,
+      "balance_after": 24571.97,
+      "realized_pnl": 44.32,
+      "action": "Close long position for symbol HPQ at price 31.45 (entered 2026-11-27 at 31.14, $4,949)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24483.79,
+      "balance_after": 24527.65,
+      "realized_pnl": 43.86,
+      "action": "Close long position for symbol EXE at price 87.555 (entered 2026-11-27 at 86.7, $4,949)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24411.1,
+      "balance_after": 24483.79,
+      "realized_pnl": 72.69,
+      "action": "Close long position for symbol DE at price 660.4 (entered 2026-11-27 at 650.2, $4,949)"
+     },
      {
       "time": "2026-11-27 09:30:00",
       "balance_before": 24582.28,
@@ -1046,80 +1078,128 @@
       "action": "Close short position for symbol DVA at price 175.48 (entered 2026-11-13 at 174.96, $3,125)"
      }
     ],
-    "realized": -588.91,
-    "unrealized": 221.79,
-    "equity": 24632.88,
-    "available": 4604.78,
-    "margin": 20028.1,
+    "realized": -488.27,
+    "unrealized": 300.87,
+    "equity": 24812.6,
+    "available": 19577.77,
+    "margin": 14822.26,
     "start_balance": 25000.0
    },
-   "n_trades": 115,
-   "n_closed": 111,
-   "n_open": 4,
-   "win_rate": 0.5405,
+   "n_trades": 118,
+   "n_closed": 115,
+   "n_open": 3,
+   "win_rate": 0.5478,
    "trades": [
+    {
+     "id": "VRTX|2026-11-27|momentum|1d",
+     "symbol": "VRTX",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 532.46,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 518.1,
+     "notional": 4926.58,
+     "pl": 130.4,
+     "pct": 2.647,
+     "headline": "Vertex Pharmaceuticals Announces FDA Extension for Povetacicept BLA Review"
+    },
+    {
+     "id": "SNDK|2026-11-27|momentum|1d",
+     "symbol": "SNDK",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 90.6,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 89.75,
+     "notional": 4926.58,
+     "pl": -48.68,
+     "pct": -0.988,
+     "headline": "Tradr ETFs Announces Launch of Triple Threat Series Including Memory ETF Featuring SanDisk"
+    },
+    {
+     "id": "COHR|2026-11-27|momentum|1d",
+     "symbol": "COHR",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 232.31,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 242.76,
+     "notional": 4926.58,
+     "pl": 219.15,
+     "pct": 4.448,
+     "headline": "Coherent Director Stephen G. Pagliuca Purchases $15.22 Million in Common Stock"
+    },
     {
      "id": "HSY|2026-11-25|momentum|1d",
      "symbol": "HSY",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 182.65,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 182.49,
+     "exit_date": "2026-11-30",
+     "exit_px": 180.61,
+     "last_px": 180.61,
      "notional": 4949.1,
-     "pl": -6.81,
-     "pct": -0.138,
+     "pl": -60.23,
+     "pct": -1.217,
      "headline": "Hershey Canada Launches New REESE'S with HERSHEY'S COOKIES 'N' CREME Cup"
     },
     {
      "id": "HPQ|2026-11-25|momentum|1d",
      "symbol": "HPQ",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 31.14,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 32.15,
+     "exit_date": "2026-11-30",
+     "exit_px": 31.45,
+     "last_px": 31.45,
      "notional": 4949.1,
-     "pl": 158.05,
-     "pct": 3.193,
+     "pl": 44.32,
+     "pct": 0.896,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
      "id": "EXE|2026-11-25|momentum|1d",
      "symbol": "EXE",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 86.7,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 87.44,
+     "exit_date": "2026-11-30",
+     "exit_px": 87.555,
+     "last_px": 87.555,
      "notional": 4949.1,
-     "pl": 39.77,
-     "pct": 0.804,
+     "pl": 43.86,
+     "pct": 0.886,
      "headline": "Extendicare Central Table Unions to Hold Food Drives Across Ontario"
     },
     {
      "id": "DE|2026-11-25|momentum|1d",
      "symbol": "DE",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 650.2,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 654.57,
+     "exit_date": "2026-11-30",
+     "exit_px": 660.4,
+     "last_px": 660.4,
      "notional": 4949.1,
-     "pl": 30.79,
-     "pct": 0.622,
+     "pl": 72.69,
+     "pct": 1.469,
      "headline": "Deere & Company Reports Fourth Quarter and Fiscal Year 2026 Financial Results"
     },
     {
@@ -2899,7 +2979,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-11-27T21:00:00+00:00"
+   "generated": "2026-11-30T21:00:00+00:00"
   },
   "momentum-5d": {
    "variant": "momentum-5d",
@@ -2908,652 +2988,532 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 25238.93,
-   "last_equity": 25494.81,
-   "cash": 24430.34,
-   "invested": 25954.32,
-   "realized": 422.99,
-   "unrealized": -184.06,
+   "equity": 25165.33,
+   "last_equity": 25238.93,
+   "cash": 18186.55,
+   "invested": 26001.69,
+   "realized": 294.45,
+   "unrealized": -129.12,
    "positions": [
-    {
-     "symbol": "CI",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 276.95,
-     "price": 272.315,
-     "value": 335.27,
-     "pl": 5.54,
-     "pl_pct": 1.624
-    },
-    {
-     "symbol": "CPAY",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 437.325,
-     "price": 458.15,
-     "value": 357.21,
-     "pl": -16.41,
-     "pl_pct": -4.812
-    },
-    {
-     "symbol": "FISV",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 56.65,
-     "price": 61.53,
-     "value": 370.35,
-     "pl": -29.54,
-     "pl_pct": -8.664
-    },
-    {
-     "symbol": "MRK",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 134.045,
-     "price": 141.395,
-     "value": 359.67,
-     "pl": -18.87,
-     "pl_pct": -5.533
-    },
-    {
-     "symbol": "NKE",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 34.04,
-     "price": 37.335,
-     "value": 373.98,
-     "pl": -33.18,
-     "pl_pct": -9.73
-    },
-    {
-     "symbol": "PDD",
-     "side": "long",
-     "notional": 340.98,
-     "entry_px": 87.085,
-     "price": 88.47,
-     "value": 346.4,
-     "pl": 5.25,
-     "pl_pct": 1.54
-    },
-    {
-     "symbol": "PM",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 188.67,
-     "price": 187.585,
-     "value": 339.01,
-     "pl": 1.79,
-     "pl_pct": 0.525
-    },
-    {
-     "symbol": "SBUX",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 104.91,
-     "price": 108.8,
-     "value": 353.62,
-     "pl": -12.81,
-     "pl_pct": -3.758
-    },
-    {
-     "symbol": "TROW",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 104.105,
-     "price": 106.585,
-     "value": 349.1,
-     "pl": -8.29,
-     "pl_pct": -2.432
-    },
-    {
-     "symbol": "TWLO",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 176.445,
-     "price": 185.545,
-     "value": 358.56,
-     "pl": -17.76,
-     "pl_pct": -5.207
-    },
-    {
-     "symbol": "UBER",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 65.62,
-     "price": 66.79,
-     "value": 347.06,
-     "pl": -6.25,
-     "pl_pct": -1.833
-    },
-    {
-     "symbol": "UNH",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 339.9,
-     "price": 351.91,
-     "value": 353.02,
-     "pl": -12.22,
-     "pl_pct": -3.583
-    },
-    {
-     "symbol": "UNP",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 292.575,
-     "price": 298.09,
-     "value": 347.4,
-     "pl": -6.6,
-     "pl_pct": -1.935
-    },
-    {
-     "symbol": "WSM",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 218.37,
-     "price": 212.745,
-     "value": 332.19,
-     "pl": 8.61,
-     "pl_pct": 2.526
-    },
-    {
-     "symbol": "ZTS",
-     "side": "short",
-     "notional": 340.98,
-     "entry_px": 81.48,
-     "price": 82.38,
-     "value": 344.74,
-     "pl": -3.94,
-     "pl_pct": -1.155
-    },
     {
      "symbol": "AMAT",
      "side": "short",
      "notional": 344.35,
      "entry_px": 350.82,
-     "price": 322.04,
-     "value": 316.1,
-     "pl": 28.08,
-     "pl_pct": 8.154
+     "price": 331.445,
+     "value": 325.33,
+     "pl": 18.85,
+     "pl_pct": 5.473
     },
     {
      "symbol": "AMD",
      "side": "short",
      "notional": 344.35,
      "entry_px": 477.53,
-     "price": 423.8,
-     "value": 305.6,
-     "pl": 38.57,
-     "pl_pct": 11.202
+     "price": 427.66,
+     "value": 308.39,
+     "pl": 35.79,
+     "pl_pct": 10.393
     },
     {
      "symbol": "ANET",
      "side": "short",
      "notional": 344.35,
      "entry_px": 185.54,
-     "price": 174.7,
-     "value": 324.23,
-     "pl": 19.95,
-     "pl_pct": 5.792
+     "price": 182.205,
+     "value": 338.16,
+     "pl": 6.02,
+     "pl_pct": 1.747
     },
     {
      "symbol": "COHR",
      "side": "short",
      "notional": 344.35,
      "entry_px": 231.775,
-     "price": 224.11,
-     "value": 332.96,
-     "pl": 11.22,
-     "pl_pct": 3.257
+     "price": 242.76,
+     "value": 360.67,
+     "pl": -16.49,
+     "pl_pct": -4.79
     },
     {
      "symbol": "FAST",
      "side": "short",
      "notional": 344.35,
      "entry_px": 51.855,
-     "price": 53.385,
-     "value": 354.51,
-     "pl": -10.33,
-     "pl_pct": -3.001
+     "price": 52.845,
+     "value": 350.92,
+     "pl": -6.75,
+     "pl_pct": -1.959
     },
     {
      "symbol": "GPN",
      "side": "long",
      "notional": 344.35,
      "entry_px": 92.66,
-     "price": 97.19,
-     "value": 361.18,
-     "pl": 16.66,
-     "pl_pct": 4.839
+     "price": 94.84,
+     "value": 352.45,
+     "pl": 7.93,
+     "pl_pct": 2.303
     },
     {
      "symbol": "GS",
      "side": "short",
      "notional": 344.35,
      "entry_px": 831.01,
-     "price": 813.1,
-     "value": 336.93,
-     "pl": 7.25,
-     "pl_pct": 2.105
+     "price": 829.79,
+     "value": 343.84,
+     "pl": 0.33,
+     "pl_pct": 0.097
     },
     {
      "symbol": "GWW",
      "side": "short",
      "notional": 344.35,
      "entry_px": 1386.63,
-     "price": 1430.42,
-     "value": 355.22,
-     "pl": -11.05,
-     "pl_pct": -3.208
+     "price": 1431.94,
+     "value": 355.6,
+     "pl": -11.42,
+     "pl_pct": -3.318
     },
     {
      "symbol": "INTU",
      "side": "short",
      "notional": 344.35,
      "entry_px": 274.55,
-     "price": 272.26,
-     "value": 341.48,
-     "pl": 2.7,
-     "pl_pct": 0.784
+     "price": 270.39,
+     "value": 339.13,
+     "pl": 5.05,
+     "pl_pct": 1.465
     },
     {
      "symbol": "MU",
      "side": "short",
      "notional": 344.35,
      "entry_px": 691.24,
-     "price": 644.56,
-     "value": 321.1,
-     "pl": 23.08,
-     "pl_pct": 6.703
+     "price": 690.34,
+     "value": 343.9,
+     "pl": 0.28,
+     "pl_pct": 0.08
     },
     {
      "symbol": "NVDA",
      "side": "short",
      "notional": 344.35,
      "entry_px": 167.03,
-     "price": 150.6,
-     "value": 310.48,
-     "pl": 33.7,
-     "pl_pct": 9.787
+     "price": 152.39,
+     "value": 314.17,
+     "pl": 30.01,
+     "pl_pct": 8.715
     },
     {
      "symbol": "P",
      "side": "short",
      "notional": 344.35,
      "entry_px": 111.04,
-     "price": 101.4,
-     "value": 314.45,
-     "pl": 29.72,
-     "pl_pct": 8.632
+     "price": 106.32,
+     "value": 329.71,
+     "pl": 14.47,
+     "pl_pct": 4.201
     },
     {
      "symbol": "PYPL",
      "side": "short",
      "notional": 344.35,
      "entry_px": 54.165,
-     "price": 59.16,
-     "value": 376.1,
-     "pl": -31.93,
-     "pl_pct": -9.272
+     "price": 59.11,
+     "value": 375.79,
+     "pl": -31.61,
+     "pl_pct": -9.18
     },
     {
      "symbol": "SNDK",
      "side": "short",
      "notional": 344.35,
      "entry_px": 98.49,
-     "price": 85.0,
-     "value": 297.18,
-     "pl": 46.99,
-     "pl_pct": 13.647
+     "price": 89.75,
+     "value": 313.79,
+     "pl": 30.39,
+     "pl_pct": 8.824
     },
     {
      "symbol": "WDC",
      "side": "short",
      "notional": 344.35,
      "entry_px": 302.9,
-     "price": 292.05,
-     "value": 332.01,
-     "pl": 12.16,
-     "pl_pct": 3.532
+     "price": 321.525,
+     "value": 365.52,
+     "pl": -21.35,
+     "pl_pct": -6.199
     },
     {
      "symbol": "AMAT",
      "side": "long",
      "notional": 342.16,
      "entry_px": 334.525,
-     "price": 322.04,
-     "value": 329.39,
-     "pl": -12.94,
-     "pl_pct": -3.782
+     "price": 331.445,
+     "value": 339.01,
+     "pl": -3.32,
+     "pl_pct": -0.971
     },
     {
      "symbol": "APH",
      "side": "long",
      "notional": 342.16,
      "entry_px": 76.09,
-     "price": 75.245,
-     "value": 338.36,
-     "pl": -3.97,
-     "pl_pct": -1.161
+     "price": 79.23,
+     "value": 356.28,
+     "pl": 13.95,
+     "pl_pct": 4.077
     },
     {
      "symbol": "ARM",
      "side": "long",
      "notional": 342.16,
      "entry_px": 169.345,
-     "price": 171.78,
-     "value": 347.08,
-     "pl": 4.75,
-     "pl_pct": 1.388
+     "price": 171.3,
+     "value": 346.11,
+     "pl": 3.78,
+     "pl_pct": 1.104
     },
     {
      "symbol": "BE",
      "side": "long",
      "notional": 342.16,
      "entry_px": 162.69,
-     "price": 163.11,
-     "value": 343.04,
-     "pl": 0.71,
-     "pl_pct": 0.208
+     "price": 193.47,
+     "value": 406.9,
+     "pl": 64.56,
+     "pl_pct": 18.869
     },
     {
      "symbol": "CRWD",
      "side": "short",
      "notional": 342.16,
      "entry_px": 211.14,
-     "price": 217.0,
-     "value": 351.66,
-     "pl": -9.67,
-     "pl_pct": -2.825
+     "price": 235.2,
+     "value": 381.15,
+     "pl": -39.16,
+     "pl_pct": -11.445
     },
     {
      "symbol": "CRWV",
      "side": "long",
      "notional": 342.16,
      "entry_px": 46.68,
-     "price": 44.16,
-     "value": 323.69,
-     "pl": -18.64,
-     "pl_pct": -5.448
+     "price": 48.015,
+     "value": 351.95,
+     "pl": 9.61,
+     "pl_pct": 2.81
     },
     {
      "symbol": "GS",
      "side": "long",
      "notional": 342.16,
      "entry_px": 815.24,
-     "price": 813.1,
-     "value": 341.26,
-     "pl": -1.07,
-     "pl_pct": -0.312
+     "price": 829.79,
+     "value": 348.27,
+     "pl": 5.94,
+     "pl_pct": 1.735
     },
     {
      "symbol": "IP",
      "side": "short",
      "notional": 342.16,
      "entry_px": 28.47,
-     "price": 34.3,
-     "value": 412.23,
-     "pl": -70.24,
-     "pl_pct": -20.528
+     "price": 33.41,
+     "value": 401.53,
+     "pl": -59.54,
+     "pl_pct": -17.402
     },
     {
      "symbol": "LITE",
      "side": "long",
      "notional": 342.16,
      "entry_px": 527.33,
-     "price": 514.36,
-     "value": 333.75,
-     "pl": -8.59,
-     "pl_pct": -2.51
+     "price": 550.54,
+     "value": 357.22,
+     "pl": 14.89,
+     "pl_pct": 4.351
     },
     {
      "symbol": "MS",
      "side": "long",
      "notional": 342.16,
      "entry_px": 171.57,
-     "price": 171.04,
-     "value": 341.1,
-     "pl": -1.23,
-     "pl_pct": -0.359
+     "price": 172.14,
+     "value": 343.3,
+     "pl": 0.97,
+     "pl_pct": 0.282
     },
     {
      "symbol": "NVDA",
      "side": "long",
      "notional": 342.16,
      "entry_px": 159.095,
-     "price": 150.6,
-     "value": 323.89,
-     "pl": -18.44,
-     "pl_pct": -5.39
+     "price": 152.39,
+     "value": 327.74,
+     "pl": -14.59,
+     "pl_pct": -4.264
     },
     {
      "symbol": "ON",
      "side": "long",
      "notional": 342.16,
      "entry_px": 63.96,
-     "price": 66.29,
-     "value": 354.63,
-     "pl": 12.29,
-     "pl_pct": 3.593
+     "price": 68.25,
+     "value": 365.11,
+     "pl": 22.78,
+     "pl_pct": 6.657
     },
     {
      "symbol": "SW",
      "side": "long",
      "notional": 342.16,
      "entry_px": 39.335,
-     "price": 43.6,
-     "value": 379.26,
-     "pl": 36.93,
-     "pl_pct": 10.793
+     "price": 43.22,
+     "value": 375.95,
+     "pl": 33.62,
+     "pl_pct": 9.827
     },
     {
      "symbol": "TSLA",
      "side": "long",
      "notional": 342.16,
      "entry_px": 384.34,
-     "price": 400.3,
-     "value": 356.37,
-     "pl": 14.04,
-     "pl_pct": 4.103
+     "price": 413.46,
+     "value": 368.08,
+     "pl": 25.75,
+     "pl_pct": 7.527
     },
     {
      "symbol": "VRTX",
      "side": "long",
      "notional": 342.16,
      "entry_px": 542.5,
-     "price": 534.52,
-     "value": 337.13,
-     "pl": -5.2,
-     "pl_pct": -1.521
+     "price": 518.1,
+     "value": 326.77,
+     "pl": -15.56,
+     "pl_pct": -4.548
     },
     {
      "symbol": "A",
      "side": "long",
      "notional": 342.11,
      "entry_px": 180.75,
-     "price": 180.28,
-     "value": 341.22,
-     "pl": -1.06,
-     "pl_pct": -0.31
+     "price": 181.34,
+     "value": 343.23,
+     "pl": 0.95,
+     "pl_pct": 0.276
     },
     {
      "symbol": "ABBV",
      "side": "long",
      "notional": 342.11,
      "entry_px": 301.75,
-     "price": 291.79,
-     "value": 330.82,
-     "pl": -11.46,
-     "pl_pct": -3.351
+     "price": 290.915,
+     "value": 329.83,
+     "pl": -12.46,
+     "pl_pct": -3.641
     },
     {
      "symbol": "ADI",
      "side": "short",
      "notional": 342.11,
      "entry_px": 302.32,
-     "price": 347.04,
-     "value": 392.72,
-     "pl": -50.78,
-     "pl_pct": -14.842
+     "price": 350.62,
+     "value": 396.77,
+     "pl": -54.83,
+     "pl_pct": -16.026
     },
     {
      "symbol": "AMGN",
      "side": "long",
      "notional": 342.11,
      "entry_px": 471.34,
-     "price": 474.755,
-     "value": 344.59,
-     "pl": 2.31,
-     "pl_pct": 0.675
+     "price": 466.48,
+     "value": 338.58,
+     "pl": -3.7,
+     "pl_pct": -1.081
     },
     {
      "symbol": "DLTR",
      "side": "long",
      "notional": 342.11,
      "entry_px": 155.2,
-     "price": 148.455,
-     "value": 327.24,
-     "pl": -15.04,
-     "pl_pct": -4.396
+     "price": 147.29,
+     "value": 324.67,
+     "pl": -17.61,
+     "pl_pct": -5.147
     },
     {
      "symbol": "GILD",
      "side": "long",
      "notional": 342.11,
      "entry_px": 178.33,
-     "price": 177.15,
-     "value": 339.85,
-     "pl": -2.43,
-     "pl_pct": -0.712
+     "price": 175.19,
+     "value": 336.09,
+     "pl": -6.19,
+     "pl_pct": -1.811
     },
     {
      "symbol": "HPE",
      "side": "short",
      "notional": 342.11,
      "entry_px": 37.645,
-     "price": 42.86,
-     "value": 389.5,
-     "pl": -47.56,
-     "pl_pct": -13.903
+     "price": 44.6,
+     "value": 405.32,
+     "pl": -63.38,
+     "pl_pct": -18.525
     },
     {
      "symbol": "MCHP",
      "side": "short",
      "notional": 342.11,
      "entry_px": 54.56,
-     "price": 60.36,
-     "value": 378.48,
-     "pl": -36.54,
-     "pl_pct": -10.68
+     "price": 61.91,
+     "value": 388.2,
+     "pl": -46.26,
+     "pl_pct": -13.521
     },
     {
      "symbol": "MDT",
      "side": "short",
      "notional": 342.11,
      "entry_px": 96.37,
-     "price": 95.44,
-     "value": 338.81,
-     "pl": 3.13,
-     "pl_pct": 0.915
+     "price": 94.705,
+     "value": 336.2,
+     "pl": 5.74,
+     "pl_pct": 1.678
     },
     {
      "symbol": "MRK",
      "side": "long",
      "notional": 342.11,
      "entry_px": 141.895,
-     "price": 141.395,
-     "value": 340.9,
-     "pl": -1.38,
-     "pl_pct": -0.402
+     "price": 142.03,
+     "value": 342.44,
+     "pl": 0.15,
+     "pl_pct": 0.045
     },
     {
      "symbol": "MU",
      "side": "short",
      "notional": 342.11,
      "entry_px": 575.73,
-     "price": 644.56,
-     "value": 383.01,
-     "pl": -41.07,
-     "pl_pct": -12.005
+     "price": 690.34,
+     "value": 410.21,
+     "pl": -68.27,
+     "pl_pct": -19.957
     },
     {
      "symbol": "NKE",
      "side": "long",
      "notional": 342.11,
      "entry_px": 35.61,
-     "price": 37.335,
-     "value": 358.68,
-     "pl": 16.4,
-     "pl_pct": 4.794
+     "price": 36.26,
+     "value": 348.35,
+     "pl": 6.07,
+     "pl_pct": 1.775
     },
     {
      "symbol": "PODD",
      "side": "long",
      "notional": 342.11,
      "entry_px": 140.88,
-     "price": 139.02,
-     "value": 337.59,
-     "pl": -4.69,
-     "pl_pct": -1.37
+     "price": 137.855,
+     "value": 334.76,
+     "pl": -7.52,
+     "pl_pct": -2.197
     },
     {
      "symbol": "TSCO",
      "side": "long",
      "notional": 342.11,
      "entry_px": 39.62,
-     "price": 40.0,
-     "value": 345.39,
-     "pl": 3.11,
-     "pl_pct": 0.909
+     "price": 38.95,
+     "value": 336.32,
+     "pl": -5.96,
+     "pl_pct": -1.741
     },
     {
      "symbol": "TXN",
      "side": "short",
      "notional": 342.11,
      "entry_px": 249.53,
-     "price": 282.2,
-     "value": 386.9,
-     "pl": -44.96,
-     "pl_pct": -13.143
+     "price": 284.41,
+     "value": 389.93,
+     "pl": -47.99,
+     "pl_pct": -14.028
     },
     {
      "symbol": "DE",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 650.2,
-     "price": 654.57,
-     "value": 1283.31,
-     "pl": 7.93,
-     "pl_pct": 0.622
+     "price": 659.19,
+     "value": 1292.37,
+     "pl": 16.99,
+     "pl_pct": 1.333
     },
     {
      "symbol": "EXE",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 86.7,
-     "price": 87.44,
-     "value": 1285.62,
-     "pl": 10.24,
-     "pl_pct": 0.804
+     "price": 86.8,
+     "value": 1276.21,
+     "pl": 0.83,
+     "pl_pct": 0.065
     },
     {
      "symbol": "HPQ",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 31.14,
-     "price": 32.15,
-     "value": 1316.09,
-     "pl": 40.71,
-     "pl_pct": 3.193
+     "price": 30.645,
+     "value": 1254.48,
+     "pl": -20.9,
+     "pl_pct": -1.64
     },
     {
      "symbol": "HSY",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 182.65,
-     "price": 182.49,
-     "value": 1273.62,
-     "pl": -1.75,
-     "pl_pct": -0.138
+     "price": 178.055,
+     "value": 1242.67,
+     "pl": -32.71,
+     "pl_pct": -2.566
+    },
+    {
+     "symbol": "COHR",
+     "side": "long",
+     "notional": 1682.6,
+     "entry_px": 232.31,
+     "price": 242.76,
+     "value": 1758.28,
+     "pl": 74.85,
+     "pl_pct": 4.448
+    },
+    {
+     "symbol": "SNDK",
+     "side": "long",
+     "notional": 1682.6,
+     "entry_px": 90.6,
+     "price": 89.75,
+     "value": 1666.81,
+     "pl": -16.63,
+     "pl_pct": -0.988
+    },
+    {
+     "symbol": "VRTX",
+     "side": "short",
+     "notional": 1682.6,
+     "entry_px": 532.46,
+     "price": 518.1,
+     "value": 1637.22,
+     "pl": 44.54,
+     "pl_pct": 2.647
     }
    ],
    "calendar": [
@@ -3622,6 +3582,12 @@
      "pl": -255.88,
      "pct": -1.0,
      "equity": 25238.93
+    },
+    {
+     "date": "2026-11-30",
+     "pl": -73.6,
+     "pct": -0.29,
+     "equity": 25165.33
     }
    ],
    "history": {
@@ -3673,6 +3639,10 @@
      [
       1795813200,
       25238.93
+     ],
+     [
+      1796072400,
+      25165.33
      ]
     ],
     "1M": [
@@ -3723,13 +3693,13 @@
      [
       1795813200,
       25238.93
+     ],
+     [
+      1796072400,
+      25165.33
      ]
     ],
     "1W": [
-     [
-      1795122000,
-      25573.17
-     ],
      [
       1795208400,
       25826.21
@@ -3749,21 +3719,130 @@
      [
       1795813200,
       25238.93
+     ],
+     [
+      1796072400,
+      25165.33
      ]
     ],
     "1D": [
      [
-      1795640400,
-      25494.81
-     ],
-     [
       1795813200,
       25238.93
+     ],
+     [
+      1796072400,
+      25165.33
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25297.05,
+      "balance_after": 25294.45,
+      "realized_pnl": -2.6,
+      "action": "Close short position for symbol ZTS at price 82.02 (entered 2026-11-20 at 81.48, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25288.72,
+      "balance_after": 25297.05,
+      "realized_pnl": 8.33,
+      "action": "Close short position for symbol WSM at price 212.82 (entered 2026-11-20 at 218.37, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25296.43,
+      "balance_after": 25288.72,
+      "realized_pnl": -7.71,
+      "action": "Close short position for symbol UNP at price 298.9 (entered 2026-11-20 at 292.575, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25309.51,
+      "balance_after": 25296.43,
+      "realized_pnl": -13.08,
+      "action": "Close short position for symbol UNH at price 352.6 (entered 2026-11-20 at 339.9, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25311.57,
+      "balance_after": 25309.51,
+      "realized_pnl": -2.06,
+      "action": "Close short position for symbol UBER at price 65.95 (entered 2026-11-20 at 65.62, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25330.92,
+      "balance_after": 25311.57,
+      "realized_pnl": -19.35,
+      "action": "Close short position for symbol TWLO at price 186.28 (entered 2026-11-20 at 176.445, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25338.89,
+      "balance_after": 25330.92,
+      "realized_pnl": -7.97,
+      "action": "Close short position for symbol TROW at price 106.435 (entered 2026-11-20 at 104.105, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25350.67,
+      "balance_after": 25338.89,
+      "realized_pnl": -11.78,
+      "action": "Close short position for symbol SBUX at price 108.43 (entered 2026-11-20 at 104.91, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25348.64,
+      "balance_after": 25350.67,
+      "realized_pnl": 2.03,
+      "action": "Close short position for symbol PM at price 187.36 (entered 2026-11-20 at 188.67, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25343.64,
+      "balance_after": 25348.64,
+      "realized_pnl": 5.0,
+      "action": "Close long position for symbol PDD at price 88.45 (entered 2026-11-20 at 87.085, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25372.73,
+      "balance_after": 25343.64,
+      "realized_pnl": -29.09,
+      "action": "Close short position for symbol NKE at price 36.91 (entered 2026-11-20 at 34.04, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25388.19,
+      "balance_after": 25372.73,
+      "realized_pnl": -15.46,
+      "action": "Close short position for symbol MRK at price 139.99 (entered 2026-11-20 at 134.045, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25412.91,
+      "balance_after": 25388.19,
+      "realized_pnl": -24.72,
+      "action": "Close short position for symbol FISV at price 60.7 (entered 2026-11-20 at 56.65, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25428.17,
+      "balance_after": 25412.91,
+      "realized_pnl": -15.26,
+      "action": "Close short position for symbol CPAY at price 456.46 (entered 2026-11-20 at 437.325, $341)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 25422.98,
+      "balance_after": 25428.17,
+      "realized_pnl": 5.19,
+      "action": "Close short position for symbol CI at price 272.46 (entered 2026-11-20 at 276.95, $341)"
+     },
      {
       "time": "2026-11-27 09:30:00",
       "balance_before": 25419.92,
@@ -4122,18 +4201,66 @@
       "action": "Close short position for symbol DVA at price 160.71 (entered 2026-11-13 at 174.96, $625)"
      }
     ],
-    "realized": 422.99,
-    "unrealized": -184.06,
-    "equity": 25238.93,
-    "available": 24430.34,
-    "margin": 25954.32,
+    "realized": 294.45,
+    "unrealized": -129.12,
+    "equity": 25165.33,
+    "available": 18186.55,
+    "margin": 26001.69,
     "start_balance": 25000.0
    },
-   "n_trades": 115,
-   "n_closed": 51,
-   "n_open": 64,
-   "win_rate": 0.5686,
+   "n_trades": 118,
+   "n_closed": 66,
+   "n_open": 52,
+   "win_rate": 0.5,
    "trades": [
+    {
+     "id": "VRTX|2026-11-27|momentum|5d",
+     "symbol": "VRTX",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 532.46,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 518.1,
+     "notional": 1682.6,
+     "pl": 44.54,
+     "pct": 2.647,
+     "headline": "Vertex Pharmaceuticals Announces FDA Extension for Povetacicept BLA Review"
+    },
+    {
+     "id": "SNDK|2026-11-27|momentum|5d",
+     "symbol": "SNDK",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 90.6,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 89.75,
+     "notional": 1682.6,
+     "pl": -16.63,
+     "pct": -0.988,
+     "headline": "Tradr ETFs Announces Launch of Triple Threat Series Including Memory ETF Featuring SanDisk"
+    },
+    {
+     "id": "COHR|2026-11-27|momentum|5d",
+     "symbol": "COHR",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 232.31,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 242.76,
+     "notional": 1682.6,
+     "pl": 74.85,
+     "pct": 4.448,
+     "headline": "Coherent Director Stephen G. Pagliuca Purchases $15.22 Million in Common Stock"
+    },
     {
      "id": "HSY|2026-11-25|momentum|5d",
      "symbol": "HSY",
@@ -4144,10 +4271,10 @@
      "entry_px": 182.65,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 182.49,
+     "last_px": 178.055,
      "notional": 1274.74,
-     "pl": -1.75,
-     "pct": -0.138,
+     "pl": -32.71,
+     "pct": -2.566,
      "headline": "Hershey Canada Launches New REESE'S with HERSHEY'S COOKIES 'N' CREME Cup"
     },
     {
@@ -4160,10 +4287,10 @@
      "entry_px": 31.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 32.15,
+     "last_px": 30.645,
      "notional": 1274.74,
-     "pl": 40.71,
-     "pct": 3.193,
+     "pl": -20.9,
+     "pct": -1.64,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
@@ -4176,10 +4303,10 @@
      "entry_px": 86.7,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 87.44,
+     "last_px": 86.8,
      "notional": 1274.74,
-     "pl": 10.24,
-     "pct": 0.804,
+     "pl": 0.83,
+     "pct": 0.065,
      "headline": "Extendicare Central Table Unions to Hold Food Drives Across Ontario"
     },
     {
@@ -4192,10 +4319,10 @@
      "entry_px": 650.2,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 654.57,
+     "last_px": 659.19,
      "notional": 1274.74,
-     "pl": 7.93,
-     "pct": 0.622,
+     "pl": 16.99,
+     "pct": 1.333,
      "headline": "Deere & Company Reports Fourth Quarter and Fiscal Year 2026 Financial Results"
     },
     {
@@ -4208,10 +4335,10 @@
      "entry_px": 249.53,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 282.2,
+     "last_px": 284.41,
      "notional": 342.11,
-     "pl": -44.96,
-     "pct": -13.143,
+     "pl": -47.99,
+     "pct": -14.028,
      "headline": "Texas Instruments Reaches One Billion Chip Milestone at Melaka Facility"
     },
     {
@@ -4224,10 +4351,10 @@
      "entry_px": 39.62,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 40.0,
+     "last_px": 38.95,
      "notional": 342.11,
-     "pl": 3.11,
-     "pct": 0.909,
+     "pl": -5.96,
+     "pct": -1.741,
      "headline": "Tractor Supply Kicks Off Holiday Giving With 4-H Paper Clover Campaign"
     },
     {
@@ -4240,10 +4367,10 @@
      "entry_px": 140.88,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 139.02,
+     "last_px": 137.855,
      "notional": 342.11,
-     "pl": -4.69,
-     "pct": -1.37,
+     "pl": -7.52,
+     "pct": -2.197,
      "headline": "Insulet Appoints Todd Trapp as Chief Financial Officer"
     },
     {
@@ -4256,10 +4383,10 @@
      "entry_px": 35.61,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 37.335,
+     "last_px": 36.26,
      "notional": 342.11,
-     "pl": 16.4,
-     "pct": 4.794,
+     "pl": 6.07,
+     "pct": 1.775,
      "headline": "Nike and Michigan State Announce Eight-Year Partnership Extension"
     },
     {
@@ -4272,10 +4399,10 @@
      "entry_px": 575.73,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 644.56,
+     "last_px": 690.34,
      "notional": 342.11,
-     "pl": -41.07,
-     "pct": -12.005,
+     "pl": -68.27,
+     "pct": -19.957,
      "headline": "BNP Paribas Downgrades Micron Technology to Neutral"
     },
     {
@@ -4288,10 +4415,10 @@
      "entry_px": 141.895,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 141.395,
+     "last_px": 142.03,
      "notional": 342.11,
-     "pl": -1.38,
-     "pct": -0.402,
+     "pl": 0.15,
+     "pct": 0.045,
      "headline": "Merck Executives to Participate in 9th Annual Evercore Healthcare Conference"
     },
     {
@@ -4304,10 +4431,10 @@
      "entry_px": 96.37,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 95.44,
+     "last_px": 94.705,
      "notional": 342.11,
-     "pl": 3.13,
-     "pct": 0.915,
+     "pl": 5.74,
+     "pct": 1.678,
      "headline": "Medtronic Reports Second Quarter Fiscal 2027 Financial Results"
     },
     {
@@ -4320,10 +4447,10 @@
      "entry_px": 54.56,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 60.36,
+     "last_px": 61.91,
      "notional": 342.11,
-     "pl": -36.54,
-     "pct": -10.68,
+     "pl": -46.26,
+     "pct": -13.521,
      "headline": "Cantor Fitzgerald Initiates Coverage on Microchip Technology"
     },
     {
@@ -4336,10 +4463,10 @@
      "entry_px": 37.645,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 42.86,
+     "last_px": 44.6,
      "notional": 342.11,
-     "pl": -47.56,
-     "pct": -13.903,
+     "pl": -63.38,
+     "pct": -18.525,
      "headline": "Barclays Adjusts Hewlett Packard Enterprise Price Target"
     },
     {
@@ -4352,10 +4479,10 @@
      "entry_px": 178.33,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 177.15,
+     "last_px": 175.19,
      "notional": 342.11,
-     "pl": -2.43,
-     "pct": -0.712,
+     "pl": -6.19,
+     "pct": -1.811,
      "headline": "William Blair Initiates Coverage of Gilead Sciences with Outperform Rating"
     },
     {
@@ -4368,10 +4495,10 @@
      "entry_px": 155.2,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 148.455,
+     "last_px": 147.29,
      "notional": 342.11,
-     "pl": -15.04,
-     "pct": -4.396,
+     "pl": -17.61,
+     "pct": -5.147,
      "headline": "Dollar Tree, Inc. Reports Q3 2026 Financial Results and Updates Full-Year Outlook"
     },
     {
@@ -4384,10 +4511,10 @@
      "entry_px": 180.75,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 180.28,
+     "last_px": 181.34,
      "notional": 342.11,
-     "pl": -1.06,
-     "pct": -0.31,
+     "pl": 0.95,
+     "pct": 0.276,
      "headline": "Analysts Adjust Price Targets for Agilent Technologies Following Fiscal Q4 Results"
     },
     {
@@ -4400,10 +4527,10 @@
      "entry_px": 471.34,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 474.755,
+     "last_px": 466.48,
      "notional": 342.11,
-     "pl": 2.31,
-     "pct": 0.675,
+     "pl": -3.7,
+     "pct": -1.081,
      "headline": "CICC Research Initiates Coverage on Amgen With Outperform Rating"
     },
     {
@@ -4416,10 +4543,10 @@
      "entry_px": 302.32,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 347.04,
+     "last_px": 350.62,
      "notional": 342.11,
-     "pl": -50.78,
-     "pct": -14.842,
+     "pl": -54.83,
+     "pct": -16.026,
      "headline": "Analog Devices, Inc. Reports Q4 2026 Financial Results"
     },
     {
@@ -4432,10 +4559,10 @@
      "entry_px": 301.75,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 291.79,
+     "last_px": 290.915,
      "notional": 342.11,
-     "pl": -11.46,
-     "pct": -3.351,
+     "pl": -12.46,
+     "pct": -3.641,
      "headline": "FDA Approves AbbVie's RINVOQ for Nonsegmental Vitiligo"
     },
     {
@@ -4448,10 +4575,10 @@
      "entry_px": 542.5,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 534.52,
+     "last_px": 518.1,
      "notional": 342.16,
-     "pl": -5.2,
-     "pct": -1.521,
+     "pl": -15.56,
+     "pct": -4.548,
      "headline": "Vertex Pharmaceuticals Supports American Kidney Fund's Patient Access Initiative Summit"
     },
     {
@@ -4464,10 +4591,10 @@
      "entry_px": 384.34,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 400.3,
+     "last_px": 413.46,
      "notional": 342.16,
-     "pl": 14.04,
-     "pct": 4.103,
+     "pl": 25.75,
+     "pct": 7.527,
      "headline": "Tesla Releases New FSD v15 Self-Driving Software"
     },
     {
@@ -4480,10 +4607,10 @@
      "entry_px": 39.335,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 43.6,
+     "last_px": 43.22,
      "notional": 342.16,
-     "pl": 36.93,
-     "pct": 10.793,
+     "pl": 33.62,
+     "pct": 9.827,
      "headline": "Sodexo Live! France and Lenôtre Appoint Joint General Manager"
     },
     {
@@ -4496,10 +4623,10 @@
      "entry_px": 63.96,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 66.29,
+     "last_px": 68.25,
      "notional": 342.16,
-     "pl": 12.29,
-     "pct": 3.593,
+     "pl": 22.78,
+     "pct": 6.657,
      "headline": "Cantor Fitzgerald Adjusts Price Target on ON Semiconductor to $80 From $90"
     },
     {
@@ -4512,10 +4639,10 @@
      "entry_px": 159.095,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 150.6,
+     "last_px": 152.39,
      "notional": 342.16,
-     "pl": -18.44,
-     "pct": -5.39,
+     "pl": -14.59,
+     "pct": -4.264,
      "headline": "NVIDIA Reinstates Jensen Huang as President and CEO"
     },
     {
@@ -4528,10 +4655,10 @@
      "entry_px": 171.57,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 171.04,
+     "last_px": 172.14,
      "notional": 342.16,
-     "pl": -1.23,
-     "pct": -0.359,
+     "pl": 0.97,
+     "pct": 0.282,
      "headline": "Morgan Stanley Infrastructure Partners Agrees to Sell StraitNZ"
     },
     {
@@ -4544,10 +4671,10 @@
      "entry_px": 527.33,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 514.36,
+     "last_px": 550.54,
      "notional": 342.16,
-     "pl": -8.59,
-     "pct": -2.51,
+     "pl": 14.89,
+     "pct": 4.351,
      "headline": "Lumentum CEO Addresses Marvell Merger Status Amid Market Volatility"
     },
     {
@@ -4560,10 +4687,10 @@
      "entry_px": 28.47,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 34.3,
+     "last_px": 33.41,
      "notional": 342.16,
-     "pl": -70.24,
-     "pct": -20.528,
+     "pl": -59.54,
+     "pct": -17.402,
      "headline": "International Paper Announces Board of Directors Action"
     },
     {
@@ -4576,10 +4703,10 @@
      "entry_px": 815.24,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 813.1,
+     "last_px": 829.79,
      "notional": 342.16,
-     "pl": -1.07,
-     "pct": -0.312,
+     "pl": 5.94,
+     "pct": 1.735,
      "headline": "Goldman Sachs to Host 2026 Financial Services Conference"
     },
     {
@@ -4592,10 +4719,10 @@
      "entry_px": 46.68,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 44.16,
+     "last_px": 48.015,
      "notional": 342.16,
-     "pl": -18.64,
-     "pct": -5.448,
+     "pl": 9.61,
+     "pct": 2.81,
      "headline": "Citizens Analyst Reiterates Market Outperform Rating on CoreWeave"
     },
     {
@@ -4608,10 +4735,10 @@
      "entry_px": 211.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 217.0,
+     "last_px": 235.2,
      "notional": 342.16,
-     "pl": -9.67,
-     "pct": -2.825,
+     "pl": -39.16,
+     "pct": -11.445,
      "headline": "CrowdStrike Reports Third Quarter Fiscal Year 2027 Financial Results"
     },
     {
@@ -4624,10 +4751,10 @@
      "entry_px": 162.69,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 163.11,
+     "last_px": 193.47,
      "notional": 342.16,
-     "pl": 0.71,
-     "pct": 0.208,
+     "pl": 64.56,
+     "pct": 18.869,
      "headline": "Bloom Energy Donates to Lincoln Fire & Rescue"
     },
     {
@@ -4640,10 +4767,10 @@
      "entry_px": 169.345,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 171.78,
+     "last_px": 171.3,
      "notional": 342.16,
-     "pl": 4.75,
-     "pct": 1.388,
+     "pl": 3.78,
+     "pct": 1.104,
      "headline": "Arm CEO Rene Haas Extends Contract Through 2033 and Joins SoftBank Group Board"
     },
     {
@@ -4656,10 +4783,10 @@
      "entry_px": 76.09,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 75.245,
+     "last_px": 79.23,
      "notional": 342.16,
-     "pl": -3.97,
-     "pct": -1.161,
+     "pl": 13.95,
+     "pct": 4.077,
      "headline": "Baird Adjusts Price Target on Amphenol to $90 From $105"
     },
     {
@@ -4672,10 +4799,10 @@
      "entry_px": 334.525,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 322.04,
+     "last_px": 331.445,
      "notional": 342.16,
-     "pl": -12.94,
-     "pct": -3.782,
+     "pl": -3.32,
+     "pct": -0.971,
      "headline": "David Tepper's Appaloosa Management Discloses New Position in Applied Materials"
     },
     {
@@ -4688,10 +4815,10 @@
      "entry_px": 302.9,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 292.05,
+     "last_px": 321.525,
      "notional": 344.35,
-     "pl": 12.16,
-     "pct": 3.532,
+     "pl": -21.35,
+     "pct": -6.199,
      "headline": "Arete Adjusts Price Target on Western Digital to $693 From $650"
     },
     {
@@ -4704,10 +4831,10 @@
      "entry_px": 98.49,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 85.0,
+     "last_px": 89.75,
      "notional": 344.35,
-     "pl": 46.99,
-     "pct": 13.647,
+     "pl": 30.39,
+     "pct": 8.824,
      "headline": "LongPoint Asset Management Launches Savvy Double Leveraged Single Stock ETF for SanDisk"
     },
     {
@@ -4720,10 +4847,10 @@
      "entry_px": 111.04,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 101.4,
+     "last_px": 106.32,
      "notional": 344.35,
-     "pl": 29.72,
-     "pct": 8.632,
+     "pl": 14.47,
+     "pct": 4.201,
      "headline": "Wall Street Analysts Update Ratings for Everpure"
     },
     {
@@ -4736,10 +4863,10 @@
      "entry_px": 54.165,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 59.16,
+     "last_px": 59.11,
      "notional": 344.35,
-     "pl": -31.93,
-     "pct": -9.272,
+     "pl": -31.61,
+     "pct": -9.18,
      "headline": "PayPal Announces Executive Leadership Appointments and Board Member Addition"
     },
     {
@@ -4752,10 +4879,10 @@
      "entry_px": 167.03,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 150.6,
+     "last_px": 152.39,
      "notional": 344.35,
-     "pl": 33.7,
-     "pct": 9.787,
+     "pl": 30.01,
+     "pct": 8.715,
      "headline": "Compute Exchange Announces Live GPU Capacity Auction at NVIDIA GTC DC"
     },
     {
@@ -4768,10 +4895,10 @@
      "entry_px": 691.24,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 644.56,
+     "last_px": 690.34,
      "notional": 344.35,
-     "pl": 23.08,
-     "pct": 6.703,
+     "pl": 0.28,
+     "pct": 0.08,
      "headline": "Purpose Investments Launches Purpose Micron (MU) Yield Shares ETF"
     },
     {
@@ -4784,10 +4911,10 @@
      "entry_px": 274.55,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 272.26,
+     "last_px": 270.39,
      "notional": 344.35,
-     "pl": 2.7,
-     "pct": 0.784,
+     "pl": 5.05,
+     "pct": 1.465,
      "headline": "Intuit Reports Fiscal Q1 2027 Results and Updates Full-Year Guidance"
     },
     {
@@ -4800,10 +4927,10 @@
      "entry_px": 1386.63,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 1430.42,
+     "last_px": 1431.94,
      "notional": 344.35,
-     "pl": -11.05,
-     "pct": -3.208,
+     "pl": -11.42,
+     "pct": -3.318,
      "headline": "Baird Downgrades W.W. Grainger to Neutral"
     },
     {
@@ -4816,10 +4943,10 @@
      "entry_px": 831.01,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 813.1,
+     "last_px": 829.79,
      "notional": 344.35,
-     "pl": 7.25,
-     "pct": 2.105,
+     "pl": 0.33,
+     "pct": 0.097,
      "headline": "Goldman Sachs Updates Investment Outlook for India and China"
     },
     {
@@ -4832,10 +4959,10 @@
      "entry_px": 92.66,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 97.19,
+     "last_px": 94.84,
      "notional": 344.35,
-     "pl": 16.66,
-     "pct": 4.839,
+     "pl": 7.93,
+     "pct": 2.303,
      "headline": "Global Payments' Largest Shareholder GTCR Weighs Takeover"
     },
     {
@@ -4848,10 +4975,10 @@
      "entry_px": 51.855,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 53.385,
+     "last_px": 52.845,
      "notional": 344.35,
-     "pl": -10.33,
-     "pct": -3.001,
+     "pl": -6.75,
+     "pct": -1.959,
      "headline": "Baird Downgrades Fastenal to Neutral"
     },
     {
@@ -4864,10 +4991,10 @@
      "entry_px": 231.775,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 224.11,
+     "last_px": 242.76,
      "notional": 344.35,
-     "pl": 11.22,
-     "pct": 3.257,
+     "pl": -16.49,
+     "pct": -4.79,
      "headline": "Coherent Shares Rise on Potential U.S. Curbs on Chinese Data Center Equipment"
     },
     {
@@ -4880,10 +5007,10 @@
      "entry_px": 185.54,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 174.7,
+     "last_px": 182.205,
      "notional": 344.35,
-     "pl": 19.95,
-     "pct": 5.792,
+     "pl": 6.02,
+     "pct": 1.747,
      "headline": "Goldman Sachs Maintains Buy Rating on Arista Networks"
     },
     {
@@ -4896,10 +5023,10 @@
      "entry_px": 477.53,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 423.8,
+     "last_px": 427.66,
      "notional": 344.35,
-     "pl": 38.57,
-     "pct": 11.202,
+     "pl": 35.79,
+     "pct": 10.393,
      "headline": "Law Firms Announce Securities Investigations into Advanced Micro Devices, Inc."
     },
     {
@@ -4912,250 +5039,250 @@
      "entry_px": 350.82,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 322.04,
+     "last_px": 331.445,
      "notional": 344.35,
-     "pl": 28.08,
-     "pct": 8.154,
+     "pl": 18.85,
+     "pct": 5.473,
      "headline": "Daiwa Securities Adjusts Price Target on Applied Materials"
     },
     {
      "id": "ZTS|2026-11-19|momentum|5d",
      "symbol": "ZTS",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 81.48,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 82.38,
+     "exit_date": "2026-11-30",
+     "exit_px": 82.02,
+     "last_px": 82.02,
      "notional": 340.98,
-     "pl": -3.94,
-     "pct": -1.155,
+     "pl": -2.6,
+     "pct": -0.763,
      "headline": "Zoetis Receives USDA License for Poulvac® Procerta® HVT-ND-ILT Vaccine for Chickens"
     },
     {
      "id": "WSM|2026-11-19|momentum|5d",
      "symbol": "WSM",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 218.37,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 212.745,
+     "exit_date": "2026-11-30",
+     "exit_px": 212.82,
+     "last_px": 212.82,
      "notional": 340.98,
-     "pl": 8.61,
-     "pct": 2.526,
+     "pl": 8.33,
+     "pct": 2.442,
      "headline": "Williams-Sonoma, Inc. Announces Third Quarter 2026 Financial Results"
     },
     {
      "id": "UNP|2026-11-19|momentum|5d",
      "symbol": "UNP",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 292.575,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 298.09,
+     "exit_date": "2026-11-30",
+     "exit_px": 298.9,
+     "last_px": 298.9,
      "notional": 340.98,
-     "pl": -6.6,
-     "pct": -1.935,
+     "pl": -7.71,
+     "pct": -2.262,
      "headline": "Stakeholders Submit Regulatory Filings Regarding Proposed Union Pacific-Norfolk Southern Merger"
     },
     {
      "id": "UNH|2026-11-19|momentum|5d",
      "symbol": "UNH",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 339.9,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 351.91,
+     "exit_date": "2026-11-30",
+     "exit_px": 352.6,
+     "last_px": 352.6,
      "notional": 340.98,
-     "pl": -12.22,
-     "pct": -3.583,
+     "pl": -13.08,
+     "pct": -3.836,
      "headline": "UnitedHealth Group Shares Decline Following Introduction of CRUSH Rule"
     },
     {
      "id": "UBER|2026-11-19|momentum|5d",
      "symbol": "UBER",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 65.62,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 66.79,
+     "exit_date": "2026-11-30",
+     "exit_px": 65.95,
+     "last_px": 65.95,
      "notional": 340.98,
-     "pl": -6.25,
-     "pct": -1.833,
+     "pl": -2.06,
+     "pct": -0.603,
      "headline": "Uber Technologies Partners with AutoParts.com to Launch Auto Parts Category on Uber Eats"
     },
     {
      "id": "TWLO|2026-11-19|momentum|5d",
      "symbol": "TWLO",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 176.445,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 185.545,
+     "exit_date": "2026-11-30",
+     "exit_px": 186.28,
+     "last_px": 186.28,
      "notional": 340.98,
-     "pl": -17.76,
-     "pct": -5.207,
+     "pl": -19.35,
+     "pct": -5.674,
      "headline": "Twilio Announces Chelsea Football Club Success Story Using Twilio Segment"
     },
     {
      "id": "TROW|2026-11-19|momentum|5d",
      "symbol": "TROW",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 104.105,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 106.585,
+     "exit_date": "2026-11-30",
+     "exit_px": 106.435,
+     "last_px": 106.435,
      "notional": 340.98,
-     "pl": -8.29,
-     "pct": -2.432,
+     "pl": -7.97,
+     "pct": -2.338,
      "headline": "T. Rowe Price Launches Capital Appreciation Fixed Income ETF"
     },
     {
      "id": "SBUX|2026-11-19|momentum|5d",
      "symbol": "SBUX",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 104.91,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 108.8,
+     "exit_date": "2026-11-30",
+     "exit_px": 108.43,
+     "last_px": 108.43,
      "notional": 340.98,
-     "pl": -12.81,
-     "pct": -3.758,
+     "pl": -11.78,
+     "pct": -3.455,
      "headline": "Starbucks Workers United Stages 'Red Cup Rebellion' Strike"
     },
     {
      "id": "PM|2026-11-19|momentum|5d",
      "symbol": "PM",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 188.67,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 187.585,
+     "exit_date": "2026-11-30",
+     "exit_px": 187.36,
+     "last_px": 187.36,
      "notional": 340.98,
-     "pl": 1.79,
-     "pct": 0.525,
+     "pl": 2.03,
+     "pct": 0.594,
      "headline": "Rothmans, Benson & Hedges Inc. Urges Consultations on Newfoundland and Labrador Vapour Flavour Ban"
     },
     {
      "id": "PDD|2026-11-19|momentum|5d",
      "symbol": "PDD",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 87.085,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 88.47,
+     "exit_date": "2026-11-30",
+     "exit_px": 88.45,
+     "last_px": 88.45,
      "notional": 340.98,
-     "pl": 5.25,
-     "pct": 1.54,
+     "pl": 5.0,
+     "pct": 1.467,
      "headline": "PDD Holdings Announces Third Quarter 2026 Unaudited Financial Results"
     },
     {
      "id": "NKE|2026-11-19|momentum|5d",
      "symbol": "NKE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 34.04,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 37.335,
+     "exit_date": "2026-11-30",
+     "exit_px": 36.91,
+     "last_px": 36.91,
      "notional": 340.98,
-     "pl": -33.18,
-     "pct": -9.73,
+     "pl": -29.09,
+     "pct": -8.531,
      "headline": "Nike Extends Partnership with Bank of America Chicago Marathon Through 2036"
     },
     {
      "id": "MRK|2026-11-19|momentum|5d",
      "symbol": "MRK",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 134.045,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 141.395,
+     "exit_date": "2026-11-30",
+     "exit_px": 139.99,
+     "last_px": 139.99,
      "notional": 340.98,
-     "pl": -18.87,
-     "pct": -5.533,
+     "pl": -15.46,
+     "pct": -4.535,
      "headline": "German Court Overturns Injunction Against Merck's Keytruda SC"
     },
     {
      "id": "FISV|2026-11-19|momentum|5d",
      "symbol": "FISV",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 56.65,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 61.53,
+     "exit_date": "2026-11-30",
+     "exit_px": 60.7,
+     "last_px": 60.7,
      "notional": 340.98,
-     "pl": -29.54,
-     "pct": -8.664,
+     "pl": -24.72,
+     "pct": -7.249,
      "headline": "CHARGE Anywhere Completes Fiserv Rapid Connect Certification"
     },
     {
      "id": "CPAY|2026-11-19|momentum|5d",
      "symbol": "CPAY",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 437.325,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 458.15,
+     "exit_date": "2026-11-30",
+     "exit_px": 456.46,
+     "last_px": 456.46,
      "notional": 340.98,
-     "pl": -16.41,
-     "pct": -4.812,
+     "pl": -15.26,
+     "pct": -4.475,
      "headline": "Corpay Signs Multi-Year FX Partnership with Hull City"
     },
     {
      "id": "CI|2026-11-19|momentum|5d",
      "symbol": "CI",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 276.95,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 272.315,
+     "exit_date": "2026-11-30",
+     "exit_px": 272.46,
+     "last_px": 272.46,
      "notional": 340.98,
-     "pl": 5.54,
-     "pct": 1.624,
+     "pl": 5.19,
+     "pct": 1.521,
      "headline": "RBC Capital Markets Raises Price Target on The Cigna Group"
     },
     {
@@ -5975,7 +6102,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-11-27T21:00:00+00:00"
+   "generated": "2026-11-30T21:00:00+00:00"
   },
   "reversal-1d": {
    "variant": "reversal-1d",
@@ -5984,52 +6111,42 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 24730.92,
-   "last_equity": 24701.66,
-   "cash": 44723.53,
-   "invested": 19992.61,
-   "realized": -27.92,
-   "unrealized": -241.16,
+   "equity": 24515.19,
+   "last_equity": 24730.92,
+   "cash": 29770.86,
+   "invested": 14881.25,
+   "realized": -167.9,
+   "unrealized": -316.9,
    "positions": [
     {
-     "symbol": "DE",
+     "symbol": "COHR",
      "side": "short",
-     "notional": 4940.33,
-     "entry_px": 650.2,
-     "price": 654.57,
-     "value": 4973.54,
-     "pl": -35.67,
-     "pl_pct": -0.722
+     "notional": 4946.18,
+     "entry_px": 232.31,
+     "price": 242.76,
+     "value": 5168.68,
+     "pl": -224.97,
+     "pl_pct": -4.548
     },
     {
-     "symbol": "EXE",
+     "symbol": "SNDK",
      "side": "short",
-     "notional": 4940.33,
-     "entry_px": 86.7,
-     "price": 87.44,
-     "value": 4982.5,
-     "pl": -44.64,
-     "pl_pct": -0.904
+     "notional": 4946.18,
+     "entry_px": 90.6,
+     "price": 89.75,
+     "value": 4899.78,
+     "pl": 43.93,
+     "pl_pct": 0.888
     },
     {
-     "symbol": "HPQ",
-     "side": "short",
-     "notional": 4940.33,
-     "entry_px": 31.14,
-     "price": 32.15,
-     "value": 5100.57,
-     "pl": -162.71,
-     "pl_pct": -3.293
-    },
-    {
-     "symbol": "HSY",
-     "side": "short",
-     "notional": 4940.33,
-     "entry_px": 182.65,
-     "price": 182.49,
-     "value": 4936.0,
-     "pl": 1.86,
-     "pl_pct": 0.038
+     "symbol": "VRTX",
+     "side": "long",
+     "notional": 4946.18,
+     "entry_px": 532.46,
+     "price": 518.1,
+     "value": 4812.79,
+     "pl": -135.87,
+     "pl_pct": -2.747
     }
    ],
    "calendar": [
@@ -6098,6 +6215,12 @@
      "pl": 29.26,
      "pct": 0.12,
      "equity": 24730.92
+    },
+    {
+     "date": "2026-11-30",
+     "pl": -215.73,
+     "pct": -0.87,
+     "equity": 24515.19
     }
    ],
    "history": {
@@ -6149,6 +6272,10 @@
      [
       1795813200,
       24730.92
+     ],
+     [
+      1796072400,
+      24515.19
      ]
     ],
     "1M": [
@@ -6199,13 +6326,13 @@
      [
       1795813200,
       24730.92
+     ],
+     [
+      1796072400,
+      24515.19
      ]
     ],
     "1W": [
-     [
-      1795122000,
-      23923.99
-     ],
      [
       1795208400,
       23620.02
@@ -6225,21 +6352,53 @@
      [
       1795813200,
       24730.92
+     ],
+     [
+      1796072400,
+      24515.19
      ]
     ],
     "1D": [
      [
-      1795640400,
-      24701.66
-     ],
-     [
       1795813200,
       24730.92
+     ],
+     [
+      1796072400,
+      24515.19
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24781.92,
+      "balance_after": 24832.16,
+      "realized_pnl": 50.24,
+      "action": "Close short position for symbol HSY at price 180.61 (entered 2026-11-27 at 182.65, $4,940)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24836.04,
+      "balance_after": 24781.92,
+      "realized_pnl": -54.12,
+      "action": "Close short position for symbol HPQ at price 31.45 (entered 2026-11-27 at 31.14, $4,940)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24889.7,
+      "balance_after": 24836.04,
+      "realized_pnl": -53.66,
+      "action": "Close short position for symbol EXE at price 87.555 (entered 2026-11-27 at 86.7, $4,940)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24972.14,
+      "balance_after": 24889.7,
+      "realized_pnl": -82.44,
+      "action": "Close short position for symbol DE at price 660.4 (entered 2026-11-27 at 650.2, $4,940)"
+     },
      {
       "time": "2026-11-27 09:30:00",
       "balance_before": 24824.92,
@@ -7018,80 +7177,128 @@
       "action": "Close long position for symbol DVA at price 175.48 (entered 2026-11-13 at 174.96, $3,125)"
      }
     ],
-    "realized": -27.92,
-    "unrealized": -241.16,
-    "equity": 24730.92,
-    "available": 44723.53,
-    "margin": 19992.61,
+    "realized": -167.9,
+    "unrealized": -316.9,
+    "equity": 24515.19,
+    "available": 29770.86,
+    "margin": 14881.25,
     "start_balance": 25000.0
    },
-   "n_trades": 115,
-   "n_closed": 111,
-   "n_open": 4,
-   "win_rate": 0.4324,
+   "n_trades": 118,
+   "n_closed": 115,
+   "n_open": 3,
+   "win_rate": 0.4261,
    "trades": [
+    {
+     "id": "VRTX|2026-11-27|reversal|1d",
+     "symbol": "VRTX",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 532.46,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 518.1,
+     "notional": 4946.18,
+     "pl": -135.87,
+     "pct": -2.747,
+     "headline": "Vertex Pharmaceuticals Announces FDA Extension for Povetacicept BLA Review"
+    },
+    {
+     "id": "SNDK|2026-11-27|reversal|1d",
+     "symbol": "SNDK",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 90.6,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 89.75,
+     "notional": 4946.18,
+     "pl": 43.93,
+     "pct": 0.888,
+     "headline": "Tradr ETFs Announces Launch of Triple Threat Series Including Memory ETF Featuring SanDisk"
+    },
+    {
+     "id": "COHR|2026-11-27|reversal|1d",
+     "symbol": "COHR",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 232.31,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 242.76,
+     "notional": 4946.18,
+     "pl": -224.97,
+     "pct": -4.548,
+     "headline": "Coherent Director Stephen G. Pagliuca Purchases $15.22 Million in Common Stock"
+    },
     {
      "id": "HSY|2026-11-25|reversal|1d",
      "symbol": "HSY",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 182.65,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 182.49,
+     "exit_date": "2026-11-30",
+     "exit_px": 180.61,
+     "last_px": 180.61,
      "notional": 4940.33,
-     "pl": 1.86,
-     "pct": 0.038,
+     "pl": 50.24,
+     "pct": 1.017,
      "headline": "Hershey Canada Launches New REESE'S with HERSHEY'S COOKIES 'N' CREME Cup"
     },
     {
      "id": "HPQ|2026-11-25|reversal|1d",
      "symbol": "HPQ",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 31.14,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 32.15,
+     "exit_date": "2026-11-30",
+     "exit_px": 31.45,
+     "last_px": 31.45,
      "notional": 4940.33,
-     "pl": -162.71,
-     "pct": -3.293,
+     "pl": -54.12,
+     "pct": -1.096,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
      "id": "EXE|2026-11-25|reversal|1d",
      "symbol": "EXE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 86.7,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 87.44,
+     "exit_date": "2026-11-30",
+     "exit_px": 87.555,
+     "last_px": 87.555,
      "notional": 4940.33,
-     "pl": -44.64,
-     "pct": -0.904,
+     "pl": -53.66,
+     "pct": -1.086,
      "headline": "Extendicare Central Table Unions to Hold Food Drives Across Ontario"
     },
     {
      "id": "DE|2026-11-25|reversal|1d",
      "symbol": "DE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 650.2,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 654.57,
+     "exit_date": "2026-11-30",
+     "exit_px": 660.4,
+     "last_px": 660.4,
      "notional": 4940.33,
-     "pl": -35.67,
-     "pct": -0.722,
+     "pl": -82.44,
+     "pct": -1.669,
      "headline": "Deere & Company Reports Fourth Quarter and Fiscal Year 2026 Financial Results"
     },
     {
@@ -8871,7 +9078,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-11-27T21:00:00+00:00"
+   "generated": "2026-11-30T21:00:00+00:00"
   },
   "reversal-5d": {
    "variant": "reversal-5d",
@@ -8880,652 +9087,532 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 24681.96,
-   "last_equity": 24449.81,
-   "cash": 25527.74,
-   "invested": 24621.53,
-   "realized": -471.05,
-   "unrealized": 153.02,
+   "equity": 24737.8,
+   "last_equity": 24681.96,
+   "cash": 31516.44,
+   "invested": 24781.5,
+   "realized": -358.14,
+   "unrealized": 95.95,
    "positions": [
-    {
-     "symbol": "CI",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 276.95,
-     "price": 272.315,
-     "value": 319.97,
-     "pl": -5.61,
-     "pl_pct": -1.724
-    },
-    {
-     "symbol": "CPAY",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 437.325,
-     "price": 458.15,
-     "value": 340.91,
-     "pl": 15.33,
-     "pl_pct": 4.712
-    },
-    {
-     "symbol": "FISV",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 56.65,
-     "price": 61.53,
-     "value": 353.44,
-     "pl": 27.87,
-     "pl_pct": 8.564
-    },
-    {
-     "symbol": "MRK",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 134.045,
-     "price": 141.395,
-     "value": 343.25,
-     "pl": 17.68,
-     "pl_pct": 5.433
-    },
-    {
-     "symbol": "NKE",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 34.04,
-     "price": 37.335,
-     "value": 356.91,
-     "pl": 31.34,
-     "pl_pct": 9.63
-    },
-    {
-     "symbol": "PDD",
-     "side": "short",
-     "notional": 325.41,
-     "entry_px": 87.085,
-     "price": 88.47,
-     "value": 330.59,
-     "pl": -5.34,
-     "pl_pct": -1.64
-    },
-    {
-     "symbol": "PM",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 188.67,
-     "price": 187.585,
-     "value": 323.54,
-     "pl": -2.03,
-     "pl_pct": -0.625
-    },
-    {
-     "symbol": "SBUX",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 104.91,
-     "price": 108.8,
-     "value": 337.48,
-     "pl": 11.9,
-     "pl_pct": 3.658
-    },
-    {
-     "symbol": "TROW",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 104.105,
-     "price": 106.585,
-     "value": 333.16,
-     "pl": 7.59,
-     "pl_pct": 2.332
-    },
-    {
-     "symbol": "TWLO",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 176.445,
-     "price": 185.545,
-     "value": 342.19,
-     "pl": 16.62,
-     "pl_pct": 5.107
-    },
-    {
-     "symbol": "UBER",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 65.62,
-     "price": 66.79,
-     "value": 331.21,
-     "pl": 5.64,
-     "pl_pct": 1.733
-    },
-    {
-     "symbol": "UNH",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 339.9,
-     "price": 351.91,
-     "value": 336.91,
-     "pl": 11.34,
-     "pl_pct": 3.483
-    },
-    {
-     "symbol": "UNP",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 292.575,
-     "price": 298.09,
-     "value": 331.55,
-     "pl": 5.97,
-     "pl_pct": 1.835
-    },
-    {
-     "symbol": "WSM",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 218.37,
-     "price": 212.745,
-     "value": 317.03,
-     "pl": -8.54,
-     "pl_pct": -2.626
-    },
-    {
-     "symbol": "ZTS",
-     "side": "long",
-     "notional": 325.41,
-     "entry_px": 81.48,
-     "price": 82.38,
-     "value": 329.01,
-     "pl": 3.43,
-     "pl_pct": 1.055
-    },
     {
      "symbol": "AMAT",
      "side": "long",
      "notional": 321.97,
      "entry_px": 350.82,
-     "price": 322.04,
-     "value": 295.56,
-     "pl": -26.57,
-     "pl_pct": -8.254
+     "price": 331.445,
+     "value": 304.19,
+     "pl": -17.94,
+     "pl_pct": -5.573
     },
     {
      "symbol": "AMD",
      "side": "long",
      "notional": 321.97,
      "entry_px": 477.53,
-     "price": 423.8,
-     "value": 285.74,
-     "pl": -36.39,
-     "pl_pct": -11.302
+     "price": 427.66,
+     "value": 288.35,
+     "pl": -33.79,
+     "pl_pct": -10.493
     },
     {
      "symbol": "ANET",
      "side": "long",
      "notional": 321.97,
      "entry_px": 185.54,
-     "price": 174.7,
-     "value": 303.16,
-     "pl": -18.97,
-     "pl_pct": -5.892
+     "price": 182.205,
+     "value": 316.18,
+     "pl": -5.95,
+     "pl_pct": -1.847
     },
     {
      "symbol": "COHR",
      "side": "long",
      "notional": 321.97,
      "entry_px": 231.775,
-     "price": 224.11,
-     "value": 311.32,
-     "pl": -10.81,
-     "pl_pct": -3.357
+     "price": 242.76,
+     "value": 337.23,
+     "pl": 15.1,
+     "pl_pct": 4.69
     },
     {
      "symbol": "FAST",
      "side": "long",
      "notional": 321.97,
      "entry_px": 51.855,
-     "price": 53.385,
-     "value": 331.47,
-     "pl": 9.34,
-     "pl_pct": 2.901
+     "price": 52.845,
+     "value": 328.12,
+     "pl": 5.99,
+     "pl_pct": 1.859
     },
     {
      "symbol": "GPN",
      "side": "short",
      "notional": 321.97,
      "entry_px": 92.66,
-     "price": 97.19,
-     "value": 337.71,
-     "pl": -15.9,
-     "pl_pct": -4.939
+     "price": 94.84,
+     "value": 329.54,
+     "pl": -7.74,
+     "pl_pct": -2.403
     },
     {
      "symbol": "GS",
      "side": "long",
      "notional": 321.97,
      "entry_px": 831.01,
-     "price": 813.1,
-     "value": 315.03,
-     "pl": -7.1,
-     "pl_pct": -2.205
+     "price": 829.79,
+     "value": 321.5,
+     "pl": -0.63,
+     "pl_pct": -0.197
     },
     {
      "symbol": "GWW",
      "side": "long",
      "notional": 321.97,
      "entry_px": 1386.63,
-     "price": 1430.42,
-     "value": 332.14,
-     "pl": 10.01,
-     "pl_pct": 3.108
+     "price": 1431.94,
+     "value": 332.49,
+     "pl": 10.36,
+     "pl_pct": 3.218
     },
     {
      "symbol": "INTU",
      "side": "long",
      "notional": 321.97,
      "entry_px": 274.55,
-     "price": 272.26,
-     "value": 319.28,
-     "pl": -2.85,
-     "pl_pct": -0.884
+     "price": 270.39,
+     "value": 317.09,
+     "pl": -5.04,
+     "pl_pct": -1.565
     },
     {
      "symbol": "MU",
      "side": "long",
      "notional": 321.97,
      "entry_px": 691.24,
-     "price": 644.56,
-     "value": 300.23,
-     "pl": -21.9,
-     "pl_pct": -6.803
+     "price": 690.34,
+     "value": 321.55,
+     "pl": -0.58,
+     "pl_pct": -0.18
     },
     {
      "symbol": "NVDA",
      "side": "long",
      "notional": 321.97,
      "entry_px": 167.03,
-     "price": 150.6,
-     "value": 290.3,
-     "pl": -31.83,
-     "pl_pct": -9.887
+     "price": 152.39,
+     "value": 293.75,
+     "pl": -28.38,
+     "pl_pct": -8.815
     },
     {
      "symbol": "P",
      "side": "long",
      "notional": 321.97,
      "entry_px": 111.04,
-     "price": 101.4,
-     "value": 294.02,
-     "pl": -28.11,
-     "pl_pct": -8.732
+     "price": 106.32,
+     "value": 308.28,
+     "pl": -13.85,
+     "pl_pct": -4.301
     },
     {
      "symbol": "PYPL",
      "side": "long",
      "notional": 321.97,
      "entry_px": 54.165,
-     "price": 59.16,
-     "value": 351.66,
-     "pl": 29.53,
-     "pl_pct": 9.172
+     "price": 59.11,
+     "value": 351.36,
+     "pl": 29.23,
+     "pl_pct": 9.08
     },
     {
      "symbol": "SNDK",
      "side": "long",
      "notional": 321.97,
      "entry_px": 98.49,
-     "price": 85.0,
-     "value": 277.87,
-     "pl": -44.26,
-     "pl_pct": -13.747
+     "price": 89.75,
+     "value": 293.4,
+     "pl": -28.73,
+     "pl_pct": -8.924
     },
     {
      "symbol": "WDC",
      "side": "long",
      "notional": 321.97,
      "entry_px": 302.9,
-     "price": 292.05,
-     "value": 310.44,
-     "pl": -11.69,
-     "pl_pct": -3.632
+     "price": 321.525,
+     "value": 341.77,
+     "pl": 19.64,
+     "pl_pct": 6.099
     },
     {
      "symbol": "AMAT",
      "side": "short",
      "notional": 324.07,
      "entry_px": 334.525,
-     "price": 322.04,
-     "value": 311.98,
-     "pl": 11.93,
-     "pl_pct": 3.682
+     "price": 331.445,
+     "value": 321.09,
+     "pl": 2.82,
+     "pl_pct": 0.871
     },
     {
      "symbol": "APH",
      "side": "short",
      "notional": 324.07,
      "entry_px": 76.09,
-     "price": 75.245,
-     "value": 320.47,
-     "pl": 3.44,
-     "pl_pct": 1.061
+     "price": 79.23,
+     "value": 337.45,
+     "pl": -13.54,
+     "pl_pct": -4.177
     },
     {
      "symbol": "ARM",
      "side": "short",
      "notional": 324.07,
      "entry_px": 169.345,
-     "price": 171.78,
-     "value": 328.73,
-     "pl": -4.82,
-     "pl_pct": -1.488
+     "price": 171.3,
+     "value": 327.81,
+     "pl": -3.9,
+     "pl_pct": -1.204
     },
     {
      "symbol": "BE",
      "side": "short",
      "notional": 324.07,
      "entry_px": 162.69,
-     "price": 163.11,
-     "value": 324.91,
-     "pl": -1.0,
-     "pl_pct": -0.308
+     "price": 193.47,
+     "value": 385.39,
+     "pl": -61.47,
+     "pl_pct": -18.969
     },
     {
      "symbol": "CRWD",
      "side": "long",
      "notional": 324.07,
      "entry_px": 211.14,
-     "price": 217.0,
-     "value": 333.07,
-     "pl": 8.83,
-     "pl_pct": 2.725
+     "price": 235.2,
+     "value": 361.0,
+     "pl": 36.77,
+     "pl_pct": 11.345
     },
     {
      "symbol": "CRWV",
      "side": "short",
      "notional": 324.07,
      "entry_px": 46.68,
-     "price": 44.16,
-     "value": 306.58,
-     "pl": 17.33,
-     "pl_pct": 5.348
+     "price": 48.015,
+     "value": 333.34,
+     "pl": -9.43,
+     "pl_pct": -2.91
     },
     {
      "symbol": "GS",
      "side": "short",
      "notional": 324.07,
      "entry_px": 815.24,
-     "price": 813.1,
-     "value": 323.22,
-     "pl": 0.69,
-     "pl_pct": 0.212
+     "price": 829.79,
+     "value": 329.86,
+     "pl": -5.95,
+     "pl_pct": -1.835
     },
     {
      "symbol": "IP",
      "side": "long",
      "notional": 324.07,
      "entry_px": 28.47,
-     "price": 34.3,
-     "value": 390.44,
-     "pl": 66.2,
-     "pl_pct": 20.428
+     "price": 33.41,
+     "value": 380.3,
+     "pl": 56.07,
+     "pl_pct": 17.302
     },
     {
      "symbol": "LITE",
      "side": "short",
      "notional": 324.07,
      "entry_px": 527.33,
-     "price": 514.36,
-     "value": 316.1,
-     "pl": 7.81,
-     "pl_pct": 2.41
+     "price": 550.54,
+     "value": 338.34,
+     "pl": -14.43,
+     "pl_pct": -4.451
     },
     {
      "symbol": "MS",
      "side": "short",
      "notional": 324.07,
      "entry_px": 171.57,
-     "price": 171.04,
-     "value": 323.07,
-     "pl": 0.84,
-     "pl_pct": 0.259
+     "price": 172.14,
+     "value": 325.15,
+     "pl": -1.24,
+     "pl_pct": -0.382
     },
     {
      "symbol": "NVDA",
      "side": "short",
      "notional": 324.07,
      "entry_px": 159.095,
-     "price": 150.6,
-     "value": 306.77,
-     "pl": 17.14,
-     "pl_pct": 5.29
+     "price": 152.39,
+     "value": 310.42,
+     "pl": 13.5,
+     "pl_pct": 4.164
     },
     {
      "symbol": "ON",
      "side": "short",
      "notional": 324.07,
      "entry_px": 63.96,
-     "price": 66.29,
-     "value": 335.88,
-     "pl": -11.97,
-     "pl_pct": -3.693
+     "price": 68.25,
+     "value": 345.81,
+     "pl": -21.9,
+     "pl_pct": -6.757
     },
     {
      "symbol": "SW",
      "side": "short",
      "notional": 324.07,
      "entry_px": 39.335,
-     "price": 43.6,
-     "value": 359.21,
-     "pl": -35.3,
-     "pl_pct": -10.893
+     "price": 43.22,
+     "value": 356.08,
+     "pl": -32.17,
+     "pl_pct": -9.927
     },
     {
      "symbol": "TSLA",
      "side": "short",
      "notional": 324.07,
      "entry_px": 384.34,
-     "price": 400.3,
-     "value": 337.53,
-     "pl": -13.62,
-     "pl_pct": -4.203
+     "price": 413.46,
+     "value": 348.63,
+     "pl": -24.72,
+     "pl_pct": -7.627
     },
     {
      "symbol": "VRTX",
      "side": "short",
      "notional": 324.07,
      "entry_px": 542.5,
-     "price": 534.52,
-     "value": 319.31,
-     "pl": 4.6,
-     "pl_pct": 1.421
+     "price": 518.1,
+     "value": 309.5,
+     "pl": 14.41,
+     "pl_pct": 4.448
     },
     {
      "symbol": "A",
      "side": "short",
      "notional": 324.05,
      "entry_px": 180.75,
-     "price": 180.28,
-     "value": 323.21,
-     "pl": 0.68,
-     "pl_pct": 0.21
+     "price": 181.34,
+     "value": 325.11,
+     "pl": -1.22,
+     "pl_pct": -0.376
     },
     {
      "symbol": "ABBV",
      "side": "short",
      "notional": 324.05,
      "entry_px": 301.75,
-     "price": 291.79,
-     "value": 313.35,
-     "pl": 10.53,
-     "pl_pct": 3.251
+     "price": 290.915,
+     "value": 312.41,
+     "pl": 11.47,
+     "pl_pct": 3.541
     },
     {
      "symbol": "ADI",
      "side": "long",
      "notional": 324.05,
      "entry_px": 302.32,
-     "price": 347.04,
-     "value": 371.98,
-     "pl": 47.77,
-     "pl_pct": 14.742
+     "price": 350.62,
+     "value": 375.82,
+     "pl": 51.61,
+     "pl_pct": 15.926
     },
     {
      "symbol": "AMGN",
      "side": "short",
      "notional": 324.05,
      "entry_px": 471.34,
-     "price": 474.755,
-     "value": 326.4,
-     "pl": -2.51,
-     "pl_pct": -0.775
+     "price": 466.48,
+     "value": 320.71,
+     "pl": 3.18,
+     "pl_pct": 0.981
     },
     {
      "symbol": "DLTR",
      "side": "short",
      "notional": 324.05,
      "entry_px": 155.2,
-     "price": 148.455,
-     "value": 309.97,
-     "pl": 13.92,
-     "pl_pct": 4.296
+     "price": 147.29,
+     "value": 307.53,
+     "pl": 16.35,
+     "pl_pct": 5.047
     },
     {
      "symbol": "GILD",
      "side": "short",
      "notional": 324.05,
      "entry_px": 178.33,
-     "price": 177.15,
-     "value": 321.9,
-     "pl": 1.98,
-     "pl_pct": 0.612
+     "price": 175.19,
+     "value": 318.34,
+     "pl": 5.54,
+     "pl_pct": 1.711
     },
     {
      "symbol": "HPE",
      "side": "long",
      "notional": 324.05,
      "entry_px": 37.645,
-     "price": 42.86,
-     "value": 368.94,
-     "pl": 44.73,
-     "pl_pct": 13.803
+     "price": 44.6,
+     "value": 383.92,
+     "pl": 59.71,
+     "pl_pct": 18.425
     },
     {
      "symbol": "MCHP",
      "side": "long",
      "notional": 324.05,
      "entry_px": 54.56,
-     "price": 60.36,
-     "value": 358.5,
-     "pl": 34.29,
-     "pl_pct": 10.58
+     "price": 61.91,
+     "value": 367.7,
+     "pl": 43.49,
+     "pl_pct": 13.421
     },
     {
      "symbol": "MDT",
      "side": "long",
      "notional": 324.05,
      "entry_px": 96.37,
-     "price": 95.44,
-     "value": 320.92,
-     "pl": -3.29,
-     "pl_pct": -1.015
+     "price": 94.705,
+     "value": 318.45,
+     "pl": -5.76,
+     "pl_pct": -1.778
     },
     {
      "symbol": "MRK",
      "side": "short",
      "notional": 324.05,
      "entry_px": 141.895,
-     "price": 141.395,
-     "value": 322.91,
-     "pl": 0.98,
-     "pl_pct": 0.302
+     "price": 142.03,
+     "value": 324.36,
+     "pl": -0.47,
+     "pl_pct": -0.145
     },
     {
      "symbol": "MU",
      "side": "long",
      "notional": 324.05,
      "entry_px": 575.73,
-     "price": 644.56,
-     "value": 362.79,
-     "pl": 38.58,
-     "pl_pct": 11.905
+     "price": 690.34,
+     "value": 388.56,
+     "pl": 64.35,
+     "pl_pct": 19.857
     },
     {
      "symbol": "NKE",
      "side": "short",
      "notional": 324.05,
      "entry_px": 35.61,
-     "price": 37.335,
-     "value": 339.75,
-     "pl": -15.86,
-     "pl_pct": -4.894
+     "price": 36.26,
+     "value": 329.96,
+     "pl": -6.08,
+     "pl_pct": -1.875
     },
     {
      "symbol": "PODD",
      "side": "short",
      "notional": 324.05,
      "entry_px": 140.88,
-     "price": 139.02,
-     "value": 319.77,
-     "pl": 4.12,
-     "pl_pct": 1.27
+     "price": 137.855,
+     "value": 317.09,
+     "pl": 6.8,
+     "pl_pct": 2.097
     },
     {
      "symbol": "TSCO",
      "side": "short",
      "notional": 324.05,
      "entry_px": 39.62,
-     "price": 40.0,
-     "value": 327.16,
-     "pl": -3.27,
-     "pl_pct": -1.009
+     "price": 38.95,
+     "value": 318.57,
+     "pl": 5.32,
+     "pl_pct": 1.641
     },
     {
      "symbol": "TXN",
      "side": "long",
      "notional": 324.05,
      "entry_px": 249.53,
-     "price": 282.2,
-     "value": 366.47,
-     "pl": 42.26,
-     "pl_pct": 13.043
+     "price": 284.41,
+     "value": 369.34,
+     "pl": 45.13,
+     "pl_pct": 13.928
     },
     {
      "symbol": "DE",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 650.2,
-     "price": 654.57,
-     "value": 1230.71,
-     "pl": -8.83,
-     "pl_pct": -0.722
+     "price": 659.19,
+     "value": 1239.39,
+     "pl": -17.51,
+     "pl_pct": -1.433
     },
     {
      "symbol": "EXE",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 86.7,
-     "price": 87.44,
-     "value": 1232.92,
-     "pl": -11.05,
-     "pl_pct": -0.904
+     "price": 86.8,
+     "value": 1223.9,
+     "pl": -2.02,
+     "pl_pct": -0.165
     },
     {
      "symbol": "HPQ",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 31.14,
-     "price": 32.15,
-     "value": 1262.14,
-     "pl": -40.26,
-     "pl_pct": -3.293
+     "price": 30.645,
+     "value": 1203.06,
+     "pl": 18.82,
+     "pl_pct": 1.54
     },
     {
      "symbol": "HSY",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 182.65,
-     "price": 182.49,
-     "value": 1221.42,
-     "pl": 0.46,
-     "pl_pct": 0.038
+     "price": 178.055,
+     "value": 1191.74,
+     "pl": 30.14,
+     "pl_pct": 2.466
+    },
+    {
+     "symbol": "COHR",
+     "side": "short",
+     "notional": 1645.46,
+     "entry_px": 232.31,
+     "price": 242.76,
+     "value": 1719.48,
+     "pl": -74.84,
+     "pl_pct": -4.548
+    },
+    {
+     "symbol": "SNDK",
+     "side": "short",
+     "notional": 1645.46,
+     "entry_px": 90.6,
+     "price": 89.75,
+     "value": 1630.03,
+     "pl": 14.61,
+     "pl_pct": 0.888
+    },
+    {
+     "symbol": "VRTX",
+     "side": "long",
+     "notional": 1645.46,
+     "entry_px": 532.46,
+     "price": 518.1,
+     "value": 1601.09,
+     "pl": -45.2,
+     "pl_pct": -2.747
     }
    ],
    "calendar": [
@@ -9594,6 +9681,12 @@
      "pl": 232.15,
      "pct": 0.95,
      "equity": 24681.96
+    },
+    {
+     "date": "2026-11-30",
+     "pl": 55.84,
+     "pct": 0.23,
+     "equity": 24737.8
     }
    ],
    "history": {
@@ -9645,6 +9738,10 @@
      [
       1795813200,
       24681.96
+     ],
+     [
+      1796072400,
+      24737.8
      ]
     ],
     "1M": [
@@ -9695,13 +9792,13 @@
      [
       1795813200,
       24681.96
+     ],
+     [
+      1796072400,
+      24737.8
      ]
     ],
     "1W": [
-     [
-      1795122000,
-      24405.88
-     ],
      [
       1795208400,
       24147.71
@@ -9721,21 +9818,130 @@
      [
       1795813200,
       24681.96
+     ],
+     [
+      1796072400,
+      24737.8
      ]
     ],
     "1D": [
      [
-      1795640400,
-      24449.81
-     ],
-     [
       1795813200,
       24681.96
+     ],
+     [
+      1796072400,
+      24737.8
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24640.02,
+      "balance_after": 24641.85,
+      "realized_pnl": 1.83,
+      "action": "Close long position for symbol ZTS at price 82.02 (entered 2026-11-20 at 81.48, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24648.62,
+      "balance_after": 24640.02,
+      "realized_pnl": -8.6,
+      "action": "Close long position for symbol WSM at price 212.82 (entered 2026-11-20 at 218.37, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24641.91,
+      "balance_after": 24648.62,
+      "realized_pnl": 6.71,
+      "action": "Close long position for symbol UNP at price 298.9 (entered 2026-11-20 at 292.575, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24630.08,
+      "balance_after": 24641.91,
+      "realized_pnl": 11.83,
+      "action": "Close long position for symbol UNH at price 352.6 (entered 2026-11-20 at 339.9, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24628.77,
+      "balance_after": 24630.08,
+      "realized_pnl": 1.31,
+      "action": "Close long position for symbol UBER at price 65.95 (entered 2026-11-20 at 65.62, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24610.96,
+      "balance_after": 24628.77,
+      "realized_pnl": 17.81,
+      "action": "Close long position for symbol TWLO at price 186.28 (entered 2026-11-20 at 176.445, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24604.0,
+      "balance_after": 24610.96,
+      "realized_pnl": 6.96,
+      "action": "Close long position for symbol TROW at price 106.435 (entered 2026-11-20 at 104.105, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24593.41,
+      "balance_after": 24604.0,
+      "realized_pnl": 10.59,
+      "action": "Close long position for symbol SBUX at price 108.43 (entered 2026-11-20 at 104.91, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24595.99,
+      "balance_after": 24593.41,
+      "realized_pnl": -2.58,
+      "action": "Close long position for symbol PM at price 187.36 (entered 2026-11-20 at 188.67, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24601.42,
+      "balance_after": 24595.99,
+      "realized_pnl": -5.43,
+      "action": "Close short position for symbol PDD at price 88.45 (entered 2026-11-20 at 87.085, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24574.31,
+      "balance_after": 24601.42,
+      "realized_pnl": 27.11,
+      "action": "Close long position for symbol NKE at price 36.91 (entered 2026-11-20 at 34.04, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24560.2,
+      "balance_after": 24574.31,
+      "realized_pnl": 14.11,
+      "action": "Close long position for symbol MRK at price 139.99 (entered 2026-11-20 at 134.045, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24537.26,
+      "balance_after": 24560.2,
+      "realized_pnl": 22.94,
+      "action": "Close long position for symbol FISV at price 60.7 (entered 2026-11-20 at 56.65, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24523.35,
+      "balance_after": 24537.26,
+      "realized_pnl": 13.91,
+      "action": "Close long position for symbol CPAY at price 456.46 (entered 2026-11-20 at 437.325, $325)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24528.95,
+      "balance_after": 24523.35,
+      "realized_pnl": -5.6,
+      "action": "Close long position for symbol CI at price 272.46 (entered 2026-11-20 at 276.95, $325)"
+     },
      {
       "time": "2026-11-27 09:30:00",
       "balance_before": 24532.63,
@@ -10094,18 +10300,66 @@
       "action": "Close long position for symbol DVA at price 160.71 (entered 2026-11-13 at 174.96, $625)"
      }
     ],
-    "realized": -471.05,
-    "unrealized": 153.02,
-    "equity": 24681.96,
-    "available": 25527.74,
-    "margin": 24621.53,
+    "realized": -358.14,
+    "unrealized": 95.95,
+    "equity": 24737.8,
+    "available": 31516.44,
+    "margin": 24781.5,
     "start_balance": 25000.0
    },
-   "n_trades": 115,
-   "n_closed": 51,
-   "n_open": 64,
-   "win_rate": 0.4118,
+   "n_trades": 118,
+   "n_closed": 66,
+   "n_open": 52,
+   "win_rate": 0.4848,
    "trades": [
+    {
+     "id": "VRTX|2026-11-27|reversal|5d",
+     "symbol": "VRTX",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 532.46,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 518.1,
+     "notional": 1645.46,
+     "pl": -45.2,
+     "pct": -2.747,
+     "headline": "Vertex Pharmaceuticals Announces FDA Extension for Povetacicept BLA Review"
+    },
+    {
+     "id": "SNDK|2026-11-27|reversal|5d",
+     "symbol": "SNDK",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 90.6,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 89.75,
+     "notional": 1645.46,
+     "pl": 14.61,
+     "pct": 0.888,
+     "headline": "Tradr ETFs Announces Launch of Triple Threat Series Including Memory ETF Featuring SanDisk"
+    },
+    {
+     "id": "COHR|2026-11-27|reversal|5d",
+     "symbol": "COHR",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-11-27",
+     "entry_date": "2026-11-30",
+     "entry_px": 232.31,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 242.76,
+     "notional": 1645.46,
+     "pl": -74.84,
+     "pct": -4.548,
+     "headline": "Coherent Director Stephen G. Pagliuca Purchases $15.22 Million in Common Stock"
+    },
     {
      "id": "HSY|2026-11-25|reversal|5d",
      "symbol": "HSY",
@@ -10116,10 +10370,10 @@
      "entry_px": 182.65,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 182.49,
+     "last_px": 178.055,
      "notional": 1222.49,
-     "pl": 0.46,
-     "pct": 0.038,
+     "pl": 30.14,
+     "pct": 2.466,
      "headline": "Hershey Canada Launches New REESE'S with HERSHEY'S COOKIES 'N' CREME Cup"
     },
     {
@@ -10132,10 +10386,10 @@
      "entry_px": 31.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 32.15,
+     "last_px": 30.645,
      "notional": 1222.49,
-     "pl": -40.26,
-     "pct": -3.293,
+     "pl": 18.82,
+     "pct": 1.54,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
@@ -10148,10 +10402,10 @@
      "entry_px": 86.7,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 87.44,
+     "last_px": 86.8,
      "notional": 1222.49,
-     "pl": -11.05,
-     "pct": -0.904,
+     "pl": -2.02,
+     "pct": -0.165,
      "headline": "Extendicare Central Table Unions to Hold Food Drives Across Ontario"
     },
     {
@@ -10164,10 +10418,10 @@
      "entry_px": 650.2,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 654.57,
+     "last_px": 659.19,
      "notional": 1222.49,
-     "pl": -8.83,
-     "pct": -0.722,
+     "pl": -17.51,
+     "pct": -1.433,
      "headline": "Deere & Company Reports Fourth Quarter and Fiscal Year 2026 Financial Results"
     },
     {
@@ -10180,10 +10434,10 @@
      "entry_px": 249.53,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 282.2,
+     "last_px": 284.41,
      "notional": 324.05,
-     "pl": 42.26,
-     "pct": 13.043,
+     "pl": 45.13,
+     "pct": 13.928,
      "headline": "Texas Instruments Reaches One Billion Chip Milestone at Melaka Facility"
     },
     {
@@ -10196,10 +10450,10 @@
      "entry_px": 39.62,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 40.0,
+     "last_px": 38.95,
      "notional": 324.05,
-     "pl": -3.27,
-     "pct": -1.009,
+     "pl": 5.32,
+     "pct": 1.641,
      "headline": "Tractor Supply Kicks Off Holiday Giving With 4-H Paper Clover Campaign"
     },
     {
@@ -10212,10 +10466,10 @@
      "entry_px": 140.88,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 139.02,
+     "last_px": 137.855,
      "notional": 324.05,
-     "pl": 4.12,
-     "pct": 1.27,
+     "pl": 6.8,
+     "pct": 2.097,
      "headline": "Insulet Appoints Todd Trapp as Chief Financial Officer"
     },
     {
@@ -10228,10 +10482,10 @@
      "entry_px": 35.61,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 37.335,
+     "last_px": 36.26,
      "notional": 324.05,
-     "pl": -15.86,
-     "pct": -4.894,
+     "pl": -6.08,
+     "pct": -1.875,
      "headline": "Nike and Michigan State Announce Eight-Year Partnership Extension"
     },
     {
@@ -10244,10 +10498,10 @@
      "entry_px": 575.73,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 644.56,
+     "last_px": 690.34,
      "notional": 324.05,
-     "pl": 38.58,
-     "pct": 11.905,
+     "pl": 64.35,
+     "pct": 19.857,
      "headline": "BNP Paribas Downgrades Micron Technology to Neutral"
     },
     {
@@ -10260,10 +10514,10 @@
      "entry_px": 141.895,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 141.395,
+     "last_px": 142.03,
      "notional": 324.05,
-     "pl": 0.98,
-     "pct": 0.302,
+     "pl": -0.47,
+     "pct": -0.145,
      "headline": "Merck Executives to Participate in 9th Annual Evercore Healthcare Conference"
     },
     {
@@ -10276,10 +10530,10 @@
      "entry_px": 96.37,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 95.44,
+     "last_px": 94.705,
      "notional": 324.05,
-     "pl": -3.29,
-     "pct": -1.015,
+     "pl": -5.76,
+     "pct": -1.778,
      "headline": "Medtronic Reports Second Quarter Fiscal 2027 Financial Results"
     },
     {
@@ -10292,10 +10546,10 @@
      "entry_px": 54.56,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 60.36,
+     "last_px": 61.91,
      "notional": 324.05,
-     "pl": 34.29,
-     "pct": 10.58,
+     "pl": 43.49,
+     "pct": 13.421,
      "headline": "Cantor Fitzgerald Initiates Coverage on Microchip Technology"
     },
     {
@@ -10308,10 +10562,10 @@
      "entry_px": 37.645,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 42.86,
+     "last_px": 44.6,
      "notional": 324.05,
-     "pl": 44.73,
-     "pct": 13.803,
+     "pl": 59.71,
+     "pct": 18.425,
      "headline": "Barclays Adjusts Hewlett Packard Enterprise Price Target"
     },
     {
@@ -10324,10 +10578,10 @@
      "entry_px": 178.33,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 177.15,
+     "last_px": 175.19,
      "notional": 324.05,
-     "pl": 1.98,
-     "pct": 0.612,
+     "pl": 5.54,
+     "pct": 1.711,
      "headline": "William Blair Initiates Coverage of Gilead Sciences with Outperform Rating"
     },
     {
@@ -10340,10 +10594,10 @@
      "entry_px": 155.2,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 148.455,
+     "last_px": 147.29,
      "notional": 324.05,
-     "pl": 13.92,
-     "pct": 4.296,
+     "pl": 16.35,
+     "pct": 5.047,
      "headline": "Dollar Tree, Inc. Reports Q3 2026 Financial Results and Updates Full-Year Outlook"
     },
     {
@@ -10356,10 +10610,10 @@
      "entry_px": 180.75,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 180.28,
+     "last_px": 181.34,
      "notional": 324.05,
-     "pl": 0.68,
-     "pct": 0.21,
+     "pl": -1.22,
+     "pct": -0.376,
      "headline": "Analysts Adjust Price Targets for Agilent Technologies Following Fiscal Q4 Results"
     },
     {
@@ -10372,10 +10626,10 @@
      "entry_px": 471.34,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 474.755,
+     "last_px": 466.48,
      "notional": 324.05,
-     "pl": -2.51,
-     "pct": -0.775,
+     "pl": 3.18,
+     "pct": 0.981,
      "headline": "CICC Research Initiates Coverage on Amgen With Outperform Rating"
     },
     {
@@ -10388,10 +10642,10 @@
      "entry_px": 302.32,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 347.04,
+     "last_px": 350.62,
      "notional": 324.05,
-     "pl": 47.77,
-     "pct": 14.742,
+     "pl": 51.61,
+     "pct": 15.926,
      "headline": "Analog Devices, Inc. Reports Q4 2026 Financial Results"
     },
     {
@@ -10404,10 +10658,10 @@
      "entry_px": 301.75,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 291.79,
+     "last_px": 290.915,
      "notional": 324.05,
-     "pl": 10.53,
-     "pct": 3.251,
+     "pl": 11.47,
+     "pct": 3.541,
      "headline": "FDA Approves AbbVie's RINVOQ for Nonsegmental Vitiligo"
     },
     {
@@ -10420,10 +10674,10 @@
      "entry_px": 542.5,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 534.52,
+     "last_px": 518.1,
      "notional": 324.07,
-     "pl": 4.6,
-     "pct": 1.421,
+     "pl": 14.41,
+     "pct": 4.448,
      "headline": "Vertex Pharmaceuticals Supports American Kidney Fund's Patient Access Initiative Summit"
     },
     {
@@ -10436,10 +10690,10 @@
      "entry_px": 384.34,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 400.3,
+     "last_px": 413.46,
      "notional": 324.07,
-     "pl": -13.62,
-     "pct": -4.203,
+     "pl": -24.72,
+     "pct": -7.627,
      "headline": "Tesla Releases New FSD v15 Self-Driving Software"
     },
     {
@@ -10452,10 +10706,10 @@
      "entry_px": 39.335,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 43.6,
+     "last_px": 43.22,
      "notional": 324.07,
-     "pl": -35.3,
-     "pct": -10.893,
+     "pl": -32.17,
+     "pct": -9.927,
      "headline": "Sodexo Live! France and Lenôtre Appoint Joint General Manager"
     },
     {
@@ -10468,10 +10722,10 @@
      "entry_px": 63.96,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 66.29,
+     "last_px": 68.25,
      "notional": 324.07,
-     "pl": -11.97,
-     "pct": -3.693,
+     "pl": -21.9,
+     "pct": -6.757,
      "headline": "Cantor Fitzgerald Adjusts Price Target on ON Semiconductor to $80 From $90"
     },
     {
@@ -10484,10 +10738,10 @@
      "entry_px": 159.095,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 150.6,
+     "last_px": 152.39,
      "notional": 324.07,
-     "pl": 17.14,
-     "pct": 5.29,
+     "pl": 13.5,
+     "pct": 4.164,
      "headline": "NVIDIA Reinstates Jensen Huang as President and CEO"
     },
     {
@@ -10500,10 +10754,10 @@
      "entry_px": 171.57,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 171.04,
+     "last_px": 172.14,
      "notional": 324.07,
-     "pl": 0.84,
-     "pct": 0.259,
+     "pl": -1.24,
+     "pct": -0.382,
      "headline": "Morgan Stanley Infrastructure Partners Agrees to Sell StraitNZ"
     },
     {
@@ -10516,10 +10770,10 @@
      "entry_px": 527.33,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 514.36,
+     "last_px": 550.54,
      "notional": 324.07,
-     "pl": 7.81,
-     "pct": 2.41,
+     "pl": -14.43,
+     "pct": -4.451,
      "headline": "Lumentum CEO Addresses Marvell Merger Status Amid Market Volatility"
     },
     {
@@ -10532,10 +10786,10 @@
      "entry_px": 28.47,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 34.3,
+     "last_px": 33.41,
      "notional": 324.07,
-     "pl": 66.2,
-     "pct": 20.428,
+     "pl": 56.07,
+     "pct": 17.302,
      "headline": "International Paper Announces Board of Directors Action"
     },
     {
@@ -10548,10 +10802,10 @@
      "entry_px": 815.24,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 813.1,
+     "last_px": 829.79,
      "notional": 324.07,
-     "pl": 0.69,
-     "pct": 0.212,
+     "pl": -5.95,
+     "pct": -1.835,
      "headline": "Goldman Sachs to Host 2026 Financial Services Conference"
     },
     {
@@ -10564,10 +10818,10 @@
      "entry_px": 46.68,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 44.16,
+     "last_px": 48.015,
      "notional": 324.07,
-     "pl": 17.33,
-     "pct": 5.348,
+     "pl": -9.43,
+     "pct": -2.91,
      "headline": "Citizens Analyst Reiterates Market Outperform Rating on CoreWeave"
     },
     {
@@ -10580,10 +10834,10 @@
      "entry_px": 211.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 217.0,
+     "last_px": 235.2,
      "notional": 324.07,
-     "pl": 8.83,
-     "pct": 2.725,
+     "pl": 36.77,
+     "pct": 11.345,
      "headline": "CrowdStrike Reports Third Quarter Fiscal Year 2027 Financial Results"
     },
     {
@@ -10596,10 +10850,10 @@
      "entry_px": 162.69,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 163.11,
+     "last_px": 193.47,
      "notional": 324.07,
-     "pl": -1.0,
-     "pct": -0.308,
+     "pl": -61.47,
+     "pct": -18.969,
      "headline": "Bloom Energy Donates to Lincoln Fire & Rescue"
     },
     {
@@ -10612,10 +10866,10 @@
      "entry_px": 169.345,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 171.78,
+     "last_px": 171.3,
      "notional": 324.07,
-     "pl": -4.82,
-     "pct": -1.488,
+     "pl": -3.9,
+     "pct": -1.204,
      "headline": "Arm CEO Rene Haas Extends Contract Through 2033 and Joins SoftBank Group Board"
     },
     {
@@ -10628,10 +10882,10 @@
      "entry_px": 76.09,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 75.245,
+     "last_px": 79.23,
      "notional": 324.07,
-     "pl": 3.44,
-     "pct": 1.061,
+     "pl": -13.54,
+     "pct": -4.177,
      "headline": "Baird Adjusts Price Target on Amphenol to $90 From $105"
     },
     {
@@ -10644,10 +10898,10 @@
      "entry_px": 334.525,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 322.04,
+     "last_px": 331.445,
      "notional": 324.07,
-     "pl": 11.93,
-     "pct": 3.682,
+     "pl": 2.82,
+     "pct": 0.871,
      "headline": "David Tepper's Appaloosa Management Discloses New Position in Applied Materials"
     },
     {
@@ -10660,10 +10914,10 @@
      "entry_px": 302.9,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 292.05,
+     "last_px": 321.525,
      "notional": 321.97,
-     "pl": -11.69,
-     "pct": -3.632,
+     "pl": 19.64,
+     "pct": 6.099,
      "headline": "Arete Adjusts Price Target on Western Digital to $693 From $650"
     },
     {
@@ -10676,10 +10930,10 @@
      "entry_px": 98.49,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 85.0,
+     "last_px": 89.75,
      "notional": 321.97,
-     "pl": -44.26,
-     "pct": -13.747,
+     "pl": -28.73,
+     "pct": -8.924,
      "headline": "LongPoint Asset Management Launches Savvy Double Leveraged Single Stock ETF for SanDisk"
     },
     {
@@ -10692,10 +10946,10 @@
      "entry_px": 111.04,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 101.4,
+     "last_px": 106.32,
      "notional": 321.97,
-     "pl": -28.11,
-     "pct": -8.732,
+     "pl": -13.85,
+     "pct": -4.301,
      "headline": "Wall Street Analysts Update Ratings for Everpure"
     },
     {
@@ -10708,10 +10962,10 @@
      "entry_px": 54.165,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 59.16,
+     "last_px": 59.11,
      "notional": 321.97,
-     "pl": 29.53,
-     "pct": 9.172,
+     "pl": 29.23,
+     "pct": 9.08,
      "headline": "PayPal Announces Executive Leadership Appointments and Board Member Addition"
     },
     {
@@ -10724,10 +10978,10 @@
      "entry_px": 167.03,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 150.6,
+     "last_px": 152.39,
      "notional": 321.97,
-     "pl": -31.83,
-     "pct": -9.887,
+     "pl": -28.38,
+     "pct": -8.815,
      "headline": "Compute Exchange Announces Live GPU Capacity Auction at NVIDIA GTC DC"
     },
     {
@@ -10740,10 +10994,10 @@
      "entry_px": 691.24,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 644.56,
+     "last_px": 690.34,
      "notional": 321.97,
-     "pl": -21.9,
-     "pct": -6.803,
+     "pl": -0.58,
+     "pct": -0.18,
      "headline": "Purpose Investments Launches Purpose Micron (MU) Yield Shares ETF"
     },
     {
@@ -10756,10 +11010,10 @@
      "entry_px": 274.55,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 272.26,
+     "last_px": 270.39,
      "notional": 321.97,
-     "pl": -2.85,
-     "pct": -0.884,
+     "pl": -5.04,
+     "pct": -1.565,
      "headline": "Intuit Reports Fiscal Q1 2027 Results and Updates Full-Year Guidance"
     },
     {
@@ -10772,10 +11026,10 @@
      "entry_px": 1386.63,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 1430.42,
+     "last_px": 1431.94,
      "notional": 321.97,
-     "pl": 10.01,
-     "pct": 3.108,
+     "pl": 10.36,
+     "pct": 3.218,
      "headline": "Baird Downgrades W.W. Grainger to Neutral"
     },
     {
@@ -10788,10 +11042,10 @@
      "entry_px": 831.01,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 813.1,
+     "last_px": 829.79,
      "notional": 321.97,
-     "pl": -7.1,
-     "pct": -2.205,
+     "pl": -0.63,
+     "pct": -0.197,
      "headline": "Goldman Sachs Updates Investment Outlook for India and China"
     },
     {
@@ -10804,10 +11058,10 @@
      "entry_px": 92.66,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 97.19,
+     "last_px": 94.84,
      "notional": 321.97,
-     "pl": -15.9,
-     "pct": -4.939,
+     "pl": -7.74,
+     "pct": -2.403,
      "headline": "Global Payments' Largest Shareholder GTCR Weighs Takeover"
     },
     {
@@ -10820,10 +11074,10 @@
      "entry_px": 51.855,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 53.385,
+     "last_px": 52.845,
      "notional": 321.97,
-     "pl": 9.34,
-     "pct": 2.901,
+     "pl": 5.99,
+     "pct": 1.859,
      "headline": "Baird Downgrades Fastenal to Neutral"
     },
     {
@@ -10836,10 +11090,10 @@
      "entry_px": 231.775,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 224.11,
+     "last_px": 242.76,
      "notional": 321.97,
-     "pl": -10.81,
-     "pct": -3.357,
+     "pl": 15.1,
+     "pct": 4.69,
      "headline": "Coherent Shares Rise on Potential U.S. Curbs on Chinese Data Center Equipment"
     },
     {
@@ -10852,10 +11106,10 @@
      "entry_px": 185.54,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 174.7,
+     "last_px": 182.205,
      "notional": 321.97,
-     "pl": -18.97,
-     "pct": -5.892,
+     "pl": -5.95,
+     "pct": -1.847,
      "headline": "Goldman Sachs Maintains Buy Rating on Arista Networks"
     },
     {
@@ -10868,10 +11122,10 @@
      "entry_px": 477.53,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 423.8,
+     "last_px": 427.66,
      "notional": 321.97,
-     "pl": -36.39,
-     "pct": -11.302,
+     "pl": -33.79,
+     "pct": -10.493,
      "headline": "Law Firms Announce Securities Investigations into Advanced Micro Devices, Inc."
     },
     {
@@ -10884,250 +11138,250 @@
      "entry_px": 350.82,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 322.04,
+     "last_px": 331.445,
      "notional": 321.97,
-     "pl": -26.57,
-     "pct": -8.254,
+     "pl": -17.94,
+     "pct": -5.573,
      "headline": "Daiwa Securities Adjusts Price Target on Applied Materials"
     },
     {
      "id": "ZTS|2026-11-19|reversal|5d",
      "symbol": "ZTS",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 81.48,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 82.38,
+     "exit_date": "2026-11-30",
+     "exit_px": 82.02,
+     "last_px": 82.02,
      "notional": 325.41,
-     "pl": 3.43,
-     "pct": 1.055,
+     "pl": 1.83,
+     "pct": 0.563,
      "headline": "Zoetis Receives USDA License for Poulvac® Procerta® HVT-ND-ILT Vaccine for Chickens"
     },
     {
      "id": "WSM|2026-11-19|reversal|5d",
      "symbol": "WSM",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 218.37,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 212.745,
+     "exit_date": "2026-11-30",
+     "exit_px": 212.82,
+     "last_px": 212.82,
      "notional": 325.41,
-     "pl": -8.54,
-     "pct": -2.626,
+     "pl": -8.6,
+     "pct": -2.642,
      "headline": "Williams-Sonoma, Inc. Announces Third Quarter 2026 Financial Results"
     },
     {
      "id": "UNP|2026-11-19|reversal|5d",
      "symbol": "UNP",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 292.575,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 298.09,
+     "exit_date": "2026-11-30",
+     "exit_px": 298.9,
+     "last_px": 298.9,
      "notional": 325.41,
-     "pl": 5.97,
-     "pct": 1.835,
+     "pl": 6.71,
+     "pct": 2.062,
      "headline": "Stakeholders Submit Regulatory Filings Regarding Proposed Union Pacific-Norfolk Southern Merger"
     },
     {
      "id": "UNH|2026-11-19|reversal|5d",
      "symbol": "UNH",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 339.9,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 351.91,
+     "exit_date": "2026-11-30",
+     "exit_px": 352.6,
+     "last_px": 352.6,
      "notional": 325.41,
-     "pl": 11.34,
-     "pct": 3.483,
+     "pl": 11.83,
+     "pct": 3.636,
      "headline": "UnitedHealth Group Shares Decline Following Introduction of CRUSH Rule"
     },
     {
      "id": "UBER|2026-11-19|reversal|5d",
      "symbol": "UBER",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 65.62,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 66.79,
+     "exit_date": "2026-11-30",
+     "exit_px": 65.95,
+     "last_px": 65.95,
      "notional": 325.41,
-     "pl": 5.64,
-     "pct": 1.733,
+     "pl": 1.31,
+     "pct": 0.403,
      "headline": "Uber Technologies Partners with AutoParts.com to Launch Auto Parts Category on Uber Eats"
     },
     {
      "id": "TWLO|2026-11-19|reversal|5d",
      "symbol": "TWLO",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 176.445,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 185.545,
+     "exit_date": "2026-11-30",
+     "exit_px": 186.28,
+     "last_px": 186.28,
      "notional": 325.41,
-     "pl": 16.62,
-     "pct": 5.107,
+     "pl": 17.81,
+     "pct": 5.474,
      "headline": "Twilio Announces Chelsea Football Club Success Story Using Twilio Segment"
     },
     {
      "id": "TROW|2026-11-19|reversal|5d",
      "symbol": "TROW",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 104.105,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 106.585,
+     "exit_date": "2026-11-30",
+     "exit_px": 106.435,
+     "last_px": 106.435,
      "notional": 325.41,
-     "pl": 7.59,
-     "pct": 2.332,
+     "pl": 6.96,
+     "pct": 2.138,
      "headline": "T. Rowe Price Launches Capital Appreciation Fixed Income ETF"
     },
     {
      "id": "SBUX|2026-11-19|reversal|5d",
      "symbol": "SBUX",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 104.91,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 108.8,
+     "exit_date": "2026-11-30",
+     "exit_px": 108.43,
+     "last_px": 108.43,
      "notional": 325.41,
-     "pl": 11.9,
-     "pct": 3.658,
+     "pl": 10.59,
+     "pct": 3.255,
      "headline": "Starbucks Workers United Stages 'Red Cup Rebellion' Strike"
     },
     {
      "id": "PM|2026-11-19|reversal|5d",
      "symbol": "PM",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 188.67,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 187.585,
+     "exit_date": "2026-11-30",
+     "exit_px": 187.36,
+     "last_px": 187.36,
      "notional": 325.41,
-     "pl": -2.03,
-     "pct": -0.625,
+     "pl": -2.58,
+     "pct": -0.794,
      "headline": "Rothmans, Benson & Hedges Inc. Urges Consultations on Newfoundland and Labrador Vapour Flavour Ban"
     },
     {
      "id": "PDD|2026-11-19|reversal|5d",
      "symbol": "PDD",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 87.085,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 88.47,
+     "exit_date": "2026-11-30",
+     "exit_px": 88.45,
+     "last_px": 88.45,
      "notional": 325.41,
-     "pl": -5.34,
-     "pct": -1.64,
+     "pl": -5.43,
+     "pct": -1.667,
      "headline": "PDD Holdings Announces Third Quarter 2026 Unaudited Financial Results"
     },
     {
      "id": "NKE|2026-11-19|reversal|5d",
      "symbol": "NKE",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 34.04,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 37.335,
+     "exit_date": "2026-11-30",
+     "exit_px": 36.91,
+     "last_px": 36.91,
      "notional": 325.41,
-     "pl": 31.34,
-     "pct": 9.63,
+     "pl": 27.11,
+     "pct": 8.331,
      "headline": "Nike Extends Partnership with Bank of America Chicago Marathon Through 2036"
     },
     {
      "id": "MRK|2026-11-19|reversal|5d",
      "symbol": "MRK",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 134.045,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 141.395,
+     "exit_date": "2026-11-30",
+     "exit_px": 139.99,
+     "last_px": 139.99,
      "notional": 325.41,
-     "pl": 17.68,
-     "pct": 5.433,
+     "pl": 14.11,
+     "pct": 4.335,
      "headline": "German Court Overturns Injunction Against Merck's Keytruda SC"
     },
     {
      "id": "FISV|2026-11-19|reversal|5d",
      "symbol": "FISV",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 56.65,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 61.53,
+     "exit_date": "2026-11-30",
+     "exit_px": 60.7,
+     "last_px": 60.7,
      "notional": 325.41,
-     "pl": 27.87,
-     "pct": 8.564,
+     "pl": 22.94,
+     "pct": 7.049,
      "headline": "CHARGE Anywhere Completes Fiserv Rapid Connect Certification"
     },
     {
      "id": "CPAY|2026-11-19|reversal|5d",
      "symbol": "CPAY",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 437.325,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 458.15,
+     "exit_date": "2026-11-30",
+     "exit_px": 456.46,
+     "last_px": 456.46,
      "notional": 325.41,
-     "pl": 15.33,
-     "pct": 4.712,
+     "pl": 13.91,
+     "pct": 4.275,
      "headline": "Corpay Signs Multi-Year FX Partnership with Hull City"
     },
     {
      "id": "CI|2026-11-19|reversal|5d",
      "symbol": "CI",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 276.95,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 272.315,
+     "exit_date": "2026-11-30",
+     "exit_px": 272.46,
+     "last_px": 272.46,
      "notional": 325.41,
-     "pl": -5.61,
-     "pct": -1.724,
+     "pl": -5.6,
+     "pct": -1.721,
      "headline": "RBC Capital Markets Raises Price Target on The Cigna Group"
     },
     {
@@ -11947,7 +12201,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-11-27T21:00:00+00:00"
+   "generated": "2026-11-30T21:00:00+00:00"
   },
   "llm-1d": {
    "variant": "llm-1d",
@@ -11956,24 +12210,13 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 24758.85,
-   "last_equity": 24958.68,
-   "cash": 19605.21,
-   "invested": 5153.64,
-   "realized": -400.56,
-   "unrealized": 159.41,
-   "positions": [
-    {
-     "symbol": "HPQ",
-     "side": "long",
-     "notional": 4991.74,
-     "entry_px": 31.14,
-     "price": 32.15,
-     "value": 5153.64,
-     "pl": 159.41,
-     "pl_pct": 3.193
-    }
-   ],
+   "equity": 24644.14,
+   "last_equity": 24758.85,
+   "cash": 24644.14,
+   "invested": 0.0,
+   "realized": -355.86,
+   "unrealized": 0.0,
+   "positions": [],
    "calendar": [
     {
      "date": "2026-11-12",
@@ -12040,6 +12283,12 @@
      "pl": -199.83,
      "pct": -0.8,
      "equity": 24758.85
+    },
+    {
+     "date": "2026-11-30",
+     "pl": -114.71,
+     "pct": -0.46,
+     "equity": 24644.14
     }
    ],
    "history": {
@@ -12091,6 +12340,10 @@
      [
       1795813200,
       24758.85
+     ],
+     [
+      1796072400,
+      24644.14
      ]
     ],
     "1M": [
@@ -12141,13 +12394,13 @@
      [
       1795813200,
       24758.85
+     ],
+     [
+      1796072400,
+      24644.14
      ]
     ],
     "1W": [
-     [
-      1795122000,
-      25412.06
-     ],
      [
       1795208400,
       25388.0
@@ -12167,21 +12420,32 @@
      [
       1795813200,
       24758.85
+     ],
+     [
+      1796072400,
+      24644.14
      ]
     ],
     "1D": [
      [
-      1795640400,
-      24958.68
-     ],
-     [
       1795813200,
       24758.85
+     ],
+     [
+      1796072400,
+      24644.14
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 24599.45,
+      "balance_after": 24644.15,
+      "realized_pnl": 44.7,
+      "action": "Close long position for symbol HPQ at price 31.45 (entered 2026-11-27 at 31.14, $4,992)"
+     },
      {
       "time": "2026-11-27 09:30:00",
       "balance_before": 24623.09,
@@ -12309,32 +12573,32 @@
       "action": "Close short position for symbol GPN at price 91.875 (entered 2026-11-13 at 88.22, $5,000)"
      }
     ],
-    "realized": -400.56,
-    "unrealized": 159.41,
-    "equity": 24758.85,
-    "available": 19605.21,
-    "margin": 5153.64,
+    "realized": -355.86,
+    "unrealized": 0.0,
+    "equity": 24644.14,
+    "available": 24644.14,
+    "margin": 0.0,
     "start_balance": 25000.0
    },
    "n_trades": 19,
-   "n_closed": 18,
-   "n_open": 1,
-   "win_rate": 0.4444,
+   "n_closed": 19,
+   "n_open": 0,
+   "win_rate": 0.4737,
    "trades": [
     {
      "id": "HPQ|2026-11-25|llm|1d",
      "symbol": "HPQ",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-25",
      "entry_date": "2026-11-27",
      "entry_px": 31.14,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 32.15,
+     "exit_date": "2026-11-30",
+     "exit_px": 31.45,
+     "last_px": 31.45,
      "notional": 4991.74,
-     "pl": 159.41,
-     "pct": 3.193,
+     "pl": 44.7,
+     "pct": 0.896,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
@@ -12626,7 +12890,7 @@
      "headline": "CD&R and GTCR End Pursuit of Global Payments"
     }
    ],
-   "generated": "2026-11-27T21:00:00+00:00"
+   "generated": "2026-11-30T21:00:00+00:00"
   },
   "llm-5d": {
    "variant": "llm-5d",
@@ -12635,132 +12899,112 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 26173.47,
-   "last_equity": 26248.82,
-   "cash": 27358.5,
-   "invested": 27000.31,
-   "realized": 1349.27,
-   "unrealized": -175.8,
+   "equity": 25591.32,
+   "last_equity": 26173.47,
+   "cash": 27175.16,
+   "invested": 21405.18,
+   "realized": 1163.3,
+   "unrealized": -571.98,
    "positions": [
-    {
-     "symbol": "NKE",
-     "side": "short",
-     "notional": 2632.74,
-     "entry_px": 34.04,
-     "price": 37.335,
-     "value": 2887.59,
-     "pl": -256.16,
-     "pl_pct": -9.73
-    },
-    {
-     "symbol": "PDD",
-     "side": "long",
-     "notional": 2632.74,
-     "entry_px": 87.085,
-     "price": 88.47,
-     "value": 2674.61,
-     "pl": 40.55,
-     "pl_pct": 1.54
-    },
     {
      "symbol": "GPN",
      "side": "long",
      "notional": 2638.62,
      "entry_px": 92.66,
-     "price": 97.19,
-     "value": 2767.62,
-     "pl": 127.68,
-     "pl_pct": 4.839
+     "price": 94.84,
+     "value": 2700.7,
+     "pl": 60.76,
+     "pl_pct": 2.303
     },
     {
      "symbol": "INTU",
      "side": "short",
      "notional": 2638.62,
      "entry_px": 274.55,
-     "price": 272.26,
-     "value": 2616.61,
-     "pl": 20.69,
-     "pl_pct": 0.784
+     "price": 270.39,
+     "value": 2598.64,
+     "pl": 38.66,
+     "pl_pct": 1.465
     },
     {
      "symbol": "CRWD",
      "side": "short",
      "notional": 2612.66,
      "entry_px": 211.14,
-     "price": 217.0,
-     "value": 2685.17,
-     "pl": -73.82,
-     "pl_pct": -2.825
+     "price": 235.2,
+     "value": 2910.38,
+     "pl": -299.03,
+     "pl_pct": -11.445
     },
     {
      "symbol": "NVDA",
      "side": "short",
      "notional": 2612.66,
      "entry_px": 159.095,
-     "price": 150.6,
-     "value": 2473.16,
-     "pl": 138.2,
-     "pl_pct": 5.29
+     "price": 152.39,
+     "value": 2502.55,
+     "pl": 108.8,
+     "pl_pct": 4.164
     },
     {
      "symbol": "A",
      "side": "long",
      "notional": 1046.8,
      "entry_px": 180.75,
-     "price": 180.28,
-     "value": 1044.07,
-     "pl": -3.25,
-     "pl_pct": -0.31
+     "price": 181.34,
+     "value": 1050.21,
+     "pl": 2.89,
+     "pl_pct": 0.276
     },
     {
      "symbol": "ADI",
      "side": "short",
      "notional": 1046.8,
      "entry_px": 302.32,
-     "price": 347.04,
-     "value": 1201.64,
-     "pl": -155.37,
-     "pl_pct": -14.842
+     "price": 350.62,
+     "value": 1214.04,
+     "pl": -167.76,
+     "pl_pct": -16.026
     },
     {
      "symbol": "DLTR",
      "side": "long",
      "notional": 1046.8,
      "entry_px": 155.2,
-     "price": 148.455,
-     "value": 1001.3,
-     "pl": -46.02,
-     "pl_pct": -4.396
+     "price": 147.29,
+     "value": 993.44,
+     "pl": -53.87,
+     "pl_pct": -5.147
     },
     {
      "symbol": "HPE",
      "side": "short",
      "notional": 1046.8,
      "entry_px": 37.645,
-     "price": 42.86,
-     "value": 1191.81,
-     "pl": -145.54,
-     "pl_pct": -13.903
+     "price": 44.6,
+     "value": 1240.19,
+     "pl": -193.92,
+     "pl_pct": -18.525
     },
     {
      "symbol": "MDT",
      "side": "short",
      "notional": 1046.8,
      "entry_px": 96.37,
-     "price": 95.44,
-     "value": 1036.69,
-     "pl": 9.58,
-     "pl_pct": 0.915
+     "price": 94.705,
+     "value": 1028.71,
+     "pl": 17.56,
+     "pl_pct": 1.678
     },
     {
      "symbol": "HPQ",
      "side": "long",
      "notional": 5249.76,
      "entry_px": 31.14,
-     "price": 32.15,
-     "value": 5420.04,
-     "pl": 167.65,
-     "pl_pct": 3.193
+     "price": 30.645,
+     "value": 5166.31,
+     "pl": -86.07,
+     "pl_pct": -1.64
     }
    ],
    "calendar": [
@@ -12829,6 +13073,12 @@
      "pl": -75.35,
      "pct": -0.29,
      "equity": 26173.47
+    },
+    {
+     "date": "2026-11-30",
+     "pl": -582.15,
+     "pct": -2.22,
+     "equity": 25591.32
     }
    ],
    "history": {
@@ -12880,6 +13130,10 @@
      [
       1795813200,
       26173.47
+     ],
+     [
+      1796072400,
+      25591.32
      ]
     ],
     "1M": [
@@ -12930,13 +13184,13 @@
      [
       1795813200,
       26173.47
+     ],
+     [
+      1796072400,
+      25591.32
      ]
     ],
     "1W": [
-     [
-      1795122000,
-      26327.42
-     ],
      [
       1795208400,
       26386.2
@@ -12956,21 +13210,39 @@
      [
       1795813200,
       26173.47
+     ],
+     [
+      1796072400,
+      25591.32
      ]
     ],
     "1D": [
      [
-      1795640400,
-      26248.82
-     ],
-     [
       1795813200,
       26173.47
+     ],
+     [
+      1796072400,
+      25591.32
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 26124.67,
+      "balance_after": 26163.3,
+      "realized_pnl": 38.63,
+      "action": "Close long position for symbol PDD at price 88.45 (entered 2026-11-20 at 87.085, $2,633)"
+     },
+     {
+      "time": "2026-11-30 09:30:00",
+      "balance_before": 26349.28,
+      "balance_after": 26124.67,
+      "realized_pnl": -224.61,
+      "action": "Close short position for symbol NKE at price 36.91 (entered 2026-11-20 at 34.04, $2,633)"
+     },
      {
       "time": "2026-11-27 09:30:00",
       "balance_before": 26037.89,
@@ -13021,17 +13293,17 @@
       "action": "Close short position for symbol GPN at price 83.55 (entered 2026-11-13 at 88.22, $1,667)"
      }
     ],
-    "realized": 1349.27,
-    "unrealized": -175.8,
-    "equity": 26173.47,
-    "available": 27358.5,
-    "margin": 27000.31,
+    "realized": 1163.3,
+    "unrealized": -571.98,
+    "equity": 25591.32,
+    "available": 27175.16,
+    "margin": 21405.18,
     "start_balance": 25000.0
    },
    "n_trades": 19,
-   "n_closed": 7,
-   "n_open": 12,
-   "win_rate": 0.8571,
+   "n_closed": 9,
+   "n_open": 10,
+   "win_rate": 0.7778,
    "trades": [
     {
      "id": "HPQ|2026-11-25|llm|5d",
@@ -13043,10 +13315,10 @@
      "entry_px": 31.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 32.15,
+     "last_px": 30.645,
      "notional": 5249.76,
-     "pl": 167.65,
-     "pct": 3.193,
+     "pl": -86.07,
+     "pct": -1.64,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
@@ -13059,10 +13331,10 @@
      "entry_px": 96.37,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 95.44,
+     "last_px": 94.705,
      "notional": 1046.8,
-     "pl": 9.58,
-     "pct": 0.915,
+     "pl": 17.56,
+     "pct": 1.678,
      "headline": "Medtronic Reports Second Quarter Fiscal 2027 Financial Results"
     },
     {
@@ -13075,10 +13347,10 @@
      "entry_px": 37.645,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 42.86,
+     "last_px": 44.6,
      "notional": 1046.8,
-     "pl": -145.54,
-     "pct": -13.903,
+     "pl": -193.92,
+     "pct": -18.525,
      "headline": "Barclays Adjusts Hewlett Packard Enterprise Price Target"
     },
     {
@@ -13091,10 +13363,10 @@
      "entry_px": 155.2,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 148.455,
+     "last_px": 147.29,
      "notional": 1046.8,
-     "pl": -46.02,
-     "pct": -4.396,
+     "pl": -53.87,
+     "pct": -5.147,
      "headline": "Dollar Tree, Inc. Reports Q3 2026 Financial Results and Updates Full-Year Outlook"
     },
     {
@@ -13107,10 +13379,10 @@
      "entry_px": 180.75,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 180.28,
+     "last_px": 181.34,
      "notional": 1046.8,
-     "pl": -3.25,
-     "pct": -0.31,
+     "pl": 2.89,
+     "pct": 0.276,
      "headline": "Analysts Adjust Price Targets for Agilent Technologies Following Fiscal Q4 Results"
     },
     {
@@ -13123,10 +13395,10 @@
      "entry_px": 302.32,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 347.04,
+     "last_px": 350.62,
      "notional": 1046.8,
-     "pl": -155.37,
-     "pct": -14.842,
+     "pl": -167.76,
+     "pct": -16.026,
      "headline": "Analog Devices, Inc. Reports Q4 2026 Financial Results"
     },
     {
@@ -13139,10 +13411,10 @@
      "entry_px": 159.095,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 150.6,
+     "last_px": 152.39,
      "notional": 2612.66,
-     "pl": 138.2,
-     "pct": 5.29,
+     "pl": 108.8,
+     "pct": 4.164,
      "headline": "NVIDIA Reinstates Jensen Huang as President and CEO"
     },
     {
@@ -13155,10 +13427,10 @@
      "entry_px": 211.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 217.0,
+     "last_px": 235.2,
      "notional": 2612.66,
-     "pl": -73.82,
-     "pct": -2.825,
+     "pl": -299.03,
+     "pct": -11.445,
      "headline": "CrowdStrike Reports Third Quarter Fiscal Year 2027 Financial Results"
     },
     {
@@ -13171,10 +13443,10 @@
      "entry_px": 274.55,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 272.26,
+     "last_px": 270.39,
      "notional": 2638.62,
-     "pl": 20.69,
-     "pct": 0.784,
+     "pl": 38.66,
+     "pct": 1.465,
      "headline": "Intuit Reports Fiscal Q1 2027 Results and Updates Full-Year Guidance"
     },
     {
@@ -13187,42 +13459,42 @@
      "entry_px": 92.66,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 97.19,
+     "last_px": 94.84,
      "notional": 2638.62,
-     "pl": 127.68,
-     "pct": 4.839,
+     "pl": 60.76,
+     "pct": 2.303,
      "headline": "Global Payments' Largest Shareholder GTCR Weighs Takeover"
     },
     {
      "id": "PDD|2026-11-19|llm|5d",
      "symbol": "PDD",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 87.085,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 88.47,
+     "exit_date": "2026-11-30",
+     "exit_px": 88.45,
+     "last_px": 88.45,
      "notional": 2632.74,
-     "pl": 40.55,
-     "pct": 1.54,
+     "pl": 38.63,
+     "pct": 1.467,
      "headline": "PDD Holdings Announces Third Quarter 2026 Unaudited Financial Results"
     },
     {
      "id": "NKE|2026-11-19|llm|5d",
      "symbol": "NKE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-19",
      "entry_date": "2026-11-20",
      "entry_px": 34.04,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 37.335,
+     "exit_date": "2026-11-30",
+     "exit_px": 36.91,
+     "last_px": 36.91,
      "notional": 2632.74,
-     "pl": -256.16,
-     "pct": -9.73,
+     "pl": -224.61,
+     "pct": -8.531,
      "headline": "Nike Extends Partnership with Bank of America Chicago Marathon Through 2036"
     },
     {
@@ -13338,7 +13610,7 @@
      "headline": "CD&R and GTCR End Pursuit of Global Payments"
     }
    ],
-   "generated": "2026-11-27T21:00:00+00:00"
+   "generated": "2026-11-30T21:00:00+00:00"
   }
  }
 }
