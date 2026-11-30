@@ -275,3 +275,10 @@ def test_research_run_skips_a_name_without_cached_bars(tmp_path, monkeypatch):
         assert "MISS" not in {t["spec"]["market"] for t in mem.trials} and mem.trials
     finally:
         S.register_markets([])
+
+
+def test_ensure_tolerates_journal_lines_without_a_spec(tmp_path):
+    (tmp_path / "journal.jsonl").write_text('{"n": 1, "spec": null}\n{"n": 2, "spec": {"market": "SPY"}}\n')
+    liq = {f"S{i}": {"price": 50.0, "median_dollar_volume": 1e9 - i, "sessions": 20} for i in range(60)}
+    u = U.ensure(tmp_path, date(2026, 11, 30), candidates=list(liq), fetch=lambda syms: liq)
+    assert u["refreshed"] == "2026-11-30" and len(u["search"]) > 2
