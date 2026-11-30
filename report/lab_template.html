@@ -365,6 +365,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   <button data-f="news_shadow" aria-pressed="false"><b>News trader (shadow)</b><small>trades big news moves on paper, not traded</small></button>
   <button data-f="compare" aria-pressed="false"><b>Compare</b><small>all four side by side</small></button>
 </nav>
+<nav class="mainsw" id="nvar" aria-label="Which News trader variant to show" hidden></nav>
 <div class="livebar" id="livebar"><span id="live-badge" role="status"></span></div>
 
 <section class="acct" id="acct" hidden>
@@ -490,6 +491,11 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   <div class="panel"><div class="ph"><span class="cap">By catalyst and by AI confidence</span></div><div class="tvwrap"><table class="tvtab" id="news-by"></table></div></div>
   <div class="panel"><div class="ph"><span class="cap">Latest shocks</span><span class="r" id="news-shocks-r"></span></div><div class="tvwrap"><table class="tvtab" id="news-shocks"></table></div></div>
   <div class="panel"><div class="ph"><span class="cap">Open shadow trades</span><span class="r" id="news-open-r"></span></div><div class="tvwrap"><table class="tvtab" id="news-open"></table></div></div>
+</main>
+
+<main id="view-ntrades" class="calview" hidden>
+  <div class="panel"><div class="ph"><span class="cap" id="ntr-cap">Trades</span><span class="r" id="ntr-r"></span></div><div class="tvwrap"><table class="tvtab" id="ntr-tab"></table></div></div>
+  <p class="note" id="ntr-note"></p>
 </main>
 
 <main id="view-compare" class="calview" hidden>
@@ -929,16 +935,18 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const k = curTab, cmp = lfilter === "compare", ours = lfilter === "intraday", nw = lfilter === "news_shadow";
     Object.entries(tabs).forEach(([k2, t2]) => t2.setAttribute("aria-selected", String(k2 === k)));
     $("view-research").hidden = k !== "research"; $("view-backtest").hidden = k !== "backtest" || !ours;
-    $("view-calendar").hidden = k !== "calendar" || cmp || nw; $("view-balance").hidden = k !== "balance" || cmp || nw; $("view-news").hidden = !nw || k === "research";
+    $("view-calendar").hidden = k !== "calendar" || cmp || (nw && !NA); $("view-balance").hidden = k !== "balance" || cmp || (nw && !NA); $("view-news").hidden = !nw || (k !== "backtest" && !!NA);
+    $("view-ntrades").hidden = !nw || k === "research"; $("nvar").hidden = !nw || k === "research";
     $("view-compare").hidden = !cmp || k === "research";
     $("cmp-a").hidden = k !== "backtest"; $("cmp-b").hidden = k !== "calendar"; $("cmp-c").hidden = k !== "balance";
     $("leader").hidden = k !== "backtest" || !ours; $("window").hidden = k !== "backtest" || !ours;
     $("lfilter").hidden = k === "research"; $("livebar").hidden = k === "research";
     renderAcct();
     if (k === "backtest" && ours) { renderParams(); renderAll(); }
-    if (nw && k !== "research") renderNews();
-    if (k === "calendar" && !cmp && !nw) renderCal(acctData());
-    if (k === "balance" && !cmp && !nw) renderBalance(acctData());
+    if (nw && k === "backtest") renderNews();
+    if (nw && k !== "research") { renderNvar(); renderNewsTrades(); }
+    if (k === "calendar" && !cmp && (!nw || NA)) renderCal(acctData());
+    if (k === "balance" && !cmp && (!nw || NA)) renderBalance(acctData());
     if (cmp && k !== "research") renderCompare();
   }
   Object.entries(tabs).forEach(([k, t]) => t.addEventListener("click", () => showTab(k)));
@@ -965,7 +973,14 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   const ACCF = Object.fromEntries(ACC.map(a => [a.f, a]));
   let lfilter = "intraday";  // "intraday" | "qlib" | "ta" | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows and anything unknown open on Noise band
   try { let f = localStorage.getItem("lab-lfilter"); if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f; } catch (e) {}
-  const acctData = () => lfilter === "compare" || lfilter === "news_shadow" ? null : D[ACCF[lfilter].snap];
+  // The six simulated $25k News trader accounts (news_account.json): registered as offline-only accounts (no live key) so the calendar / balance code is shared.
+  const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-5d", "momentum-1d", "reversal-5d", "reversal-1d", "llm-5d", "llm-1d"];
+  const NLABEL = "shadow · simulated $25k, no orders";
+  if (NA) for (const v of Object.keys(NA.accounts)) D["news_acct_" + v] = NA.accounts[v];
+  let newsVar = "momentum-5d"; try { const v = localStorage.getItem("lab-newsvar"); if (NA && NA.accounts[v]) newsVar = v; } catch (e) {}
+  const newsAcc = () => ({ f: "news_shadow", key: null, nm: "News trader " + newsVar + " (" + NLABEL + ")", short: "News " + newsVar, color: "--muted", snap: "news_acct_" + newsVar });
+  const acc = () => lfilter === "news_shadow" ? newsAcc() : ACCF[lfilter];
+  const acctData = () => lfilter === "compare" ? null : lfilter === "news_shadow" ? (NA ? D["news_acct_" + newsVar] : null) : D[ACCF[lfilter].snap];
   function renderPorts() {
     const H = D.hidden || [];
     $("hidden-note").textContent = H.length ? `Only strategies that made money in their test years are shown; ${H.length} that lost money are hidden: ${H.join(", ")}.` : "";
@@ -1096,7 +1111,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       cell("Available funds", n2(B.available), "", "Buying power without margin")];
   }
   function renderBalance(A) {
-    const B = A && A.balance_history, nm = ACCF[lfilter].nm;
+    const B = A && A.balance_history, nm = acc().nm;
     $("bal-title").textContent = "Balance history · " + nm;
     const bar = $("tv-bar"), body = $("tv-body");
     body.replaceChildren(); bar.replaceChildren(...tvCells(A, nm));
@@ -1128,14 +1143,14 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     : "snapshot as of " + String(S.asOf || "").replace("T", " ").slice(0, 16) + " UTC";
   function renderCal(A) {
     renderHistory(A);
-    $("cal-title").textContent = "P&L calendar · " + ACCF[lfilter].nm;
+    $("cal-title").textContent = "P&L calendar · " + acc().nm;
     if (!A) { $("cal-sum").replaceChildren(); $("pcal-recon").textContent = ""; $("pcal-src").textContent = ""; $("pcal-month").textContent = ""; $("pcal-sum").textContent = ""; $("pcal-prev").disabled = $("pcal-next").disabled = true; $("pcal-tip").textContent = "";
       $("pcal-grid").replaceChildren(Object.assign(document.createElement("div"), { textContent: "No account data yet.", style: "grid-column:1/-1;color:var(--muted);padding:8px 0" })); return; }
-    const S = canonOf(ACCF[lfilter]), cal = S.days, box = $("pcal-grid"), tip = $("pcal-tip");
+    const S = canonOf(acc()), cal = S.days, box = $("pcal-grid"), tip = $("pcal-tip");
     tip.textContent = ""; $("pcal-recon").textContent = ""; $("pcal-src").textContent = "";
     if (!cal.length) { $("cal-sum").replaceChildren(); $("pcal-month").textContent = ""; $("pcal-sum").textContent = ""; $("pcal-prev").disabled = $("pcal-next").disabled = true;
       box.replaceChildren(Object.assign(document.createElement("div"), { textContent: "No trading days yet.", style: "grid-column:1/-1;color:var(--muted);padding:8px 0" })); return; }
-    const months = [...new Set(cal.map(c => c.date.slice(0, 7)))], key = lfilter;
+    const months = [...new Set(cal.map(c => c.date.slice(0, 7)))], key = lfilter + (lfilter === "news_shadow" ? newsVar : "");
     if (calKey !== key || !months.includes(calMonth)) { calKey = key; calMonth = months[months.length - 1]; }
     const mi = months.indexOf(calMonth); $("pcal-prev").disabled = mi <= 0; $("pcal-next").disabled = mi >= months.length - 1;
     const [y, m] = calMonth.split("-").map(Number), byDate = Object.fromEntries(cal.map(c => [c.date, c]));
@@ -1152,7 +1167,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       b.className = "pcal-c" + (wd === 0 || wd === 6 ? " we" : "") + (c ? (c.pl > 0 ? " up" : c.pl < 0 ? " dn" : "") : "");
       const dd = Object.assign(document.createElement("span"), { className: "d", textContent: String(d) }); b.append(dd);
       const label0 = c ? `${ds}: ${susd(c.pl)} (${c.pct >= 0 ? "+" : "−"}${Math.abs(c.pct).toFixed(2)}%), account ${usd(c.equity)}` : `${ds}: no trading data`;
-      const corr = adjFor(ACCF[lfilter].key).filter(x => x.date === ds), label = label0 + corr.map(x => ` · incl. split correction ${adjFmt(x.usd)} (${x.symbol || "?"}, Alpaca paper bug)`).join("");
+      const corr = adjFor(acc().key).filter(x => x.date === ds), label = label0 + corr.map(x => ` · incl. split correction ${adjFmt(x.usd)} (${x.symbol || "?"}, Alpaca paper bug)`).join("");
       b.title = label; b.setAttribute("aria-label", label);
       if (c) { b.append(Object.assign(document.createElement("span"), { className: "v", textContent: kfmt(c.pl) }),
         Object.assign(document.createElement("span"), { className: "p", textContent: (c.pct >= 0 ? "+" : "−") + Math.abs(c.pct).toFixed(2) + "%" })); }
@@ -1162,7 +1177,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     }
     box.replaceChildren(...els);
     const rc = $("pcal-recon"), rcl = `Month: ${susd(R.total)} = balance ${usd(R.from, 2)} → ${usd(R.to, 2)}`;
-    rc.className = "pcal-recon " + (R.ok ? "ok" : "bad"); const mc = adjFor(ACCF[lfilter].key).filter(x => String(x.date).startsWith(calMonth)), mcn = mc.length ? ` (incl. split correction ${adjFmt(mc.reduce((s, x) => s + x.usd, 0))})` : "";
+    rc.className = "pcal-recon " + (R.ok ? "ok" : "bad"); const mc = adjFor(acc().key).filter(x => String(x.date).startsWith(calMonth)), mcn = mc.length ? ` (incl. split correction ${adjFmt(mc.reduce((s, x) => s + x.usd, 0))})` : "";
     rc.textContent = R.ok ? rcl + mcn + " ✓" : `⚠ doesn't reconcile: days sum ${susd(R.total)} but balance went ${usd(R.from, 2)} → ${usd(R.to, 2)} (${susd(R.to - R.from)})`;
     $("pcal-src").textContent = srcNote(S);
     const best = cal.reduce((a, c) => c.pl > a.pl ? c : a), worst = cal.reduce((a, c) => c.pl < a.pl ? c : a), tot = S.total;
@@ -1171,8 +1186,8 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     $("cal-sum").replaceChildren(cell("Account value", usd(S.eqNow), "started with " + usd(S.start)), cell("Total since start", susd(tot), pct(tot / S.start, 2), cls(tot)),
       cell("Best day", susd(best.pl), best.date, cls(best.pl)), cell("Worst day", susd(worst.pl), worst.date, cls(worst.pl)));
   }
-  $("pcal-prev").addEventListener("click", () => { const A = acctData(); if (!A) return; const ms = canonMonths(canonOf(ACCF[lfilter])); const i = ms.indexOf(calMonth); if (i > 0) { calMonth = ms[i - 1]; renderCal(A); } });
-  $("pcal-next").addEventListener("click", () => { const A = acctData(); if (!A) return; const ms = canonMonths(canonOf(ACCF[lfilter])); const i = ms.indexOf(calMonth); if (i >= 0 && i < ms.length - 1) { calMonth = ms[i + 1]; renderCal(A); } });
+  $("pcal-prev").addEventListener("click", () => { const A = acctData(); if (!A) return; const ms = canonMonths(canonOf(acc())); const i = ms.indexOf(calMonth); if (i > 0) { calMonth = ms[i - 1]; renderCal(A); } });
+  $("pcal-next").addEventListener("click", () => { const A = acctData(); if (!A) return; const ms = canonMonths(canonOf(acc())); const i = ms.indexOf(calMonth); if (i >= 0 && i < ms.length - 1) { calMonth = ms[i + 1]; renderCal(A); } });
   const short = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
   const spct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(2) + "%";
   const ratingCls = r => /^(buy|overweight)/i.test(r || "") ? "buy" : /^(sell|underweight)/i.test(r || "") ? "sell" : "";
@@ -1337,7 +1352,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     sum.replaceChildren(cell("Closed trades", String(tot), `${N.open.length} open · ${N.n_pending} waiting to enter`), cell("Average per trade", avg == null ? "—" : npct(avg), "after 0.05% a side", avg == null ? "" : cls(avg)),
       cell("Win rate", tot ? pct(wins / tot, 0) : "—", `${wins} of ${tot} closed trades`), cell("Shocks seen", String(N.n_shocks), "since " + (N.started || "—")));
     $("news-note").textContent = "Shadow test, nothing is traded. A shock is a stock that moves at least 2x its usual daily swing on a day with news. Each shock opens hypothetical trades at the next open: momentum follows the move, reversal fades it, llm follows the AI reviewer (skips when unclear), each held 1 or 5 days, 0.05% cost a side. "
-      + "There is no account balance or P&L calendar here on purpose: trades overlap and are not sized, so a dollar equity curve would be made up. The chart shows the running average return per trade instead (each trade counts the same).";
+      + (NA ? "The bars below are plain percentages per trade (each trade counts the same). For a dollar view, pick a variant above, then the P&L calendar and Balance history tabs: " + NLABEL + "." : "The chart shows the running average return per trade (each trade counts the same).");
     // chart
     const run = newsRunning(N.closed), labs = Object.keys(run).sort(), plot = $("news-plot");
     $("news-key").replaceChildren(...labs.map(k => { const sp = document.createElement("span"), i = document.createElement("i"); i.style.background = `var(${NEWS_COL[k.split(" ")[0]] || "--muted"})`; sp.append(i, `${k} ${npct(run[k][run[k].length - 1][1])} (n=${run[k][run[k].length - 1][2]})`); return sp; }));
@@ -1373,6 +1388,27 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     $("news-open-r").textContent = N.open.length + " open";
     ntable("news-open", ["Symbol", "Rule", "Hold", "Side", "Signal", "Entered", "Entry price"], N.open.map(o => [o.symbol, o.rule, o.hold + "d", o.side, o.signal_date, o.entry_date, o.entry_px != null ? usd(o.entry_px, 2) : "—"]), 99);
   }
+  function renderNvar() {
+    const bar = $("nvar"); bar.replaceChildren();
+    if (!NA) return;
+    for (const v of NVARS.filter(v => NA.accounts[v])) { const a = NA.accounts[v], b = document.createElement("button"), tot = a.equity - a.start_equity;
+      b.type = "button"; b.setAttribute("aria-pressed", String(v === newsVar));
+      b.append(Object.assign(document.createElement("b"), { textContent: v }), Object.assign(document.createElement("small"), { textContent: `${usd(a.equity, 2)} · ${susd(tot)}` }));
+      b.addEventListener("click", () => { newsVar = v; try { localStorage.setItem("lab-newsvar", v); } catch (e) {} applyViews(); });
+      bar.append(b); }
+  }
+  function renderNewsTrades() {  // the selected variant's trades: open first, then newest exits; green / red P&L
+    const A = NA && NA.accounts[newsVar], tab = $("ntr-tab");
+    if (!A) { $("ntr-cap").textContent = "Trades"; $("ntr-r").textContent = ""; $("ntr-note").textContent = ""; tab.replaceChildren(); return; }
+    const T = A.trades || [], shown = T.length, wr = A.win_rate == null ? "—" : pct(A.win_rate, 0);
+    $("ntr-cap").textContent = `Trades · ${newsVar} · ${NLABEL}`;
+    $("ntr-r").textContent = `${A.n_open} open · ${A.n_closed} closed · win rate ${wr}` + (shown < A.n_trades ? ` · latest ${shown} of ${A.n_trades}` : "");
+    const px = v => v == null ? "—" : usd(v, 2);
+    ntable("ntr-tab", ["Symbol", "Side", "Status", "News that triggered it", "Entered", "Entry", "Exit / last", "Size", "P&L $", "P&L %"],
+      T.map(t => [t.symbol, t.side, t.status, t.headline || "—", t.entry_date, px(t.entry_px), px(t.exit_px != null ? t.exit_px : t.last_px) + (t.status === "open" ? " (last)" : ""),
+        usd(t.notional, 0), { t: susd(t.pl), c: cls(t.pl) }, { t: spct(t.pct / 100), c: cls(t.pl) }]), 5);
+    $("ntr-note").textContent = `${NLABEL}. Each variant is a made-up account that starts at $25,000 on ${NA.started}; no order is ever sent. Entry at the next open after the signal, exit at the open ${A.hold} day${A.hold > 1 ? "s" : ""} later, 0.05% a side; each day's entries share ${A.hold === 1 ? "100%" : "20%"} of start-of-day equity, at most 20% per trade, shorts allowed. Open trades are marked at the last close (entry cost counted, exit cost not yet). Closed trades add up to realized ${susd(A.realized)}; open ones ${susd(A.unrealized)}.`;
+  }
   function renderCompare() {
     const data = ACC.map(a => ({ a, A: D[a.snap], S: canonOf(a) }));
     $("cmp-cards").replaceChildren(...data.map(({ a, A }) => {
@@ -1385,6 +1421,12 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
         ["Open positions", String((A.positions || []).length)], ["Trades (closed)", String(B && B.rows ? B.rows.length : (A.trades || []).length)]]);
       c.append(Object.assign(document.createElement("span"), { className: "big", textContent: usd(A.equity, 2) }), kvb);
       return c; }));
+    if (NA && NA.accounts["momentum-5d"]) { const A = NA.accounts["momentum-5d"], c = document.createElement("div"), kvb = document.createElement("div"), tot = A.equity - A.start_equity, day = A.equity - A.last_equity;
+      c.className = "cmp-card"; c.style.setProperty("--c", "var(--muted)"); kvb.className = "kv";
+      c.append(Object.assign(document.createElement("h3"), { textContent: "News trader momentum-5d (shadow)" }), Object.assign(document.createElement("span"), { className: "sub", textContent: NLABEL }));
+      kv(kvb, [["Today", `${susd(day)} (${spct(day / (A.last_equity || A.equity))})`, day > 0 ? "ok" : day < 0 ? "bad" : ""], ["Since start", `${susd(tot)} (${spct(tot / A.start_equity)})`, tot > 0 ? "ok" : tot < 0 ? "bad" : ""],
+        ["Open positions", String(A.n_open)], ["Trades (closed)", String(A.n_closed)]]);
+      c.append(Object.assign(document.createElement("span"), { className: "big", textContent: usd(A.equity, 2) }), kvb); $("cmp-cards").append(c); }
     { const N = D.news_shadow, c = document.createElement("div"); c.className = "cmp-card"; c.style.setProperty("--c", "var(--muted)");
       c.append(Object.assign(document.createElement("h3"), { textContent: "News trader (shadow)" }), Object.assign(document.createElement("span"), { className: "sub", textContent: "shadow · hypothetical trades on news shocks, not traded" }));
       if (!N) c.append(Object.assign(document.createElement("p"), { className: "note", textContent: "No data yet." }));

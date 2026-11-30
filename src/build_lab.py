@@ -373,6 +373,24 @@ def slim_news(d):
             "closed": [[t["exit_date"], t["rule"], t["hold"], t["pnl_pct"]] for t in closed], "cost_per_side": 0.0005}
 
 
+def slim_news_account(d, max_closed=150, max_rows=40):
+    """The six simulated $25k News trader accounts (agent_memory/news_account.json) with the trade lists capped (every open trade, the newest
+    `max_closed` closed ones, headlines cut) and the balance ledger capped; None when the file does not exist."""
+    if not isinstance(d, dict) or not isinstance(d.get("accounts"), dict):
+        return None
+    out = dict(d, accounts={})
+    for k, a in d["accounts"].items():
+        a = dict(a)
+        tr = a.get("trades") or []
+        a["trades"] = [dict(t, headline=(t.get("headline") or "")[:110]) for t in tr if t.get("status") == "open"] + \
+                      [dict(t, headline=(t.get("headline") or "")[:110]) for t in tr if t.get("status") != "open"][:max_closed]
+        bh = dict(a.get("balance_history") or {})
+        bh["rows"] = (bh.get("rows") or [])[:max_rows]
+        a["balance_history"] = bh
+        out["accounts"][k] = a
+    return out
+
+
 def slim_qlib_backtest(q):
     """The small 'Backtest' box for qlib: test-years numbers at 0.10%/side from results/qlib15.json (no daily series or weights)."""
     try:
@@ -411,7 +429,8 @@ def main():
                        "alpaca_intraday": _snapshot("alpaca_intraday.json"),
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": _snapshot("system_ta.json"),
-                       "news_shadow": slim_news(_snapshot("news_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
+                       "news_shadow": slim_news(_snapshot("news_shadow.json")),
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
                        "adjustments": adjustments.load(), "generated": results_meta["generated"]},
                       separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "report" / "lab_template.html").read_text().replace("/*LAB*/", blob)

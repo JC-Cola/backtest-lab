@@ -77,6 +77,11 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         timeout-minutes: 25   # scan ~30 s + up to 15 Claude reviews (hard cap 10 min inside the script)
         run: cd src && python news_shadow.py || true
+      - name: News trader simulated $25k accounts (six rule x hold variants from the shadow trades; no orders)
+        if: always()
+        continue-on-error: true
+        run: |
+          cd src && python news_account.py
       - name: Telegram fill alerts (Alpaca paper accounts)
         if: always()
         run: |

@@ -284,7 +284,19 @@ def ta_extra(state, plans, day, acct):
     return t + ("\n" + table(["Symbol", "Side", "Stop", "Target", "Pending scale-ins"], live) if live else "")
 
 
-def all_table(rows):
+def shadow_row(na, day, key="momentum-5d"):
+    """The All accounts row for the simulated $25k News trader (shadow, no orders); None without data. Kept out of the Total."""
+    a = ((na or {}).get("accounts") or {}).get(key)
+    if not a or a.get("equity") is None:
+        return None
+    cal = a.get("calendar") or []
+    d = cal[-1]["pl"] if cal and cal[-1]["date"] == str(day) else None
+    le = a.get("last_equity")
+    return [f"News trader (shadow, {key})", usd(a["equity"]), f"{usd(d, True)} ({pct(d / le if le else None)})" if d is not None else "n/a",
+            f"{usd(a['equity'] - a['start_equity'], True)} ({pct((a['equity'] - a['start_equity']) / a['start_equity'])})"]
+
+
+def all_table(rows, shadow=None):
     out = []
     for name, e, d, le in rows:
         if e is None:
@@ -296,6 +308,8 @@ def all_table(rows):
     if len(have) > 1:
         e = sum(r[1] for r in have)
         out.append(["**Total**", f"**{usd(e)}**", usd(sum(r[2] or 0 for r in have), True), usd(e - START * len(have), True)])
+    if shadow:
+        out.append(shadow)
     return table(["Account", "Value now", "Today", "Since start"], out)
 
 
@@ -369,7 +383,7 @@ def build(day, accts, noise_rows, intra_lessons, cands, extras=None):
     prob = problems(day, accts, noise_rows)
     return (pl_header(pls) + f"# Trading report {day} ({day:%A})\n\nAll times are New York time. Paper money only. "
             "Live paper accounts: Noise band, qlib, TradingAgents; the news shadow test is simulated (no orders). "
-            "The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.\n\n## All accounts\n\n" + all_table(rows) + body + news_section(ex.get("news"), day, len(SYSTEMS) + 1) +
+            "The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.\n\n## All accounts\n\n" + all_table(rows, shadow_row(ex.get("news_account"), day)) + body + news_section(ex.get("news"), day, len(SYSTEMS) + 1) +
             "\n## Problems\n\n" + ("".join(f"- {p}\n" for p in prob) if prob else "None.\n") +
             "\n## Research\n\n" + research(intra_lessons, cands))
 
@@ -398,7 +412,7 @@ def get_system_account(key, kenv, senv, path, day):
 def main(date_str=None):
     day = date.fromisoformat(date_str) if date_str else datetime.now(NY).date()
     accts = {k: get_system_account(k, ke, se, p, day) for k, _t, ke, se, p, _c in SYSTEMS}
-    extras = {"cards": read_json(MEM / "report_cards.json"), "plans": read_json(MEM / "system_ta_plans.json"), "news": read_json(MEM / "news_shadow.json"),
+    extras = {"cards": read_json(MEM / "report_cards.json"), "plans": read_json(MEM / "system_ta_plans.json"), "news": read_json(MEM / "news_shadow.json"), "news_account": read_json(MEM / "news_account.json"),
               "states": {k: read_json(p) for k, _t, _ke, _se, p, _c in SYSTEMS}}
     text = build(day, accts, read_csv(MEM / "noise_live.csv"),
                  (MEM / "intraday" / "lessons.md").read_text() if (MEM / "intraday" / "lessons.md").exists() else "",
