@@ -133,6 +133,26 @@ def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     plan, n = rec["plan"], int(abs(qty))
     stop, tp = plan.get("stop"), plan.get("tp")
     live = TB.protective_orders(orders, sym, qty)
+    # a pending entry/rebalance/scale/exit order (not a stop/target): leave protection alone until it fills (wash-trade rejects)
+    # our own protection is tagged "tap-": one left over on the wrong side (the position flipped) is stale, not pending -> cancelled below
+    mine = lambda o: str(getattr(o, "client_order_id", "") or "").startswith("tap-")
+    stale = [o for o in orders if o.symbol == sym and o not in live and mine(o) and TB._v(o.status) in TB.LIVE]
+    pend = [o for o in orders if o.symbol == sym and o not in live and not mine(o) and TB._v(o.status) in TB.LIVE]
+    if pend:
+        pid = str(pend[0].id)
+        if rec.get("waiting_on") == pid:
+            return None
+        rec["waiting_on"] = pid
+        return f"{sym}: waiting for the pending entry/rebalance order to fill before placing the stop"
+    pside = plan.get("side")
+    if (pside == "long" and qty < 0) or (pside == "short" and qty > 0):
+        if rec.get("waiting_on") == "direction":
+            return None
+        rec["waiting_on"] = "direction"
+        return f"{sym}: position direction doesn't match the plan yet; stop not placed"
+    rec.pop("waiting_on", None)
+    if stale and not TB.cancel_and_wait(broker, stale, sleep):
+        return f"{sym}: could not cancel a leftover stop/target from the old position in time (retry next run)"
     ok = bool(live) and all(int(float(o.qty)) == n for o in live)
     if ok:
         stops = [o for o in live if TB._v(o.order_type) in ("stop", "stop_limit")]

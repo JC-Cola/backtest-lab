@@ -454,3 +454,38 @@ def test_max_total_cap_blocks_scale_in():
     r = dict(RAW["GPN"], max_total_x=0.5, scale_in=[{"condition": "near", "price": 87.09, "size_x": 0.5}])
     p = P.validate(r, GPN, "Overweight", 87.09)
     assert p["scale_in"] == [] and "already uses the 0.5x" in p["not_executed"][-1]
+
+
+# ---------- pending-order / direction guards ----------
+def _pending(b, sym, side, cid="ta-202611272239-"):
+    b.seq += 1
+    o = SimpleNamespace(id=f"p{b.seq}", symbol=sym, side=side, qty="19", order_type="market", status="new", client_order_id=cid + sym,
+                        stop_price=None, limit_price=None, filled_qty="0", order_class="", tif="day")
+    b.orders[o.id] = o
+    return o
+
+
+def test_pending_entry_order_blocks_protection_with_one_note():
+    b, st = FakeBroker({"NBIS": 19.0}), mkstate()
+    o = _pending(b, "NBIS", "buy")
+    ev = M.protect_all(b, st, now=NOW)
+    assert b.log == [] and len(ev) == 1 and "waiting for the pending" in ev[0]
+    assert M.protect_all(b, st, now=NOW) == [] and b.log == []                # noted once only
+    o.status = "filled"                                                       # fills: protection placed, flag cleared
+    assert "stop $110" in M.protect_all(b, st, now=NOW)[0]
+    assert "waiting_on" not in st["plans"]["NBIS"] and len(b.log) == 1
+
+
+def test_direction_mismatch_blocks_protection():
+    b, st = FakeBroker({"NBIS": -3.0}), mkstate()                             # long plan, still short
+    ev = M.protect_all(b, st, now=NOW)
+    assert b.log == [] and len(ev) == 1 and "direction" in ev[0]
+    assert M.protect_all(b, st, now=NOW) == [] and b.log == []
+
+
+def test_leftover_stop_from_flipped_position_is_cancelled_not_pending():
+    b, st = FakeBroker({"NBIS": 19.0}), mkstate()                             # now long; an old BUY stop (short's protection) is still open
+    old = _pending(b, "NBIS", "buy", cid="tap-stop-")
+    old.order_type, old.stop_price = "stop", 130.0
+    ev = M.protect_all(b, st, now=NOW)
+    assert old.status != "new" and "stop $110" in ev[0]                       # stale one cancelled, the plan's stop placed
