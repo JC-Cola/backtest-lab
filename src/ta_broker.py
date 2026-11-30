@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 import os
 import re
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -119,10 +120,52 @@ def held_qty(client):
             for p in client.get_all_positions()}
 
 
+OTO_ERR = re.compile(r"order.?class|bracket|\boto\b|extended.?hours", re.I)
+
+
+def oto_stop(side, cur, qty, stop, px, plan_side):
+    """The stop price when an order opens/adds in the plan's direction (whole shares, stop on the right side of `px`), so it can go
+    out as an OTO order; None for reductions, exits, flips, fractional qty, or no usable stop (those stay plain market orders)."""
+    if not (stop and px and plan_side and qty >= 1 and qty == int(qty)):
+        return None
+    if side == "buy" and plan_side == "long" and cur >= 0 and stop < px:
+        return stop
+    if side == "sell" and plan_side == "short" and cur <= 0 and stop > px:
+        return stop
+    return None
+
+
+def attach_stops(orders, held, plans, prices):
+    """Set o['stop'] on every order that may carry its stop as an OTO leg. plans: {symbol: plan}."""
+    for o in orders:
+        plan = plans.get(o["symbol"]) or {}
+        o["stop"] = oto_stop(o["side"], held.get(o["symbol"], 0.0), o["qty"], plan.get("stop"), prices.get(o["symbol"]), plan.get("side")) \
+            if o.get("side") else None
+
+
+def submit_market(client, symbol, side, qty, cid, stop=None):
+    """Market DAY order; with `stop` an OTO (the stop leg goes live the moment the parent fills). If Alpaca rejects the OTO
+    (order class / bracket / oto / extended hours) it is retried once as a plain market order with id cid + '-p'.
+    Returns (order, how) where how is 'oto', 'plain' or 'plain (oto rejected: ...)'."""
+    from alpaca.trading.enums import OrderClass, OrderSide, TimeInForce
+    from alpaca.trading.requests import MarketOrderRequest, StopLossRequest
+    kw = dict(symbol=symbol, qty=qty, side=OrderSide.BUY if side == "buy" else OrderSide.SELL, time_in_force=TimeInForce.DAY)
+    if not stop:
+        return client.submit_order(MarketOrderRequest(client_order_id=cid, **kw)), "plain"
+    try:
+        req = MarketOrderRequest(client_order_id=cid, order_class=OrderClass.OTO, stop_loss=StopLossRequest(stop_price=round(stop, 2)), **kw)
+        return client.submit_order(req), "oto"
+    except Exception as ex:
+        if not OTO_ERR.search(str(ex)):
+            raise
+        why = re.sub(r"\s+", " ", str(ex))[:60]
+        print(f"ta_broker: OTO rejected for {symbol} ({why}); retrying as a plain market order", file=sys.stderr)
+        return client.submit_order(MarketOrderRequest(client_order_id=cid + "-p", **kw)), f"plain (oto rejected: {why})"
+
+
 def place(client, orders, stamp):
-    """Cancel our own unfilled orders from earlier runs, then submit tonight's. Returns rows with the broker's status."""
-    from alpaca.trading.enums import OrderSide, TimeInForce
-    from alpaca.trading.requests import MarketOrderRequest
+    """Cancel our own unfilled orders from earlier runs, then submit tonight's. Returns rows with the broker's status.
+    An order with o['stop'] (see attach_stops) is submitted as an OTO so its stop is live from the fill."""
     for o in client.get_orders():
         if (o.client_order_id or "").startswith(PREFIX):
             try:
@@ -136,10 +179,10 @@ def place(client, orders, stamp):
             row["status"] = "skipped"
         else:
             try:
-                res = client.submit_order(MarketOrderRequest(
-                    symbol=o["symbol"], qty=o["qty"], side=OrderSide.BUY if o["side"] == "buy" else OrderSide.SELL,
-                    time_in_force=TimeInForce.DAY, client_order_id=f"{PREFIX}{stamp}-{o['symbol']}"))
+                res, how = submit_market(client, o["symbol"], o["side"], o["qty"], f"{PREFIX}{stamp}-{o['symbol']}", o.get("stop"))
                 row["status"] = str(getattr(res.status, "value", res.status))
+                if o.get("stop"):
+                    row["order_class"] = how
             except Exception as ex:
                 row["status"] = "error: " + re.sub(r"\s+", " ", str(ex))[:80]
         rows.append(row)

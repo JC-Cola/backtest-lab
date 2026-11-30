@@ -200,6 +200,8 @@ def apply_ledger(state, bars, broker=None, day=None, stamp=None, plan_ctx=None):
                 released = ta_monitor.release(broker, plan_ctx["state"], orders)
             except Exception as ex:
                 print(f"system_ta: plan release failed ({type(ex).__name__}): {scrub(ex)}", file=sys.stderr)
+        if plan_ctx:   # opens/adds in the plan's direction carry their stop as an OTO leg (live from the fill)
+            ta_broker.attach_stops(orders, held, plan_ctx.get("plans") or {}, prices)
         rows = ta_broker.place(broker, orders, stamp or str(day))
         if plan_ctx:   # then stops / targets for what is held now (new entries get theirs from the monitor after the fill)
             try:

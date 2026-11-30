@@ -127,6 +127,10 @@ def _stamp(now):
     return now.strftime("%Y%m%d%H%M") + "-" + uuid.uuid4().hex[:6]
 
 
+def _tif(o):
+    return TB._v(getattr(o, "time_in_force", None) or getattr(o, "tif", None) or "")
+
+
 def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     """Make the live protective orders for `sym` equal to the plan (stop / take-profit for the whole shares held).
     Cancels wrong/stale ones first and waits, then places. Returns an event string or None."""
@@ -135,7 +139,7 @@ def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     live = TB.protective_orders(orders, sym, qty)
     # a pending entry/rebalance/scale/exit order (not a stop/target): leave protection alone until it fills (wash-trade rejects)
     # our own protection is tagged "tap-": one left over on the wrong side (the position flipped) is stale, not pending -> cancelled below
-    mine = lambda o: str(getattr(o, "client_order_id", "") or "").startswith("tap-")
+    mine = lambda o: str(getattr(o, "client_order_id", "") or "").startswith(("tap-stop-", "tap-oco-", "tap-tp-"))   # not tap-sc- (scale-ins)
     stale = [o for o in orders if o.symbol == sym and o not in live and mine(o) and TB._v(o.status) in TB.LIVE]
     pend = [o for o in orders if o.symbol == sym and o not in live and not mine(o) and TB._v(o.status) in TB.LIVE]
     if pend:
@@ -153,7 +157,7 @@ def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     rec.pop("waiting_on", None)
     if stale and not TB.cancel_and_wait(broker, stale, sleep):
         return f"{sym}: could not cancel a leftover stop/target from the old position in time (retry next run)"
-    ok = bool(live) and all(int(float(o.qty)) == n for o in live)
+    ok = bool(live) and all(int(float(o.qty)) == n and _tif(o) != "day" for o in live)   # a DAY leg is the OTO's: upgrade to GTC
     if ok:
         stops = [o for o in live if TB._v(o.order_type) in ("stop", "stop_limit")]
         lims = [o for o in live if TB._v(o.order_type) == "limit"]
@@ -196,12 +200,9 @@ def _fill(broker, oid, sleep, tries=5):
     return st, fq
 
 
-def _market(broker, sym, side, qty, cid):
-    from alpaca.trading.enums import OrderSide, TimeInForce
-    from alpaca.trading.requests import MarketOrderRequest
+def _market(broker, sym, side, qty, cid, stop=None):
     try:
-        res = broker.submit_order(MarketOrderRequest(symbol=sym, qty=qty, side=OrderSide.BUY if side == "buy" else OrderSide.SELL,
-                                                     time_in_force=TimeInForce.DAY, client_order_id=cid))
+        res, _ = TB.submit_market(broker, sym, side, qty, cid, stop)
         return str(res.id), None
     except Exception as ex:
         if "unique" in str(ex).lower() or "duplicate" in str(ex).lower():   # we already sent this one (state not saved): adopt it
@@ -303,7 +304,8 @@ def run_once(broker, state, bars, now=None, sleep=time.sleep):
             if n < 1:
                 s.update(state="done", note="no room in the slot")
                 continue
-            oid, err = _market(broker, sym, "buy" if side > 0 else "sell", n, f"tap-sc-{sym}-{rec['date']}-{i}")
+            stop = TB.oto_stop("buy" if side > 0 else "sell", qty, n, plan.get("stop"), close, plan.get("side"))
+            oid, err = _market(broker, sym, "buy" if side > 0 else "sell", n, f"tap-sc-{sym}-{rec['date']}-{i}", stop)
             if err:
                 events.append(f"{sym}: scale-in order FAILED: {err}")
                 continue

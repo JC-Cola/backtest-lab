@@ -154,7 +154,7 @@ class FakeBroker:
                 for s, q in self.pos.items() if q]
 
     def get_orders(self, filter=None):
-        return [o for o in self.orders.values() if o.status in ("new", "accepted")]
+        return [o for o in self.orders.values() if o.status in ("new", "accepted", "held")]
 
     def get_order_by_id(self, oid):
         return self.orders[oid]
@@ -185,7 +185,20 @@ class FakeBroker:
                             client_order_id=cid, stop_price=getattr(req, "stop_price", None), limit_price=getattr(req, "limit_price", None),
                             filled_qty="0", order_class=str(getattr(getattr(req, "order_class", None), "value", "")), tif=str(req.time_in_force.value))
         self.orders[o.id] = o
-        self.log.append(("submit", typ, req.symbol, o.side, req.qty, req.stop_loss.stop_price if o.order_class == "oco" else o.stop_price, o.limit_price, o.order_class, o.tif))
+        if o.order_class == "oto" and getattr(self, "reject_oto", False):
+            del self.orders[o.id]
+            raise RuntimeError("order_class oto is not supported")
+        self.log.append(("submit", typ, req.symbol, o.side, req.qty, req.stop_loss.stop_price if o.order_class in ("oco", "oto") else o.stop_price, o.limit_price, o.order_class, o.tif))
+        if o.order_class == "oto":   # parent stays pending until the test fills it; the stop leg is held, exit side, DAY
+            self.seq += 1
+            leg = SimpleNamespace(**{**vars(o), "id": f"o{self.seq}", "order_type": "stop", "stop_price": req.stop_loss.stop_price, "status": "held",
+                                     "side": "sell" if o.side == "buy" else "buy", "client_order_id": None, "order_class": "oto"})
+            self.orders[leg.id] = leg
+            o._legs = [leg]
+            if not getattr(self, "hold_oto", False):   # default: the parent fills at once and the leg goes live
+                o.status, o.filled_qty, leg.status = "filled", str(req.qty), "new"
+                self.pos[req.symbol] = self.pos.get(req.symbol, 0) + (float(req.qty) if o.side == "buy" else -float(req.qty))
+            return o
         if o.order_class == "oco":   # flat listing: the pair appears as a stop leg + a limit leg
             o.order_type, o.stop_price = "limit", None
             self.seq += 1
@@ -489,3 +502,90 @@ def test_leftover_stop_from_flipped_position_is_cancelled_not_pending():
     old.order_type, old.stop_price = "stop", 130.0
     ev = M.protect_all(b, st, now=NOW)
     assert old.status != "new" and "stop $110" in ev[0]                       # stale one cancelled, the plan's stop placed
+
+
+# ---------- OTO entries ----------
+def _oto(sym, side, qty, stop, cur=0.0, px=128.0, plan_side="long", stamp="s1"):
+    b = FakeBroker({sym: cur} if cur else {})
+    o = {"symbol": sym, "side": side, "qty": qty, "note": "open"}
+    TB.attach_stops([o], {sym: cur}, {sym: {"stop": stop, "side": plan_side}}, {sym: px})
+    b.pos[sym] = 1000.0   # the fake rejects sells of unheld shares; attach_stops above already saw the real `cur`
+    return b, o, TB.place(b, [o], stamp)
+
+
+def test_oto_for_new_long_with_stop():
+    b, o, rows = _oto("NBIS", "buy", 19.0, 110.0)
+    assert b.log == [("submit", "market", "NBIS", "buy", 19.0, 110.0, None, "oto", "day")] and rows[0]["order_class"] == "oto"
+    assert b.orders["o1"].client_order_id == "ta-s1-NBIS" and b.orders["o2"].order_type == "stop" and b.orders["o2"].tif == "day"
+
+
+def test_oto_for_new_short_and_add_long():
+    b, o, _ = _oto("X", "sell", 5.0, 140.0, plan_side="short")
+    assert b.log[0][7] == "oto" and b.log[0][3] == "sell"
+    b, o, _ = _oto("X", "buy", 4.0, 110.0, cur=10.0)
+    assert b.log[0][7] == "oto"
+
+
+def test_plain_for_reduction_exit_no_stop_fractional_wrong_side():
+    for kw in (dict(side="sell", qty=5.0, stop=110.0, cur=10.0),                      # reduction of a long
+               dict(side="buy", qty=5.0, stop=110.0, cur=-5.0),                       # covering a short / flip close
+               dict(side="buy", qty=5.0, stop=None),                                  # no stop
+               dict(side="buy", qty=5.5, stop=110.0),                                 # fractional
+               dict(side="buy", qty=5.0, stop=130.0),                                 # stop above price on a long
+               dict(side="sell", qty=5.0, stop=110.0, plan_side="short")):            # short stop below price
+        b, o, rows = _oto("Z", **kw)
+        assert o["stop"] is None and b.log[0][7] == "" and "order_class" not in rows[0], kw
+
+
+def test_oto_reject_falls_back_to_plain_market():
+    b = FakeBroker()
+    b.reject_oto = True
+    o = {"symbol": "NBIS", "side": "buy", "qty": 19.0, "note": "open", "stop": 110.0}
+    rows = TB.place(b, [o], "s1")
+    assert b.log == [("submit", "market", "NBIS", "buy", 19.0, None, None, "", "day")]
+    assert [x.client_order_id for x in b.orders.values()] == ["ta-s1-NBIS-p"] and "oto rejected" in rows[0]["order_class"]
+
+
+def test_unrelated_error_is_not_retried():
+    b = FakeBroker({"NBIS": 1.0})
+    o = {"symbol": "NBIS", "side": "sell", "qty": 99.0, "note": "x", "stop": 110.0}      # insufficient qty on the plain sell
+    assert TB.place(b, [o], "s1")[0]["status"].startswith("error")
+
+
+def _fill_parent(b, parent_id="o1"):
+    p = b.orders[parent_id]
+    p.status, p.filled_qty = "filled", p.qty
+    b.pos[p.symbol] = b.pos.get(p.symbol, 0) + float(p.qty)
+    for leg in p._legs:
+        leg.status = "new"
+
+
+def test_monitor_waits_while_oto_parent_pending_without_cancel():
+    b, st = FakeBroker({"NBIS": 19.0}), mkstate()
+    b.hold_oto = True
+    o = {"symbol": "NBIS", "side": "buy", "qty": 5.0, "note": "resize", "stop": 110.0}
+    TB.place(b, [o], "s1")
+    ev = M.protect_all(b, st, now=NOW)
+    assert len(ev) == 1 and "waiting for the pending" in ev[0] and not [x for x in b.log if x[0] == "cancel"]
+    assert M.protect_all(b, st, now=NOW) == [] and b.orders["o2"].status == "held"
+
+
+def test_monitor_upgrades_filled_day_oto_leg_to_gtc_full_qty():
+    b, st = FakeBroker(), mkstate(held=0.0)
+    b.hold_oto = True
+    TB.place(b, [{"symbol": "NBIS", "side": "buy", "qty": 19.0, "note": "open", "stop": 110.0}], "s1")
+    _fill_parent(b)
+    ev = M.protect_all(b, st, now=NOW)
+    assert "stop $110" in ev[0] and [x[0] for x in b.log[-2:]] == ["cancel", "submit"]
+    assert b.log[-1][1:5] == ("stop", "NBIS", "sell", 19) and b.log[-1][8] == "gtc" and b.orders["o2"].status == "canceled"
+    assert M.protect_all(b, st, now=NOW) == []
+
+
+def test_monitor_replaces_partial_oto_leg_after_scale_in_fill():
+    b, st = FakeBroker({"NBIS": 19.0}), mkstate()
+    M.protect_all(b, st, now=NOW)                                                       # GTC stop for 19
+    b.hold_oto = True
+    TB.place(b, [{"symbol": "NBIS", "side": "buy", "qty": 5.0, "note": "resize", "stop": 110.0}], "s1")
+    _fill_parent(b, "o2")
+    ev = M.protect_all(b, st, now=NOW)
+    assert b.log[-1][4] == 24 and b.log[-1][8] == "gtc" and "cancelled 2" in ev[0]
