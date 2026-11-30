@@ -436,7 +436,9 @@
    "date": "2026-11-27",
    "decision_id": "2026-11-27|QQQ",
    "exits": [],
-   "log": [],
+   "log": [
+    "2026-11-30: position closed"
+   ],
    "opened": true,
    "placed": null,
    "plan": {
@@ -464,15 +466,23 @@
     "tp": null
    },
    "scale": [],
-   "status": "active"
+   "status": "closed"
   },
   "SNDK": {
    "date": "2026-11-27",
    "decision_id": "2026-11-27|SNDK",
    "exits": [],
    "log": [],
-   "opened": false,
-   "placed": null,
+   "opened": true,
+   "placed": {
+    "at": "2026-11-30T14:35:29+00:00",
+    "ids": [
+     "3534c9de-f485-43ab-998a-c64f969bf6a9"
+    ],
+    "qty": 28,
+    "stop": 77.1,
+    "tp": null
+   },
    "plan": {
     "base": 0.1,
     "exits": [],
@@ -672,7 +682,7 @@
    "decision_id": "2026-11-27|VRTX",
    "exits": [],
    "log": [],
-   "opened": false,
+   "opened": true,
    "placed": null,
    "plan": {
     "base": 0.1,
