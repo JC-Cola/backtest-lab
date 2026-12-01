@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-01. 170949 trials in total: 168151 scored, 2798 rejected, 6 sent to the held-out test, 0 passed it.
+Updated 2026-12-01. 171469 trials in total: 168671 scored, 2798 rejected, 7 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -18,7 +18,7 @@ Updated 2026-12-01. 170949 trials in total: 168151 scored, 2798 rejected, 6 sent
 ## Features that tend to help (learned weights, 1 = average)
 
 - gap: 2.28
-- range_5d: 1.56
+- range_5d: 1.55
 - rvol_30: 1.46
 - ret_30: 1.33
 - prev_day_ibs: 1.25
@@ -50,11 +50,16 @@ Updated 2026-12-01. 170949 trials in total: 168151 scored, 2798 rejected, 6 sent
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and range_5d > p55 and rvol_30 < p99; hold 120 min; stop 200 bp
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and noise_z < p94 and range_5d > p55; hold 120 min; stop 200 bp, target 3R
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and range_5d > p55 and vol_ratio < p94; hold 120 min; stop 200 bp, target 4R
+- fail (q=1.00) PLTR at 13:30: short when consol_30 > p5; hold to the close; stop 100 bp
 
 ## Last session
 
-1 rounds x 10 ideas with the evolution proposer in 11s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (3 of 3 this month). Strategies passing the held-out test (BH across all 6 shots ever): 0.
+1 rounds x 10 ideas with the evolution proposer in 9s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (4 of 3 this month). Strategies passing the held-out test (BH across all 7 shots ever): 0.
 
 ## Held-out budget
 
-3 of 3 held-out shots spent in 2026-12; 6 spent ever. Each shot goes to the most robust untested, non-duplicate idea; a pass needs BH significance across all shots ever and beating the live noise band at 2x costs. The deflated Sharpe is informational (27k+ trials keep it near 0).
+4 of 3 held-out shots spent in 2026-12; 7 spent ever. Pacing: at most 1 shot per 9 days (next shot allowed: next month). Family rule: no shot may share market + side + time + primary (first) entry feature with a failed tested shot, so swapping a second filter does not make a new idea. Each shot goes to the most robust untested, non-duplicate idea; a pass needs BH significance across all shots ever and beating the live noise band at 2x costs. The deflated Sharpe is informational (27k+ trials keep it near 0).
+
+Blocked families:
+- blocked until 2027-05-30: SPY long at minute 90, primary feature gap
+- blocked until 2027-05-30: PLTR short at minute 240, primary feature consol_30
