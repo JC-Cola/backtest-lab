@@ -1,4 +1,4 @@
-"""Daily trading report (markdown) for EVERY system: Noise band, qlib, TradingAgents (live Alpaca paper accounts), day-trader-skill and Pelosi (shadow).
+"""Daily trading report (markdown) for EVERY system: Intraday (strategies: Noise band), qlib, TradingAgents (live Alpaca paper accounts), day-trader-skill and Pelosi (shadow).
 Writes reports/YYYY-MM-DD.md, reports/latest.md (copy of the newest) and reports/README.md.
 
     python src/report.py [YYYY-MM-DD]     # default: today, New York date
@@ -19,6 +19,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import adjustments
+import intraday_strategies as strategies
 
 ROOT = Path(__file__).resolve().parent.parent
 MEM = ROOT / "agent_memory"
@@ -30,7 +31,7 @@ OPEN_STATUSES = {"new", "accepted", "pending_new", "held", "partially_filled", "
 BAD_STATUSES = {"rejected", "canceled", "expired", "suspended"}
 ACCOUNTS = [("intraday", "ALPACA_INTRADAY_API_KEY", "ALPACA_INTRADAY_SECRET_KEY", MEM / "alpaca_intraday.json")]   # what briefing.py reads
 # Report order: (key, title, live Alpaca key env, secret env, snapshot/state file, report_cards.json key). No env = shadow (simulated) system.
-SYSTEMS = [("intraday", "Noise band", "ALPACA_INTRADAY_API_KEY", "ALPACA_INTRADAY_SECRET_KEY", MEM / "alpaca_intraday.json", "intraday"),
+SYSTEMS = [("intraday", "Intraday", "ALPACA_INTRADAY_API_KEY", "ALPACA_INTRADAY_SECRET_KEY", MEM / "alpaca_intraday.json", "intraday"),
            ("qlib", "qlib", "ALPACA_DTS_API_KEY", "ALPACA_DTS_SECRET_KEY", MEM / "system_qlib.json", "qlib"),
            ("ta", "TradingAgents", "ALPACA_TA_API_KEY", "ALPACA_TA_SECRET_KEY", MEM / "system_ta.json", "ta")]   # day-trader-skill and Pelosi were retired 2026-11-23: not reported
 
@@ -108,7 +109,8 @@ def fetch_account(key, secret, day):
     for o in c.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, after=start, limit=500)):
         orders.append({"id": str(o.id), "symbol": o.symbol, "side": o.side.value, "qty": float(o.qty or 0),
                        "filled_qty": float(o.filled_qty or 0), "price": float(o.filled_avg_price) if o.filled_avg_price else None,
-                       "status": o.status.value, "submitted": o.submitted_at, "filled": o.filled_at})
+                       "status": o.status.value, "submitted": o.submitted_at, "filled": o.filled_at,
+                       "cid": getattr(o, "client_order_id", None)})
     return {"ok": True, "equity": float(a.equity), "cash": float(a.cash), "last_equity": float(a.last_equity),
             "positions": pos, "orders": orders, "note": ""}
 
@@ -152,6 +154,24 @@ def summary(title, acct):
         return t + "- Open positions: none\n"
     rows = [[p.get("symbol", "?"), qty_text(p.get("qty")), usd(p.get("avg_price", p.get("entry_price"))), usd(p.get("price")), usd(p.get("pl"), True)] for p in pos]
     return t + "\n" + table(["Symbol", "Qty", "Entry", "Now", "P/L"], rows)
+
+
+def strategy_section(state, acct):
+    """'### Strategies' table for the Intraday account (one row per registry strategy + All strategies), from the
+    snapshot's closed-trade ledger and order tags, so the rows add up to the account's realized P/L."""
+    try:
+        reg = strategies.load_registry()
+        bh = (state or {}).get("balance_history") or {}
+        orders = [{"symbol": o.get("symbol"), "client_order_id": o.get("cid")} for o in (acct or {}).get("orders", []) if o.get("cid")]
+        att = strategies.attribute(bh.get("rows") or [], (acct or {}).get("positions") or [], reg, (state or {}).get("order_cids"), orders)
+    except Exception as e:
+        return f"\n### Strategies\n\n_could not build the strategy table ({type(e).__name__}: {str(e)[:80]})_\n"
+    t = "\n### Strategies\n\n" + strategies.table_md(att) + "\n"
+    if bh.get("realized") is not None:
+        ok = abs(att["total"]["realized"] - float(bh["realized"])) < 0.05
+        t += (f"\nRealized P/L of the strategies adds up to the account's {usd(bh['realized'], True)}.\n" if ok else
+              f"\n_Strategy rows ({usd(att['total']['realized'], True)}) do not match the account's realized {usd(bh['realized'], True)}._\n")
+    return t
 
 
 def card_line(cards, key):
@@ -371,6 +391,7 @@ def build(day, accts, noise_rows, intra_lessons, cands, extras=None):
             if a.get("equity") is not None or key == "intraday":
                 sec += card_line(cards, card)
                 if key == "intraday":
+                    sec += strategy_section(states.get(key), a)
                     sec += ("\n### Trades today\n\n" + trades(a, day, lambda o: intraday_why(o, day_noise)) +
                             "\n### Intraday checks today\n\n" + checks_table(day_noise))
                 elif key == "qlib":
@@ -382,7 +403,7 @@ def build(day, accts, noise_rows, intra_lessons, cands, extras=None):
         body += sec
     prob = problems(day, accts, noise_rows)
     return (pl_header(pls) + f"# Trading report {day} ({day:%A})\n\nAll times are New York time. Paper money only. "
-            "Live paper accounts: Noise band, qlib, TradingAgents; the news shadow test is simulated (no orders). "
+            "Live paper accounts: Intraday (strategy: Noise band), qlib, TradingAgents; the news shadow test is simulated (no orders). "
             "The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.\n\n## All accounts\n\n" + all_table(rows, shadow_row(ex.get("news_account"), day)) + body + news_section(ex.get("news"), day, len(SYSTEMS) + 1) +
             "\n## Problems\n\n" + ("".join(f"- {p}\n" for p in prob) if prob else "None.\n") +
             "\n## Research\n\n" + research(intra_lessons, cands))
@@ -397,7 +418,7 @@ def index(out_dir):
         kv = dict(re.findall(r"([\w-]+)=(\S*)", m.group(1))) if m else {}
         s = lambda v: "n/a" if not v else usd(float(v), True)
         lines.append(f"- [{f.stem}]({f.name}): " + ", ".join(f"{k} {s(kv.get(k))}" for k in keys if k == "intraday" or k in kv))
-    (Path(out_dir) / "README.md").write_text("# Daily trading reports\n\nNewest first. Day P/L of each paper account (intraday = Noise band). The newest report is also latest.md.\n\n" + "\n".join(lines) + "\n")
+    (Path(out_dir) / "README.md").write_text("# Daily trading reports\n\nNewest first. Day P/L of each paper account (intraday = the Intraday account, which holds the Noise band strategy and any later ones). The newest report is also latest.md.\n\n" + "\n".join(lines) + "\n")
 
 
 def get_system_account(key, kenv, senv, path, day):

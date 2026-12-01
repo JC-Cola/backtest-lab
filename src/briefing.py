@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 import adjustments
+import intraday_strategies as strategies
 import report as R
 import telegram
 from agent import proposer_health
@@ -35,7 +36,9 @@ from briefing_inputs import intraday_backtest, research_line, research_today, sa
 from news_gappers import fmt_vol
 from report import ACCOUNTS, MEM, NY, ROOT, START
 
-LABEL = {"intraday": "Noise band", "qlib": "qlib", "ta": "TradingAgents"}
+LABEL = {"intraday": "Intraday", "qlib": "qlib", "ta": "TradingAgents"}
+# The backtest comparison is about one strategy inside the account, so it names it.
+BT_LABEL = {"intraday": "Intraday · Noise band"}
 # Shadow systems shown next to the intraday account when their snapshot file exists (graceful when missing).
 EXTRAS = [("qlib", MEM / "system_qlib.json"), ("ta", MEM / "system_ta.json")]
 KILL = {"intraday": 0.12}                      # agreed kill switch: drawdown from the account's peak
@@ -246,8 +249,17 @@ def earnings_text(items):
     return "Earnings: " + " · ".join(parts) if parts else ""
 
 
+def strategy_label(symbol=None, cid=None):
+    """'Intraday · Noise band' for the strategy that owns this order / symbol (registry), else plain 'Intraday'."""
+    try:
+        s = strategies.match(strategies.load_registry(), cid, symbol)
+    except Exception:
+        s = None
+    return strategies.label(s)
+
+
 def morning_flags(it, accts, prev_day, noise_rows, prev_report_exists):
-    flags = [f"{LABEL['intraday']} still holds {qty(p['qty'])} {p['symbol']} (should be flat overnight)" for p in it.get("positions", [])]
+    flags = [f"{strategy_label(p['symbol'])} still holds {qty(p['qty'])} {p['symbol']} (should be flat overnight)" for p in it.get("positions", [])]
     if prev_day:
         mc = missed_checks(prev_day, noise_rows)
         if mc:
@@ -342,13 +354,14 @@ def trade_data(name, a, day, day_noise):
     """{'trades': every fill of the day, 'trips': closed round trips, 'best_worst': text or None} (intraday account)."""
     fl = R.filled_on(a.get("orders", []), day)
     trades = [{"t": o["filled"], "time": R.hhmm(o["filled"]), "side": o["side"], "qty": o["filled_qty"], "symbol": o["symbol"],
-               "price": o["price"], "why": R.intraday_why(o, day_noise).split(":")[0]} for o in fl]
+               "price": o["price"], "why": R.intraday_why(o, day_noise).split(":")[0],
+               "strategy": strategy_label(o["symbol"], o.get("cid")).split(" · ")[-1]} for o in fl]
     trips = round_trips_at(fl)
     return {"trades": trades, "trips": trips, "best_worst": best_worst([(s, v) for s, v, _ in trips])}
 
 
 def trade_lines(d):
-    lines = [f"  {t['time']} {t['side'].upper()} {qty(t['qty'])} {t['symbol']} @ {R.usd(t['price'])} ({e(t['why'])})"
+    lines = [f"  {t['time']} {t['side'].upper()} {qty(t['qty'])} {t['symbol']} @ {R.usd(t['price'])} ({e(t.get('strategy', 'Intraday'))}: {e(t['why'])})"
              for t in d["trades"][:MAX_TRADES]]
     if len(d["trades"]) > MAX_TRADES:
         lines.append(f"  +{len(d['trades']) - MAX_TRADES} more")
@@ -410,7 +423,7 @@ def verdict(n, ret, bt):
 
 def backtest_line(name, n, ret, bt):
     """One line: live N-day return vs the backtest's N-day windows, with the verdict."""
-    lab = LABEL[name]
+    lab = BT_LABEL.get(name, LABEL[name])
     if n < MIN_DAYS:
         return f"{lab}: too early to tell ({n} day{"" if n == 1 else "s"})"
     if bt is None:
@@ -453,7 +466,7 @@ def text_evening(d):
         if name == "intraday":
             L += trade_lines(a)
     a = d["accounts"]["intraday"]
-    L += ["", b("Matches the backtest?"), "  " + e(a["bt_line"] if a["bt_line"] else f"{LABEL['intraday']}: live numbers unavailable")]
+    L += ["", b("Matches the backtest?"), "  " + e(a["bt_line"] if a["bt_line"] else f"{BT_LABEL['intraday']}: live numbers unavailable")]
     L += ["", b("Research"), "  " + e(research_line("Intraday agent", d["research"]["intraday"]))]
     wc = d["waiting_candidates"]
     L.append(f"  Candidates awaiting approval: {len(wc) if wc else 'none'}")

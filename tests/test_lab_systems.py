@@ -12,8 +12,8 @@ BUILT = ROOT / "report" / "lab.html"
 def test_template_has_account_switch_by_repo_name_and_compare():
     t = TPL.read_text()
     nav = t.split('id="lfilter"')[1].split("</nav>")[0]
-    for needle in ('data-f="intraday"', 'data-f="qlib"', 'data-f="ta"', 'data-f="news_shadow"', 'data-f="compare"', "<b>Noise band</b>", "<b>qlib</b>",
-                   "<b>TradingAgents</b>", "<b>News trader (shadow)</b>", "ours · SPY+QQQ intraday",
+    for needle in ('data-f="intraday"', 'data-f="qlib"', 'data-f="ta"', 'data-f="news_shadow"', 'data-f="compare"', "<b>Intraday</b>", "<b>qlib</b>",
+                   "<b>TradingAgents</b>", "<b>News trader (shadow)</b>", "ours · hourly strategies on SPY+QQQ",
                    "AI analysts decide after the close, holds overnight", "Compare"):
         assert needle in nav
     assert "dts_shadow" not in t and "pelosi_shadow" not in t and nav.index('data-f="ta"') < nav.index('data-f="news_shadow"') < nav.index('data-f="compare"')
@@ -23,7 +23,7 @@ def test_template_has_account_switch_by_repo_name_and_compare():
         assert needle in t
     # same storage key as before; the old "longterm" value falls back to Ours
     assert 'localStorage.getItem("lab-lfilter")' in t and 'localStorage.setItem("lab-lfilter"' in t
-    assert 'if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f' in t   # the old System B value now opens qlib; retired shadows fall back to Noise band
+    assert 'if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f' in t   # the old System B value now opens qlib; retired shadows fall back to Intraday
 
 
 def test_template_reads_system_snapshots_and_shows_decisions():

@@ -115,7 +115,7 @@ def test_morning_lines_and_flags():
     assert "long-term" not in txt.lower() and "Waiting for the open" not in txt
     assert "last session -$200.00" in txt
     assert "since start -2.40%" in txt and "SPY 3 (-$5.00)" in txt
-    assert "Noise band still holds 3 SPY" in txt
+    assert "Intraday · Noise band still holds 3 SPY" in txt
     assert "Missed intraday checks on 2026-11-03: QQQ 13:00; SPY 13:00" in txt
     assert "No nightly report found for 2026-11-03" in txt
     assert "1 awaiting approval" in txt and "buy &lt;dips&gt; early" in txt and "zzz-approved" not in txt
@@ -220,8 +220,8 @@ def test_evening_text():
     res = {"intraday": {"tested": 4, "scored": 2, "best": 0.31, "holdout": 0}}
     txt = bf.build_evening(DAY, {"intraday": it}, {"intraday": []}, noise, CAND, {"intraday": None}, res)
     assert "today -$16.00 (-0.06%)" in txt and "Long-term" not in txt and "Daily agent" not in txt
-    assert "12:05 BUY 16 SPY @ $767.00 (long)" in txt and "15:56 SELL 16 SPY" in txt and "Best SPY -$16.00" in txt
-    assert "Noise band: too early to tell (1 day)" in txt
+    assert "12:05 BUY 16 SPY @ $767.00 (Noise band: long)" in txt and "15:56 SELL 16 SPY" in txt and "Best SPY -$16.00" in txt
+    assert "Intraday · Noise band: too early to tell (1 day)" in txt
     assert "Intraday agent: 4 tested, 2 scored, best score 0.310, 0 held-out shots" in txt and "Candidates awaiting approval: 1" in txt
     assert len(txt) < 1800
 
@@ -232,7 +232,7 @@ def test_evening_verdict_in_text_and_trade_overflow():
     txt = bf.build_evening(DAY, {"intraday": acct(25070, 25060, orders=many)}, {"intraday": hist}, [], {},
                            {"intraday": window(mean=0.0, sd=0.0002)}, {"intraday": bf.research_today("/nonexistent", DAY)})
     assert "+2 more" in txt
-    assert "Noise band: 7 days +0.28% vs backtest" in txt and "above normal" in txt   # tight backtest: +0.28% is far above it
+    assert "Intraday · Noise band: 7 days +0.28% vs backtest" in txt and "above normal" in txt   # tight backtest: +0.28% is far above it
 
 
 def test_workflows_wiring():
@@ -253,8 +253,8 @@ def test_evening_report_card_lines_text_and_message():
     it = acct(24984, 25000)
     d = bf.evening_data(DAY, {"intraday": it}, {"intraday": []}, [], CAND, {"intraday": None}, NO_RES)
     assert d["report_lines"] == [] and bf.report_cards_message(d) is None and "Report cards" not in bf.text_evening(d)
-    d["report_lines"] = ["Noise band: Sharpe 1.2 · max DD −1.1% · 6 days", "TradingAgents: not enough history yet (3 days)"]
-    assert "<b>Report cards</b>" in bf.text_evening(d) and "Noise band: Sharpe 1.2" in bf.text_evening(d)
+    d["report_lines"] = ["Intraday: Sharpe 1.2 · max DD −1.1% · 6 days", "TradingAgents: not enough history yet (3 days)"]
+    assert "<b>Report cards</b>" in bf.text_evening(d) and "Intraday: Sharpe 1.2" in bf.text_evening(d)
     assert bf.report_cards_message(d) == "<b>Report cards</b>\n" + "\n".join(d["report_lines"])
 
 

@@ -1,5 +1,5 @@
 """Builds report/lab.html (the Strategy Lab dashboard): the intraday research plus the snapshots of the three live
-accounts (Noise band, qlib, TradingAgents) plus the News trader shadow test. Long-term data is no longer built or embedded. BOOK/LAB_DAILY/build_market stay
+accounts (Intraday, qlib, TradingAgents) plus the News trader shadow test. Long-term data is no longer built or embedded. BOOK/LAB_DAILY/build_market stay
 defined because briefing_inputs and candidates still use them. Every number on the page is net of costs."""
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import numpy as np
 import adjustments
 import data
 import ftmo_lab
+import intraday_strategies
 import lab_research
 import lab_text
 from engine import extract_trades, returns_np
@@ -427,6 +428,7 @@ def main():
     qbt = slim_qlib_backtest(json.loads(qp.read_text())) if qp.exists() else None
     blob = json.dumps({"portfolios": portfolios, "hidden": hidden, "book": book, "markets": markets, **lab_research.page_data(),
                        "alpaca_intraday": _snapshot("alpaca_intraday.json"),
+                       "intraday_strategies": intraday_strategies.load_registry(),
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": _snapshot("system_ta.json"),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),

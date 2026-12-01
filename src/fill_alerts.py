@@ -18,14 +18,15 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from alpaca_paper import START_EQUITY, fetch_fills, ledger_from_fills
+import intraday_strategies as strategies
+from alpaca_paper import START_EQUITY, fetch_fills, fetch_order_cids, ledger_from_fills
 
 STATE = Path(__file__).resolve().parent.parent / "agent_memory" / "fill_alerts.json"
 MAX_MESSAGES = 20
 NY = ZoneInfo("America/New_York")
 # One line per account: (state key, label, key env var, secret env var). Add a line to cover another paper account.
 # The long-term account (ALPACA_API_KEY) was retired 2026-11-09 and is no longer alerted.
-ACCOUNTS = [("intraday", "Noise band", "ALPACA_INTRADAY_API_KEY", "ALPACA_INTRADAY_SECRET_KEY"),
+ACCOUNTS = [("intraday", "Intraday", "ALPACA_INTRADAY_API_KEY", "ALPACA_INTRADAY_SECRET_KEY"),
             ("ta", "TradingAgents", "ALPACA_TA_API_KEY", "ALPACA_TA_SECRET_KEY"),
             ("dts", "qlib", "ALPACA_DTS_API_KEY", "ALPACA_DTS_SECRET_KEY")]
 EPS = 1e-9
@@ -74,8 +75,18 @@ def group_fills(fills):
     return groups
 
 
-def build_messages(label, all_fills, new_ids, start_balance=START_EQUITY):
-    """[(last_fill, text)] oldest first for the fills whose id is in `new_ids`; all_fills = the whole history."""
+def strategy_name(label, order_id, symbol, cids, registry):
+    """The label of one order's strategy for the message head: 'Intraday · Noise band'. Only the Intraday account hosts
+    several strategies; other accounts keep their own label."""
+    if cids is None or label != strategies.ACCOUNT_LABEL:
+        return label
+    return strategies.label(strategies.match(registry, cids.get(str(order_id)) if order_id else None, symbol))
+
+
+def build_messages(label, all_fills, new_ids, start_balance=START_EQUITY, cids=None):
+    """[(last_fill, text)] oldest first for the fills whose id is in `new_ids`; all_fills = the whole history.
+    cids ({order_id: client_order_id}) lets the Intraday account name the strategy behind each fill."""
+    registry = strategies.load_registry() if cids is not None else []
     fills = sorted(all_fills, key=_key)
     pos, out, i = {}, [], 0
     for g in group_fills(fills):
@@ -97,7 +108,7 @@ def build_messages(label, all_fills, new_ids, start_balance=START_EQUITY):
             continue
         name, direction = symbol_name(sym), ("LONG" if signed > 0 else "SHORT")
         when = clock(g[-1]["time"] if abs(q) >= EPS and (q > 0) != (signed > 0) else g[0]["time"])
-        head, line2 = f"{label} · ", f"{num(qty)} @ {usd(px)}"
+        head, line2 = f"{strategy_name(label, g[0].get('order_id'), sym, cids, registry)} · ", f"{num(qty)} @ {usd(px)}"
         if abs(q) < EPS or (q > 0) == (signed > 0):
             kind = "OPEN" if abs(q) < EPS else "ADD"
             icon = "🟢" if signed > 0 else "🔴"
@@ -152,9 +163,10 @@ def mark_of(f):
 
 
 def process(accounts, state, send, init=False, dry=False, cap=MAX_MESSAGES):
-    """accounts = [(name, label, fills|None)]. Returns (messages printed/sent, new state)."""
+    """accounts = [(name, label, fills|None[, cids])] (cids = {order_id: client_order_id}, Intraday only). Returns (messages printed/sent, new state)."""
     state, sent, budget, shown = {k: dict(v) if v else v for k, v in state.items()}, [], cap, []
-    for name, label, fills in accounts:
+    for name, label, fills, *extra in accounts:
+        cids = extra[0] if extra else None
         if fills is None:
             continue   # fetch failed: keep the old state, retry next run
         fills = sorted(fills, key=_key)
@@ -168,7 +180,7 @@ def process(accounts, state, send, init=False, dry=False, cap=MAX_MESSAGES):
             fresh = [f for f in fills if _dt(f["time"]).astimezone(NY).date() == day]
         if not fresh:
             continue
-        msgs = build_messages(label, fills, {str(f["id"]) for f in fresh})
+        msgs = build_messages(label, fills, {str(f["id"]) for f in fresh}, cids=cids)
         for i, (last, text) in enumerate(msgs):
             if budget == 0:
                 rest = len(msgs) - i
@@ -194,7 +206,9 @@ def fetch_all():
             print(f"{label}: keys not set, skipped")
             continue
         try:
-            out.append((name, label, fetch_fills(TradingClient(k, s, paper=True))))
+            client = TradingClient(k, s, paper=True)
+            fills = fetch_fills(client)
+            out.append((name, label, fills, fetch_order_cids(client)) if name == "intraday" else (name, label, fills))
         except Exception as e:
             print(f"{label}: could not fetch fills ({type(e).__name__})")
             out.append((name, label, None))

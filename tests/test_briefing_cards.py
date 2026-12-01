@@ -70,8 +70,8 @@ def test_data_feeds_text_and_card():
 
 def test_captions():
     cap = bc.caption(evening(days=1)).splitlines()
-    assert cap[0] == "<b>Evening 4 Nov</b> · Noise band +0.2%" and "Too early" in cap[1] and cap[2].startswith("4 trades · 3 ideas tested")
-    assert bc.caption(evening(extras=True)).splitlines()[0] == "<b>Evening 4 Nov</b> · Noise band +0.2% · qlib +0.4% · TradingAgents -0.8%"
+    assert cap[0] == "<b>Evening 4 Nov</b> · Intraday +0.2%" and "Too early" in cap[1] and cap[2].startswith("4 trades · 3 ideas tested")
+    assert bc.caption(evening(extras=True)).splitlines()[0] == "<b>Evening 4 Nov</b> · Intraday +0.2% · qlib +0.4% · TradingAgents -0.8%"
     assert "candidate awaiting approval" in cap[2]
     assert bc.caption(evening(days=7)).splitlines()[1].startswith(("In line", "Backtest:"))
     assert bc.caption(morning(flags=0)).splitlines()[1] == "All clear before the open"

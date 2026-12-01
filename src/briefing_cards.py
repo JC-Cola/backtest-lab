@@ -27,7 +27,7 @@ from report import NY   # noqa: E402
 W, H, DPI = 1080, 1350, 150
 BLUE, GREEN, RED, AMBER = "#2563EB", "#16A34A", "#DC2626", "#D97706"
 INK, GRAY, LINE, SOFT = "#111827", "#6B7280", "#E5E7EB", "#F3F4F6"
-LABEL = {"intraday": "Noise band", "qlib": "qlib", "ta": "TradingAgents"}
+LABEL = {"intraday": "Intraday", "qlib": "qlib", "ta": "TradingAgents"}
 MX = 30                      # side margin (px)
 PILLS_MAX = 8                # pills / chips shown per row group before "+k more"
 GAUGE_BAR = 0.95             # score a research idea needs
@@ -112,8 +112,8 @@ class Card:
 
 # ---------- shared pieces ----------
 def tiles(c, d, y, chg_label, key):
-    """One tile per account (Noise band, plus qlib / TradingAgents when present), side by side: value, change (coloured),
-    since start. A lone Noise band tile is full width."""
+    """One tile per account (Intraday, plus qlib / TradingAgents when present), side by side: value, change (coloured),
+    since start. A lone Intraday tile is full width."""
     names = list(d["accounts"])
     n = len(names)
     w = (W - 2 * MX - 20 * (n - 1)) / n
@@ -478,7 +478,7 @@ def balance_panel(c, name, a, y):
 
 
 def render_balance(d):
-    """PNG, 1080 wide: Noise band panel, then qlib / TradingAgents panels when present. d from briefing.balance_data()."""
+    """PNG, 1080 wide: Intraday panel, then qlib / TradingAgents panels when present. d from briefing.balance_data()."""
     names = list(d["accounts"])
     c = Card(85 + 495 * len(names) + 5)
     header(c, d, "Balance history")

@@ -78,7 +78,7 @@ def test_build_and_briefing_lines(tmp_path):
     p = tmp_path / "report_cards.json"
     p.write_text(json.dumps(out))
     lines = rc.briefing_lines(p)
-    assert len(lines) == 3 and lines[0].startswith("Noise band: Sharpe ") and " · max DD " in lines[0] and lines[0].endswith("10 days")
+    assert len(lines) == 3 and lines[0].startswith("Intraday: Sharpe ") and " · max DD " in lines[0] and lines[0].endswith("10 days")
     assert lines[1] == "qlib: not enough history yet (0 days)" and lines[2] == "TradingAgents: not enough history yet (3 days)"
     assert rc.briefing_lines(tmp_path / "missing.json") == []
 

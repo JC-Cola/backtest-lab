@@ -1,4 +1,4 @@
-"""The nightly report covers every system (Noise band, qlib, TradingAgents, day-trader-skill, Pelosi) and never fails on missing data."""
+"""The nightly report covers every system (Intraday, qlib, TradingAgents, day-trader-skill, Pelosi) and never fails on missing data."""
 import json
 
 import pytest
@@ -51,12 +51,12 @@ def full():
 
 def test_all_five_accounts_and_table():
     md = rp.build(DAY, full(), [], "", None, EXTRAS)
-    for i, t in enumerate(["Noise band", "qlib", "TradingAgents", "News shadow test"], 1):
+    for i, t in enumerate(["Intraday", "qlib", "TradingAgents", "News shadow test"], 1):
         assert f"## {i}. {t}" in md
     pos = [md.index(f"## {i}.") for i in range(1, 5)]
     assert pos == sorted(pos) and md.index("## All accounts") < pos[0]
     tbl = md.split("## All accounts")[1].split("## 1.")[0]
-    assert "| Noise band | $26,000.00 | +$1,000.00 (+4.00%) | +$1,000.00 (+4.00%) |" in tbl and "**Total**" in tbl
+    assert "| Intraday | $26,000.00 | +$1,000.00 (+4.00%) | +$1,000.00 (+4.00%) |" in tbl and "**Total**" in tbl
     assert "| AAA | 3 | $10.00 | $11.00 | +$3.00 |" in md                       # positions
     assert "rebalance: in" in md and "rebalance: out" in md and "last rebalance on 2026-11-19" in md
     assert "Report card (9 days to 2026-11-19): CAGR +10.0%, Sharpe 1.50" in md and "not enough history yet (2 days)" in md

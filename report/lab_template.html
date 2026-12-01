@@ -326,6 +326,11 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 .cmp-bars { display: flex; flex-direction: column; gap: 8px; }
 .cmp-bars h3 { margin: 6px 0 0; font-size: 0.9rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.sflt { display: inline-flex; align-items: center; gap: 6px; font: 0.7rem var(--f-mono); color: var(--muted); }
+.sflt select { font: inherit; color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 3px; padding: 3px 6px; }
+.stbadge { font: 600 0.62rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); }
+.stbadge.live { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 40%, var(--line)); } .stbadge.paper-test { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, var(--line)); }
+.tvtab tr.tot td { font-weight: 600; border-top: 1px solid var(--line); } .tvtab td small { display: block; color: var(--faint); font-family: inherit; }
 .rcard { padding: 0; }
 .rcard .ph { padding: 9px 12px 6px; display: flex; justify-content: space-between; gap: 8px; }
 .rcard .ph .r { font: 0.7rem var(--f-mono); color: var(--faint); }
@@ -359,7 +364,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 </header>
 
 <nav class="mainsw" id="lfilter" aria-label="Which account to show">
-  <button data-f="intraday" aria-pressed="true"><b>Noise band</b><small>ours · SPY+QQQ intraday</small></button>
+  <button data-f="intraday" aria-pressed="true"><b>Intraday</b><small>ours · hourly strategies on SPY+QQQ</small></button>
   <button data-f="qlib" aria-pressed="false"><b>qlib</b><small>Microsoft qlib model, daily stock picks</small></button>
   <button data-f="ta" aria-pressed="false"><b>TradingAgents</b><small>AI analysts decide after the close, holds overnight</small></button>
   <button data-f="news_shadow" aria-pressed="false"><b>News trader (shadow)</b><small>trades big news moves on paper, not traded</small></button>
@@ -371,6 +376,11 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 <section class="acct" id="acct" hidden>
   <div class="acct-head"><h2 id="ac-title">Live paper trading</h2><span class="live" id="ac-badge">● paper money, not real</span><span class="upd" id="ac-upd"></span></div>
   <div class="panel"><div class="stats" id="ac-stats"></div></div>
+  <div class="panel sysinfo" id="strat" hidden>
+    <div class="ph"><span class="cap">Strategies in this account</span><label class="sflt">Show trades for <select id="sfilter" aria-label="Filter the order and balance lists by strategy"></select></label></div>
+    <div class="tvwrap"><table class="tvtab" id="strat-tab"></table></div>
+    <p class="note" id="strat-note"></p>
+  </div>
   <div class="acct-tables">
     <div class="panel tw"><table><thead><tr><th>Holding</th><th id="ac-th2">Which strategies hold it</th><th class="n">Quantity</th><th class="n">Bought at</th><th class="n">Now</th><th class="n">Profit / loss</th></tr></thead><tbody id="ac-pos"></tbody></table></div>
     <div class="panel tw"><table><thead><tr><th>Recent orders</th><th class="n">Quantity</th><th class="n">Filled at</th><th>Status</th></tr></thead><tbody id="ac-ord"></tbody></table></div>
@@ -390,7 +400,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     <div class="tw"><table><thead><tr><th>Portfolio</th><th class="n">Test years Sharpe</th><th class="n">At 2× costs</th><th class="n">Beat random</th><th class="n">Best FTMO pass rate</th><th>Verdict</th></tr></thead><tbody id="ports-body"></tbody></table></div>
     <p class="ftmo-note">Members are picked from 2016–2020 results only. This test was added after the individual results were seen, so treat it as a lead, not proof.</p>
   </div>
-  <p class="rule">The strategy rankings, book and backtests below are the research behind Noise band. How the ranking works: +2 if it held up on data nobody had looked at (IWM and DIA), +1 if it held up on extra markets it was never tuned on (passed after allowing for every test), −1 if it makes fewer than 5 decisions a year (too few to tell skill from luck). Ties go to whichever beat more random traders. Money figures are for the test years (2021 on), after costs. Intraday strategies are flat every night. <span id="hidden-note"></span></p>
+  <p class="rule">The strategy rankings, book and backtests below are the research behind the Intraday account (its live strategy today is Noise band). How the ranking works: +2 if it held up on data nobody had looked at (IWM and DIA), +1 if it held up on extra markets it was never tuned on (passed after allowing for every test), −1 if it makes fewer than 5 decisions a year (too few to tell skill from luck). Ties go to whichever beat more random traders. Money figures are for the test years (2021 on), after costs. Intraday strategies are flat every night. <span id="hidden-note"></span></p>
 </section>
 
 
@@ -461,7 +471,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 </main>
 
 <main id="view-calendar" class="calview" hidden>
-  <h2 id="cal-title">P&amp;L calendar · Noise band</h2>
+  <h2 id="cal-title">P&amp;L calendar · Intraday</h2>
   <div class="panel bh" id="bh" aria-label="Balance history">
     <div class="bh-head"><div><span class="cap">Balance history</span><div class="bh-bal" id="bh-bal"></div><div class="bh-chg" id="bh-chg"></div></div>
       <div class="bh-rng" id="bh-rng" role="group" aria-label="Range"><button data-r="1D">1D</button><button data-r="1W">1W</button><button data-r="1M">1M</button><button data-r="ALL">All</button></div></div>
@@ -477,8 +487,9 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 </main>
 
 <main id="view-balance" class="calview" hidden>
-  <h2 id="bal-title">Balance history · Noise band</h2>
+  <h2 id="bal-title">Balance history · Intraday</h2>
   <div class="panel tvbar" id="tv-bar" aria-label="Account summary"></div>
+  <label class="sflt" id="sflt2" hidden>Strategy <select id="sfilter2" aria-label="Filter the balance history by strategy"></select></label>
   <div class="panel tvwrap"><table class="tvtab" id="tv-tab"><thead><tr><th>Time</th><th class="r">Balance before</th><th class="r">Balance after</th><th class="r">Realized PnL</th><th>Action</th></tr></thead><tbody id="tv-body"></tbody></table><div class="bh-empty" id="tv-empty" hidden>No closed trades yet.</div></div>
 </main>
 
@@ -511,7 +522,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   </section>
   <section id="cmp-b" class="calview" style="padding:0" hidden>
     <div class="panel tvwrap"><table class="tvtab" id="cmp-days"></table></div><p class="note" id="cmp-days-note"></p>
-    <p class="note">Each account's profit or loss per trading day (equity change since the previous close). Noise band started 2026-11-03; qlib and TradingAgents later. The News trader is a shadow test with no account balance, so it is not in this table.</p>
+    <p class="note">Each account's profit or loss per trading day (equity change since the previous close). Intraday started 2026-11-03; qlib and TradingAgents later. The News trader is a shadow test with no account balance, so it is not in this table.</p>
   </section>
   <section id="cmp-c" class="calview" style="padding:0" hidden><div class="cmp-bars" id="cmp-bars"></div></section>
 </main>
@@ -967,11 +978,11 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   // The accounts. `f` is the switch value (and the localStorage value), `key` the server account id. The server's 'dts' account belongs to qlib.
   // The News trader (shadow) is not an equity account: it has its own view (renderNews) and is never in ACC.
   const ACC = [
-    { f: "intraday", key: "id", nm: "Noise band", short: "Noise band", sub: "ours · SPY+QQQ intraday", color: "--accent", snap: "alpaca_intraday" },
+    { f: "intraday", key: "id", nm: "Intraday", short: "Intraday", sub: "ours · hourly strategies on SPY+QQQ", color: "--accent", snap: "alpaca_intraday" },
     { f: "qlib", key: "dts", nm: "qlib", short: "qlib", sub: "Microsoft qlib model, daily stock picks", color: "--amber", snap: "system_qlib" },
     { f: "ta", key: "ta", nm: "TradingAgents", short: "TradingAgents", sub: "AI analysts decide after the close, holds overnight", color: "--agent", snap: "system_ta" }];
   const ACCF = Object.fromEntries(ACC.map(a => [a.f, a]));
-  let lfilter = "intraday";  // "intraday" | "qlib" | "ta" | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows and anything unknown open on Noise band
+  let lfilter = "intraday";  // "intraday" | "qlib" | "ta" | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows and anything unknown open on Intraday
   try { let f = localStorage.getItem("lab-lfilter"); if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f; } catch (e) {}
   // The six simulated $25k News trader accounts (news_account.json): registered as offline-only accounts (no live key) so the calendar / balance code is shared.
   const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-5d", "momentum-1d", "reversal-5d", "reversal-1d", "llm-5d", "llm-1d"];
@@ -1110,13 +1121,87 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       cell("Account margin", n2(B.margin), "", "Initial margin in use"),
       cell("Available funds", n2(B.available), "", "Buying power without margin")];
   }
+  // ---- Intraday strategies: registry (config/intraday_strategies.json) + attribution. Mirrors src/intraday_strategies.py (tests/test_intraday_strategies.py checks parity).
+  // A closed trade (balance-history row) goes to the strategy whose order_prefix starts the closing order's client_order_id; with no tag known, to the only
+  // strategy listing its symbol; anything else is "Unattributed", so the rows always add up to the account.
+  const STRATS = Array.isArray(D.intraday_strategies) ? D.intraday_strategies : [];
+  // ATTR-PURE-BEGIN
+  const UNATT = { id: "unattributed", name: "Unattributed", symbols: [], status: "", since: "", order_prefix: "" };
+  const symN = x => String(x || "").replace("/", "").toUpperCase(), round2 = x => Math.round(x * 100) / 100;
+  function stratMatchIn(reg, cid, sym) {
+    if (cid) return reg.find(s => s.order_prefix && String(cid).startsWith(s.order_prefix)) || null;
+    const own = reg.filter(s => symN(sym) && s.symbols.some(x => symN(x) === symN(sym)));
+    return own.length === 1 ? own[0] : null;
+  }
+  const rowSym = r => { const m = /for symbol (\S+)/.exec(r.action || ""); return m ? m[1] : ""; };
+  function attributeIn(reg, A) {  // {rows: [per strategy + Unattributed], total, ids: strategy id of each ledger row}
+    const B = (A && A.balance_history) || {}, cids = (A && A.order_cids) || {}, by = {}, ids = [];
+    for (const s of reg.concat([UNATT])) by[s.id] = Object.assign({}, s, { trades: 0, realized: 0, wins: 0, open: [] });
+    for (const r of B.rows || []) {
+      const s = stratMatchIn(reg, r.order_id ? cids[r.order_id] : null, rowSym(r)), t = by[s ? s.id : UNATT.id];
+      ids.push(t.id); t.trades++; t.realized = round2(t.realized + r.realized_pnl); if (r.realized_pnl > 0) t.wins++;
+    }
+    for (const p of (A && A.positions) || []) {
+      if (!p.qty) continue;
+      const own = reg.filter(s => s.symbols.some(x => symN(x) === symN(p.symbol)));
+      let s = own.length === 1 ? own[0] : null;
+      if (own.length > 1) { const o = ((A && A.orders) || []).find(q => symN(q.symbol) === symN(p.symbol) && (q.cid || cids[q.id])); if (o) s = stratMatchIn(reg, o.cid || cids[o.id], o.symbol); }
+      by[s ? s.id : UNATT.id].open.push({ symbol: p.symbol, qty: p.qty });
+    }
+    const rows = Object.values(by); rows.forEach(t => { t.rate = t.trades ? t.wins / t.trades : null; });
+    const total = { name: "All strategies", trades: rows.reduce((a, t) => a + t.trades, 0), realized: round2(rows.reduce((a, t) => a + t.realized, 0)),
+      wins: rows.reduce((a, t) => a + t.wins, 0), open: rows.flatMap(t => t.open) }; total.rate = total.trades ? total.wins / total.trades : null;
+    return { rows, total, ids };
+  }
+  // ATTR-PURE-END
+  const stratMatch = (cid, sym) => stratMatchIn(STRATS, cid, sym), attribute = A => attributeIn(STRATS, A);
+  const openText = t => t.open.length ? t.open.map(o => o.symbol + " " + (o.qty > 0 ? "+" : "") + o.qty).join(", ") : "flat";
+  let sfilter = "all"; try { sfilter = localStorage.getItem("lab-sfilter") || "all"; } catch (e) {}
+  const sfActive = () => lfilter === "intraday" && STRATS.length > 0;
+  function stratFilterOk(att) { if (sfilter !== "all" && !att.rows.some(t => t.id === sfilter && (t.id !== UNATT.id || t.trades || t.open.length))) sfilter = "all"; }
+  function fillSelects(att) {
+    stratFilterOk(att);
+    for (const sel of [$("sfilter"), $("sfilter2")]) {
+      const opts = [["all", "All"]].concat(att.rows.filter(t => t.id !== UNATT.id || t.trades || t.open.length).map(t => [t.id, t.name]));
+      sel.replaceChildren(...opts.map(([v, t]) => Object.assign(document.createElement("option"), { value: v, textContent: t })));
+      sel.value = sfilter;
+    }
+  }
+  function setSfilter(v) { sfilter = v; try { localStorage.setItem("lab-sfilter", v); } catch (e) {}
+    if (!$("acct").hidden) renderAcct(); if (!$("view-balance").hidden) renderBalance(acctData()); if (!$("view-calendar").hidden) renderCal(acctData()); }
+  $("sfilter").addEventListener("change", e => setSfilter(e.target.value)); $("sfilter2").addEventListener("change", e => setSfilter(e.target.value));
+  function renderStrategies(A) {  // the Strategies panel of the Intraday account
+    const box = $("strat"); box.hidden = !(sfActive() && A);
+    if (box.hidden) return;
+    const att = attribute(A), B = A.balance_history || {}, tab = $("strat-tab"); fillSelects(att);
+    const td = (t, c, sub) => { const e = document.createElement("td"); if (c) e.className = c; e.append(t); if (sub) e.appendChild(Object.assign(document.createElement("small"), { textContent: sub })); return e; };
+    const head = document.createElement("thead"), hr = document.createElement("tr");
+    ["Strategy", "Status", "Symbols", "Since", "Trades", "Realized P&L", "Win rate", "Open position"].forEach((h, i) => { const th = document.createElement("th"); th.textContent = h; if (i === 4 || i === 5 || i === 6) th.className = "r"; hr.append(th); });
+    head.append(hr);
+    const body = document.createElement("tbody");
+    for (const t of att.rows) {
+      if (t.id === UNATT.id && !t.trades && !t.open.length) continue;
+      const tr = document.createElement("tr"), badge = t.status ? Object.assign(document.createElement("span"), { className: "stbadge " + t.status, textContent: t.status }) : "—";
+      tr.append(td(t.name, "", t.describe), td(badge), td(t.symbols.join("+") || "—"), td(t.since || "—", "t"), td(String(t.trades), "r"),
+        td(sg2(t.realized) + " USD", "r " + cls(t.realized)), td(t.rate == null ? "—" : Math.round(t.rate * 100) + "%", "r"), td(openText(t)));
+      body.append(tr);
+    }
+    const T = att.total, tr = document.createElement("tr"); tr.className = "tot";
+    tr.append(td(T.name), td("—"), td("—"), td("—"), td(String(T.trades), "r"), td(sg2(T.realized) + " USD", "r " + cls(T.realized)), td(T.rate == null ? "—" : Math.round(T.rate * 100) + "%", "r"), td(openText(T)));
+    body.append(tr); tab.replaceChildren(head, body);
+    const ok = B.realized == null || Math.abs(T.realized - B.realized) < 0.05, cl = $("strat-note");
+    cl.textContent = ok ? `The strategy rows add up to the account's realized P&L (${sg2(T.realized)} USD)${B.realized == null ? "" : " ✓"}. A trade is matched to a strategy by the prefix of its order tag, else by symbol; anything unmatched is shown as Unattributed.`
+      : `⚠ strategy rows (${sg2(T.realized)}) do not match the account's realized P&L (${sg2(B.realized)}).`;
+  }
   function renderBalance(A) {
     const B = A && A.balance_history, nm = acc().nm;
     $("bal-title").textContent = "Balance history · " + nm;
     const bar = $("tv-bar"), body = $("tv-body");
     body.replaceChildren(); bar.replaceChildren(...tvCells(A, nm));
+    $("sflt2").hidden = !(sfActive() && B);
     if (!B) { $("tv-tab").hidden = true; $("tv-empty").hidden = false; return; }
-    const rows = B.rows || [];
+    let rows = B.rows || [];
+    if (sfActive()) { const att = attribute(A); fillSelects(att); if (sfilter !== "all") rows = rows.filter((r, i) => att.ids[i] === sfilter); }
     $("tv-tab").hidden = !rows.length; $("tv-empty").hidden = !!rows.length;
     for (const r of rows) {
       const tr = document.createElement("tr");
@@ -1143,7 +1228,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     : "snapshot as of " + String(S.asOf || "").replace("T", " ").slice(0, 16) + " UTC";
   function renderCal(A) {
     renderHistory(A);
-    $("cal-title").textContent = "P&L calendar · " + acc().nm;
+    $("cal-title").textContent = "P&L calendar · " + acc().nm + (sfActive() && sfilter !== "all" ? " · whole account (not split by strategy)" : "");
     if (!A) { $("cal-sum").replaceChildren(); $("pcal-recon").textContent = ""; $("pcal-src").textContent = ""; $("pcal-month").textContent = ""; $("pcal-sum").textContent = ""; $("pcal-prev").disabled = $("pcal-next").disabled = true; $("pcal-tip").textContent = "";
       $("pcal-grid").replaceChildren(Object.assign(document.createElement("div"), { textContent: "No account data yet.", style: "grid-column:1/-1;color:var(--muted);padding:8px 0" })); return; }
     const S = canonOf(acc()), cal = S.days, box = $("pcal-grid"), tip = $("pcal-tip");
@@ -1227,7 +1312,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       tile("Max drawdown", spct(B.max_dd), "", "neg"), tile("Coin-flip p", String(B.coin_flip_p), "random swaps, 1,000 trials"));
     box.append(h, g, Object.assign(document.createElement("p"), { className: "note", textContent: `Honest note: test IC ≈ ${B.test_ic.toFixed(3)} — little stock-picking signal; likely a volatility/style tilt; survivorship-biased universe.` }));
   }
-  const ACCT_NOTE = { intraday: "Noise band: each strategy in the ranking gets an equal share of the account; strategies on the same fund are combined. Orders are placed on the hourly checks and the account is flat by 15:56. The panel refreshes every time the run works.",
+  const ACCT_NOTE = { intraday: "Intraday is one paper account that hosts several strategies (listed above, one row each); today only Noise band is live. Orders are placed on the hourly checks and the account is flat by 15:56. The strategy filter limits the order and balance-history lists; the P&L calendar always shows the whole account. The panel refreshes every time the run works.",
     qlib: "qlib ranks stocks with Microsoft's qlib model and trades its own Alpaca paper account. Paper money; it does not use the rankings below.",
     ta: "TradingAgents lets AI analysts decide after the close and can hold overnight. Paper money; it has its own account and does not use the rankings below." };
   function renderAcct() {
@@ -1241,6 +1326,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     $("ac-note").textContent = ACCT_NOTE[f];
     const td = (t, c, sub) => { const e = document.createElement("td"); e.className = c || ""; e.append(t); if (sub) e.appendChild(Object.assign(document.createElement("small"), { textContent: sub })); return e; };
     if (!A) {
+      $("strat").hidden = true;
       $("ac-upd").textContent = f === "qlib" ? "No data yet — first rebalance tonight at 17:00 New York" : "no snapshot yet"; $("ac-stats").replaceChildren(); $("sysinfo").hidden = true; renderQbt(f); renderRcard(f);
       for (const id of ["ac-pos", "ac-ord"]) { const tr = document.createElement("tr"); tr.append(td(f === "qlib" ? "No data yet — first rebalance tonight at 17:00 New York" : "No data yet.")); $(id).replaceChildren(tr); }
       return;
@@ -1264,11 +1350,14 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       return tr; });
     if (!rows.length) { const tr = document.createElement("tr"); tr.append(td(f === "intraday" ? "No positions: every strategy is in cash right now." : "No open positions right now.")); rows.push(tr); }
     $("ac-pos").replaceChildren(...rows);
-    const orows = orders.slice(0, 8).map(o => { const tr = document.createElement("tr");
+    renderStrategies(A);
+    let olist = orders;
+    if (sfActive() && sfilter !== "all") olist = orders.filter(o => { const s = stratMatch(o.cid || (A.order_cids || {})[o.id], o.symbol); return (s ? s.id : UNATT.id) === sfilter; });
+    const orows = olist.slice(0, 8).map(o => { const tr = document.createElement("tr");
       tr.append(td(`${o.side === "buy" ? "Bought" : "Sold"} ${o.symbol}`, "", o.date.slice(0, 16).replace("T", " ") + " UTC"), td(o.qty < 1 ? o.qty.toFixed(4) : String(o.qty), "n"),
         td(o.price ? usd(o.price, 2) : "—", "n"), td(String(o.status || "").replace(/_/g, " ")));
       return tr; });
-    if (!orows.length) { const tr = document.createElement("tr"); tr.append(td("No orders yet.")); orows.push(tr); }
+    if (!orows.length) { const tr = document.createElement("tr"); tr.append(td(sfActive() && sfilter !== "all" ? "No recent orders for this strategy." : "No orders yet.")); orows.push(tr); }
     $("ac-ord").replaceChildren(...orows);
     renderSysInfo(f, A);
     renderQbt(f);
@@ -1495,8 +1584,10 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       const [q, avg] = pos[sym] || [0, 0];
       if (q === 0 || (q > 0) === (signed > 0)) { const nq = q + signed; pos[sym] = [nq, (Math.abs(q) * avg + Math.abs(signed) * px) / Math.abs(nq)]; continue; }
       const closed = Math.min(Math.abs(signed), Math.abs(q)), pnl = (px - avg) * closed * (q > 0 ? 1 : -1), before = bal; bal += pnl;
-      rows.push({ time: nyStamp(Date.parse(f.time)), balance_before: r2(before), balance_after: r2(bal), realized_pnl: r2(pnl),
-        action: `Close ${q > 0 ? "long" : "short"} position for symbol ${sym} at price ${fmtNum(px)} for ${fmtNum(closed)} units. Position AVG Price was ${fmtNum(avg)}` });
+      const row = { time: nyStamp(Date.parse(f.time)), balance_before: r2(before), balance_after: r2(bal), realized_pnl: r2(pnl),
+        action: `Close ${q > 0 ? "long" : "short"} position for symbol ${sym} at price ${fmtNum(px)} for ${fmtNum(closed)} units. Position AVG Price was ${fmtNum(avg)}` };
+      if (f.order_id) row.order_id = String(f.order_id);  // the closing order: strategy attribution
+      rows.push(row);
       const rem = q + signed;
       if (Math.abs(Math.abs(signed) - closed) > 1e-12) pos[sym] = [rem, px];
       else { pos[sym] = [rem, Math.abs(rem) > 1e-12 ? avg : 0]; if (Math.abs(rem) <= 1e-12) pos[sym] = [0, 0]; }
@@ -1519,7 +1610,9 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       A.positions.forEach(p => { const q = pb[p.symbol]; if (q && q.rating != null) { p.rating = q.rating; p.rationale = q.rationale; } }); }
     if (Array.isArray(d.orders)) A.orders = d.orders.map(o => { const t = Date.parse(o.submitted_at || o.created_at);
       return { date: (isFinite(t) ? new Date(t).toISOString().slice(0, 16) : String(o.submitted_at || "").slice(0, 16)) + "+00:00", symbol: o.symbol, side: o.side,
-        qty: num(o.qty) ?? 0, status: o.status, price: num(o.filled_avg_price) }; }); else partial.push("orders");
+        qty: num(o.qty) ?? 0, status: o.status, price: num(o.filled_avg_price), id: o.id, cid: o.client_order_id || null }; }); else partial.push("orders");
+    A.order_cids = Object.assign({}, base.order_cids);  // snapshot tags first, then the live orders' own
+    if (Array.isArray(d.orders)) for (const o of d.orders) if (o && o.id && o.client_order_id) A.order_cids[o.id] = o.client_order_id;
     // 1D balance line: drop points with 0/null equity (before funding), like history_points()
     const h = d.history_1d; let pts = [];
     if (isObj(h) && Array.isArray(h.timestamp)) h.timestamp.forEach((ts, i) => { const eq = num((h.equity || [])[i]); if (ts != null && eq && eq > 0) pts.push([Math.trunc(ts), r2(eq)]); }); else partial.push("history");
@@ -1528,7 +1621,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const bh0 = base.balance_history, bh = { rows: [], realized: 0, start_balance: (bh0 && bh0.start_balance) ?? base.start_equity ?? 25000 };
     if (bh0) Object.assign(bh, bh0);
     if (Array.isArray(d.fills)) {
-      const fills = d.fills.filter(a => a && a.symbol && a.side && a.transaction_time).map(a => ({ id: a.id, time: a.transaction_time, symbol: a.symbol, side: a.side, qty: a.qty, price: a.price }));
+      const fills = d.fills.filter(a => a && a.symbol && a.side && a.transaction_time).map(a => ({ id: a.id, time: a.transaction_time, symbol: a.symbol, side: a.side, qty: a.qty, price: a.price, order_id: a.order_id }));
       // activities come newest-first, 100 per page: under 100 means the whole history, so the ledger is rebuilt exactly. At 100+ only the
       // recent window is known, so fills since the snapshot are walked on top of the snapshot's ledger, seeded with its open positions.
       if (fills.length < 100 || !bh0 || !Array.isArray(bh0.rows)) { const L = ledgerFromFills(fills, bh.start_balance); bh.rows = L.rows; bh.realized = L.realized; }
@@ -1614,7 +1707,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   const DAILY = {}, DAILY_Q = { id: "select private.alpaca_daily('id') as d", dts: "select private.alpaca_daily('dts') as d", ta: "select private.alpaca_daily('ta') as d" };  // cache per account (filled once on load, then every 5 min)
   renderResearch(); applyViews();
   // ---------------------------------------------------------------- live account data (Supabase execute_sql via the mcp capability)
-  // Read-only: the only statement ever sent is `select private.alpaca_live('<account>')` for the accounts 'id' (Noise band), 'dts' (qlib's account) and 'ta' (TradingAgents); the News trader shadow has none; the server holds the Alpaca keys, the page holds none.
+  // Read-only: the only statement ever sent is `select private.alpaca_live('<account>')` for the accounts 'id' (Intraday), 'dts' (qlib's account) and 'ta' (TradingAgents); the News trader shadow has none; the server holds the Alpaca keys, the page holds none.
 
   const LIVE_SERVER = "Supabase", LIVE_TOOL = "execute_sql", LIVE_PROJECT = "tumnfmmnelsfswyowdqh";
   const LIVE_Q = { id: "select private.alpaca_live('id') as d", dts: "select private.alpaca_live('dts') as d", ta: "select private.alpaca_live('ta') as d" };

@@ -1,4 +1,4 @@
-"""Report cards (quantstats) for every account: Noise band, qlib, TradingAgents.
+"""Report cards (quantstats) for every account: Intraday, qlib, TradingAgents.
 
     python report_cards.py            # all accounts: agent_memory/report_cards.json + reports/cards/<account>.html
 
@@ -28,7 +28,7 @@ CARD_DIR = ROOT / "reports" / "cards"
 MIN_DAYS = 5
 NY = ZoneInfo("America/New_York")
 # (key, label, snapshot file). Keys match the Strategy Lab's switch values.
-ACCOUNTS = [("intraday", "Noise band", "alpaca_intraday.json"),
+ACCOUNTS = [("intraday", "Intraday", "alpaca_intraday.json"),
             ("qlib", "qlib", "system_qlib.json"),
             ("ta", "TradingAgents", "system_ta.json")]
 QLIB_BACKTEST = ("qlib_bt", "qlib backtest", ROOT / "results" / "qlib15.json")
@@ -177,7 +177,7 @@ def _pct(x, d=1):
 
 
 def line(card):
-    """'Noise band: Sharpe 1.2 · max DD −1.1% · 6 days' (or the not-enough-history note)."""
+    """'Intraday: Sharpe 1.2 · max DD −1.1% · 6 days' (or the not-enough-history note)."""
     if not card.get("ok") or not card.get("metrics"):
         return f"{card['name']}: {card.get('note') or 'no data'}"
     m, d = card["metrics"], card["days"]

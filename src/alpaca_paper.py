@@ -175,10 +175,13 @@ def ledger_from_fills(fills, start_balance=START_EQUITY):
         before, bal = bal, bal + pnl
         t = f["time"]
         t = datetime.fromisoformat(t.replace("Z", "+00:00")) if isinstance(t, str) else t
-        rows.append({"time": t.astimezone(ny).strftime("%Y-%m-%d %H:%M:%S"), "balance_before": round(before, 2),
-                     "balance_after": round(bal, 2), "realized_pnl": round(pnl, 2),
-                     "action": f"Close {'long' if q > 0 else 'short'} position for symbol {sym} at price {_fmt_num(px)} "
-                               f"for {_fmt_num(closed)} units. Position AVG Price was {_fmt_num(avg)}"})
+        row = {"time": t.astimezone(ny).strftime("%Y-%m-%d %H:%M:%S"), "balance_before": round(before, 2),
+               "balance_after": round(bal, 2), "realized_pnl": round(pnl, 2),
+               "action": f"Close {'long' if q > 0 else 'short'} position for symbol {sym} at price {_fmt_num(px)} "
+                         f"for {_fmt_num(closed)} units. Position AVG Price was {_fmt_num(avg)}"}
+        if f.get("order_id"):   # the closing fill's order: lets the Lab attribute the trade to a strategy (client_order_id prefix)
+            row["order_id"] = str(f["order_id"])
+        rows.append(row)
         rem = q + signed
         if abs(abs(signed) - closed) > 1e-12:  # flipped through zero: the rest opens the other way at this price
             pos[sym] = (rem, px)
@@ -208,6 +211,18 @@ def fetch_fills(client):
     return out
 
 
+def fetch_order_cids(client, limit=500):
+    """{order_id: client_order_id} of the account's recent orders (newest `limit`), for strategy attribution. {} on error."""
+    try:
+        from alpaca.trading.enums import QueryOrderStatus
+        from alpaca.trading.requests import GetOrdersRequest
+        return {str(o.id): o.client_order_id for o in client.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, limit=limit))
+                if getattr(o, "client_order_id", None)}
+    except Exception as e:
+        print(f"order tags unavailable: {e}", flush=True)
+        return {}
+
+
 def balance_history(client, start_balance=START_EQUITY):
     """Closed-trade ledger for the Balance history tab. Never raises (None on error)."""
     try:
@@ -217,7 +232,7 @@ def balance_history(client, start_balance=START_EQUITY):
         return None
 
 
-def snapshot(client, decisions=None, path=SNAPSHOT, behind=None):
+def snapshot(client, decisions=None, path=SNAPSHOT, behind=None, tag_orders=False):
     """Save a paper account's state for the Strategy Lab page (no trading). The intraday account passes its
     own path and `behind` (symbol -> strategies holding it)."""
     import json
@@ -234,11 +249,14 @@ def snapshot(client, decisions=None, path=SNAPSHOT, behind=None):
             "pl_pct": float(p.unrealized_plpc)} for p in client.get_all_positions()]
     orders = [{"date": o.submitted_at.isoformat(timespec="minutes"), "symbol": o.symbol, "side": o.side.value,
                "qty": float(o.qty or 0), "status": o.status.value,
-               "price": float(o.filled_avg_price) if o.filled_avg_price else None}
+               "price": float(o.filled_avg_price) if o.filled_avg_price else None,
+               "id": str(getattr(o, "id", "") or ""), "cid": getattr(o, "client_order_id", None)}
               for o in client.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, limit=15))]
     snap = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "start_equity": START_EQUITY,
             "equity": float(a.equity), "cash": float(a.cash), "last_equity": float(a.last_equity),
             "positions": pos, "orders": orders, "strategies_by_symbol": behind}
+    if tag_orders:   # the intraday account: order tags for the per-strategy table
+        snap["order_cids"] = fetch_order_cids(client)
     cal = account_calendar(client, a)
     if cal is not None:
         snap["calendar"] = cal

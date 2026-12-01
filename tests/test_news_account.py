@@ -138,7 +138,7 @@ def test_report_row_and_slim():
     row = report.shadow_row(na, "2026-11-18")
     assert row[0] == "News trader (shadow, momentum-5d)" and row[1].startswith("$25,000")
     assert report.shadow_row(None, "2026-11-18") is None
-    assert "News trader (shadow" in report.all_table([("Noise band", 25000.0, 0.0, 25000.0)], row)
+    assert "News trader (shadow" in report.all_table([("Intraday", 25000.0, 0.0, 25000.0)], row)
     s = build_lab.slim_news_account(na, max_closed=0)
     assert s["accounts"]["momentum-1d"]["trades"] == [] and s["accounts"]["momentum-1d"]["n_closed"] == 1
     assert build_lab.slim_news_account(None) is None

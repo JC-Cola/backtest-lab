@@ -397,8 +397,9 @@ def snapshot(trading):
     """The intraday account's state for the Strategy Lab page."""
     import alpaca_paper
     try:
-        alpaca_paper.snapshot(trading, path=SNAPSHOT, behind={s: [{"key": "ID-NOISE", "name": "Noise-Band Breakout", "position": 1.0,
-                                                                     "decided": "each hourly check"}] for s in SYMBOLS})
+        alpaca_paper.snapshot(trading, path=SNAPSHOT, tag_orders=True,
+                              behind={s: [{"key": "ID-NOISE", "name": "Noise band", "position": 1.0,
+                                           "decided": "each hourly check"}] for s in SYMBOLS})
     except Exception as e:  # the page can wait; trading must not
         print(f"snapshot failed: {e}", flush=True)
 
