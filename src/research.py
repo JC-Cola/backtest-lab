@@ -29,7 +29,7 @@ from iagent import loop as iloop
 from iagent import memory as imem
 from iagent import spec as IS
 
-CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 6 * 3600      # seconds between Claude / web rounds, per agent
+CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 2 * 3600      # seconds between Claude / web rounds, per agent (web was 6 h until 2026-12-01)
 LABEL = {"evolution": "Evolution", "claude": "Claude", "web": "Web research"}
 KEEP_S, BEAT_S, BATCH_S, BACKOFF_S = 120, 20, 2, 30
 AGENTS = ["intraday"]   # which self-learning agents run; ["intraday", "long-term"] restores the long-term one

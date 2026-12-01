@@ -18,6 +18,7 @@ The learned feature weights were also stuck at 1.00: `feature_weights()` average
 ## Budgeted held-out protocol (`shots.py`)
 * Held-out years (2021+) are untouched until a shot is spent.
 * At most **K = 3 shots per calendar month** (UTC), counted from the `ts` stored in each spent shot.
+* **2026-12-01 (owner decision): one of the 3 monthly shots is reserved for the best paper-sourced idea** (proposer `web`: published research with a source link). Evolved ideas fit the search years harder and always outrank paper ideas on robustness; the reserved shot goes first each month while a robust paper idea exists, otherwise the slot falls back to robustness order. Every shot still counts in BH. Web-research rounds run every 2 h (was 6 h).
 * **2026-12-01 methods change (stricter only):** on 2026-12-01 all 3 December shots were spent in one run on near-identical
   gap-filter variants of a family that had already failed 3 times in November. Now (a) at most 1 shot per **9 days** since the
   latest shot record (K = 3 per month stays the hard cap), and (b) a **family rule**: a candidate is excluded if a failed tested

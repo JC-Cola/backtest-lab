@@ -274,3 +274,22 @@ def test_owner_requested_shot_runs_outside_cap_and_only_for_matching_hash(tmp_pa
     assert got == [t["n"]] and m.trials[0]["holdout"]["owner_request"] == "owner pick"       # runs despite pacing
     assert H.spend(m, lambda s: None, ev, ho, now=NOW + timedelta(days=2)) == []              # once only
     assert len(IMemory(tmp_path).holdout_tests()) == 2                                        # counted like any shot
+
+
+def test_one_monthly_shot_is_reserved_for_the_best_paper_idea(tmp_path):
+    strong = rec(spec(time=150), folds=(5, 5, 5), f2=(5, 5, 5))                               # evolved, ranks first
+    weak = rec(spec(time=30), folds=(1, 1, 1), f2=(0.8, 0.8, 0.8), proposer="web", source_title="a paper")
+    m = mem_with(tmp_path, [strong, weak])
+    spent_on = []
+    ev = lambda s: pytest.fail("all records already have 2x folds")
+    assert H.paper_shot_due(m, NOW)
+    assert [t["proposer"] for t in H.plan(m, ev, now=NOW)] == ["web"]                         # the paper idea goes first
+    H.spend(m, lambda s: None, ev, _ho(spent_on), now=NOW)
+    assert spent_on == [30] and not H.paper_shot_due(m, NOW)                                   # reserved slot used this month
+    H.spend(m, lambda s: None, ev, _ho(spent_on), now=NOW + timedelta(days=H.PACE_DAYS))
+    assert spent_on == [30, 150]                                                               # then robustness order again
+
+
+def test_no_paper_idea_falls_back_to_the_best_overall(tmp_path):
+    m = mem_with(tmp_path, [rec(spec(time=150), folds=(5, 5, 5), f2=(5, 5, 5))])
+    assert [t["spec"]["time"] for t in H.plan(m, lambda s: None, now=NOW)] == [150]

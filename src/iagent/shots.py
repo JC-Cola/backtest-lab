@@ -126,13 +126,25 @@ def shots_this_month(mem, now: datetime) -> int:
     return sum(1 for t in mem.holdout_tests() if str(t["holdout"].get("ts") or t.get("ts", ""))[:7] == k)
 
 
-def next_shot(mem, evaluate, exclude=(), now: datetime | None = None):
+PAPER = "web"   # journal proposer of ideas taken from published research (SSRN / arXiv / quant blogs, with source_url)
+
+
+def paper_shot_due(mem, now: datetime) -> bool:
+    """One of the K monthly shots is reserved for the best paper-sourced idea (since 2026-12-01): due while no paper idea has
+    been tested this calendar month. Evolved ideas fit the search years harder, so on robustness alone they always win."""
+    k = month_key(now)
+    return not any(t.get("proposer") == PAPER and str(t["holdout"].get("ts") or t.get("ts", ""))[:7] == k
+                   for t in mem.holdout_tests())
+
+
+def next_shot(mem, evaluate, exclude=(), now: datetime | None = None, proposer: str | None = None):
     """Best untested, non-duplicate trial by robustness, or None. `evaluate(spec) -> {fold_sharpes, fold_sharpes_2x,
     trades}` fills in 2x-cost folds for old records (written back to the journal). Lazy greedy: 2x costs can only lower
-    a score, so the best provisional candidate is re-scored until the top one is exact."""
+    a score, so the best provisional candidate is re-scored until the top one is exact. `proposer`: only that source's ideas."""
     tested = [t["spec"] for t in mem.holdout_tests()] + list(exclude)
     banned = set(blocked_families(mem, now)) | {family_of(x) for x in exclude}
-    heap = [(-robustness(t), t["n"]) for t in mem.scored() if not t.get("holdout") and robustness(t) > 0]
+    heap = [(-robustness(t), t["n"]) for t in mem.scored()
+            if not t.get("holdout") and robustness(t) > 0 and (proposer is None or t.get("proposer") == proposer)]
     heapq.heapify(heap)
     evals, upd = 0, {}
     try:
@@ -166,7 +178,8 @@ def plan(mem, evaluate, k: int = K_PER_MONTH, now: datetime | None = None) -> li
     if not paced_ok(mem, now):
         return out
     for _ in range(min(k, 1, K_PER_MONTH - shots_this_month(mem, now))):
-        t = next_shot(mem, evaluate, [x["spec"] for x in out], now)
+        ex = [x["spec"] for x in out]
+        t = (next_shot(mem, evaluate, ex, now, proposer=PAPER) if paper_shot_due(mem, now) else None) or next_shot(mem, evaluate, ex, now)
         if t is None:
             break
         out.append(t)
@@ -192,7 +205,7 @@ def spend(mem, market, evaluate, holdout_fn, now: datetime | None = None, log=la
     for t, r in requested(mem):   # owner-requested shots: outside the monthly cap/pacing, but counted in BH like every other shot
         shoot(t, {"owner_request": r.get("reason") or "requested by the owner"})
     while shots_this_month(mem, now) < K_PER_MONTH and paced_ok(mem, now):
-        t = next_shot(mem, evaluate, now=now)
+        t = (next_shot(mem, evaluate, now=now, proposer=PAPER) if paper_shot_due(mem, now) else None) or next_shot(mem, evaluate, now=now)
         if t is None:
             break
         shoot(t)
