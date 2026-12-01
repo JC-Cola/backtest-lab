@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-01. 163791 trials in total: 161012 scored, 2779 rejected, 6 sent to the held-out test, 0 passed it.
+Updated 2026-12-01. 164251 trials in total: 161472 scored, 2779 rejected, 6 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -11,16 +11,16 @@ Updated 2026-12-01. 163791 trials in total: 161012 scored, 2779 rejected, 6 sent
 - robustness 2.27 | folds [2.353, 0.645, 2.537] | 2x costs [2.275, 0.475, 2.307] | 156 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p95 and range_5d > p55; hold 120 min; stop 200 bp, target 4R
 - robustness 2.27 | folds [2.353, 0.645, 2.537] | 2x costs [2.275, 0.475, 2.307] | 156 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p95 and range_5d > p55; hold 120 min; stop 200 bp
 - robustness 2.27 | folds [2.353, 0.645, 2.537] | 2x costs [2.275, 0.475, 2.307] | 156 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p95 and range_5d > p55; hold 120 min; stop 200 bp, target 3R
+- robustness 2.27 | folds [2.353, 0.645, 2.5] | 2x costs [2.275, 0.475, 2.289] | 156 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p95 and range_5d > p55; hold 120 min; stop 200 bp, target 1.5R
 - robustness 2.23 | folds [2.353, 0.654, 2.421] | 2x costs [2.275, 0.495, 2.225] | 153 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p94 and range_5d > p55; hold 120 min; stop 200 bp, target 2R
 - robustness 2.23 | folds [2.353, 0.645, 2.421] | 2x costs [2.275, 0.475, 2.225] | 156 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and noise_z < p95 and range_5d > p55; hold 120 min; stop 200 bp, target 2R
-- robustness 2.21 | folds [2.317, 0.738, 2.456] | 2x costs [2.227, 0.566, 2.212] | 163 trades | deflated reward now 0.000 | SPY at 11:00: long when gap > p80 and range_5d > p55 and rvol_30 < p99; hold 120 min; stop 200 bp
 
 ## Features that tend to help (learned weights, 1 = average)
 
-- gap: 2.27
-- range_5d: 1.50
+- gap: 2.28
+- range_5d: 1.53
 - rvol_30: 1.47
-- ret_30: 1.36
+- ret_30: 1.35
 - consol_30: 1.27
 - prev_day_ibs: 1.26
 - range_pos: 1.20
@@ -51,7 +51,7 @@ Updated 2026-12-01. 163791 trials in total: 161012 scored, 2779 rejected, 6 sent
 
 ## Last session
 
-1 rounds x 10 ideas with the evolution proposer in 16s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (3 of 3 this month). Strategies passing the held-out test (BH across all 6 shots ever): 0.
+1 rounds x 10 ideas with the evolution proposer in 11s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (3 of 3 this month). Strategies passing the held-out test (BH across all 6 shots ever): 0.
 
 ## Held-out budget
 
