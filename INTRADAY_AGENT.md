@@ -18,6 +18,11 @@ The learned feature weights were also stuck at 1.00: `feature_weights()` average
 ## Budgeted held-out protocol (`shots.py`)
 * Held-out years (2021+) are untouched until a shot is spent.
 * At most **K = 3 shots per calendar month** (UTC), counted from the `ts` stored in each spent shot.
+* **2026-12-01 methods change (stricter only):** on 2026-12-01 all 3 December shots were spent in one run on near-identical
+  gap-filter variants of a family that had already failed 3 times in November. Now (a) at most 1 shot per **9 days** since the
+  latest shot record (K = 3 per month stays the hard cap), and (b) a **family rule**: a candidate is excluded if a failed tested
+  shot shares market + side + time + the same primary (first) entry feature (`family_of`); only a clear failure blocks (BH q >= 0.5; near-misses with q < 0.5 do not) and the block expires 180 days after the failed shot (new held-out data by then). Blocked families and expiry dates are listed in `lessons.md`. `similar()` and BH across all shots
+  ever are unchanged.
 * Each shot goes to the best not-yet-tested idea by **robustness** on the search years: 0 unless all 3 folds have positive
   excess Sharpe at 1x costs and at 2x costs and there are at least 150 trades; else min(median fold Sharpe at 1x, median fold
   Sharpe at 2x). Old journal records have no 2x folds, so the best ones are re-scored on the search years first (`robust_eval`,

@@ -67,10 +67,18 @@ class IMemory(Memory):
         super().write_lessons(session_note)
         now = datetime.now(timezone.utc)
         n = H.shots_this_month(self, now)
+        na = H.next_allowed(self)
+        nxt = ("now" if na is None or na <= now else na.strftime("%Y-%m-%d %H:%M UTC")) if n < H.K_PER_MONTH else "next month"
+        blocked = H.blocked_families(self, now)
+        bl = [f"- blocked until {e.strftime('%Y-%m-%d')}: {f[0]} {f[1]} at minute {f[2]}, primary feature {f[3]}"
+              for f, e in sorted(blocked.items(), key=lambda x: x[1])] or ["- none"]
         extra = ["", "## Held-out budget", "",
                  f"{n} of {H.K_PER_MONTH} held-out shots spent in {H.month_key(now)}; {len(self.holdout_tests())} spent ever. "
+                 f"Pacing: at most 1 shot per {H.PACE_DAYS} days (next shot allowed: {nxt}). Family rule: no shot may share market + side + time "
+                 "+ primary (first) entry feature with a failed tested shot, so swapping a second filter does not make a new idea. "
                  "Each shot goes to the most robust untested, non-duplicate idea; a pass needs BH significance across all shots "
-                 "ever and beating the live noise band at 2x costs. The deflated Sharpe is informational (27k+ trials keep it near 0)."]
+                 "ever and beating the live noise band at 2x costs. The deflated Sharpe is informational (27k+ trials keep it near 0).",
+                 "", "Blocked families:"] + bl
         p = self.root / "lessons.md"
         p.write_text(p.read_text() + "\n".join(extra) + "\n")
 

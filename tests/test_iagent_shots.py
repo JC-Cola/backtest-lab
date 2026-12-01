@@ -2,7 +2,7 @@
 feature-weight learning."""
 import copy
 import random
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -100,27 +100,108 @@ def test_next_shot_picks_best_untested_nonduplicate_and_fills_2x(tmp_path):
     assert "fold_sharpes_2x" in (tmp_path / "journal.jsonl").read_text()    # written back to the journal
     m.update(first["n"], holdout={"p_value": 0.5, "sharpe": 0, "sharpe_2x_cost": 0})
     assert H.next_shot(m, ev)["spec"]["time"] == 90                       # dup of the tested one is skipped
-    assert [t["spec"]["time"] for t in H.plan(mem_with(tmp_path / "x", [rec(a), rec(dup), rec(other)]), ev, 3)] == [60, 90]
+    assert [t["spec"]["time"] for t in H.plan(mem_with(tmp_path / "x", [rec(a), rec(dup), rec(other)]), ev, 3, now=NOW)] == [60]
 
 
 # ---------------------------------------------------------------- monthly budget
-def test_monthly_budget(tmp_path):
-    specs = [spec(time=t) for t in (30, 60, 90, 120, 150)]
-    m = mem_with(tmp_path, [rec(s, folds=(1 + i, 1 + i, 1 + i), f2=(1 + i, 1 + i, 1 + i)) for i, s in enumerate(specs)])
-    spent_on = []
+def _ho(spent_on):
     def ho(mk, s, h):
         spent_on.append(s["time"])
         return {"p_value": 0.2, "sharpe": 0.5, "sharpe_2x_cost": 0.3, "trades": 90, "window": ["2021-01-04", "2026-11-01"]}
+    return ho
+
+
+def test_monthly_budget_and_pacing(tmp_path):
+    specs = [spec(time=t) for t in (30, 60, 90, 120, 150)]
+    m = mem_with(tmp_path, [rec(s, folds=(1 + i, 1 + i, 1 + i), f2=(1 + i, 1 + i, 1 + i)) for i, s in enumerate(specs)])
+    spent_on = []
+    ho = _ho(spent_on)
     ev = lambda s: pytest.fail("all records already have 2x folds")
     got = H.spend(m, lambda s: None, ev, ho, now=NOW)
-    assert len(got) == H.K_PER_MONTH == 3 and spent_on == [150, 120, 90]  # best robustness first
-    assert H.shots_this_month(m, NOW) == 3
-    assert H.spend(m, lambda s: None, ev, ho, now=NOW) == [] and len(spent_on) == 3   # budget exhausted: no more shots
-    assert all(m.trials[n - 1]["status"] == "promoted" and m.trials[n - 1]["holdout"]["ts"].startswith("2026-12") for n in got)
-    nxt = datetime(2027, 1, 2, tzinfo=timezone.utc)                        # new calendar month: budget refills
+    assert len(got) == 1 and spent_on == [150]
+    assert H.spend(m, lambda s: None, ev, ho, now=NOW + timedelta(days=8, hours=23)) == []        # < 9 days: paced out
+    assert H.next_allowed(m) == NOW + timedelta(days=H.PACE_DAYS)
+    d2 = NOW + timedelta(days=9)
+    assert len(H.spend(m, lambda s: None, ev, ho, now=d2)) == 1 and spent_on == [150, 120]       # allowed after 9 days
+    d3 = d2 + timedelta(days=9)                                                                   # 2026-12-28
+    assert len(H.spend(m, lambda s: None, ev, ho, now=d3)) == 1 and H.shots_this_month(m, d3) == 3
+    assert H.spend(m, lambda s: None, ev, ho, now=d3 + timedelta(days=1)) == []                   # 4th in December: paced out AND capped
+    assert all(m.trials[n - 1]["status"] == "promoted" for n in got)
+    nxt = datetime(2027, 1, 20, tzinfo=timezone.utc)                       # new calendar month and paced: budget refills
     assert H.shots_this_month(m, nxt) == 0
-    assert len(H.spend(m, lambda s: None, ev, ho, now=nxt)) == 2           # only 2 untested ideas are left
-    assert len(IMemory(tmp_path).holdout_tests()) == 5                     # persisted
+    assert len(H.spend(m, lambda s: None, ev, ho, now=nxt)) == 1
+    assert len(IMemory(tmp_path).holdout_tests()) == 4                     # persisted
+
+
+def test_hard_cap_k_per_month(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "PACE_DAYS", 0)                                 # pacing off: the monthly cap alone must stop at 3
+    m = mem_with(tmp_path, [rec(spec(time=t)) for t in (30, 60, 90, 120, 150)])
+    got = H.spend(m, lambda s: None, lambda s: pytest.fail("x"), _ho([]), now=NOW)
+    assert len(got) == H.K_PER_MONTH == 3 and H.spend(m, lambda s: None, None, _ho([]), now=NOW) == []
+
+
+# ---------------------------------------------------------------- family rule
+def _failed(m, s, ts="2026-11-05T00:00:00+00:00"):
+    r = m.add(rec(s, holdout={"p_value": 0.5, "sharpe": 0.1, "sharpe_2x_cost": 0.0, "ts": ts}))
+    return r
+
+
+def test_family_exclusion(tmp_path, monkeypatch):
+    monkeypatch.setattr(IMemory, "prior_window_pvalues", lambda self: [0.5] * 20)
+    a = spec(time=60)
+    var = spec(time=60); var["entry"][1] = {"feature": "range_5d", "op": "<", "q": 40}        # same primary, other 2nd filter
+    assert not H.similar(a, var) and H.family_of(a) == H.family_of(var)
+    other_primary = spec(time=60); other_primary["entry"] = [{"feature": "ret_open", "op": ">", "q": 80}, {"feature": "vwap_dist", "op": "<", "q": 10}]
+    other_mkt = spec(time=60, market="PLTR")
+    m = mem_with(tmp_path, [rec(var, folds=(3, 3, 3), f2=(3, 3, 3)), rec(other_primary, folds=(2, 2, 2), f2=(2, 2, 2)),
+                            rec(other_mkt, folds=(1, 1, 1), f2=(1, 1, 1))])
+    m.band = 0.5
+    _failed(m, a)
+    ev = lambda s: pytest.fail("no 2x needed")
+    got = H.next_shot(m, ev)
+    assert got["spec"]["entry"][0]["feature"] == "ret_open"                # the gap variant (best score) is blocked
+    assert H.plan(m, ev, 3, now=NOW)[0]["n"] == got["n"]
+    m.update(got["n"], holdout={"p_value": 0.5, "sharpe": 0, "sharpe_2x_cost": 0, "ts": "2026-11-20T00:00:00+00:00"})
+    assert H.next_shot(m, ev)["spec"]["market"] == "PLTR"                  # different market is a different family
+
+
+def test_family_block_needs_clear_failure_and_expires(tmp_path, monkeypatch):
+    monkeypatch.setattr(IMemory, "prior_window_pvalues", lambda self: [0.5] * 20)
+    a = spec(time=60)
+    m = mem_with(tmp_path, [])
+    m.band = 0.5
+    m.add(rec(a, holdout={"p_value": 0.9, "sharpe": 0.1, "sharpe_2x_cost": 0.0, "ts": "2026-11-05T00:00:00+00:00"}))
+    t0 = datetime(2026, 11, 5, tzinfo=timezone.utc)
+    assert H.family_of(a) in H.blocked_families(m, t0 + timedelta(days=10))
+    assert H.blocked_families(m, t0 + timedelta(days=10))[H.family_of(a)] == t0 + timedelta(days=180)
+    assert H.family_of(a) in H.blocked_families(m, t0 + timedelta(days=179))
+    assert H.blocked_families(m, t0 + timedelta(days=181)) == {}            # expired
+    # near-miss (q < 0.5) does not block
+    m2 = mem_with(tmp_path / "n", [])
+    m2.band = 0.5
+    m2.add(rec(a, holdout={"p_value": 0.001, "sharpe": 0.1, "sharpe_2x_cost": 0.0, "ts": "2026-11-05T00:00:00+00:00"}))
+    assert m2.holdout_verdicts()[0]["q"] < 0.5
+    assert H.blocked_families(m2, t0 + timedelta(days=10)) == {}
+
+
+def test_family_is_order_independent(tmp_path, monkeypatch):
+    monkeypatch.setattr(IMemory, "prior_window_pvalues", lambda self: [0.5] * 20)
+    a = spec(time=60)                                                    # failed: gap primary
+    cand = spec(time=60); cand["entry"] = [{"feature": "consol_30", "op": ">", "q": 50}, {"feature": "gap", "op": ">", "q": 80}]
+    ok = spec(time=60); ok["entry"] = [{"feature": "consol_30", "op": ">", "q": 50}, {"feature": "vwap_dist", "op": "<", "q": 10}]
+    m = mem_with(tmp_path, [rec(cand, folds=(3, 3, 3), f2=(3, 3, 3)), rec(ok, folds=(1, 1, 1), f2=(1, 1, 1))])
+    m.band = 0.5
+    _failed(m, a)
+    assert H.next_shot(m, lambda s: pytest.fail("x"))["spec"] == ok       # gap anywhere -> blocked; no gap -> allowed
+
+
+def test_plan_honours_pacing(tmp_path):
+    m = mem_with(tmp_path, [rec(spec(time=60)), rec(spec(time=90)), rec(spec(time=120))])
+    ts = NOW.isoformat(timespec="seconds")
+    m.update(1, holdout={"p_value": 0.5, "sharpe": 0, "sharpe_2x_cost": 0, "ts": ts})
+    ev = lambda s: pytest.fail("x")
+    assert H.plan(m, ev, 3, now=NOW + timedelta(days=8)) == []
+    assert len(H.plan(m, ev, 3, now=NOW + timedelta(days=9))) == 1
 
 
 # ---------------------------------------------------------------- BH across ALL shots + noise band

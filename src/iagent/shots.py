@@ -4,18 +4,23 @@ The deflated Sharpe over ~27.6k trials can never reach 0.95 again, so it no long
   * at most K_PER_MONTH held-out shots per calendar month;
   * each shot goes to the best not-yet-tested idea by a ROBUSTNESS score computed on the SEARCH years only;
   * a shot may not be a near-duplicate of a tested idea (similar());
+  * (2026-12-01) a shot may not share family_of() with a CLEARLY failed (BH q >= 0.5) tested shot of the last 180 days (same market/side/time and its primary entry feature anywhere in the candidate's entry conditions);
+  * (2026-12-01) at most 1 shot per PACE_DAYS since the latest shot record (K_PER_MONTH stays the hard cap);
   * a pass needs BH significance across ALL shots ever + beating the live noise band at 2x costs (IMemory.holdout_verdicts).
 Nothing here touches the held-out years except the injected holdout function, called once per spent shot."""
 from __future__ import annotations
 
 import heapq
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import numpy as np
 
 from iagent import spec as S
 
-K_PER_MONTH = 3
+K_PER_MONTH = 3            # hard cap per calendar month
+FAIL_Q = 0.5               # only a CLEAR failure (BH q >= 0.5) blocks its family; near-misses do not
+FAMILY_BLOCK_DAYS = 180    # a family block expires 180 days after the failed shot (new held-out data by then)
+PACE_DAYS = 9              # and at most 1 shot per 9 days since the latest shot record, so the 3 are spread out
 MIN_ROBUST_TRADES = 150     # search-year trades (about 1 per 8 trading days) for a fold-level Sharpe to mean anything
 SIM_Q = 5                   # percentile tolerance of the similarity rule
 MAX_EVALS = 200             # cap on 2x-cost re-evaluations of old journal records per pick
@@ -55,6 +60,63 @@ def similar(a: dict, b: dict) -> bool:
     return all(abs(x["q"] - y["q"]) <= SIM_Q for x, y in zip(ca, cb))
 
 
+def family_of(spec: dict) -> tuple:
+    """Idea family: market, side, time and the PRIMARY entry feature (the first entry condition as written). A failed
+    shot blocks its whole family, so swapping the second/third filter cannot escape it."""
+    return (spec.get("market"), spec.get("side"), spec.get("time"), spec["entry"][0]["feature"])
+
+
+def _ts(t: dict) -> datetime | None:
+    try:
+        d = datetime.fromisoformat(str(t["holdout"].get("ts") or t.get("ts", "")))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def in_family(spec: dict, fam: tuple) -> bool:
+    """Order-independent: market/side/time match AND the failed family's primary feature appears anywhere in the
+    candidate's entry conditions (so 'consol_30 and gap' is blocked by a failed gap family)."""
+    return (spec.get("market"), spec.get("side"), spec.get("time")) == fam[:3] and any(c["feature"] == fam[3] for c in spec["entry"])
+
+
+def blocked_families(mem, now: datetime | None = None) -> dict:
+    """{family: expiry} for tested shots that CLEARLY failed (BH q >= FAIL_Q; near-misses do not block) and are younger
+    than FAMILY_BLOCK_DAYS. Fails closed: if verdicts cannot be computed, every tested shot counts as a clear failure; a
+    shot without a timestamp never expires."""
+    now = now or datetime.now(timezone.utc)
+    tests = mem.holdout_tests()
+    try:
+        q = {v["n"]: v["q"] for v in mem.holdout_verdicts()}
+    except Exception:
+        q = {}
+    out = {}
+    for t in tests:
+        if q.get(t["n"], 1.0) < FAIL_Q:
+            continue
+        ts = _ts(t)
+        exp = ts + timedelta(days=FAMILY_BLOCK_DAYS) if ts else datetime.max.replace(tzinfo=timezone.utc)
+        if exp > now:
+            f = family_of(t["spec"])
+            out[f] = max(out.get(f, exp), exp)
+    return out
+
+
+def last_shot_ts(mem) -> datetime | None:
+    return max(filter(None, map(_ts, mem.holdout_tests())), default=None)
+
+
+def next_allowed(mem) -> datetime | None:
+    """Earliest time the next shot may be spent (None = no shot spent yet)."""
+    last = last_shot_ts(mem)
+    return last + timedelta(days=PACE_DAYS) if last else None
+
+
+def paced_ok(mem, now: datetime) -> bool:
+    na = next_allowed(mem)
+    return na is None or now >= na
+
+
 def month_key(now: datetime) -> str:
     return now.astimezone(timezone.utc).strftime("%Y-%m")
 
@@ -64,11 +126,12 @@ def shots_this_month(mem, now: datetime) -> int:
     return sum(1 for t in mem.holdout_tests() if str(t["holdout"].get("ts") or t.get("ts", ""))[:7] == k)
 
 
-def next_shot(mem, evaluate, exclude=()):
+def next_shot(mem, evaluate, exclude=(), now: datetime | None = None):
     """Best untested, non-duplicate trial by robustness, or None. `evaluate(spec) -> {fold_sharpes, fold_sharpes_2x,
     trades}` fills in 2x-cost folds for old records (written back to the journal). Lazy greedy: 2x costs can only lower
     a score, so the best provisional candidate is re-scored until the top one is exact."""
     tested = [t["spec"] for t in mem.holdout_tests()] + list(exclude)
+    banned = set(blocked_families(mem, now)) | {family_of(x) for x in exclude}
     heap = [(-robustness(t), t["n"]) for t in mem.scored() if not t.get("holdout") and robustness(t) > 0]
     heapq.heapify(heap)
     evals, upd = 0, {}
@@ -87,7 +150,7 @@ def next_shot(mem, evaluate, exclude=()):
                     if robustness(t) > 0:
                         heapq.heappush(heap, (-robustness(t), n))
                 continue
-            if any(similar(t["spec"], x) for x in tested):
+            if any(in_family(t["spec"], f) for f in banned) or any(similar(t["spec"], x) for x in tested):
                 continue
             return t
         return None
@@ -95,11 +158,15 @@ def next_shot(mem, evaluate, exclude=()):
         mem.update_many(upd)
 
 
-def plan(mem, evaluate, k: int = K_PER_MONTH) -> list[dict]:
-    """What the next k shots WOULD be (no held-out access): each pick excludes near-duplicates of the earlier picks."""
+def plan(mem, evaluate, k: int = K_PER_MONTH, now: datetime | None = None) -> list[dict]:
+    """What the next shots WOULD be (no held-out access): each pick excludes near-duplicates and families of the earlier
+    picks. Pacing allows one shot per run, so at most 1 pick, and none while paced out or the month's cap is spent."""
+    now = now or datetime.now(timezone.utc)
     out = []
-    for _ in range(k):
-        t = next_shot(mem, evaluate, [x["spec"] for x in out])
+    if not paced_ok(mem, now):
+        return out
+    for _ in range(min(k, 1, K_PER_MONTH - shots_this_month(mem, now))):
+        t = next_shot(mem, evaluate, [x["spec"] for x in out], now)
         if t is None:
             break
         out.append(t)
@@ -111,8 +178,8 @@ def spend(mem, market, evaluate, holdout_fn, now: datetime | None = None, log=la
     extra(market, spec) -> dict merged into the held-out record (single-stock benchmark, lockbox confirmation)."""
     now = now or datetime.now(timezone.utc)
     spent = []
-    while shots_this_month(mem, now) < K_PER_MONTH:
-        t = next_shot(mem, evaluate)
+    while shots_this_month(mem, now) < K_PER_MONTH and paced_ok(mem, now):
+        t = next_shot(mem, evaluate, now=now)
         if t is None:
             break
         s, h = t["spec"], t["hash"]

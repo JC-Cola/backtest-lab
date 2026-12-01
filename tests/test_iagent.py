@@ -179,6 +179,17 @@ def test_journal_hashes_still_valid():
     j = Path(__file__).resolve().parent.parent / "agent_memory" / "intraday"
     if not (j / "journal.jsonl").exists():
         pytest.skip("no journal")
+    from iagent import universe as U
+    uni = U.read(j) or U.default()
+    old = set(S.EXTRA_MARKETS)
+    S.register_markets(uni["search"] + uni["lockbox"])      # as research runs do (loop.py); journal holds 42-name records
+    try:
+        _check_journal(j, iter_records)
+    finally:
+        S.register_markets(old)
+
+
+def _check_journal(j, iter_records):
     for r in iter_records(j):
         if r.get("spec") is None:  # an invalid proposal (e.g. from Claude) is journaled as rejected with its raw text only
             assert r.get("status") == "rejected" and "raw" in r
