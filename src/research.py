@@ -23,6 +23,7 @@ from agent import claude_cli
 from agent import proposer_health
 from agent import loop as aloop
 from agent import memory as amem
+from agent.memory import journal_files
 from agent import spec as AS
 from iagent import loop as iloop
 from iagent import memory as imem
@@ -104,15 +105,15 @@ class Feed:
 
 def last_ts(root: Path, proposer: str) -> float | None:
     """Epoch seconds of the newest journal record written by this proposer."""
-    f = Path(root) / "journal.jsonl"
     best = None
-    for line in (f.read_text().splitlines() if f.exists() else []):
-        if f'"proposer": "{proposer}"' in line:
-            try:
-                t = datetime.fromisoformat(json.loads(line)["ts"]).timestamp()
-            except (ValueError, KeyError):
-                continue
-            best = t if best is None or t > best else best
+    for f in journal_files(root):
+        for line in f.read_text().splitlines():
+            if f'"proposer": "{proposer}"' in line:
+                try:
+                    t = datetime.fromisoformat(json.loads(line)["ts"]).timestamp()
+                except (ValueError, KeyError):
+                    continue
+                best = t if best is None or t > best else best
     return best
 
 

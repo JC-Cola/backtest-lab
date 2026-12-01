@@ -1,7 +1,7 @@
 """The agent's memory on disk (agent_memory/). Read at the start of every session, appended to
 after every trial, so a new session continues where the last one stopped.
 
-- journal.jsonl : one line per trial: spec, hash, scores, status, rejection reason, holdout result
+- journal.jsonl (+ journal.part-NNNN.jsonl shards, <= PART_MAX each): one line per trial: spec, hash, scores, status, rejection reason, holdout result
 - lessons.md    : a plain-language summary rewritten at the end of each session
 """
 from __future__ import annotations
@@ -17,6 +17,61 @@ from agent import spec as S
 from stats import bh_qvalues, deflated_sharpe_moments
 
 ROOT = Path(__file__).resolve().parents[2] / "agent_memory"
+PART_MAX = 40 * 1024 * 1024   # GitHub rejects files > 100 MB; the journal is sharded into immutable parts of <= this
+
+
+def journal_files(root) -> list[Path]:
+    """Journal shards in record order: journal.part-0001.jsonl, -0002, ..., then the live journal.jsonl."""
+    root = Path(root)
+    out = sorted(root.glob("journal.part-*.jsonl"))
+    cur = root / "journal.jsonl"
+    return out + [cur] if cur.exists() else out
+
+
+def iter_records(root):
+    """Every journal record (parsed dict) across all shards, in order; blank lines skipped."""
+    for f in journal_files(root):
+        with f.open() as fh:
+            for line in fh:
+                if line.strip():
+                    yield json.loads(line)
+
+
+def rotate_journal(root) -> list[tuple[Path, int]]:
+    """If journal.jsonl > PART_MAX, move its lines into new parts of <= PART_MAX bytes (line boundaries),
+    then empty it. Returns [(part path, line count)]. Parts are written complete (tmp + rename) before the truncate."""
+    root = Path(root)
+    cur = root / "journal.jsonl"
+    if not cur.exists() or cur.stat().st_size <= PART_MAX:
+        return []
+    chunks, buf, size = [], [], 0
+    for line in cur.read_bytes().splitlines():
+        if not line.strip():
+            continue
+        line += b"\n"
+        if buf and size + len(line) > PART_MAX:
+            chunks.append(buf)
+            buf, size = [], 0
+        buf.append(line)
+        size += len(line)
+    if buf:
+        chunks.append(buf)
+    nums = [int(f.name.split("-")[1].split(".")[0]) for f in root.glob("journal.part-*.jsonl")]
+    nxt, out = max(nums, default=0) + 1, []
+    for i, c in enumerate(chunks):
+        dst = root / f"journal.part-{nxt + i:04d}.jsonl"
+        tmp = dst.with_suffix(".tmp")
+        tmp.write_bytes(b"".join(c))
+        tmp.replace(dst)
+        out.append((dst, len(c)))
+    cur.write_text("")
+    return out
+
+
+def _write_atomic(path: Path, recs):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("".join(json.dumps(t, default=float) + "\n" for t in recs))
+    tmp.replace(path)
 
 
 class Memory:
@@ -28,8 +83,12 @@ class Memory:
         self.root = root
         root.mkdir(parents=True, exist_ok=True)
         self.path = root / "journal.jsonl"
-        self.trials = [json.loads(x) for x in self.path.read_text().splitlines() if x.strip()] \
-            if self.path.exists() else []
+        self.trials, self._loc = [], []   # _loc[i] = the shard file trial i lives in (never written into the record)
+        for f in journal_files(root):
+            for x in f.read_text().splitlines():
+                if x.strip():
+                    self.trials.append(json.loads(x))
+                    self._loc.append(f)
         self.seen = {t["hash"] for t in self.trials if t.get("hash")}
         self._sr_cache = {}
 
@@ -41,11 +100,27 @@ class Memory:
             self.seen.add(rec["hash"])
         with self.path.open("a") as f:
             f.write(json.dumps(rec, default=float) + "\n")
+        self._loc.append(self.path)
+        self._rotate()
         return rec
+
+    def _rotate(self):
+        parts = rotate_journal(self.root)
+        if parts:
+            idx = [i for i, p in enumerate(self._loc) if p == self.path]
+            k = 0
+            for dst, cnt in parts:
+                for i in idx[k:k + cnt]:
+                    self._loc[i] = dst
+                k += cnt
+
+    def _rewrite(self, files):
+        for f in files:
+            _write_atomic(f, [t for t, p in zip(self.trials, self._loc) if p == f])
 
     def update(self, n: int, **fields):
         self.trials[n - 1].update(fields)
-        self.path.write_text("".join(json.dumps(t, default=float) + "\n" for t in self.trials))
+        self._rewrite({self._loc[n - 1]})
 
     # ---------------------------------------------------------------- reading
     def scored(self, market=None):
@@ -101,7 +176,7 @@ class Memory:
         if upd:
             for n, f in upd.items():
                 self.trials[n - 1].update(f)
-            self.path.write_text("".join(json.dumps(t, default=float) + "\n" for t in self.trials))
+            self._rewrite({self._loc[n - 1] for n in upd})
 
     def holdout_verdicts(self) -> list[dict]:
         """Benjamini-Hochberg across EVERY test ever run on the held-out years: the agent's shots
@@ -153,3 +228,12 @@ class Memory:
         if session_note:
             lines += ["", "## Last session", "", session_note]
         (self.root / "lessons.md").write_text("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "--rotate":
+        for f, n in rotate_journal(sys.argv[2]):
+            print(f"{f.name}: {n} records, {f.stat().st_size} bytes")
+    else:
+        sys.exit("usage: python -m agent.memory --rotate <root>")

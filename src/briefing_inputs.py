@@ -4,9 +4,11 @@ from __future__ import annotations
 import json
 import sys
 from datetime import datetime
+from pathlib import Path
 
 import numpy as np
 
+from agent.memory import journal_files
 from report import NY, ROOT
 
 
@@ -63,8 +65,10 @@ def safe_bt(fn):
 def research_today(path, day):
     """{'tested','scored','best','holdout'} for journal records stamped with New York date `day`."""
     out = {"tested": 0, "scored": 0, "best": None, "holdout": 0}
+    path = Path(path)
+    files = journal_files(path.parent) if path.name == "journal.jsonl" else [path]   # the journal path also covers rotated parts
     try:
-        lines = open(path).read().splitlines()
+        lines = [ln for f in files for ln in f.read_text().splitlines()]
     except OSError:
         return out
     for ln in lines:

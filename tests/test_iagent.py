@@ -175,11 +175,11 @@ def test_old_spec_hashes_unchanged():
 def test_journal_hashes_still_valid():
     import json
     from pathlib import Path
-    j = Path(__file__).resolve().parent.parent / "agent_memory" / "intraday" / "journal.jsonl"
-    if not j.exists():
+    from agent.memory import iter_records
+    j = Path(__file__).resolve().parent.parent / "agent_memory" / "intraday"
+    if not (j / "journal.jsonl").exists():
         pytest.skip("no journal")
-    for line in j.read_text().splitlines():
-        r = json.loads(line)
+    for r in iter_records(j):
         if r.get("spec") is None:  # an invalid proposal (e.g. from Claude) is journaled as rejected with its raw text only
             assert r.get("status") == "rejected" and "raw" in r
             continue

@@ -114,8 +114,8 @@ def ensure(root: Path, today: date | None = None, candidates=None, fetch=fetch_l
         if len(liq) < 10:
             raise RuntimeError(f"only {len(liq)} liquid symbols answered")
         if ever_search is None:
-            ever_search = {(json.loads(l).get("spec") or {}).get("market") for l in (Path(root) / "journal.jsonl").read_text().splitlines()
-                           if l.strip()} - {None} if (Path(root) / "journal.jsonl").exists() else set()   # rejected ideas may have spec null
+            from agent.memory import iter_records
+            ever_search = {(r.get("spec") or {}).get("market") for r in iter_records(root)} - {None}   # rejected ideas may have spec null
         uni = select(liq, today, cur, ever_search)
         Path(root).mkdir(parents=True, exist_ok=True)
         (Path(root) / FILE).write_text(json.dumps(uni, indent=1) + "\n")
