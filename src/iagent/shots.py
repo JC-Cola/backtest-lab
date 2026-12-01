@@ -178,16 +178,44 @@ def spend(mem, market, evaluate, holdout_fn, now: datetime | None = None, log=la
     extra(market, spec) -> dict merged into the held-out record (single-stock benchmark, lockbox confirmation)."""
     now = now or datetime.now(timezone.utc)
     spent = []
-    while shots_this_month(mem, now) < K_PER_MONTH and paced_ok(mem, now):
-        t = next_shot(mem, evaluate, now=now)
-        if t is None:
-            break
+
+    def shoot(t, more=None):
         s, h = t["spec"], t["hash"]
         if emit:
             emit(s, 2, "busy", "one-shot held-out test", {"source": t.get("proposer"), "market": s["market"]})
         mk = market(s)
-        ho = holdout_fn(mk, s, h) | (extra(mk, s) if extra else {}) | {"ts": now.isoformat(timespec="seconds"), "robustness": round(robustness(t), 3)}
+        ho = holdout_fn(mk, s, h) | (extra(mk, s) if extra else {}) | {"ts": now.isoformat(timespec="seconds"), "robustness": round(robustness(t), 3)} | (more or {})
         mem.update(t["n"], status="promoted", holdout=ho)
         log(f"  held-out shot #{t['n']} (robustness {robustness(t):.2f}): {S.describe(s)}")
         spent.append(t["n"])
+
+    for t, r in requested(mem):   # owner-requested shots: outside the monthly cap/pacing, but counted in BH like every other shot
+        shoot(t, {"owner_request": r.get("reason") or "requested by the owner"})
+    while shots_this_month(mem, now) < K_PER_MONTH and paced_ok(mem, now):
+        t = next_shot(mem, evaluate, now=now)
+        if t is None:
+            break
+        shoot(t)
     return spent
+
+
+REQUESTS = "shot_requests.json"
+
+
+def requested(mem) -> list[tuple[dict, dict]]:
+    """[(trial, request)] from <root>/shot_requests.json ([{n, hash, reason, requested}]) still untested; a request whose hash
+    doesn't match trial n is ignored (stale or mistyped), so a request can never test a different idea than the one named."""
+    import json
+    from pathlib import Path
+    try:
+        reqs = json.loads((Path(mem.root) / REQUESTS).read_text())
+    except (OSError, ValueError):
+        return []
+    out = []
+    for r in reqs if isinstance(reqs, list) else []:
+        n = r.get("n") if isinstance(r, dict) else None
+        if isinstance(n, int) and 0 < n <= len(mem.trials):
+            t = mem.trials[n - 1]
+            if t.get("n") == n and t.get("hash") == r.get("hash") and not t.get("holdout"):
+                out.append((t, r))
+    return out

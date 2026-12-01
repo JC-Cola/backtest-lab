@@ -256,3 +256,21 @@ def test_feature_weights_move_away_from_one(tmp_path):
     fw = w.feature_weights()
     assert fw["gap"] > 1.5 and fw["rv_5d"] < 0.7 and 0.2 <= fw["rv_5d"] and fw["gap"] <= 5.0
     assert fw["gap"] / fw["rv_5d"] > 3
+
+
+def test_owner_requested_shot_runs_outside_cap_and_only_for_matching_hash(tmp_path):
+    import json
+    specs = [spec(time=t) for t in (30, 60, 90, 120, 150)]
+    m = mem_with(tmp_path, [rec(s, folds=(1 + i, 1 + i, 1 + i), f2=(1 + i, 1 + i, 1 + i)) for i, s in enumerate(specs)])
+    spent_on = []
+    ho = _ho(spent_on)
+    ev = lambda s: pytest.fail("all records already have 2x folds")
+    assert len(H.spend(m, lambda s: None, ev, ho, now=NOW)) == 1                              # normal shot -> now paced out
+    t = m.trials[0]
+    (tmp_path / H.REQUESTS).write_text(json.dumps([{"n": t["n"], "hash": "wrong", "reason": "x"}]))
+    assert H.spend(m, lambda s: None, ev, ho, now=NOW + timedelta(days=1)) == []              # hash mismatch: ignored
+    (tmp_path / H.REQUESTS).write_text(json.dumps([{"n": t["n"], "hash": t["hash"], "reason": "owner pick"}]))
+    got = H.spend(m, lambda s: None, ev, ho, now=NOW + timedelta(days=1))
+    assert got == [t["n"]] and m.trials[0]["holdout"]["owner_request"] == "owner pick"       # runs despite pacing
+    assert H.spend(m, lambda s: None, ev, ho, now=NOW + timedelta(days=2)) == []              # once only
+    assert len(IMemory(tmp_path).holdout_tests()) == 2                                        # counted like any shot
