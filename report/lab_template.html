@@ -368,7 +368,8 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   <button data-f="qlib" aria-pressed="false"><b>qlib</b><small>Microsoft qlib model, daily stock picks</small></button>
   <button data-f="ta" aria-pressed="false"><b>TradingAgents</b><small>AI analysts decide after the close, holds overnight</small></button>
   <button data-f="news_shadow" aria-pressed="false"><b>News trader (shadow)</b><small>trades big news moves on paper, not traded</small></button>
-  <button data-f="compare" aria-pressed="false"><b>Compare</b><small>all four side by side</small></button>
+  <button data-f="finrl" aria-pressed="false"><b>FinRL (shadow)</b><small>RL agent retrained monthly, simulated, not traded</small></button>
+  <button data-f="compare" aria-pressed="false"><b>Compare</b><small>all accounts side by side</small></button>
 </nav>
 <nav class="mainsw" id="nvar" aria-label="Which News trader variant to show" hidden></nav>
 <div class="livebar" id="livebar"><span id="live-badge" role="status"></span></div>
@@ -507,6 +508,26 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 <main id="view-ntrades" class="calview" hidden>
   <div class="panel"><div class="ph"><span class="cap" id="ntr-cap">Trades</span><span class="r" id="ntr-r"></span></div><div class="tvwrap"><table class="tvtab" id="ntr-tab"></table></div></div>
   <p class="note" id="ntr-note"></p>
+</main>
+
+<main id="view-finrl" class="calview" hidden>
+  <h2>FinRL (shadow · simulated $25k, monthly retrain, no orders)</h2>
+  <div class="stats" id="fin-sum"></div>
+  <p class="note" id="fin-note"></p>
+  <div class="panel"><div class="ph"><span class="cap">Model</span><span class="r" id="fin-model-r"></span></div><div class="kv" id="fin-model" style="padding:0 14px 10px"></div></div>
+  <div class="panel"><div class="ph"><span class="cap">Open positions</span><span class="r" id="fin-pos-r"></span></div><div class="tvwrap"><table class="tvtab" id="fin-pos"></table></div></div>
+  <div class="panel" id="fin-replay" style="border-style:dashed">
+    <div class="ph"><span class="cap">Replay (not live)</span><span class="r" id="fin-replay-r"></span></div>
+    <p class="note" id="fin-replay-note" style="padding:0 14px"></p>
+    <div class="tvwrap"><table class="tvtab" id="fin-replay-tab"></table></div>
+    <div class="ph"><span class="cap">Replay by month (the month's model never saw that month)</span></div>
+    <div class="tvwrap"><table class="tvtab" id="fin-replay-mo"></table></div>
+  </div>
+</main>
+
+<main id="view-ftrades" class="calview" hidden>
+  <div class="panel"><div class="ph"><span class="cap" id="ftr-cap">Trades</span><span class="r" id="ftr-r"></span></div><div class="tvwrap"><table class="tvtab" id="ftr-tab"></table></div></div>
+  <p class="note" id="ftr-note"></p>
 </main>
 
 <main id="view-compare" class="calview" hidden>
@@ -943,10 +964,11 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   function showTab(k) { curTab = k; applyViews(); }
   // One place decides what is on screen from the tab (Research / Backtest / P&L calendar / Balance history) and the account switch.
   function applyViews() {
-    const k = curTab, cmp = lfilter === "compare", ours = lfilter === "intraday", nw = lfilter === "news_shadow";
+    const k = curTab, cmp = lfilter === "compare", ours = lfilter === "intraday", nw = lfilter === "news_shadow", fin = lfilter === "finrl", off = (nw && !NA) || (fin && !FA);
     Object.entries(tabs).forEach(([k2, t2]) => t2.setAttribute("aria-selected", String(k2 === k)));
     $("view-research").hidden = k !== "research"; $("view-backtest").hidden = k !== "backtest" || !ours;
-    $("view-calendar").hidden = k !== "calendar" || cmp || (nw && !NA); $("view-balance").hidden = k !== "balance" || cmp || (nw && !NA); $("view-news").hidden = !nw || (k !== "backtest" && !!NA);
+    $("view-calendar").hidden = k !== "calendar" || cmp || off; $("view-balance").hidden = k !== "balance" || cmp || off;
+    $("view-finrl").hidden = !fin || k !== "backtest"; $("view-ftrades").hidden = !fin || k === "research"; $("view-news").hidden = !nw || (k !== "backtest" && !!NA);
     $("view-ntrades").hidden = !nw || k === "research"; $("nvar").hidden = !nw || k === "research";
     $("view-compare").hidden = !cmp || k === "research";
     $("cmp-a").hidden = k !== "backtest"; $("cmp-b").hidden = k !== "calendar"; $("cmp-c").hidden = k !== "balance";
@@ -956,8 +978,10 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     if (k === "backtest" && ours) { renderParams(); renderAll(); }
     if (nw && k === "backtest") renderNews();
     if (nw && k !== "research") { renderNvar(); renderNewsTrades(); }
-    if (k === "calendar" && !cmp && (!nw || NA)) renderCal(acctData());
-    if (k === "balance" && !cmp && (!nw || NA)) renderBalance(acctData());
+    if (fin && k === "backtest") renderFinrl();
+    if (fin && k !== "research") renderFinrlTrades();
+    if (k === "calendar" && !cmp && !off) renderCal(acctData());
+    if (k === "balance" && !cmp && !off) renderBalance(acctData());
     if (cmp && k !== "research") renderCompare();
   }
   Object.entries(tabs).forEach(([k, t]) => t.addEventListener("click", () => showTab(k)));
@@ -983,15 +1007,20 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     { f: "ta", key: "ta", nm: "TradingAgents", short: "TradingAgents", sub: "AI analysts decide after the close, holds overnight", color: "--agent", snap: "system_ta" }];
   const ACCF = Object.fromEntries(ACC.map(a => [a.f, a]));
   let lfilter = "intraday";  // "intraday" | "qlib" | "ta" | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows and anything unknown open on Intraday
-  try { let f = localStorage.getItem("lab-lfilter"); if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f; } catch (e) {}
+  try { let f = localStorage.getItem("lab-lfilter"); if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || f === "finrl" || ACCF[f]) lfilter = f; } catch (e) {}
   // The six simulated $25k News trader accounts (news_account.json): registered as offline-only accounts (no live key) so the calendar / balance code is shared.
   const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-5d", "momentum-1d", "reversal-5d", "reversal-1d", "llm-5d", "llm-1d"];
   const NLABEL = "shadow · simulated $25k, no orders";
   if (NA) for (const v of Object.keys(NA.accounts)) D["news_acct_" + v] = NA.accounts[v];
   let newsVar = "momentum-5d"; try { const v = localStorage.getItem("lab-newsvar"); if (NA && NA.accounts[v]) newsVar = v; } catch (e) {}
   const newsAcc = () => ({ f: "news_shadow", key: null, nm: "News trader " + newsVar + " (" + NLABEL + ")", short: "News " + newsVar, color: "--muted", snap: "news_acct_" + newsVar });
-  const acc = () => lfilter === "news_shadow" ? newsAcc() : ACCF[lfilter];
-  const acctData = () => lfilter === "compare" ? null : lfilter === "news_shadow" ? (NA ? D["news_acct_" + newsVar] : null) : D[ACCF[lfilter].snap];
+  // The FinRL shadow account (finrl_shadow.json, one account "finrl-sac"): offline-only like the News accounts, shown in its own view (renderFinrl).
+  const FA = D.finrl_shadow && D.finrl_shadow.accounts && D.finrl_shadow.accounts["finrl-sac"] ? D.finrl_shadow : null;
+  const FLABEL = "shadow · simulated $25k, monthly retrain, no orders", FNAME = "FinRL (" + FLABEL + ")";
+  if (FA) D.finrl_acct = FA.accounts["finrl-sac"];
+  const finAcc = () => ({ f: "finrl", key: null, nm: FNAME, short: "FinRL", color: "--accent", snap: "finrl_acct" });
+  const acc = () => lfilter === "news_shadow" ? newsAcc() : lfilter === "finrl" ? finAcc() : ACCF[lfilter];
+  const acctData = () => lfilter === "compare" ? null : lfilter === "news_shadow" ? (NA ? D["news_acct_" + newsVar] : null) : lfilter === "finrl" ? (FA ? D.finrl_acct : null) : D[ACCF[lfilter].snap];
   function renderPorts() {
     const H = D.hidden || [];
     $("hidden-note").textContent = H.length ? `Only strategies that made money in their test years are shown; ${H.length} that lost money are hidden: ${H.join(", ")}.` : "";
@@ -1317,7 +1346,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     ta: "TradingAgents lets AI analysts decide after the close and can hold overnight. Paper money; it has its own account and does not use the rankings below." };
   function renderAcct() {
     const box = $("acct"), f = lfilter;
-    if (f === "compare" || f === "news_shadow") { box.hidden = true; return; }
+    if (f === "compare" || f === "news_shadow" || f === "finrl") { box.hidden = true; return; }
     const AC = ACCF[f], A = acctData();
     box.hidden = curTab !== "backtest" || (f === "intraday" && !A);
     $("ac-title").textContent = (AC.shadow ? "Shadow ledger: " : "Live paper trading: ") + AC.nm;
@@ -1498,6 +1527,42 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
         usd(t.notional, 0), { t: susd(t.pl), c: cls(t.pl) }, { t: spct(t.pct / 100), c: cls(t.pl) }]), 5);
     $("ntr-note").textContent = `${NLABEL}. Each variant is a made-up account that starts at $25,000 on ${NA.started}; no order is ever sent. Entry at the next open after the signal, exit at the open ${A.hold} day${A.hold > 1 ? "s" : ""} later, 0.05% a side; each day's entries share ${A.hold === 1 ? "100%" : "20%"} of start-of-day equity, at most 20% per trade, shorts allowed. Open trades are marked at the last close (entry cost counted, exit cost not yet). Closed trades add up to realized ${susd(A.realized)}; open ones ${susd(A.unrealized)}.`;
   }
+  function renderFinrl() {  // the FinRL shadow account: tiles, model box, open positions and the (clearly separate) walk-forward replay
+    const A = D.finrl_acct, R = FA && FA.replay;
+    if (!A) { $("fin-sum").replaceChildren(); $("fin-note").textContent = "No data yet."; return; }
+    const tot = A.equity - A.start_equity, day = A.equity - A.last_equity, M = A.model || {}, wr = A.win_rate == null ? "—" : pct(A.win_rate, 0);
+    $("fin-sum").replaceChildren(tile("Account value", usd(A.equity, 2), "started with " + usd(A.start_equity)), tile("Profit / loss so far", susd(tot), pct(tot / A.start_equity, 2), cls(tot)),
+      tile("Since last close", susd(day), pct(day / (A.last_equity || A.equity), 2), cls(day)), tile("Invested", usd(A.invested, 2), usd(A.cash, 2) + " in cash"));
+    $("fin-note").textContent = `${FLABEL}. A made-up account that starts at $25,000 on ${FA.started} and trades the 28 Dow stocks long-only (no leverage); no order is ever sent. The agent is judged only on days after its start, with models that never saw them. ` +
+      ((FA.accounts["finrl-sac"].calendar || []).length ? "" : "No trading day yet: the first fills happen at the close of the second session. ") + `Fees so far ${usd(A.total_fees || 0, 2)} (0.10% a side).`;
+    $("fin-model-r").textContent = M.month ? "used for " + M.month : "";
+    kv($("fin-model"), [["Algorithm", `${M.algo || FA.algo} (FinRL StockTradingEnv, stable-baselines3)`], ["Seed", String(M.seed != null ? M.seed : FA.seed)], ["Trained through", M.trained_through || "—"],
+      ["Retrained at", M.retrained_at ? M.retrained_at.replace("T", " ").slice(0, 16) + " UTC" : "—"], ["Training days", M.n_train_days != null ? String(M.n_train_days) : "—"],
+      ["Retrain rule", "monthly, all data to date (expanding window)"], ["Fills", "lag 1: decided on day t's close, filled at day t+1's close"], ["Cost", "0.10% per side"],
+      ["Model hash", M.model_sha256 ? M.model_sha256.slice(0, 12) : "—"]]);
+    const P = A.positions || [];
+    $("fin-pos-r").textContent = `${P.length} held`;
+    ntable("fin-pos", ["Symbol", "Shares", "Avg cost", "Last", "Value", "P&L $", "P&L %"], P.map(p => [p.symbol, p.shares != null ? p.shares.toFixed(2) : "—", usd(p.entry_px, 2), usd(p.price, 2), usd(p.value, 0), { t: susd(p.pl), c: cls(p.pl) }, { t: spct(p.pl_pct / 100), c: cls(p.pl) }]), 1);
+    const box = $("fin-replay"); box.hidden = !R; if (!R) return;
+    const w = R.full, sc = R.same_close_fills && R.same_close_fills.full, row = (nm, s) => [nm, { t: spct(s.total_return), c: cls(s.total_return) }, f2(s.sharpe), spct(s.max_drawdown)];
+    $("fin-replay-r").textContent = `${R.first_session} to ${R.last_session} · ${R.n_models} monthly models`;
+    $("fin-replay-note").textContent = "Not live and not the account above: a backtest of how the monthly-retrain rule would have done, each month's model trained only on data before that month, one continuous $25,000 book, same costs, last 12 months only (a full 2022 replay was too slow). " +
+      "A year is a short, noisy window.";
+    ntable("fin-replay-tab", ["Replay, " + R.first_session + " to " + w.through, "Return", "Sharpe", "Max drawdown"], [row("FinRL, monthly retrain, lag-1 fills (the live rule)", w.finrl), ...(sc ? [row("FinRL, same-close fills (optimistic)", sc.finrl)] : []),
+      row("SPY buy-and-hold", w.spy), row("Equal-weight 28 stocks, buy-and-hold", w.ew28_buy_hold)], 1);
+    ntable("fin-replay-mo", ["Month", "Trained through", "FinRL", "SPY"], (R.months || []).map(m => [m.month, m.trained_through, { t: spct(m.return_pct / 100), c: cls(m.return_pct) }, { t: spct(m.spy_return_pct / 100), c: cls(m.spy_return_pct) }]), 2);
+  }
+  function renderFinrlTrades() {  // open positions first, then the newest sells; green / red P&L
+    const A = FA && D.finrl_acct, tab = $("ftr-tab");
+    if (!A) { $("ftr-cap").textContent = "Trades"; $("ftr-r").textContent = ""; $("ftr-note").textContent = ""; tab.replaceChildren(); return; }
+    const T = A.trades || [], px = v => v == null ? "—" : usd(v, 2);
+    $("ftr-cap").textContent = `Trades · FinRL · ${FLABEL}`;
+    $("ftr-r").textContent = `${A.n_open} open · ${A.n_closed} sells` + (T.length < A.n_trades ? ` · latest ${T.length} of ${A.n_trades}` : "");
+    ntable("ftr-tab", ["Symbol", "Status", "Note", "Held since", "Avg cost", "Sold at / last", "Size", "P&L $", "P&L %"],
+      T.map(t => [t.symbol, t.status === "open" ? "open" : "sold", t.headline || "—", t.entry_date, px(t.entry_px), px(t.exit_px != null ? t.exit_px : t.last_px) + (t.status === "open" ? " (last)" : ""),
+        usd(t.notional, 0), { t: susd(t.pl), c: cls(t.pl) }, { t: spct(t.pct / 100), c: cls(t.pl) }]), 4);
+    $("ftr-note").textContent = `${FLABEL}. Average-cost bookkeeping: each row is one sale of part or all of a position (net of the 0.10% sell fee, buy fee included in the average cost); open rows are marked at the last close. Sells add up to realized ${susd(A.realized)}; open positions ${susd(A.unrealized)}.`;
+  }
   function renderCompare() {
     const data = ACC.map(a => ({ a, A: D[a.snap], S: canonOf(a) }));
     $("cmp-cards").replaceChildren(...data.map(({ a, A }) => {
@@ -1515,6 +1580,12 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       c.append(Object.assign(document.createElement("h3"), { textContent: "News trader momentum-5d (shadow)" }), Object.assign(document.createElement("span"), { className: "sub", textContent: NLABEL }));
       kv(kvb, [["Today", `${susd(day)} (${spct(day / (A.last_equity || A.equity))})`, day > 0 ? "ok" : day < 0 ? "bad" : ""], ["Since start", `${susd(tot)} (${spct(tot / A.start_equity)})`, tot > 0 ? "ok" : tot < 0 ? "bad" : ""],
         ["Open positions", String(A.n_open)], ["Trades (closed)", String(A.n_closed)]]);
+      c.append(Object.assign(document.createElement("span"), { className: "big", textContent: usd(A.equity, 2) }), kvb); $("cmp-cards").append(c); }
+    if (FA) { const A = D.finrl_acct, c = document.createElement("div"), kvb = document.createElement("div"), tot = A.equity - A.start_equity, day = A.equity - A.last_equity;
+      c.className = "cmp-card"; c.style.setProperty("--c", "var(--accent)"); kvb.className = "kv";
+      c.append(Object.assign(document.createElement("h3"), { textContent: "FinRL (shadow)" }), Object.assign(document.createElement("span"), { className: "sub", textContent: FLABEL }));
+      kv(kvb, [["Today", `${susd(day)} (${spct(day / (A.last_equity || A.equity))})`, day > 0 ? "ok" : day < 0 ? "bad" : ""], ["Since start", `${susd(tot)} (${spct(tot / A.start_equity)})`, tot > 0 ? "ok" : tot < 0 ? "bad" : ""],
+        ["Open positions", String(A.n_open)], ["Sells", String(A.n_closed)]]);
       c.append(Object.assign(document.createElement("span"), { className: "big", textContent: usd(A.equity, 2) }), kvb); $("cmp-cards").append(c); }
     { const N = D.news_shadow, c = document.createElement("div"); c.className = "cmp-card"; c.style.setProperty("--c", "var(--muted)");
       c.append(Object.assign(document.createElement("h3"), { textContent: "News trader (shadow)" }), Object.assign(document.createElement("span"), { className: "sub", textContent: "shadow · hypothetical trades on news shocks, not traded" }));
@@ -1738,7 +1809,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   }
   function liveRerender() {
     if (lfilter === "compare") { if (curTab !== "research") renderCompare(); return; }
-    if (lfilter === "news_shadow") return;
+    if (lfilter === "news_shadow" || lfilter === "finrl") return;
     renderAcct();
     if (curTab === "calendar") renderCal(acctData());
     if (curTab === "balance") renderBalance(acctData());

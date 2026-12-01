@@ -392,6 +392,27 @@ def slim_news_account(d, max_closed=150, max_rows=40):
     return out
 
 
+def slim_finrl(d, max_closed=150, max_rows=40):
+    """The FinRL shadow account (agent_memory/finrl_shadow.json) for the page: no internal book / model list, the trade list capped (every open
+    position, the newest `max_closed` sells), the ledger capped, and the replay without its daily equity series. None when the file is missing."""
+    acc = ((d or {}).get("accounts") or {}).get("finrl-sac") if isinstance(d, dict) else None
+    if not acc:
+        return None
+    a = dict(acc, generated=acc.get("generated") or d.get("built"))
+    tr = a.get("trades") or []
+    a["trades"] = [t for t in tr if t.get("status") == "open"] + [t for t in tr if t.get("status") != "open"][:max_closed]
+    bh = dict(a.get("balance_history") or {})
+    bh["rows"] = (bh.get("rows") or [])[:max_rows]
+    a["balance_history"] = bh
+    rp = dict(d["replay"]) if isinstance(d.get("replay"), dict) else None
+    if rp:
+        rp.pop("equity", None)
+        if isinstance(rp.get("same_close_fills"), dict):
+            rp["same_close_fills"] = {k: v for k, v in rp["same_close_fills"].items() if k != "equity"}
+    keep = ("label", "started", "asof", "start_equity", "built", "algo", "seed", "steps", "cost_per_side", "execution", "rule", "scale")
+    return {**{k: d.get(k) for k in keep}, "accounts": {"finrl-sac": a}, "replay": rp}
+
+
 def slim_qlib_backtest(q):
     """The small 'Backtest' box for qlib: test-years numbers at 0.10%/side from results/qlib15.json (no daily series or weights)."""
     try:
@@ -432,7 +453,7 @@ def main():
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": _snapshot("system_ta.json"),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "finrl_shadow": slim_finrl(_snapshot("finrl_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
                        "adjustments": adjustments.load(), "generated": results_meta["generated"]},
                       separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "report" / "lab_template.html").read_text().replace("/*LAB*/", blob)

@@ -1,0 +1,58 @@
+name: finrl_shadow
+# FinRL shadow account: a simulated $25,000 book run by the study-16 SAC agent, retrained on the first run of each month on all
+# data so far (walk-forward) and judged only on months it never trained on. NO ORDERS are placed anywhere (no broker keys here).
+# Timer: Supabase pg_cron dispatches this workflow on weekdays after the US close (recommended 22:15 UTC); no GitHub cron.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: backtest-lab-finrl-shadow
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  finrl_shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90   # a monthly retrain (SAC, 70k steps) is the long step; ordinary days take a couple of minutes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-research.txt
+      - name: Install the FinRL environment (CPU torch; finrl 0.3.7 ships no dependency list, pins as in requirements-research.txt)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt "pandas<3" "numpy<2.3" gymnasium==1.4.0 stable-baselines3==2.9.2 stockstats==0.6.13 \
+            scipy scikit-learn pyyaml
+          pip install --no-deps finrl==0.3.7
+      - id: today
+        run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      # Run-id key: every run saves a fresh cache (a same-day re-run would otherwise hit the exact key and skip the save), and the
+      # newest finrl-shadow- cache is restored, so the month's trained model survives between runs.
+      - uses: actions/cache@v4
+        with:
+          path: data/finrl_shadow
+          key: finrl-shadow-${{ steps.today.outputs.d }}-${{ github.run_id }}
+          restore-keys: |
+            finrl-shadow-
+      - name: Retrain (first run of a new month, or if the cached model is gone) and step every new session
+        run: cd src && python finrl_shadow.py
+      - name: Commit the state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- agent_memory/finrl_shadow.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "FinRL shadow $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

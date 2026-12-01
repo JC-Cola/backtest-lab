@@ -23,7 +23,7 @@ def test_template_has_account_switch_by_repo_name_and_compare():
         assert needle in t
     # same storage key as before; the old "longterm" value falls back to Ours
     assert 'localStorage.getItem("lab-lfilter")' in t and 'localStorage.setItem("lab-lfilter"' in t
-    assert 'if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f' in t   # the old System B value now opens qlib; retired shadows fall back to Intraday
+    assert 'if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || f === "finrl" || ACCF[f]) lfilter = f' in t   # the old System B value now opens qlib; retired shadows fall back to Intraday
 
 
 def test_template_reads_system_snapshots_and_shows_decisions():
