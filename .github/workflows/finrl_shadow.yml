@@ -1,9 +1,12 @@
 name: finrl_shadow
 # FinRL shadow account: a simulated $25,000 book run by the study-16 SAC agent, retrained on the first run of each month on all
 # data so far (walk-forward) and judged only on months it never trained on. NO ORDERS are placed anywhere (no broker keys here).
-# Timer: Supabase pg_cron dispatches this workflow on weekdays after the US close (recommended 22:15 UTC); no GitHub cron.
+# Timer: GitHub cron (weekdays 22:15 UTC). GitHub may drop a scheduled run; the script is idempotent and catches up every
+# missed session on the next run, so that is harmless here (unlike the intraday jobs, which use Supabase pg_cron).
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "15 22 * * 1-5"
 
 concurrency:
   group: backtest-lab-finrl-shadow
