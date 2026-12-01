@@ -558,7 +558,7 @@ The 5-day alpha of plus 4.6 percent validates the short-term directional call, t
 
 <!-- ENTRY_END -->
 
-[2026-11-19 | SPY | Underweight | pending]
+[2026-11-19 | SPY | Underweight | +6.2% | +0.0% | 5d | resolved:2026-11-30]
 
 DECISION:
 **Rating**: Underweight
@@ -571,9 +571,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus zero percent on a plus six point two percent raw return shows the underweight call was mistimed in the immediate term, though this five-day window is far too short to judge a three to six month structural thesis. This rapid bounce undercuts the tactical warning against bottom-fishing oversold conditions, as momentum briefly overpowered the breakdown below the two hundred-day moving average. Future analyses in high-volatility regimes must incorporate RSI extremes to scale back aggressive risk reductions when short-term rubber-band snaps are probable.
+
 <!-- ENTRY_END -->
 
-[2026-11-19 | QQQ | Underweight | pending]
+[2026-11-19 | QQQ | Underweight | +8.2% | +1.9% | 5d | resolved:2026-11-30]
 
 DECISION:
 **Rating**: Underweight
@@ -586,9 +589,12 @@ DECISION:
 
 **Time Horizon**: Short-to-medium term
 
+REFLECTION:
+The 5-day alpha of plus 1.9 percent indicates that the market continued lower initially, though this window is far too short to judge a structural bearish thesis predicated on macroeconomic shifts. This immediate downward drift supports the thesis that breaking the 200 simple moving average triggered institutional distribution in key heavyweights. A concrete lesson for the next analysis is to incorporate tighter tactical stop-losses for defensive underweights when high Average True Range environments can produce rapid mean-reversion bounces before the broader trend asserts itself.
+
 <!-- ENTRY_END -->
 
-[2026-11-19 | NVDA | Buy | pending]
+[2026-11-19 | NVDA | Buy | +21.5% | +15.3% | 5d | resolved:2026-11-30]
 
 DECISION:
 **Rating**: Buy
@@ -601,9 +607,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 15.3 percent confirms the immediate directional call, though this window is far too short to judge the broader 3 to 6-month fundamental thesis. This sharp rebound validates the thesis that extreme technical oversold conditions and an RSI of 19.64 offered an asymmetric risk-reward entry despite institutional distribution. Future analyses of oversold high-growth names should prioritize tiered entry scaling, as the initial 2.5 percent allocation captured rapid mean reversion while limiting exposure to ongoing volatility.
+
 <!-- ENTRY_END -->
 
-[2026-11-19 | WSM | Overweight | pending]
+[2026-11-19 | WSM | Overweight | -1.9% | -8.2% | 5d | resolved:2026-11-30]
 
 DECISION:
 **Rating**: Overweight
@@ -616,9 +625,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The negative 8.2 percent alpha over five days reflects immediate underperformance, though this five-day window is far too short to judge a three-to-six-month fundamental thesis. This drawdown directly tests the decision to forgo a tight stop-loss near the 200 SMA, temporarily undercutting the premise that high volatility alone justifies wide risk thresholds without immediate downside protection. Future analyses of high-volatility setups must incorporate time-based stop conditions rather than relying solely on ATR-based buffers to mitigate near-term momentum bleed.
+
 <!-- ENTRY_END -->
 
-[2026-11-19 | PDD | Overweight | pending]
+[2026-11-19 | PDD | Overweight | +5.4% | -0.9% | 5d | resolved:2026-11-30]
 
 DECISION:
 **Rating**: Overweight
@@ -630,6 +642,9 @@ DECISION:
 **Price Target**: 89.36
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The negative five-day alpha of minus zero point nine percent provides too short a window to judge the multi-month thesis, though the positive raw return of five point four percent aligns with the tactical momentum view. This brief period neither validates nor invalidates the core fundamental thesis regarding operational maturity and valuation, as regulatory headwinds and resistance levels operate over longer horizons. Future analyses should explicitly decouple short-term tactical entry momentum from longer-term structural headwinds to better calibrate initial position sizing.
 
 <!-- ENTRY_END -->
 
@@ -1054,6 +1069,81 @@ DECISION:
 **Investment Thesis**: The bullish case for CRWD hinges on strong fundamental metrics, specifically $2.08 billion in free cash flow and a strategic, albeit dilutive, acquisition of Zscaler that positions the company to dominate the AI-agent security market. While the conservative argument correctly highlights valuation risks (142x forward P/E) and insider selling, the technical setup confirms a shift in momentum with the reclaim of the 10 EMA and middle Bollinger band. This move justifies a tactical entry, provided the $204.0 support level—which accounts for the $15.23 ATR—remains intact. Failure to hold this support or a reversal at the 50 SMA overhead resistance would invalidate the thesis and necessitate an immediate reduction in exposure.
 
 **Price Target**: 248.93
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-01 | SPY | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94.
+
+**Investment Thesis**: The thesis hinges on the successful defense of the 200-day SMA ($731.58) combined with early signs of positive momentum, specifically the MACD flip to +1.10 and recovering RSI. While the conservative macro concerns regarding a 99% probability of no rate cuts and an elevated 23.51 P/E are valid, they are sufficiently discounted by the recent capitulation. This position remains 'Overweight' rather than 'Buy' to mitigate risk in a high-volatility environment. The thesis will be invalidated if SPY decisively breaches $730.00, signaling a structural breakdown, requiring an immediate pivot to reduce exposure.
+
+**Price Target**: 772.0
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-01 | QQQ | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position size without adding exposure. Wait for a decisive daily close above the 200-day SMA ($683.39) to signal a confirmed trend reversal, while using the $619.32 lower Bollinger Band level to reassess the long-term thesis if tested.
+
+**Investment Thesis**: The debate demonstrates that QQQ is caught in a technical 'no-man's-land.' While the aggressive analyst correctly identifies strong sentiment, ETF inflows, and a constructive RSI reset as evidence of an oversold bounce, these factors remain speculative against the primary technical trend. The asset is trading at $670.01, structurally trapped beneath both the 200-day SMA ($683.39) and the 50-day SMA ($703.04), which act as significant overhead resistance. Given the high ATR of $19.95, attempting to aggressively add exposure before these levels are reclaimed exposes the portfolio to unnecessary whipsaw risk. We prioritize the conservative and neutral consensus, which rightly argues that capital preservation is paramount until the index proves it has exited this counter-trend relief phase.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-01 | NVDA | Buy | pending]
+
+DECISION:
+**Rating**: Buy
+
+**Executive Summary**: Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside.
+
+**Investment Thesis**: The investment case is anchored in the extreme disconnect between NVDA's fundamental financial metrics—specifically a 66% operating margin, $99.24 billion in free cash flow, and a forward P/E of 9.43 with a PEG ratio of 0.17—and its current technical pricing. While the Conservative Analyst correctly notes the downtrend below 50-day and 200-day SMAs and regulatory risks, the Neutral and Aggressive analysts provide a compelling argument that these factors are currently over-discounted. The stock is currently stabilizing above the 10 EMA (155.22) and the volume-weighted moving average (155.11), signaling institutional support at these levels. By utilizing the Neutral Analyst's recommendation for a tighter, volatility-adjusted stop-loss ($143.50) instead of the deep support levels proposed by others, we mitigate the risk of excessive capital drawdown while maintaining exposure to a potential mean-reversion move. The thesis is invalidated if the stock sustains a breach of the $143.50 support level, indicating that regulatory or structural headwinds have permanently overwhelmed the fundamental valuation floor.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-01 | BE | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles.
+
+**Investment Thesis**: The investment case is anchored in the structural necessity of modular power solutions to resolve the AI data center energy bottleneck, shifting Bloom Energy's narrative from speculative clean tech to critical infrastructure. While the bear case rightly highlights high valuation multiples and insider selling as risks, the explosive growth potential from projects like the Texas data center initiative warrants exposure. We choose an Overweight stance rather than a Buy to account for the speculative nature of current regulatory filings and elevated ATR, prioritizing a scaled entry to avoid the volatility of the recent parabolic breakout. The thesis remains intact provided the company continues to secure energy infrastructure contracts; it would be invalidated if Texas permit negotiations stall or fundamental growth fails to justify the current premium valuation.
+
+**Price Target**: 284.0
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-01 | CPRT | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50.
+
+**Investment Thesis**: The investment thesis is built on the strength of Copart's long-term fundamentals—evidenced by a 4.8% revenue beat, elite 35.42% operating margins, and a nearly debt-free balance sheet (0.97% D/E)—which outweigh the transient noise of ACV integration costs. While the conservative camp rightly notes significant institutional distribution and a breach of the 200 SMA, the aggressive bull case highlights a clear technical oversold exhaustion point via a lower Bollinger Band breach. The proposed 0.5x position size strikes the necessary balance, acknowledging the current volatility while exploiting a discount on a fundamentally dominant asset. The thesis would be invalidated if the stock decisively breaks and holds below the $29.40 support level, signaling that the margin compression from recent acquisitions is structurally damaging rather than a temporary digestive phase.
+
+**Price Target**: 31.5
 
 **Time Horizon**: 3-6 months
 
