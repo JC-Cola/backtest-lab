@@ -10,7 +10,7 @@ only changes when something happened (so the workflow's commit is empty on quiet
 
 Per run: scale-ins ("above X" = last completed 5-min close >= X on SUSTAIN=3 consecutive checks, "below" mirrored, "near X"
 = within 0.5% on one check), plan exit triggers (market close, stops cancelled first), expiry (valid_days sessions), and
-"every open position has its stop live" (re-placed if it was cancelled). Telegram only when an order is placed/cancelled.
+"every open position has its stop live" (re-placed if it was cancelled; gapped through the stop -> market exit). Telegram only when an order is placed/cancelled.
 """
 from __future__ import annotations
 
@@ -145,19 +145,33 @@ def _stop_breach(ex):
     return True, float(m.group(1)) if m else None
 
 
-def _breach_active(rec, stop, now):
-    """A recorded breach of this same stop value from today (UTC): don't retry/re-alert until the stop changes or the day does."""
-    b = rec.get("stop_breached")
-    if not b:
-        return False
-    try:
-        same_day = datetime.fromisoformat(b["at"]).astimezone(timezone.utc).date() == now.astimezone(timezone.utc).date()
-    except (KeyError, TypeError, ValueError):
-        same_day = False
-    if b.get("stop") == stop and same_day:
-        return True
+def _breach_exit(broker, sym, rec, qty, stop, px, now):
+    """The price is already through the stop: do what the resting stop would have done and close the whole position at market.
+    Recorded like a plan exit (status "exited", rec["stop_exit"], log line). A pending/filled exit order is never sent twice;
+    a failed or dead one is retried next run. Returns the event text."""
+    n, prev = int(abs(qty)), rec.get("stop_exit") or {}
+    shown = f"${px:g}" if px is not None else "(unknown)"
+    if prev.get("order_id"):
+        try:
+            st = TB._v(broker.get_order_by_id(prev["order_id"]).status)
+        except Exception:
+            st = "unknown"
+        if st in TB.LIVE or st in ("filled", "unknown"):
+            rec["status"] = "exited"
+            return None
+    tries = prev.get("tries", 0)
+    cid = f"tap-bx-{sym}-{rec['date']}-{now.astimezone(timezone.utc):%Y%m%d}" + (f"-{tries}" if tries else "")
+    side = TB.exit_side(qty)
+    oid, err = _market(broker, sym, side, n, cid)
+    if err:
+        return f"{sym}: price {shown} was already through the plan's ${stop:g} stop and the market exit FAILED: {err}; retry next run"
+    rec["stop_exit"] = {"order_id": oid, "cid": cid, "stop": stop, "price": px, "qty": n, "side": side, "tries": tries + 1,
+                        "at": now.isoformat(timespec="seconds")}
     rec.pop("stop_breached", None)
-    return False
+    rec["status"] = "exited"
+    rec["log"] = (rec.get("log", []) + [f"{now.date()}: gapped through ${stop:g} stop, {side} {n} at market (order {oid[:8]})"])[-20:]
+    return (f"{sym}: price {shown} was already through the plan's ${stop:g} stop, so the stop couldn't be placed; "
+            f"{'SOLD' if side == 'sell' else 'BOUGHT'} {n} sh at market (order {oid[:8]})")
 
 
 def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
@@ -203,17 +217,13 @@ def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     rec["placed"] = None
     if not rec.get("status") == "active" or n < 1:
         return f"{sym}: " + ", ".join(ev) if ev else None
-    if _breach_active(rec, stop, now):
-        return f"{sym}: " + ", ".join(ev) if ev else None
     try:
         got = TB.place_protection(broker, sym, qty, stop, tp, _stamp(now))
     except Exception as ex:
         breached, px = _stop_breach(ex)
-        if breached:   # gapped through the stop: no automatic exit, tell the owner once (per day)
+        if breached:   # gapped through the stop: exit at market, as the resting stop would have
             rec["stop_breached"] = {"stop": stop, "price": px, "at": now.isoformat(timespec="seconds")}
-            ev.append(f"price {'$' + format(px, 'g') if px is not None else '(unknown)'} is already through the plan's ${stop:g} stop, "
-                      "so the stop can't be placed; position is unprotected (no automatic exit - owner decision)")
-            return f"{sym}: " + ", ".join(ev)
+            return _breach_exit(broker, sym, rec, qty, stop, px, now) or (f"{sym}: " + ", ".join(ev) if ev else None)
         return f"{sym}: " + ", ".join(ev + [f"protection FAILED: {str(ex)[:90]}"])
     rec.pop("stop_breached", None)
     if got:

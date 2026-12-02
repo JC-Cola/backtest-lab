@@ -607,41 +607,68 @@ def _breach_setup(monkeypatch, err=BREACH):
     return b, st, calls
 
 
-def test_breached_stop_alerts_once_and_is_recorded(monkeypatch):
+def _sells(b):
+    return [x for x in b.log if x[0] == "submit"]
+
+
+def test_breached_stop_exits_at_market_once_and_is_recorded(monkeypatch):
     b, st, calls = _breach_setup(monkeypatch)
     ev = M.protect_all(b, st, now=NOW)
-    assert len(ev) == 1 and "$221.16 is already through the plan's $224.79 stop" in ev[0] and "protection FAILED" not in ev[0]
-    assert st["plans"]["NBIS"]["stop_breached"] == {"stop": 224.79, "price": 221.16, "at": NOW.isoformat(timespec="seconds")}
-    assert not [x for x in b.log if x[0] == "submit"]                     # nothing traded
+    assert len(ev) == 1 and ev[0].startswith("NBIS: price $221.16 was already through the plan's $224.79 stop")
+    assert "SOLD 19 sh at market (order o1" in ev[0] and "FAILED" not in ev[0]
+    assert [x[1:5] for x in _sells(b)] == [("market", "NBIS", "sell", 19.0)]
+    rec = st["plans"]["NBIS"]
+    assert rec["status"] == "exited" and rec["stop_exit"]["order_id"] == "o1" and rec["stop_exit"]["cid"].startswith("tap-bx-NBIS-")
+    assert "stop_breached" not in rec and "gapped through" in rec["log"][-1]
+    assert M.protect_all(b, st, now=NOW.replace(hour=16)) == [] and len(_sells(b)) == 1    # exited: never sells twice
 
 
-def test_breached_stop_same_day_skips_placement_and_is_silent(monkeypatch):
+def test_breach_exit_pending_or_filled_is_not_resubmitted(monkeypatch):
     b, st, calls = _breach_setup(monkeypatch)
     M.protect_all(b, st, now=NOW)
-    assert M.protect_all(b, st, now=NOW.replace(hour=16)) == [] and len(calls) == 1
-
-
-def test_breached_stop_retries_when_stop_changes(monkeypatch):
-    b, st, calls = _breach_setup(monkeypatch)
-    M.protect_all(b, st, now=NOW)
-    st["plans"]["NBIS"]["plan"]["stop"] = 220.0
+    rec = st["plans"]["NBIS"]
+    rec["status"] = "active"                                                  # e.g. state reloaded before the status was saved
+    b.pos["NBIS"] = 19.0
+    b.orders["o1"].status = "new"                                             # exit still pending: the pending-order guard holds
     ev = M.protect_all(b, st, now=NOW.replace(hour=16))
-    assert len(calls) == 2 and len(ev) == 1 and "$220 stop" in ev[0]
-    assert st["plans"]["NBIS"]["stop_breached"]["stop"] == 220.0
+    assert len(ev) == 1 and "waiting for the pending" in ev[0] and len(_sells(b)) == 1 and len(calls) == 1
+    rec.pop("waiting_on")
+    rec["status"] = "active"
+    b.orders["o1"].status = "filled"
+    assert M.protect_all(b, st, now=NOW.replace(hour=17)) == [] and len(_sells(b)) == 1
 
 
-def test_breached_stop_retries_next_day_and_clears_on_success(monkeypatch):
+def test_old_style_stop_breached_record_triggers_the_exit(monkeypatch):
     b, st, calls = _breach_setup(monkeypatch)
-    M.protect_all(b, st, now=NOW)
-    tomorrow = NOW.replace(day=14)
-    assert len(M.protect_all(b, st, now=tomorrow)) == 1 and len(calls) == 2    # re-attempts and re-alerts once a day
-    monkeypatch.undo()                                                         # price recovered: placement works again
-    ev = M.protect_all(b, st, now=NOW.replace(day=15))
-    assert "stop $224.79" in ev[0] and "stop_breached" not in st["plans"]["NBIS"]
+    st["plans"]["NBIS"]["stop_breached"] = {"stop": 224.79, "price": 221.16, "at": NOW.isoformat(timespec="seconds")}
+    ev = M.protect_all(b, st, now=NOW.replace(hour=16))
+    assert "SOLD 19 sh at market" in ev[0] and len(_sells(b)) == 1
+    assert st["plans"]["NBIS"]["status"] == "exited" and "stop_breached" not in st["plans"]["NBIS"]
+
+
+def test_breached_short_buys_to_cover(monkeypatch):
+    b, st, calls = _breach_setup(monkeypatch)
+    b.pos["NBIS"] = -7.0
+    st["plans"]["NBIS"]["plan"]["side"] = "short"
+    ev = M.protect_all(b, st, now=NOW)
+    assert "BOUGHT 7 sh at market" in ev[0] and [x[3:5] for x in _sells(b)] == [("buy", 7.0)]
+
+
+def test_failed_market_exit_reports_and_retries_next_run(monkeypatch):
+    b, st, calls = _breach_setup(monkeypatch)
+    real = b.submit_order
+    b.submit_order = lambda req: (_ for _ in ()).throw(RuntimeError("market closed"))
+    ev = M.protect_all(b, st, now=NOW)
+    assert "stop breached" not in ev[0] and "market exit FAILED: market closed" in ev[0]
+    assert st["plans"]["NBIS"]["status"] == "active" and "stop_exit" not in st["plans"]["NBIS"]
+    b.submit_order = real
+    ev = M.protect_all(b, st, now=NOW.replace(hour=16))
+    assert "SOLD 19 sh at market" in ev[0] and len(_sells(b)) == 1 and st["plans"]["NBIS"]["status"] == "exited"
 
 
 def test_other_placement_errors_still_report_protection_failed(monkeypatch):
     b, st, calls = _breach_setup(monkeypatch, err="insufficient buying power")
     ev = M.protect_all(b, st, now=NOW)
     assert "protection FAILED: insufficient buying power" in ev[0] and "stop_breached" not in st["plans"]["NBIS"]
+    assert not _sells(b)
     assert len(M.protect_all(b, st, now=NOW)) == 1 and len(calls) == 2         # still retried every run
