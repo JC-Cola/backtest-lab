@@ -1,5 +1,5 @@
-<!-- pl: intraday=0.0 qlib=499.49 ta=213.2 -->
-# Trading report 2026-12-01 (Tuesday)
+<!-- pl: intraday=0.0 qlib=-80.78 ta=-274.5 -->
+# Trading report 2026-12-02 (Wednesday)
 
 All times are New York time. Paper money only. Live paper accounts: Intraday (strategy: Noise band), qlib, TradingAgents; the news shadow test and the FinRL shadow account are simulated (no orders). The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.
 
@@ -8,10 +8,10 @@ All times are New York time. Paper money only. Live paper accounts: Intraday (st
 | Account | Value now | Today | Since start |
 |---|---|---|---|
 | Intraday | $25,996.57 | $0.00 (+0.00%) | +$996.57 (+3.99%) |
-| qlib | $25,513.31 | +$499.49 (+2.00%) | +$513.31 (+2.05%) |
-| TradingAgents | $24,134.53 | +$213.20 (+0.89%) | -$865.47 (-3.46%) |
-| **Total** | **$75,644.41** | +$712.69 | +$644.41 |
-| News trader (shadow, momentum-5d) | $25,529.32 | +$363.99 (+1.45%) | +$529.32 (+2.12%) |
+| qlib | $25,483.86 | -$80.78 (-0.32%) | +$483.86 (+1.94%) |
+| TradingAgents | $23,888.38 | -$274.50 (-1.14%) | -$1,111.62 (-4.45%) |
+| **Total** | **$75,368.81** | -$355.28 | +$368.81 |
+| News trader (shadow, momentum-5d) | $25,456.36 | -$73.93 (-0.29%) | +$456.36 (+1.83%) |
 | FinRL (shadow) | $25,000.00 | n/a | $0.00 (+0.00%) |
 
 ## 1. Intraday
@@ -21,7 +21,7 @@ All times are New York time. Paper money only. Live paper accounts: Intraday (st
 - Since the $25,000.00 start: +$996.57 (+3.99%)
 - Cash: $25,996.57
 - Open positions: none
-- Report card (19 days to 2026-12-01): CAGR +67.9%, Sharpe 4.28, Sortino 13.24, max drawdown -1.0%, win days 60%, vol 12.3%, beta -0.18
+- Report card (20 days to 2026-12-02): CAGR +63.6%, Sharpe 4.17, Sortino 12.90, max drawdown -1.0%, win days 60%, vol 12.0%, beta -0.18
 
 ### Strategies
 
@@ -40,113 +40,112 @@ None.
 
 | Time (NY) | Symbol | Decision | Price | Upper | Lower | VWAP |
 |---|---|---|---|---|---|---|
-| 10:01 | SPY | flat | 736.99 | 738.22 | 729.47 | 736.56 |
-| 10:01 | QQQ | flat | 664.24 | 665.01 | 654.5 | 662.13 |
-| 11:01 | SPY | flat | 738.19 | 739.3 | 728.39 | 736.47 |
-| 11:01 | QQQ | flat | 666.48 | 667.45 | 652.07 | 662.66 |
-| 12:02 | SPY | flat | 738.33 | 740.4 | 727.3 | 736.97 |
-| 12:02 | QQQ | flat | 667.0 | 668.71 | 650.82 | 663.97 |
-| 13:02 | SPY | flat | 738.55 | 741.73 | 725.97 | 737.17 |
-| 13:02 | QQQ | flat | 667.54 | 669.42 | 650.12 | 664.52 |
-| 14:01 | SPY | flat | 739.16 | 741.75 | 725.95 | 737.35 |
-| 14:01 | QQQ | flat | 668.61 | 669.68 | 649.86 | 664.97 |
-| 15:01 | SPY | flat | 739.25 | 742.43 | 725.27 | 737.56 |
-| 15:01 | QQQ | flat | 669.86 | 670.42 | 649.11 | 665.86 |
+| 10:01 | SPY | flat | 739.78 | 741.64 | 735.44 | 739.56 |
+| 10:01 | QQQ | flat | 666.79 | 673.28 | 662.33 | 666.36 |
+| 11:01 | SPY | flat | 738.75 | 743.08 | 734.01 | 738.98 |
+| 11:01 | QQQ | flat | 665.28 | 676.33 | 659.3 | 665.26 |
+| 12:01 | SPY | flat | 738.92 | 743.98 | 733.11 | 739.0 |
+| 12:01 | QQQ | flat | 665.88 | 677.52 | 658.11 | 665.35 |
+| 13:01 | SPY | flat | 740.24 | 745.37 | 731.72 | 739.13 |
+| 13:01 | QQQ | flat | 668.08 | 678.26 | 657.38 | 665.71 |
+| 14:01 | SPY | flat | 739.76 | 745.61 | 731.48 | 739.26 |
+| 14:01 | QQQ | flat | 667.58 | 678.76 | 656.88 | 666.02 |
+| 15:01 | SPY | flat | 740.4 | 746.27 | 730.83 | 739.39 |
+| 15:01 | QQQ | flat | 668.74 | 679.68 | 655.97 | 666.27 |
 
 ## 2. qlib
 
-- Value now: **$25,513.31**
-- Change today: +$499.49 (+2.00%)
-- Since the $25,000.00 start: +$513.31 (+2.05%)
-- Cash: $2,286.63
+- Value now: **$25,483.86**
+- Change today: -$80.78 (-0.32%)
+- Since the $25,000.00 start: +$483.86 (+1.94%)
+- Cash: $3,301.46
 
 | Symbol | Qty | Entry | Now | P/L |
 |---|---|---|---|---|
-| ABBV | 1 | $292.99 | $285.10 | -$7.89 |
-| ADM | 6 | $65.67 | $67.86 | +$13.17 |
-| AMAT | 1 | $333.41 | $343.30 | +$9.89 |
-| AMD | 1 | $382.90 | $461.29 | +$78.39 |
-| AOS | 7 | $65.94 | $65.13 | -$5.70 |
-| ARM | 2 | $176.33 | $179.25 | +$5.84 |
-| BA | 2 | $166.43 | $173.30 | +$13.74 |
-| BAC | 9 | $49.77 | $48.70 | -$9.65 |
-| BG | 5 | $94.83 | $92.17 | -$13.28 |
-| BIIB | 1 | $261.44 | $255.59 | -$5.85 |
-| BKNG | 3 | $149.51 | $150.78 | +$3.81 |
-| BKR | 10 | $48.40 | $49.52 | +$11.22 |
-| BX | 3 | $116.46 | $121.04 | +$13.75 |
-| CBOE | 1 | $354.50 | $363.92 | +$9.42 |
-| CCL | 17 | $28.40 | $29.88 | +$25.16 |
-| CMI | 1 | $430.50 | $456.12 | +$25.62 |
-| COIN | 4 | $114.23 | $109.59 | -$18.56 |
-| CRWV | 10 | $51.14 | $50.87 | -$2.74 |
-| CVNA | 7 | $71.44 | $73.10 | +$11.65 |
-| DASH | 2 | $155.80 | $169.58 | +$27.56 |
-| DELL | 1 | $326.81 | $349.59 | +$22.78 |
-| ETN | 1 | $323.18 | $351.36 | +$28.18 |
-| FISV | 7 | $62.99 | $57.60 | -$37.73 |
-| FSLR | 3 | $144.35 | $155.00 | +$31.96 |
-| GEV | 1 | $779.12 | $803.26 | +$24.14 |
-| GOOG | 1 | $276.58 | $294.82 | +$18.24 |
-| GOOGL | 1 | $280.16 | $298.04 | +$17.88 |
-| HAS | 4 | $108.90 | $110.00 | +$4.40 |
-| IBKR | 6 | $77.70 | $76.18 | -$9.15 |
-| IDXX | 1 | $720.00 | $709.84 | -$10.16 |
-| IT | 2 | $188.79 | $179.21 | -$19.16 |
-| J | 3 | $148.26 | $150.15 | +$5.66 |
-| KDP | 13 | $34.34 | $34.52 | +$2.34 |
-| LITE | 1 | $527.25 | $567.90 | +$40.65 |
-| LRCX | 2 | $212.37 | $206.80 | -$11.13 |
-| META | 1 | $593.88 | $648.39 | +$54.51 |
-| MOS | 23 | $21.20 | $21.44 | +$5.52 |
-| MPC | 1 | $353.27 | $381.00 | +$27.73 |
-| MRVL | 3 | $148.84 | $149.30 | +$1.37 |
-| NFLX | 8 | $60.78 | $60.97 | +$1.51 |
-| NRG | 5 | $94.89 | $101.50 | +$33.04 |
-| NVDA | 3 | $154.61 | $156.58 | +$5.91 |
-| PNR | 6 | $72.00 | $70.90 | -$6.60 |
-| RCL | 1 | $316.93 | $331.20 | +$14.27 |
-| RVTY | 3 | $151.76 | $152.00 | +$0.73 |
-| SNDK | 12 | $88.17 | $92.46 | +$51.49 |
-| SNPS | 1 | $444.00 | $435.92 | -$8.08 |
-| TMO | 1 | $692.24 | $679.89 | -$12.35 |
-| TXN | 1 | $245.35 | $294.50 | +$49.15 |
-| WST | 1 | $378.19 | $369.70 | -$8.49 |
+| ABBV | 1 | $292.99 | $286.00 | -$6.99 |
+| ACN | 2 | $232.39 | $234.75 | +$4.72 |
+| ADM | 6 | $65.67 | $67.45 | +$10.71 |
+| AMAT | 1 | $333.41 | $330.00 | -$3.41 |
+| AMD | 1 | $382.90 | $457.67 | +$74.77 |
+| AOS | 7 | $65.94 | $65.03 | -$6.40 |
+| BA | 2 | $166.43 | $172.84 | +$12.82 |
+| BAC | 9 | $49.77 | $48.53 | -$11.18 |
+| BG | 5 | $94.83 | $92.74 | -$10.43 |
+| BIIB | 1 | $261.44 | $259.67 | -$1.77 |
+| BKNG | 3 | $149.51 | $151.56 | +$6.15 |
+| BKR | 10 | $48.40 | $49.80 | +$14.02 |
+| BX | 4 | $118.06 | $122.49 | +$17.72 |
+| CBOE | 1 | $354.50 | $368.00 | +$13.50 |
+| CCL | 17 | $28.40 | $29.20 | +$13.59 |
+| CLX | 4 | $110.21 | $110.16 | -$0.20 |
+| CMI | 1 | $430.50 | $450.69 | +$20.19 |
+| COIN | 4 | $114.23 | $107.45 | -$27.12 |
+| CRWV | 10 | $51.14 | $51.61 | +$4.66 |
+| CVNA | 7 | $71.44 | $72.58 | +$8.01 |
+| DASH | 2 | $155.80 | $175.51 | +$39.42 |
+| DELL | 1 | $326.81 | $356.05 | +$29.24 |
+| DLTR | 3 | $143.74 | $147.69 | +$11.84 |
+| ETN | 1 | $323.18 | $352.11 | +$28.93 |
+| FISV | 7 | $62.99 | $57.20 | -$40.53 |
+| FSLR | 3 | $144.35 | $151.82 | +$22.42 |
+| GOOG | 1 | $276.58 | $287.95 | +$11.37 |
+| GOOGL | 1 | $280.16 | $291.08 | +$10.92 |
+| HAS | 4 | $108.90 | $113.00 | +$16.40 |
+| IBKR | 6 | $77.70 | $76.52 | -$7.11 |
+| IDXX | 1 | $720.00 | $720.92 | +$0.92 |
+| IT | 2 | $188.79 | $183.40 | -$10.78 |
+| J | 3 | $148.26 | $152.20 | +$11.81 |
+| KDP | 13 | $34.34 | $35.16 | +$10.66 |
+| LRCX | 2 | $212.37 | $198.58 | -$27.57 |
+| META | 1 | $593.88 | $644.88 | +$51.00 |
+| MOS | 23 | $21.20 | $21.95 | +$17.25 |
+| MPC | 1 | $353.27 | $378.74 | +$25.47 |
+| MRNA | 2 | $242.84 | $252.02 | +$18.36 |
+| NFLX | 8 | $60.78 | $60.16 | -$4.97 |
+| NRG | 4 | $94.89 | $101.90 | +$28.03 |
+| NVDA | 3 | $154.61 | $151.59 | -$9.06 |
+| PM | 2 | $181.57 | $185.36 | +$7.58 |
+| PNR | 6 | $72.00 | $70.17 | -$10.98 |
+| RCL | 1 | $316.93 | $329.00 | +$12.07 |
+| RVTY | 3 | $151.76 | $156.67 | +$14.74 |
+| SNPS | 1 | $444.00 | $425.00 | -$19.00 |
+| TMO | 1 | $692.24 | $705.00 | +$12.76 |
+| TXN | 1 | $245.35 | $284.25 | +$38.90 |
+| WST | 1 | $378.19 | $364.53 | -$13.66 |
 - Includes split correction +$628.67 (SNDK, Alpaca paper bug)
-- Report card (10 days to 2026-11-30): CAGR -70.9%, Sharpe -1.64, Sortino -2.25, max drawdown -12.6%, win days 40%, vol 63.7%, beta 1.62
-- Holding 50 picks; last rebalance on 2026-11-30 data (10 orders queued)
+- Report card (11 days to 2026-12-01): CAGR -12.0%, Sharpe 0.10, Sortino 0.15, max drawdown -12.6%, win days 45%, vol 64.9%, beta 1.67
+- Holding 50 picks; last rebalance on 2026-12-01 data (12 orders queued)
 
 ### Trades today
 
 | Time (NY) | Symbol | Side | Qty | Avg fill | Why |
 |---|---|---|---|---|---|
-| 09:30 | STX | sell | 1 | $570.51 | rebalance: out |
-| 09:31 | IDXX | buy | 1 | $720.00 | rebalance: in |
-| 09:31 | BE | sell | 2 | $219.53 | rebalance: out |
-| 09:31 | KDP | buy | 13 | $34.34 | rebalance: in |
-| 09:32 | WDC | sell | 1 | $325.51 | rebalance: out |
-| 09:34 | ARM | buy | 2 | $176.33 | rebalance: in |
-| 09:34 | PNR | buy | 6 | $72.00 | rebalance: in |
-| 09:35 | ARE | sell | 11 | $42.64 | rebalance: out |
-| 09:35 | MSTR | sell | 5 | $85.50 | rebalance: out |
-| 09:35 | AOS | buy | 7 | $65.94 | rebalance: in |
+| 09:30 | NRG | sell | 1 | $100.67 | rebalance: out |
+| 09:30 | GEV | sell | 1 | $791.12 | rebalance: out |
+| 09:30 | BX | buy | 1 | $122.87 | rebalance: in |
+| 09:30 | PM | buy | 2 | $181.57 | rebalance: in |
+| 09:31 | LITE | sell | 1 | $560.38 | rebalance: out |
+| 09:31 | MRNA | buy | 2 | $242.84 | rebalance: in |
+| 09:31 | DLTR | buy | 3 | $143.74 | rebalance: in |
+| 09:31 | ARM | sell | 2 | $175.25 | rebalance: out |
+| 09:32 | ACN | buy | 2 | $232.39 | rebalance: in |
+| 09:33 | SNDK | sell | 12 | $89.21 | rebalance: out |
+| 09:33 | CLX | buy | 4 | $110.21 | rebalance: in |
+| 09:33 | MRVL | sell | 3 | $150.07 | rebalance: out |
 
 ## 3. TradingAgents
 
-- Value now: **$24,134.53**
-- Change today: +$213.20 (+0.89%)
-- Since the $25,000.00 start: -$865.47 (-3.46%)
-- Cash: $15,949.36
+- Value now: **$23,888.38**
+- Change today: -$274.50 (-1.14%)
+- Since the $25,000.00 start: -$1,111.62 (-4.45%)
+- Cash: $16,187.02
 
 | Symbol | Qty | Entry | Now | P/L |
 |---|---|---|---|---|
-| BE | 6 | $217.56 | $228.25 | +$64.14 |
-| NVDA | 15 | $157.19 | $156.58 | -$9.13 |
-| QQQ | 3 | $661.65 | $668.95 | +$21.91 |
-| SNDK | 28 | $93.60 | $92.46 | -$32.08 |
-| SPY | -3 | $702.11 | $738.90 | -$110.36 |
-| VRTX | 4 | $533.81 | $522.00 | -$47.24 |
-- Report card (14 days to 2026-11-30): CAGR -55.7%, Sharpe -7.28, Sortino -7.69, max drawdown -5.4%, win days 36%, vol 11.1%, beta 0.20
+| CPRT | 39 | $30.55 | $29.72 | -$32.49 |
+| NVDA | 30 | $154.90 | $151.59 | -$99.28 |
+| QQQ | 3 | $661.65 | $664.86 | +$9.64 |
+- Report card (15 days to 2026-12-01): CAGR -48.1%, Sharpe -5.81, Sortino -6.46, max drawdown -5.4%, win days 40%, vol 11.2%, beta 0.21
 
 ### Decisions today
 
@@ -156,40 +155,43 @@ None.
 
 | Time (NY) | Symbol | Side | Qty | Avg fill | Why |
 |---|---|---|---|---|---|
-| 09:32 | BE | buy | 6 | $217.56 | Overweight: Initiate an Overweight position in BE to capture the structural AI data center power demand tailwind. |
-| 09:32 | NVDA | buy | 1 | $158.57 | Overweight: Initiate a long position in NVDA with a standard 1.0x allocation to balance the high valuation upside against the documented $12.45 ATR vol... |
-| 09:34 | QQQ | buy | 3 | $661.65 | Overweight: Initiate an Overweight position in QQQ, sizing at 90-100% of a standard allocation to capture tactical mean reversion while respecting stru... |
+| 09:31 | SNDK | sell | 28 | $89.34 | Exit: dropped off tonight's watchlist: position closed at the next open |
+| 09:31 | VRTX | sell | 4 | $524.84 | Exit: dropped off tonight's watchlist: position closed at the next open |
+| 09:31 | SPY | buy | 3 | $738.82 | Overweight: Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. |
+| 09:32 | NVDA | buy | 15 | $152.61 | Buy: Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. |
+| 09:34 | CPRT | buy | 39 | $30.55 | Overweight: Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. |
+| 10:55 | BE | sell | 6 | $222.33 | Overweight: Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days ra... |
 
 ### Plans, stops and scale-ins
 
-- No stop, target or scale-in events today.
+- BE: gapped through $224.79 stop, sell 6 at market (order 20bfe57d)
+- SNDK: position closed
+- SPY: position closed
+- VRTX: position closed
 
 | Symbol | Side | Stop | Target | Pending scale-ins |
 |---|---|---|---|---|
-| BE | long | none | none | none |
-| NVDA | long | $125.00 | none | none |
-| QQQ | long | $633.93 | none | none |
-| SNDK | long | $77.10 | none | none |
-| SPY | short | none | none | none |
-| VRTX | long | $486.52 | none | none |
+| CPRT | long | $29.40 | none | 0.5x above $31.50 |
+| NVDA | long | $143.50 | none | none |
+| QQQ | long | none | none | none |
 
 ## 4. News shadow test
 
-- Shocks today: 7: BE +17.4%, CPRT -5.4%, PLTR +7.3%, ODFL +4.1%, LYV +2.9%, EMR +4.6%, CMI +4.9%
+- Shocks today: 3: F -6.8%, IQV +3.5%, MSI +2.4%
 
 | Rule | Closed trades | Avg % per trade |
 |---|---|---|
-| llm | 30 | +1.08% |
-| momentum | 199 | +0.19% |
-| reversal | 199 | -0.39% |
+| llm | 33 | +0.80% |
+| momentum | 221 | +0.48% |
+| reversal | 221 | -0.68% |
 
 ## Problems
 
-- ta: sell 3 QQQ order was canceled (sent 09:34 NY)
-- ta: sell 1 NVDA order was canceled (sent 09:32 NY)
+- ta: sell 39 CPRT order was canceled (sent 09:34 NY)
+- ta: sell 15 NVDA order was canceled (sent 09:32 NY)
 
 ## Research
 
-- **Intraday agent, last session:** 1 rounds x 10 ideas with the evolution proposer in 13s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (4 of 3 this month). Strategies passing the held-out test (BH across all 7 shots ever): 0.
+- **Intraday agent, last session:** 1 rounds x 10 ideas with the evolution proposer in 10s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (4 of 3 this month). Strategies passing the held-out test (BH across all 7 shots ever): 0.
 - **Claude CLI cost:** not reported in these notes
 - **Candidates awaiting approval:** None yet.

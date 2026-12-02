@@ -4553,6 +4553,110 @@
     "confidence": 0.3,
     "rationale": "No genuine company-specific catalyst explains the move (the sole headline is about a different company, C-COM, not Cummins/CMI), and a 2.3x-normal-vol move on below-average relative volume (0.767) is an unusual, low-conviction combination t"
    }
+  },
+  {
+   "id": "F|2026-12-02",
+   "symbol": "F",
+   "date": "2026-12-02",
+   "ret": -0.068237,
+   "vol": 0.019,
+   "mult": 3.591,
+   "headlines": [
+    "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk",
+    "Ford Puma Gen-E Receives Top Green NCAP Environmental Rating",
+    "Ford Announces Over $1 Billion Investment in Thailand"
+   ],
+   "relvol": 1.78,
+   "gap": 0.0,
+   "spy_ret": -0.000426,
+   "beta": 0.54,
+   "abn": -0.068007,
+   "abn_mult": 3.58,
+   "score": 0.12105,
+   "rec_delta": 0.081,
+   "rec_score": 0.724,
+   "surprise_pct": 18.67,
+   "surprise_period": "2026-09-30",
+   "review": {
+    "status": "ok",
+    "catalyst": "legal_regulatory",
+    "company_specific": true,
+    "is_new": true,
+    "sentiment": -1,
+    "bull": "Analyst consensus is positive and improving (+0.08 MoM to 0.724), the last reported quarter beat EPS estimates by 18.7%, and recall costs are typically a manageable one-time charge — a 3.6x-normal-vol drop against that fundamental backdrop looks overdone and prone to partial mean reversion.",
+    "bear": "A 704,000-vehicle recall for a genuine safety issue (carbon monoxide leak risk) carries real liability, warranty, and reputational tail risk, and the elevated volume (1.78x RVOL) on a move almost entirely unexplained by the market (beta-adjusted excess move = -6.8%) suggests informed selling rather ",
+    "direction": "unclear",
+    "confidence": 0.35,
+    "rationale": "The move is large, idiosyncratic, and volume-confirmed, but the only clearly negative headline (the recall) is a news type that historically doesn't move a large-cap automaker 6.8% in a single session, while rising analyst consensus and a r"
+   }
+  },
+  {
+   "id": "IQV|2026-12-02",
+   "symbol": "IQV",
+   "date": "2026-12-02",
+   "ret": 0.03464,
+   "vol": 0.017052,
+   "mult": 2.031,
+   "headlines": [
+    "Analyst Price Target Adjustments for IQVIA Holdings Inc."
+   ],
+   "relvol": 1.004,
+   "gap": 0.021588,
+   "spy_ret": -0.000426,
+   "beta": 0.477,
+   "abn": 0.034843,
+   "abn_mult": 2.04,
+   "score": 0.03498,
+   "rec_delta": -0.077,
+   "rec_score": 1.192,
+   "surprise_pct": 0.95,
+   "surprise_period": "2026-09-30",
+   "review": {
+    "status": "ok",
+    "catalyst": "analyst_rating",
+    "company_specific": true,
+    "is_new": false,
+    "sentiment": 1,
+    "bull": "Consensus remains solidly bullish (1.192) and the move is confirmed stock-specific (beta-adjusted excess return equals the full +3.5%, with SPY flat); the gap-up held into the close, suggesting the market is digesting genuine, durable analyst upgrades rather than noise.",
+    "bear": "A 2x-normal-volatility move on essentially average volume (1.004x) lacks the participation you'd expect from a real repricing; consensus actually declined -0.08 over the past month and the EPS surprise was trivial (+0.9%), so the fundamental case for a move this size is thin, and a vague \"price targ",
+    "direction": "unclear",
+    "confidence": 0.55,
+    "rationale": "Volume isn't confirming the size of the move, the single headline reads as a generic recap rather than a specific fresh catalyst, and the consensus trend is softening even as its level stays positive — not enough to lean clearly toward cont"
+   }
+  },
+  {
+   "id": "MSI|2026-12-02",
+   "symbol": "MSI",
+   "date": "2026-12-02",
+   "ret": 0.024087,
+   "vol": 0.011432,
+   "mult": 2.107,
+   "headlines": [
+    "MS International Completes Sale of Petrol Station Superstructures and Branding Division"
+   ],
+   "relvol": 0.788,
+   "gap": 0.003229,
+   "spy_ret": -0.000426,
+   "beta": 0.046,
+   "abn": 0.024106,
+   "abn_mult": 2.11,
+   "score": 0.019,
+   "rec_delta": 0.0,
+   "rec_score": 1.105,
+   "surprise_pct": 5.31,
+   "surprise_period": "2026-09-30",
+   "review": {
+    "status": "ok",
+    "catalyst": "unrelated_headline",
+    "company_specific": false,
+    "is_new": false,
+    "sentiment": 0,
+    "bull": "Bull/continuation case: analyst consensus is solidly positive (+1.105) and unchanged, and the stock moved +2.4% almost entirely independent of the market (beta 0.046, SPY flat), so if there is real idiosyncratic buying interest behind it, a well-liked name grinding higher on no particular news can k",
+    "bear": "Bear/reversal case: the move came on relative volume well below average (0.79x) with no identifiable catalyst — the only headline is about an unrelated UK entity (MS International plc's petrol-station division sale) and not Motorola Solutions, and the last EPS surprise is nearly two months stale — s",
+    "direction": "unclear",
+    "confidence": 0.4,
+    "rationale": "A 2.1x-normal-vol move with below-average relative volume (0.788), no genuine same-company catalyst (the lone headline concerns an unrelated 'MS International' petrol-station division, not this issuer), a near-zero-beta market contribution,"
+   }
   }
  ],
  "trades": [
@@ -10401,12 +10505,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 211.14,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 228.39,
+   "pnl_pct": -8.2699
   },
   {
    "id": "CRWD|2026-11-23|reversal|1d",
@@ -10429,12 +10533,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 211.14,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 228.39,
+   "pnl_pct": 8.0699
   },
   {
    "id": "CRWD|2026-11-23|llm|1d",
@@ -10457,12 +10561,12 @@
    "rule": "llm",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 211.14,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 228.39,
+   "pnl_pct": -8.2699
   },
   {
    "id": "NVDA|2026-11-23|momentum|1d",
@@ -10485,12 +10589,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 159.095,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 153.09,
+   "pnl_pct": -3.8745
   },
   {
    "id": "NVDA|2026-11-23|reversal|1d",
@@ -10513,12 +10617,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 159.095,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 153.09,
+   "pnl_pct": 3.6745
   },
   {
    "id": "NVDA|2026-11-23|llm|1d",
@@ -10541,12 +10645,12 @@
    "rule": "llm",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 159.095,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 153.09,
+   "pnl_pct": 3.6745
   },
   {
    "id": "IP|2026-11-23|momentum|1d",
@@ -10569,12 +10673,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 28.47,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 32.14,
+   "pnl_pct": -12.9908
   },
   {
    "id": "IP|2026-11-23|reversal|1d",
@@ -10597,12 +10701,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 28.47,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 32.14,
+   "pnl_pct": 12.7908
   },
   {
    "id": "CRWV|2026-11-23|momentum|1d",
@@ -10625,12 +10729,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 46.68,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 49.17,
+   "pnl_pct": 5.2342
   },
   {
    "id": "CRWV|2026-11-23|reversal|1d",
@@ -10653,12 +10757,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 46.68,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 49.17,
+   "pnl_pct": -5.4342
   },
   {
    "id": "GS|2026-11-23|momentum|1d",
@@ -10681,12 +10785,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 815.24,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 842.2,
+   "pnl_pct": 3.207
   },
   {
    "id": "GS|2026-11-23|reversal|1d",
@@ -10709,12 +10813,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 815.24,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 842.2,
+   "pnl_pct": -3.407
   },
   {
    "id": "BE|2026-11-23|momentum|1d",
@@ -10737,12 +10841,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 162.69,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 218.86,
+   "pnl_pct": 34.4258
   },
   {
    "id": "BE|2026-11-23|reversal|1d",
@@ -10765,12 +10869,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 162.69,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 218.86,
+   "pnl_pct": -34.6258
   },
   {
    "id": "ON|2026-11-23|momentum|1d",
@@ -10793,12 +10897,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 63.96,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 71.53,
+   "pnl_pct": 11.7355
   },
   {
    "id": "ON|2026-11-23|reversal|1d",
@@ -10821,12 +10925,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 63.96,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 71.53,
+   "pnl_pct": -11.9355
   },
   {
    "id": "VRTX|2026-11-23|momentum|1d",
@@ -10849,12 +10953,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 542.5,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 524.75,
+   "pnl_pct": -3.3719
   },
   {
    "id": "VRTX|2026-11-23|reversal|1d",
@@ -10877,12 +10981,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 542.5,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 524.75,
+   "pnl_pct": 3.1719
   },
   {
    "id": "APH|2026-11-23|momentum|1d",
@@ -10905,12 +11009,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 76.09,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 83.3,
+   "pnl_pct": 9.3756
   },
   {
    "id": "APH|2026-11-23|reversal|1d",
@@ -10933,12 +11037,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 76.09,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 83.3,
+   "pnl_pct": -9.5756
   },
   {
    "id": "MS|2026-11-23|momentum|1d",
@@ -10961,12 +11065,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 171.57,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 175.37,
+   "pnl_pct": 2.1148
   },
   {
    "id": "MS|2026-11-23|reversal|1d",
@@ -10989,12 +11093,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 171.57,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 175.37,
+   "pnl_pct": -2.3148
   },
   {
    "id": "LITE|2026-11-23|momentum|1d",
@@ -11017,12 +11121,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 527.33,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 548.25,
+   "pnl_pct": 3.8672
   },
   {
    "id": "LITE|2026-11-23|reversal|1d",
@@ -11045,12 +11149,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 527.33,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 548.25,
+   "pnl_pct": -4.0672
   },
   {
    "id": "AMAT|2026-11-23|momentum|1d",
@@ -11073,12 +11177,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 334.525,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 338.76,
+   "pnl_pct": 1.166
   },
   {
    "id": "AMAT|2026-11-23|reversal|1d",
@@ -11101,12 +11205,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 334.525,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 338.76,
+   "pnl_pct": -1.366
   },
   {
    "id": "TSLA|2026-11-23|momentum|1d",
@@ -11129,12 +11233,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 384.34,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 420.01,
+   "pnl_pct": 9.1808
   },
   {
    "id": "TSLA|2026-11-23|reversal|1d",
@@ -11157,12 +11261,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 384.34,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 420.01,
+   "pnl_pct": -9.3808
   },
   {
    "id": "ARM|2026-11-23|momentum|1d",
@@ -11185,12 +11289,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 169.345,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 173.455,
+   "pnl_pct": 2.327
   },
   {
    "id": "ARM|2026-11-23|reversal|1d",
@@ -11213,12 +11317,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 169.345,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 173.455,
+   "pnl_pct": -2.527
   },
   {
    "id": "SW|2026-11-23|momentum|1d",
@@ -11241,12 +11345,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 39.335,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 41.96,
+   "pnl_pct": 6.5734
   },
   {
    "id": "SW|2026-11-23|reversal|1d",
@@ -11269,12 +11373,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-11-24",
    "entry_px": 39.335,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 41.96,
+   "pnl_pct": -6.7734
   },
   {
    "id": "HPQ|2026-11-25|momentum|1d",
@@ -11703,12 +11807,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 209.63,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 218.86,
+   "pnl_pct": 4.303
   },
   {
    "id": "BE|2026-11-30|momentum|5d",
@@ -11731,12 +11835,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 209.63,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 218.86,
+   "pnl_pct": -4.503
   },
   {
    "id": "BE|2026-11-30|reversal|5d",
@@ -11759,12 +11863,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 230.89,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 228.39,
+   "pnl_pct": -1.1828
   },
   {
    "id": "CRWD|2026-11-30|momentum|5d",
@@ -11787,12 +11891,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 230.89,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 228.39,
+   "pnl_pct": 0.9828
   },
   {
    "id": "CRWD|2026-11-30|reversal|5d",
@@ -11815,12 +11919,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 394.19,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 391.96,
+   "pnl_pct": -0.6657
   },
   {
    "id": "PANW|2026-11-30|momentum|5d",
@@ -11843,12 +11947,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 394.19,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 391.96,
+   "pnl_pct": 0.4657
   },
   {
    "id": "PANW|2026-11-30|reversal|5d",
@@ -11871,12 +11975,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 3254.565,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 3225.85,
+   "pnl_pct": 0.7823
   },
   {
    "id": "AZO|2026-11-30|momentum|5d",
@@ -11899,12 +12003,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 3254.565,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 3225.85,
+   "pnl_pct": -0.9823
   },
   {
    "id": "AZO|2026-11-30|reversal|5d",
@@ -11927,12 +12031,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 292.22,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 295.36,
+   "pnl_pct": 0.9745
   },
   {
    "id": "GOOG|2026-11-30|momentum|5d",
@@ -11955,12 +12059,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 292.22,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 295.36,
+   "pnl_pct": -1.1745
   },
   {
    "id": "GOOG|2026-11-30|reversal|5d",
@@ -11983,12 +12087,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
-   "entry_px": 231.67,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "entry_px": 231.99,
+   "exit_date": "2026-12-02",
+   "exit_px": 228.87,
+   "pnl_pct": 1.2449
   },
   {
    "id": "PGR|2026-11-30|momentum|5d",
@@ -11999,7 +12103,7 @@
    "side": "short",
    "status": "open",
    "entry_date": "2026-12-01",
-   "entry_px": 231.67,
+   "entry_px": 231.99,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12011,12 +12115,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
-   "entry_px": 231.67,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "entry_px": 231.99,
+   "exit_date": "2026-12-02",
+   "exit_px": 228.87,
+   "pnl_pct": -1.4449
   },
   {
    "id": "PGR|2026-11-30|reversal|5d",
@@ -12027,7 +12131,7 @@
    "side": "long",
    "status": "open",
    "entry_date": "2026-12-01",
-   "entry_px": 231.67,
+   "entry_px": 231.99,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12039,12 +12143,12 @@
    "rule": "llm",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
-   "entry_px": 231.67,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "entry_px": 231.99,
+   "exit_date": "2026-12-02",
+   "exit_px": 228.87,
+   "pnl_pct": -1.4449
   },
   {
    "id": "PGR|2026-11-30|llm|5d",
@@ -12055,7 +12159,7 @@
    "side": "long",
    "status": "open",
    "entry_date": "2026-12-01",
-   "entry_px": 231.67,
+   "entry_px": 231.99,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12067,12 +12171,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 85.85,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 83.97,
+   "pnl_pct": 2.0899
   },
   {
    "id": "HSIC|2026-11-30|momentum|5d",
@@ -12095,12 +12199,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-01",
    "entry_px": 85.85,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-02",
+   "exit_px": 83.97,
+   "pnl_pct": -2.2899
   },
   {
    "id": "HSIC|2026-11-30|reversal|5d",
@@ -12123,9 +12227,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 218.86,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12137,9 +12241,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 218.86,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12151,9 +12255,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 218.86,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12165,9 +12269,9 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 218.86,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12179,9 +12283,9 @@
    "rule": "llm",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 218.86,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12193,9 +12297,9 @@
    "rule": "llm",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 218.86,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12207,9 +12311,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 30.385,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12221,9 +12325,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 30.385,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12235,9 +12339,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 30.385,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12249,9 +12353,9 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 30.385,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12263,9 +12367,9 @@
    "rule": "llm",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 30.385,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12277,9 +12381,9 @@
    "rule": "llm",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 30.385,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12291,9 +12395,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 180.63,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12305,9 +12409,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 180.63,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12319,9 +12423,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 180.63,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12333,9 +12437,9 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 180.63,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12347,9 +12451,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 183.57,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12361,9 +12465,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 183.57,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12375,9 +12479,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 183.57,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12389,9 +12493,9 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 183.57,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12403,9 +12507,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 189.68,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12417,9 +12521,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 189.68,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12431,9 +12535,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 189.68,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12445,9 +12549,9 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 189.68,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12459,9 +12563,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 169.39,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12473,9 +12577,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 169.39,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12487,9 +12591,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 169.39,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12501,9 +12605,9 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 169.39,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12515,9 +12619,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 454.235,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12529,9 +12633,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 454.235,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12543,9 +12647,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 454.235,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -12554,6 +12658,174 @@
    "id": "CMI|2026-12-01|reversal|5d",
    "symbol": "CMI",
    "signal_date": "2026-12-01",
+   "rule": "reversal",
+   "hold": 5,
+   "side": "short",
+   "status": "open",
+   "entry_date": "2026-12-02",
+   "entry_px": 454.235,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "F|2026-12-02|momentum|1d",
+   "symbol": "F",
+   "signal_date": "2026-12-02",
+   "rule": "momentum",
+   "hold": 1,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "F|2026-12-02|momentum|5d",
+   "symbol": "F",
+   "signal_date": "2026-12-02",
+   "rule": "momentum",
+   "hold": 5,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "F|2026-12-02|reversal|1d",
+   "symbol": "F",
+   "signal_date": "2026-12-02",
+   "rule": "reversal",
+   "hold": 1,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "F|2026-12-02|reversal|5d",
+   "symbol": "F",
+   "signal_date": "2026-12-02",
+   "rule": "reversal",
+   "hold": 5,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "IQV|2026-12-02|momentum|1d",
+   "symbol": "IQV",
+   "signal_date": "2026-12-02",
+   "rule": "momentum",
+   "hold": 1,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "IQV|2026-12-02|momentum|5d",
+   "symbol": "IQV",
+   "signal_date": "2026-12-02",
+   "rule": "momentum",
+   "hold": 5,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "IQV|2026-12-02|reversal|1d",
+   "symbol": "IQV",
+   "signal_date": "2026-12-02",
+   "rule": "reversal",
+   "hold": 1,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "IQV|2026-12-02|reversal|5d",
+   "symbol": "IQV",
+   "signal_date": "2026-12-02",
+   "rule": "reversal",
+   "hold": 5,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "MSI|2026-12-02|momentum|1d",
+   "symbol": "MSI",
+   "signal_date": "2026-12-02",
+   "rule": "momentum",
+   "hold": 1,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "MSI|2026-12-02|momentum|5d",
+   "symbol": "MSI",
+   "signal_date": "2026-12-02",
+   "rule": "momentum",
+   "hold": 5,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "MSI|2026-12-02|reversal|1d",
+   "symbol": "MSI",
+   "signal_date": "2026-12-02",
+   "rule": "reversal",
+   "hold": 1,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "MSI|2026-12-02|reversal|5d",
+   "symbol": "MSI",
+   "signal_date": "2026-12-02",
    "rule": "reversal",
    "hold": 5,
    "side": "short",
