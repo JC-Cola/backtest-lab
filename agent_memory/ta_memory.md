@@ -648,7 +648,7 @@ The negative five-day alpha of minus zero point nine percent provides too short 
 
 <!-- ENTRY_END -->
 
-[2026-11-20 | SPY | Overweight | pending]
+[2026-11-20 | SPY | Overweight | +2.3% | +0.0% | 5d | resolved:2026-12-01]
 
 DECISION:
 **Rating**: Overweight
@@ -661,9 +661,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +0.0% on a +2.3% raw return matches the broader market, making this 5-day window far too short to judge a 3-to-6-month tactical mean-reversion thesis. This initial flat relative performance supports the thesis that high ATR and negative momentum require patience rather than yielding an immediate bounce. Future analyses involving extreme RSI capitulation signals must incorporate broader macro confirmation filters to better time short-term entries amid high volatility.
+
 <!-- ENTRY_END -->
 
-[2026-11-20 | QQQ | Underweight | pending]
+[2026-11-20 | QQQ | Underweight | +2.9% | +0.6% | 5d | resolved:2026-12-01]
 
 DECISION:
 **Rating**: Underweight
@@ -676,9 +679,12 @@ DECISION:
 
 **Time Horizon**: 1-3 months
 
+REFLECTION:
+The 5-day alpha of plus 0.6 percent on a raw gain of 2.9 percent indicates a near-term bounce against our underweight stance, though this 5-day window is far too short to judge a 1 to 3-month horizon thesis. This short-term outperformance undercuts our immediate warning against bottom-fishing during institutional distribution, proving that oversold RSI readings can still trigger sharp relief rallies. Future analyses must better incorporate the velocity of mean-reversion bounces when RSI drops below 27, even within broader downtrends.
+
 <!-- ENTRY_END -->
 
-[2026-11-20 | NVDA | Hold | pending]
+[2026-11-20 | NVDA | Hold | -5.1% | -7.4% | 5d | resolved:2026-12-01]
 
 DECISION:
 **Rating**: Hold
@@ -691,9 +697,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of -7.4% confirms immediate downward momentum, though this ultra-short window is too brief to judge a multi-month thesis. This drop directly supports the decision to avoid catching the falling knife and wait for a technical reversal. Future analyses of oversold value stocks must heavily weight ongoing institutional distribution signals over low forward P/E multiples to avoid near-term drawdowns.
+
 <!-- ENTRY_END -->
 
-[2026-11-20 | INTU | Overweight | pending]
+[2026-11-20 | INTU | Overweight | -0.6% | -3.0% | 5d | resolved:2026-12-01]
 
 DECISION:
 **Rating**: Overweight
@@ -706,9 +715,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The negative alpha of 3.0 percent over the initial five days demonstrates immediate underperformance as the stock continued to slide, though this tight window is far too short to judge a three to six month thesis. This early weakness validates the conservative warning regarding catching falling knives and highlights the danger of buying into severe momentum decay despite oversold RSI readings. Future analyses of high-momentum breakdowns must wait for a confirmed technical bottom and reclaiming of moving averages rather than scaling in purely on valuation extremes.
+
 <!-- ENTRY_END -->
 
-[2026-11-20 | GPN | Hold | pending]
+[2026-11-20 | GPN | Hold | +2.3% | -0.1% | 5d | resolved:2026-12-01]
 
 DECISION:
 **Rating**: Hold
@@ -720,6 +732,9 @@ DECISION:
 **Price Target**: 104.0
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of minus 0.1 percent is essentially flat, making this window far too short to judge a three-to-six-month neutral thesis predicated on range-bound consolidation. This muted return neither validates the bull case for an M&A breakout nor confirms the bear case of structural operational decay. Future analyses should incorporate tighter short-term volatility markers to better time entries within identified support and resistance bands rather than relying solely on medium-term neutral ratings.
 
 <!-- ENTRY_END -->
 
@@ -1144,6 +1159,81 @@ DECISION:
 **Investment Thesis**: The investment thesis is built on the strength of Copart's long-term fundamentals—evidenced by a 4.8% revenue beat, elite 35.42% operating margins, and a nearly debt-free balance sheet (0.97% D/E)—which outweigh the transient noise of ACV integration costs. While the conservative camp rightly notes significant institutional distribution and a breach of the 200 SMA, the aggressive bull case highlights a clear technical oversold exhaustion point via a lower Bollinger Band breach. The proposed 0.5x position size strikes the necessary balance, acknowledging the current volatility while exploiting a discount on a fundamentally dominant asset. The thesis would be invalidated if the stock decisively breaks and holds below the $29.40 support level, signaling that the margin compression from recent acquisitions is structurally damaging rather than a temporary digestive phase.
 
 **Price Target**: 31.5
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-02 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current exposure to SPY while awaiting clearer direction. Avoid aggressive additions until the index breaks and sustains a close above the 50-period SMA ($755.25), and prepare for continued volatility given the high ATR ($13.56). Use the upcoming December 9th Fed meeting as a key catalyst to re-evaluate the risk-reward profile.
+
+**Investment Thesis**: The thesis remains anchored in the structural tug-of-war between technical support at the 200-period SMA ($731.89) and significant resistance at the 50-period SMA ($755.25). While the bullish case cites fading selling pressure per the positive MACD (+1.96), it is insufficient to overcome the macroeconomic headwinds, specifically the 99% probability of no rate cuts and an elevated P/E of 23.51. The market environment is currently too volatile (ATR $13.56) and momentum-neutral (RSI 49.51) to justify an aggressive tilt. The 'Hold' rating will be invalidated if SPY decisively clears the $755.25 resistance, signaling a change in trend, or breaks the $686.75 recent low, warranting a reduction in exposure.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-02 | QQQ | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: We are initiating an Overweight position in QQQ, acknowledging the technical recovery off recent lows while strictly managing volatility. Execute a staged entry: deploy 50% of the target allocation at current market levels ($666.26) and scale in the remainder over the next two weeks if price stability above $658 is confirmed. Use a stop-loss at $605 to limit downside risk, and be prepared to reduce exposure if the 200-day SMA ($683.73) is not reclaimed within one month.
+
+**Investment Thesis**: The decision to favor an Overweight stance balances the aggressive analyst's case for mean-reversion momentum against the conservative analyst's valid warnings regarding structural resistance. Evidence of a tactical bottom is strong: the index has reclaimed the 20-day middle Bollinger band and the 10-day EMA, with the MACD histogram turning positive, signaling that capitulation selling has abated. However, the conservative analyst correctly highlights that broader macro headwinds—specifically the 99% probability of zero Fed rate cuts in 2026 and the QQQ's positioning below the 200-day SMA ($683.73)—necessitate a measured, rather than full-conviction, entry. By scaling the position instead of lump-sum buying, we mitigate the risks posed by the high $19.10 ATR, effectively managing exposure to potential continued volatility. This thesis will be invalidated if QQQ fails to reclaim its 200-day SMA within 30 days, which would confirm a structural downtrend rather than a tactical reset.
+
+**Price Target**: not provided
+
+**Time Horizon**: 1-3 months
+
+<!-- ENTRY_END -->
+
+[2026-12-02 | NVDA | Buy | pending]
+
+DECISION:
+**Rating**: Buy
+
+**Executive Summary**: Initiate a long position in NVDA using a disciplined, tiered entry strategy to capture significant fundamental value while managing high-volatility risks. Avoid a single-block deployment; instead, accumulate near current levels to exploit the valuation disconnect, while maintaining a strict stop-loss below the $125 support zone. Monitor the $198-$202 technical resistance cluster as the primary hurdle for the medium-term recovery.
+
+**Investment Thesis**: The investment case is anchored in the stark disconnect between NVDA's fundamental financial health—specifically its nearly $100 billion in free cash flow and a forward P/E of 9.14x—and its current depressed valuation. While the Conservative analyst accurately highlights regulatory headwinds and overhead SMA resistance, these are outweighed by the extreme margin of safety provided by the current price. The RSI recovery from 15 to 39.70 and positive MACD histogram shift confirm that the capitulation phase has concluded, providing a tactical opportunity to capture a relief bounce. This thesis remains valid as long as the fundamental growth narrative holds; it would be invalidated by a sustained breakdown below the $125 level, which would indicate that institutional distribution and regulatory risks are structurally overwhelming the valuation floor.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-02 | F | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current exposure to F. The stock is currently caught between attractive valuation metrics and significant structural/liability risks, warranting a defensive posture. Use a stop-loss at $10.90 to mitigate downside risk while waiting for technical stabilization and improved free cash flow clarity.
+
+**Investment Thesis**: The bull case for F, emphasizing a low 6.15x forward P/E, a 4.87% dividend yield, and insider buying, is compelling but overshadowed by severe fundamental headwinds. The bear case highlights alarming structural issues, specifically a debt-to-equity ratio exceeding 400%, massive negative free cash flow, and significant legal/recall liabilities that cannot be dismissed as mere sentiment. The debate reveals that while the current price may represent a potential value play, the immediate momentum is negative, characterized by heavy institutional distribution and failure to hold key moving averages. The decision to hold is reinforced by the need for capital preservation; aggressive buying is premature while the company is actively burning cash to restructure European operations and dealing with serious recall fallout. We will revisit this stance if the company demonstrates improved free cash flow trajectories or reclaims the 50-day moving average, signaling an end to the current technical breakdown.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-02 | IQV | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk.
+
+**Investment Thesis**: The investment case is anchored by IQV's robust operational strength, evidenced by $2.1 billion in annual free cash flow and a forward P/E of 18.4x, which justifies the current valuation despite a high debt-to-equity ratio. While the conservative argument correctly highlights balance sheet leverage and technical weakness (trading below the 50-day SMA), the bull thesis regarding IQV's proprietary data moat and AI integration potential is more compelling in the current market environment. The split-entry approach provides a pragmatic hedge against the near-term technical consolidation identified by the analysts, balancing the desire for upside capture with risk-adjusted capital allocation.
+
+**Price Target**: 280.0
 
 **Time Horizon**: 3-6 months
 

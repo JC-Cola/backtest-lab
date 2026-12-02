@@ -871,6 +871,86 @@
    "rationale": "dropped off tonight's watchlist: position closed at the next open",
    "horizon": null,
    "source": "rotation"
+  },
+  {
+   "id": "2026-12-02|SPY",
+   "date": "2026-12-02",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current exposure to SPY while awaiting clearer direction. Avoid aggressive additions until the index breaks and sustains a close above the 50-period SMA ($755.25), and prepare for continued volatility given the high ATR ($13.56). Use the upcoming December 9th Fed meeting as a key catalyst to re-evaluate the risk-reward profile.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-02|QQQ",
+   "date": "2026-12-02",
+   "symbol": "QQQ",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "We are initiating an Overweight position in QQQ, acknowledging the technical recovery off recent lows while strictly managing volatility. Execute a staged entry: deploy 50% of the target allocation at current market levels ($666.26) and scale in the remainder over the next two weeks if price stability above $658 is confirmed. Use a stop-loss at $605 to limit downside risk, and be prepared to reduce exposure if the 200-day SMA ($683.73) is not reclaimed within one month.",
+   "horizon": "1-3 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-02|NVDA",
+   "date": "2026-12-02",
+   "symbol": "NVDA",
+   "rating": "Buy",
+   "target": 0.2,
+   "rationale": "Initiate a long position in NVDA using a disciplined, tiered entry strategy to capture significant fundamental value while managing high-volatility risks. Avoid a single-block deployment; instead, accumulate near current levels to exploit the valuation disconnect, while maintaining a strict stop-loss below the $125 support zone. Monitor the $198-$202 technical resistance cluster as the primary hurdle for the medium-term recovery.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-02|F",
+   "date": "2026-12-02",
+   "symbol": "F",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current exposure to F. The stock is currently caught between attractive valuation metrics and significant structural/liability risks, warranting a defensive posture. Use a stop-loss at $10.90 to mitigate downside risk while waiting for technical stabilization and improved free cash flow clarity.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-02|IQV",
+   "date": "2026-12-02",
+   "symbol": "IQV",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-02|BE",
+   "date": "2026-12-02",
+   "symbol": "BE",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-02|SNDK",
+   "date": "2026-12-02",
+   "symbol": "SNDK",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-02|VRTX",
+   "date": "2026-12-02",
+   "symbol": "VRTX",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
   }
  ],
  "runs": [
@@ -1057,37 +1137,62 @@
    },
    "calls": 91,
    "seconds": 430
+  },
+  {
+   "date": "2026-12-02",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Overweight",
+    "NVDA": "Buy",
+    "F": "Hold",
+    "IQV": "Overweight"
+   },
+   "calls": 98,
+   "seconds": 461
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-01"
+  "last_ok": "2026-12-02"
  },
  "shadow": {
-  "equity": 26071.7,
+  "equity": 25920.06,
   "positions": [
    {
     "symbol": "BE",
     "side": "long",
     "qty": 12.1369,
     "avg_price": 209.6719,
-    "price": 227.21,
-    "value": 2757.63,
-    "pl": 212.86,
-    "pl_pct": 0.08365,
+    "price": 225.65,
+    "value": 2738.69,
+    "pl": 193.92,
+    "pl_pct": 0.07621,
     "entry_date": "2026-12-01",
     "rating": "Overweight",
     "rationale": "Initiate an Overweight position in BE to capture the structural AI data center power demand tailwind. Deploy a 0.5x standard allocation, scaling into the position over 2-3 weeks to mitigate the high $21.53 ATR, and set a hard stop-loss near the 200-day moving average area."
+   },
+   {
+    "symbol": "CPRT",
+    "side": "long",
+    "qty": 85.8045,
+    "avg_price": 30.3911,
+    "price": 29.67,
+    "value": 2545.82,
+    "pl": -61.87,
+    "pl_pct": -0.02373,
+    "entry_date": "2026-12-02",
+    "rating": "Overweight",
+    "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50."
    },
    {
     "symbol": "CRWD",
     "side": "long",
     "qty": 11.0194,
     "avg_price": 230.9362,
-    "price": 232.88,
-    "value": 2566.2,
-    "pl": 21.42,
-    "pl_pct": 0.00842,
+    "price": 239.27,
+    "value": 2636.61,
+    "pl": 91.83,
+    "pl_pct": 0.03609,
     "entry_date": "2026-12-01",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5% to 0.75% portfolio allocation at current levels (~$235.24). Place a firm stop-loss at $204.0 to account for volatility, and scale into the full position only upon a confirmed breakout above the 50 SMA resistance at $244.63."
@@ -1097,10 +1202,10 @@
     "side": "long",
     "qty": 20.951,
     "avg_price": 123.4797,
-    "price": 103.61,
-    "value": 2170.73,
-    "pl": -416.29,
-    "pl_pct": -0.16091,
+    "price": 102.305,
+    "value": 2143.39,
+    "pl": -443.63,
+    "pl_pct": -0.17148,
     "entry_date": "2026-11-13",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5x position in NBIS at current levels near $128.64 to capture the oversold bounce. Limit downside with a stop-loss at $110.00, acknowledging the high Average True Range, and look to scale to a full 1.0x position only if the stock sustains support above $118.94. Monitor quarterly CapEx efficiency as the primary indicator for long-term thesis viability."
@@ -1108,25 +1213,25 @@
    {
     "symbol": "NVDA",
     "side": "long",
-    "qty": 16.1911,
-    "avg_price": 157.1714,
-    "price": 156.75,
-    "value": 2537.95,
-    "pl": -6.82,
-    "pl_pct": -0.00268,
-    "entry_date": "2026-12-01",
-    "rating": "Overweight",
-    "rationale": "Initiate a long position in NVDA with a standard 1.0x allocation to balance the high valuation upside against the documented $12.45 ATR volatility. Scale into the position upon a confirmed daily close above the 10 EMA ($154.90) to confirm momentum, while maintaining a firm stop-loss at $125.00 to invalidate the trade if institutional support fails."
+    "qty": 34.0606,
+    "avg_price": 153.1206,
+    "price": 151.83,
+    "value": 5171.42,
+    "pl": -43.96,
+    "pl_pct": -0.00843,
+    "entry_date": "2026-12-02",
+    "rating": "Buy",
+    "rationale": "Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside."
    },
    {
     "symbol": "PANW",
     "side": "long",
     "qty": 7.0696,
     "avg_price": 355.7261,
-    "price": 397.57,
-    "value": 2810.66,
-    "pl": 295.82,
-    "pl_pct": 0.11763,
+    "price": 404.58,
+    "value": 2860.22,
+    "pl": 345.38,
+    "pl_pct": 0.13734,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a long position in PANW with a 0.5% to 0.75% portfolio allocation, utilizing the current market price near $339.92. Manage risk by placing a tight stop-loss near the recent swing lows around $309-$311 rather than the distant 200 SMA, ensuring disciplined exposure while the stock works to reclaim the 50-day moving average."
@@ -1136,101 +1241,75 @@
     "side": "long",
     "qty": 3.8134,
     "avg_price": 655.8962,
-    "price": 670.16,
-    "value": 2555.59,
-    "pl": 54.39,
-    "pl_pct": 0.02175,
+    "price": 666.21,
+    "value": 2540.53,
+    "pl": 39.33,
+    "pl_pct": 0.01572,
     "entry_date": "2026-11-30",
     "rating": "Overweight",
     "rationale": "Initiate an Overweight position at the current $650.99 level using a measured, incremental entry to account for high volatility. We will allocate half of the intended position now to capture institutional stabilization, while maintaining a strict stop-loss at $605.00 to mitigate drawdown risks. Further capital deployment is contingent upon the index reclaiming the 200-day moving average ($682.74)."
    },
    {
-    "symbol": "SNDK",
-    "side": "long",
-    "qty": 27.6016,
-    "avg_price": 90.6181,
-    "price": 93.85,
-    "value": 2590.41,
-    "pl": 89.21,
-    "pl_pct": 0.03566,
-    "entry_date": "2026-11-30",
-    "rating": "Overweight",
-    "rationale": "Initiate a staged, scaled-in long position at current price levels of $85.36 to capture extreme valuation disconnects, while reserving capital to add exposure only upon a confirmed break above the 10 EMA ($104.14). Limit initial position size to minimize downside risk from current bearish momentum, and maintain a strict hard stop below the $77.10 structural support level. The time horizon for this recovery is 3-6 months."
-   },
-   {
     "symbol": "SPY",
-    "side": "short",
-    "qty": -3.5106,
-    "avg_price": 715.1569,
-    "price": 739.16,
-    "value": -2594.9,
-    "pl": -84.27,
-    "pl_pct": -0.03356,
-    "entry_date": "2026-11-24",
-    "rating": "Underweight",
-    "rationale": "Reduce exposure to `SPY` by 25% to 30%. The current technical breakdown below critical moving averages, combined with a volatile macroeconomic landscape, necessitates immediate capital preservation. Cease all new capital deployment and \"buy-the-dip\" strategies until the index demonstrates a technical reversal, specifically reclaiming the 200-day SMA."
+    "side": "long",
+    "qty": 3.533,
+    "avg_price": 738.0976,
+    "price": 738.845,
+    "value": 2610.34,
+    "pl": 2.64,
+    "pl_pct": 0.00101,
+    "entry_date": "2026-12-02",
+    "rating": "Overweight",
+    "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
    },
    {
     "symbol": "UNH",
     "side": "long",
     "qty": 7.1163,
     "avg_price": 353.3907,
-    "price": 350.76,
-    "value": 2496.11,
-    "pl": -18.72,
-    "pl_pct": -0.00744,
+    "price": 359.28,
+    "value": 2556.74,
+    "pl": 41.91,
+    "pl_pct": 0.01667,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a staggered long position in UNH to capture fundamental value during this liquidity-driven dislocation. Deploy half of the target 5% allocation at current levels (~$349) and reserve the remainder for accumulation upon signs of price consolidation or if the stock probes support at $325. Maintain a firm stop-loss below $325 to manage exposure to the ongoing technical breakdown and regulatory volatility."
-   },
-   {
-    "symbol": "VRTX",
-    "side": "long",
-    "qty": 4.6965,
-    "avg_price": 532.5665,
-    "price": 519.5,
-    "value": 2439.83,
-    "pl": -61.37,
-    "pl_pct": -0.02453,
-    "entry_date": "2026-11-30",
-    "rating": "Overweight",
-    "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52."
    }
   ],
   "pending": [
    {
     "symbol": "BE",
-    "signal_date": "2026-12-01",
-    "rating": "Overweight",
-    "target": 0.1
+    "signal_date": "2026-12-02",
+    "rating": "Exit",
+    "target": 0.0
    },
    {
-    "symbol": "CPRT",
-    "signal_date": "2026-12-01",
+    "symbol": "IQV",
+    "signal_date": "2026-12-02",
     "rating": "Overweight",
     "target": 0.1
    },
    {
     "symbol": "NVDA",
-    "signal_date": "2026-12-01",
+    "signal_date": "2026-12-02",
     "rating": "Buy",
     "target": 0.2
    },
    {
-    "symbol": "SNDK",
-    "signal_date": "2026-12-01",
-    "rating": "Exit",
-    "target": 0.0
-   },
-   {
-    "symbol": "SPY",
-    "signal_date": "2026-12-01",
+    "symbol": "QQQ",
+    "signal_date": "2026-12-02",
     "rating": "Overweight",
     "target": 0.1
    },
    {
+    "symbol": "SNDK",
+    "signal_date": "2026-12-02",
+    "rating": "Exit",
+    "target": 0.0
+   },
+   {
     "symbol": "VRTX",
-    "signal_date": "2026-12-01",
+    "signal_date": "2026-12-02",
     "rating": "Exit",
     "target": 0.0
    }
@@ -1580,6 +1659,66 @@
     "rationale": "Initiate a 0.5x standard allocation in NVDA at current levels near $150.49. This phased approach balances the compelling valuation discount against ongoing technical volatility. Maintain a strict stop-loss at $125.53 to manage the risk of continued downside momentum.",
     "exit_reason": "re-decided",
     "exit_rationale": "Initiate a long position in NVDA with a standard 1.0x allocation to balance the high valuation upside against the documented $12.45 ATR volatility. Scale into the position upon a confirmed daily close above the 10 EMA ($154.90) to confirm momentum, while maintaining a firm stop-loss at $125.00 to invalidate the trade if institutional support fails."
+   },
+   {
+    "symbol": "NVDA",
+    "side": "long",
+    "qty": 16.1911,
+    "entry_date": "2026-12-01",
+    "entry_px": 157.1714,
+    "exit_date": "2026-12-02",
+    "exit_px": 153.0594,
+    "pnl": -67.08,
+    "pnl_pct": -2.636,
+    "rating": "Overweight",
+    "rationale": "Initiate a long position in NVDA with a standard 1.0x allocation to balance the high valuation upside against the documented $12.45 ATR volatility. Scale into the position upon a confirmed daily close above the 10 EMA ($154.90) to confirm momentum, while maintaining a firm stop-loss at $125.00 to invalidate the trade if institutional support fails.",
+    "exit_reason": "re-decided",
+    "exit_rationale": "Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside."
+   },
+   {
+    "symbol": "SNDK",
+    "side": "long",
+    "qty": 27.6016,
+    "entry_date": "2026-11-30",
+    "entry_px": 90.6181,
+    "exit_date": "2026-12-02",
+    "exit_px": 89.0022,
+    "pnl": -45.1,
+    "pnl_pct": -1.803,
+    "rating": "Overweight",
+    "rationale": "Initiate a staged, scaled-in long position at current price levels of $85.36 to capture extreme valuation disconnects, while reserving capital to add exposure only upon a confirmed break above the 10 EMA ($104.14). Limit initial position size to minimize downside risk from current bearish momentum, and maintain a strict hard stop below the $77.10 structural support level. The time horizon for this recovery is 3-6 months.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "SPY",
+    "side": "short",
+    "qty": 3.5106,
+    "entry_date": "2026-11-24",
+    "entry_px": 715.1569,
+    "exit_date": "2026-12-02",
+    "exit_px": 738.0976,
+    "pnl": -81.05,
+    "pnl_pct": -3.228,
+    "rating": "Underweight",
+    "rationale": "Reduce exposure to `SPY` by 25% to 30%. The current technical breakdown below critical moving averages, combined with a volatile macroeconomic landscape, necessitates immediate capital preservation. Cease all new capital deployment and \"buy-the-dip\" strategies until the index demonstrates a technical reversal, specifically reclaiming the 200-day SMA.",
+    "exit_reason": "re-decided",
+    "exit_rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
+   },
+   {
+    "symbol": "VRTX",
+    "side": "long",
+    "qty": 4.6965,
+    "entry_date": "2026-11-30",
+    "entry_px": 532.5665,
+    "exit_date": "2026-12-02",
+    "exit_px": 524.645,
+    "pnl": -37.7,
+    "pnl_pct": -1.507,
+    "rating": "Overweight",
+    "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
    }
   ],
   "calendar": [
@@ -1672,16 +1811,22 @@
     "pl": 629.03,
     "pct": 2.472,
     "equity": 26071.7
+   },
+   {
+    "date": "2026-12-02",
+    "pl": -151.64,
+    "pct": -0.582,
+    "equity": 25920.06
    }
   ],
   "stats": {
-   "total_pct": 4.287,
+   "total_pct": 3.68,
    "max_dd_pct": -8.818,
-   "sharpe": 1.916,
-   "trades": 23,
-   "win_rate": 0.435,
-   "days": 15,
-   "equity": 26071.7
+   "sharpe": 1.62,
+   "trades": 27,
+   "win_rate": 0.37,
+   "days": 16,
+   "equity": 25920.06
   }
  },
  "orders_log": [
@@ -2113,231 +2258,208 @@
    "note": "exit",
    "stop": null,
    "status": "accepted"
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "IQV",
+   "side": "buy",
+   "qty": 9.0,
+   "note": "open",
+   "stop": 214.0,
+   "status": "accepted",
+   "order_class": "oto"
   }
  ],
- "generated": "2026-12-01T22:38:12+00:00",
+ "generated": "2026-12-02T22:38:56+00:00",
  "start_equity": 25000.0,
- "equity": 24042.84,
- "cash": 15949.36,
- "last_equity": 23921.33,
+ "equity": 23879.14,
+ "cash": 16187.02,
+ "last_equity": 24162.88,
  "positions": [
   {
-   "symbol": "BE",
-   "qty": 6.0,
-   "avg_price": 217.56,
-   "price": 223.47,
-   "value": 1340.82,
-   "pl": 35.46,
-   "pl_pct": 0.02716,
+   "symbol": "CPRT",
+   "qty": 39.0,
+   "avg_price": 30.553077,
+   "price": 29.67,
+   "value": 1157.13,
+   "pl": -34.440003,
+   "pl_pct": -0.0289,
    "rating": "Overweight",
-   "rationale": "Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles."
+   "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50."
   },
   {
    "symbol": "NVDA",
-   "qty": 15.0,
-   "avg_price": 157.188667,
-   "price": 155.36,
-   "value": 2330.4,
-   "pl": -27.430005,
-   "pl_pct": -0.01163,
+   "qty": 30.0,
+   "avg_price": 154.899334,
+   "price": 151.3431,
+   "value": 4540.293,
+   "pl": -106.68702,
+   "pl_pct": -0.02296,
    "rating": "Buy",
-   "rationale": "Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside."
+   "rationale": "Initiate a long position in NVDA using a disciplined, tiered entry strategy to capture significant fundamental value while managing high-volatility risks. Avoid a single-block deployment; instead, accumulate near current levels to exploit the valuation disconnect, while maintaining a strict stop-loss below the $125 support zone. Monitor the $198-$202 technical resistance cluster as the primary hurdle for the medium-term recovery."
   },
   {
    "symbol": "QQQ",
    "qty": 3.0,
    "avg_price": 661.646667,
-   "price": 667.26,
-   "value": 2001.78,
-   "pl": 16.839999,
-   "pl_pct": 0.00848,
-   "rating": "Hold",
-   "rationale": "Maintain current position size without adding exposure. Wait for a decisive daily close above the 200-day SMA ($683.39) to signal a confirmed trend reversal, while using the $619.32 lower Bollinger Band level to reassess the long-term thesis if tested."
-  },
-  {
-   "symbol": "SNDK",
-   "qty": 28.0,
-   "avg_price": 93.603571,
-   "price": 90.87,
-   "value": 2544.36,
-   "pl": -76.539988,
-   "pl_pct": -0.0292,
+   "price": 664.9,
+   "value": 1994.7,
+   "pl": 9.759999,
+   "pl_pct": 0.00492,
    "rating": "Overweight",
-   "rationale": "Initiate a staged, scaled-in long position at current price levels of $85.36 to capture extreme valuation disconnects, while reserving capital to add exposure only upon a confirmed break above the 10 EMA ($104.14). Limit initial position size to minimize downside risk from current bearish momentum, and maintain a strict hard stop below the $77.10 structural support level. The time horizon for this recovery is 3-6 months."
-  },
-  {
-   "symbol": "SPY",
-   "qty": -3.0,
-   "avg_price": 702.113333,
-   "price": 738.2129,
-   "value": -2214.6387,
-   "pl": -108.298701,
-   "pl_pct": -0.05142,
-   "rating": "Overweight",
-   "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
-  },
-  {
-   "symbol": "VRTX",
-   "qty": 4.0,
-   "avg_price": 533.81,
-   "price": 522.69,
-   "value": 2090.76,
-   "pl": -44.48,
-   "pl_pct": -0.02083,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52."
+   "rationale": "We are initiating an Overweight position in QQQ, acknowledging the technical recovery off recent lows while strictly managing volatility. Execute a staged entry: deploy 50% of the target allocation at current market levels ($666.26) and scale in the remainder over the next two weeks if price stability above $658 is confirmed. Use a stop-loss at $605 to limit downside risk, and be prepared to reduce exposure if the 200-day SMA ($683.73) is not reclaimed within one month."
   }
  ],
  "orders": [
   {
-   "date": "2026-12-01T22:38+00:00",
-   "symbol": "VRTX",
+   "date": "2026-12-02T22:38+00:00",
+   "symbol": "QQQ",
    "side": "sell",
-   "qty": 4.0,
-   "status": "accepted",
-   "price": null,
-   "id": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70",
-   "cid": "ta-202612012238-VRTX"
-  },
-  {
-   "date": "2026-12-01T22:38+00:00",
-   "symbol": "SPY",
-   "side": "buy",
    "qty": 3.0,
    "status": "accepted",
    "price": null,
-   "id": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6",
-   "cid": "ta-202612012238-SPY"
+   "id": "8f378798-73fd-4b00-8aa5-db7f2bbd8ccd",
+   "cid": "tap-stop-QQQ-202612022238-580b9e"
   },
   {
-   "date": "2026-12-01T22:38+00:00",
-   "symbol": "SNDK",
+   "date": "2026-12-02T22:38+00:00",
+   "symbol": "NVDA",
    "side": "sell",
-   "qty": 28.0,
+   "qty": 30.0,
    "status": "accepted",
    "price": null,
-   "id": "3beea552-248c-4ea3-869b-59057c31e9d7",
-   "cid": "ta-202612012238-SNDK"
+   "id": "b4053ce7-a0b9-4ab1-8ab4-3eae62ffa11d",
+   "cid": "tap-stop-NVDA-202612022238-fd9dfc"
   },
   {
-   "date": "2026-12-01T22:38+00:00",
-   "symbol": "NVDA",
+   "date": "2026-12-02T22:38+00:00",
+   "symbol": "IQV",
    "side": "buy",
-   "qty": 15.0,
+   "qty": 9.0,
    "status": "accepted",
    "price": null,
-   "id": "eea3a732-2c4f-4ab6-a46d-571ebfd55c2b",
-   "cid": "ta-202612012238-NVDA"
+   "id": "fd2d12ff-c2c1-490b-ad56-ad2a0958b53a",
+   "cid": "ta-202612022238-IQV"
   },
   {
-   "date": "2026-12-01T22:38+00:00",
-   "symbol": "NVDA",
+   "date": "2026-12-02T22:38+00:00",
+   "symbol": "IQV",
    "side": "sell",
-   "qty": 15.0,
+   "qty": 9.0,
    "status": "held",
    "price": null,
-   "id": "232f62cf-d238-4a98-8ca9-b83662916171",
-   "cid": "578257dd-912b-4b90-bab8-fcb8e9b78418"
+   "id": "cbf71b7e-73c8-470c-8ed2-26e9ca493f1b",
+   "cid": "66ce0f98-9525-421b-9f00-a4addb22e85c"
   },
   {
-   "date": "2026-12-01T22:38+00:00",
+   "date": "2026-12-02T15:55+00:00",
+   "symbol": "BE",
+   "side": "sell",
+   "qty": 6.0,
+   "status": "filled",
+   "price": 222.33,
+   "id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889",
+   "cid": "tap-bx-BE-2026-12-01-20261202"
+  },
+  {
+   "date": "2026-12-02T14:35+00:00",
+   "symbol": "NVDA",
+   "side": "sell",
+   "qty": 30.0,
+   "status": "new",
+   "price": null,
+   "id": "5874f232-2971-4fcf-a157-a0fd3c63b258",
+   "cid": "tap-stop-NVDA-202612021435-d4677e"
+  },
+  {
+   "date": "2026-12-02T14:35+00:00",
    "symbol": "CPRT",
    "side": "sell",
    "qty": 39.0,
-   "status": "held",
+   "status": "new",
+   "price": null,
+   "id": "ceea811e-221a-454a-9d86-00281d83b5fe",
+   "cid": "tap-stop-CPRT-202612021435-e82b07"
+  },
+  {
+   "date": "2026-12-02T14:34+00:00",
+   "symbol": "CPRT",
+   "side": "sell",
+   "qty": 39.0,
+   "status": "canceled",
    "price": null,
    "id": "6bcf71cb-8095-487b-a8c1-baee29fd8301",
    "cid": "61408dbb-7f50-4aa8-9aed-790b63e89509"
   },
   {
-   "date": "2026-12-01T22:38+00:00",
+   "date": "2026-12-02T14:32+00:00",
+   "symbol": "NVDA",
+   "side": "sell",
+   "qty": 15.0,
+   "status": "canceled",
+   "price": null,
+   "id": "232f62cf-d238-4a98-8ca9-b83662916171",
+   "cid": "578257dd-912b-4b90-bab8-fcb8e9b78418"
+  },
+  {
+   "date": "2026-12-02T09:00+00:00",
+   "symbol": "SPY",
+   "side": "buy",
+   "qty": 3.0,
+   "status": "filled",
+   "price": 738.816667,
+   "id": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6",
+   "cid": "ta-202612012238-SPY"
+  },
+  {
+   "date": "2026-12-02T09:00+00:00",
+   "symbol": "VRTX",
+   "side": "sell",
+   "qty": 4.0,
+   "status": "filled",
+   "price": 524.835,
+   "id": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70",
+   "cid": "ta-202612012238-VRTX"
+  },
+  {
+   "date": "2026-12-02T09:00+00:00",
+   "symbol": "SNDK",
+   "side": "sell",
+   "qty": 28.0,
+   "status": "filled",
+   "price": 89.34,
+   "id": "3beea552-248c-4ea3-869b-59057c31e9d7",
+   "cid": "ta-202612012238-SNDK"
+  },
+  {
+   "date": "2026-12-02T09:00+00:00",
    "symbol": "CPRT",
    "side": "buy",
    "qty": 39.0,
-   "status": "accepted",
-   "price": null,
+   "status": "filled",
+   "price": 30.553077,
    "id": "15f80d05-c81a-4c0b-a84e-8b2153aa2ec3",
    "cid": "ta-202612012238-CPRT"
   },
   {
+   "date": "2026-12-02T09:00+00:00",
+   "symbol": "NVDA",
+   "side": "buy",
+   "qty": 15.0,
+   "status": "filled",
+   "price": 152.61,
+   "id": "eea3a732-2c4f-4ab6-a46d-571ebfd55c2b",
+   "cid": "ta-202612012238-NVDA"
+  },
+  {
    "date": "2026-12-01T14:35+00:00",
    "symbol": "QQQ",
    "side": "sell",
    "qty": 3.0,
-   "status": "new",
+   "status": "canceled",
    "price": null,
    "id": "8dbac094-9273-4fa5-b31e-3e66e6e0b1c7",
    "cid": "tap-stop-QQQ-202612011435-ae4294"
-  },
-  {
-   "date": "2026-12-01T14:35+00:00",
-   "symbol": "NVDA",
-   "side": "sell",
-   "qty": 15.0,
-   "status": "new",
-   "price": null,
-   "id": "23e9cb45-753e-4077-bd78-8ad3ae36524e",
-   "cid": "tap-stop-NVDA-202612011435-ab6e42"
-  },
-  {
-   "date": "2026-12-01T14:34+00:00",
-   "symbol": "QQQ",
-   "side": "sell",
-   "qty": 3.0,
-   "status": "canceled",
-   "price": null,
-   "id": "c0da9bd5-81d9-47f1-9926-7a780cf42030",
-   "cid": "0d65fff6-282c-4f09-a5bd-c18c34305ebf"
-  },
-  {
-   "date": "2026-12-01T14:32+00:00",
-   "symbol": "NVDA",
-   "side": "sell",
-   "qty": 1.0,
-   "status": "canceled",
-   "price": null,
-   "id": "dabe51b0-7bc8-4a6b-9201-ec273b375c4e",
-   "cid": "aed02d52-9879-4ef7-ac14-934186cd37bb"
-  },
-  {
-   "date": "2026-12-01T09:01+00:00",
-   "symbol": "QQQ",
-   "side": "buy",
-   "qty": 3.0,
-   "status": "filled",
-   "price": 661.646667,
-   "id": "5c926410-77df-4a36-993a-6cf048b389f3",
-   "cid": "ta-202611302237-QQQ"
-  },
-  {
-   "date": "2026-12-01T09:01+00:00",
-   "symbol": "BE",
-   "side": "buy",
-   "qty": 6.0,
-   "status": "filled",
-   "price": 217.56,
-   "id": "525d89b2-394b-4c89-a9f7-b51555782fc3",
-   "cid": "ta-202611302237-BE"
-  },
-  {
-   "date": "2026-12-01T09:01+00:00",
-   "symbol": "NVDA",
-   "side": "buy",
-   "qty": 1.0,
-   "status": "filled",
-   "price": 158.57,
-   "id": "723a728d-47b2-498e-abbb-c8e637843cd8",
-   "cid": "ta-202611302237-NVDA"
-  },
-  {
-   "date": "2026-11-30T14:40+00:00",
-   "symbol": "VRTX",
-   "side": "sell",
-   "qty": 4.0,
-   "status": "new",
-   "price": null,
-   "id": "905b57c3-edb2-472d-aa3d-4e0b13b28b71",
-   "cid": "tap-stop-VRTX-202611301440-506f35"
   }
  ],
  "calendar": [
@@ -2427,668 +2549,674 @@
   },
   {
    "date": "2026-12-01",
-   "pl": 121.51,
-   "pct": 0.508,
-   "equity": 24042.84
+   "pl": 241.55,
+   "pct": 1.01,
+   "equity": 24162.88
+  },
+  {
+   "date": "2026-12-02",
+   "pl": -283.74,
+   "pct": -1.174,
+   "equity": 23879.14
   }
  ],
  "history": {
   "1D": [
    [
-    1796115600,
-    23885.52
+    1796202000,
+    23871.13
    ],
    [
-    1796115900,
-    23885.52
+    1796202300,
+    23871.13
    ],
    [
-    1796116200,
-    23900.73
+    1796202600,
+    23883.25
    ],
    [
-    1796116500,
-    23893.95
+    1796202900,
+    23897.82
    ],
    [
-    1796116800,
-    23898.86
+    1796203200,
+    23907.3
    ],
    [
-    1796117100,
-    23899.05
+    1796203500,
+    23895.55
    ],
    [
-    1796117400,
-    23923.17
+    1796203800,
+    23870.28
    ],
    [
-    1796117700,
+    1796204100,
+    23871.18
+   ],
+   [
+    1796204400,
+    23866.26
+   ],
+   [
+    1796204700,
+    23856.85
+   ],
+   [
+    1796205000,
+    23847.17
+   ],
+   [
+    1796205300,
+    23845.6
+   ],
+   [
+    1796205600,
+    23856.82
+   ],
+   [
+    1796205900,
+    23857.31
+   ],
+   [
+    1796206200,
+    23831.52
+   ],
+   [
+    1796206500,
+    23835.84
+   ],
+   [
+    1796206800,
+    23830.65
+   ],
+   [
+    1796207100,
+    23831.11
+   ],
+   [
+    1796207400,
+    23855.26
+   ],
+   [
+    1796207700,
+    23859.12
+   ],
+   [
+    1796208000,
+    23850.71
+   ],
+   [
+    1796208300,
+    23836.5
+   ],
+   [
+    1796208600,
+    23844.12
+   ],
+   [
+    1796208900,
+    23832.63
+   ],
+   [
+    1796209200,
+    23847.51
+   ],
+   [
+    1796209500,
+    23841.42
+   ],
+   [
+    1796209800,
+    23836.3
+   ],
+   [
+    1796210100,
+    23823.34
+   ],
+   [
+    1796210400,
+    23827.3
+   ],
+   [
+    1796210700,
+    23839.64
+   ],
+   [
+    1796211000,
+    23840.7
+   ],
+   [
+    1796211300,
+    23850.98
+   ],
+   [
+    1796211600,
+    23850.17
+   ],
+   [
+    1796211900,
+    23864.97
+   ],
+   [
+    1796212200,
+    23878.38
+   ],
+   [
+    1796212500,
+    23887.74
+   ],
+   [
+    1796212800,
+    23898.36
+   ],
+   [
+    1796213100,
+    23883.2
+   ],
+   [
+    1796213400,
+    23888.31
+   ],
+   [
+    1796213700,
+    23902.62
+   ],
+   [
+    1796214000,
+    23914.8
+   ],
+   [
+    1796214300,
+    23925.21
+   ],
+   [
+    1796214600,
+    23922.56
+   ],
+   [
+    1796214900,
+    23942.23
+   ],
+   [
+    1796215200,
+    23947.32
+   ],
+   [
+    1796215500,
+    23950.86
+   ],
+   [
+    1796215800,
+    23937.67
+   ],
+   [
+    1796216100,
+    23956.05
+   ],
+   [
+    1796216400,
+    23937.71
+   ],
+   [
+    1796216700,
+    23912.26
+   ],
+   [
+    1796217000,
+    23925.7
+   ],
+   [
+    1796217300,
+    23924.24
+   ],
+   [
+    1796217600,
+    23953.64
+   ],
+   [
+    1796217900,
+    23980.44
+   ],
+   [
+    1796218200,
+    23980.08
+   ],
+   [
+    1796218500,
+    23991.32
+   ],
+   [
+    1796218800,
+    23993.9
+   ],
+   [
+    1796219100,
+    23987.41
+   ],
+   [
+    1796219400,
+    23951.78
+   ],
+   [
+    1796219700,
+    23960.83
+   ],
+   [
+    1796220000,
+    23950.91
+   ],
+   [
+    1796220300,
+    23968.08
+   ],
+   [
+    1796220600,
+    23949.92
+   ],
+   [
+    1796220900,
+    23945.25
+   ],
+   [
+    1796221200,
+    23952.25
+   ],
+   [
+    1796221500,
+    23952.61
+   ],
+   [
+    1796221800,
+    23943.07
+   ],
+   [
+    1796222100,
+    23883.19
+   ],
+   [
+    1796222400,
+    23864.62
+   ],
+   [
+    1796222700,
+    23866.4
+   ],
+   [
+    1796223000,
+    23919.42
+   ],
+   [
+    1796223300,
+    23929.75
+   ],
+   [
+    1796223600,
+    23891.25
+   ],
+   [
+    1796223900,
+    23904.69
+   ],
+   [
+    1796224200,
+    23892.12
+   ],
+   [
+    1796224500,
+    23885.7
+   ],
+   [
+    1796224800,
+    23860.29
+   ],
+   [
+    1796225100,
+    23818.21
+   ],
+   [
+    1796225400,
+    23833.25
+   ],
+   [
+    1796225700,
+    23869.93
+   ],
+   [
+    1796226000,
+    23850.72
+   ],
+   [
+    1796226300,
+    23847.9
+   ],
+   [
+    1796226600,
+    23887.72
+   ],
+   [
+    1796226900,
+    23880.67
+   ],
+   [
+    1796227200,
+    23892.16
+   ],
+   [
+    1796227500,
+    23882.09
+   ],
+   [
+    1796227800,
+    23898.93
+   ],
+   [
+    1796228100,
+    23922.51
+   ],
+   [
+    1796228400,
+    23918.34
+   ],
+   [
+    1796228700,
+    23896.54
+   ],
+   [
+    1796229000,
+    23896.8
+   ],
+   [
+    1796229300,
+    23899.41
+   ],
+   [
+    1796229600,
+    23895.12
+   ],
+   [
+    1796229900,
+    23905.11
+   ],
+   [
+    1796230200,
+    23907.27
+   ],
+   [
+    1796230500,
+    23905.27
+   ],
+   [
+    1796230800,
+    23900.42
+   ],
+   [
+    1796231100,
+    23898.36
+   ],
+   [
+    1796231400,
+    23910.37
+   ],
+   [
+    1796231700,
+    23898.99
+   ],
+   [
+    1796232000,
+    23894.02
+   ],
+   [
+    1796232300,
+    23901.93
+   ],
+   [
+    1796232600,
+    23910.99
+   ],
+   [
+    1796232900,
+    23914.89
+   ],
+   [
+    1796233200,
+    23923.59
+   ],
+   [
+    1796233500,
+    23929.08
+   ],
+   [
+    1796233800,
+    23922.36
+   ],
+   [
+    1796234100,
+    23926.15
+   ],
+   [
+    1796234400,
+    23931.35
+   ],
+   [
+    1796234700,
+    23937.63
+   ],
+   [
+    1796235000,
+    23936.17
+   ],
+   [
+    1796235300,
+    23921.47
+   ],
+   [
+    1796235600,
+    23939.55
+   ],
+   [
+    1796235900,
+    23932.29
+   ],
+   [
+    1796236200,
+    23936.22
+   ],
+   [
+    1796236500,
+    23929.1
+   ],
+   [
+    1796236800,
+    23923.44
+   ],
+   [
+    1796237100,
+    23941.12
+   ],
+   [
+    1796237400,
+    23945.33
+   ],
+   [
+    1796237700,
+    23940.28
+   ],
+   [
+    1796238000,
+    23929.32
+   ],
+   [
+    1796238300,
+    23936.07
+   ],
+   [
+    1796238600,
+    23952.48
+   ],
+   [
+    1796238900,
+    23961.28
+   ],
+   [
+    1796239200,
+    23957.7
+   ],
+   [
+    1796239500,
+    23950.49
+   ],
+   [
+    1796239800,
+    23955.54
+   ],
+   [
+    1796240100,
     23936.52
    ],
    [
-    1796118000,
-    23938.98
+    1796240400,
+    23937.57
    ],
    [
-    1796118300,
-    23914.09
+    1796240700,
+    23939.09
    ],
    [
-    1796118600,
-    23914.25
+    1796241000,
+    23943.36
    ],
    [
-    1796118900,
-    23898.82
+    1796241300,
+    23942.85
    ],
    [
-    1796119200,
-    23920.31
+    1796241600,
+    23948.29
    ],
    [
-    1796119500,
-    23995.37
+    1796241900,
+    23943.54
    ],
    [
-    1796119800,
-    23992.46
+    1796242200,
+    23944.74
    ],
    [
-    1796120100,
-    23980.59
+    1796242500,
+    23931.63
    ],
    [
-    1796120400,
-    23980.74
+    1796242800,
+    23927.73
    ],
    [
-    1796120700,
-    23977.62
+    1796243100,
+    23929.08
    ],
    [
-    1796121000,
-    23976.88
+    1796243400,
+    23925.09
    ],
    [
-    1796121300,
-    24000.81
+    1796243700,
+    23927.1
    ],
    [
-    1796121600,
-    24005.84
+    1796244000,
+    23925.01
    ],
    [
-    1796121900,
-    24016.52
+    1796244300,
+    23937.38
    ],
    [
-    1796122200,
-    24014.45
+    1796244600,
+    23938.18
    ],
    [
-    1796122500,
-    24019.73
+    1796244900,
+    23929.15
    ],
    [
-    1796122800,
-    24021.25
+    1796245200,
+    23897.58
    ],
    [
-    1796123100,
-    24043.28
+    1796245500,
+    23883.88
    ],
    [
-    1796123400,
-    24044.92
+    1796245800,
+    23899.57
    ],
    [
-    1796123700,
-    24023.58
+    1796246100,
+    23880.43
    ],
    [
-    1796124000,
-    24035.91
+    1796246400,
+    23891.44
    ],
    [
-    1796124300,
-    24027.69
+    1796246700,
+    23890.3
    ],
    [
-    1796124600,
-    24044.91
+    1796247000,
+    23894.17
    ],
    [
-    1796124900,
-    24057.24
+    1796247300,
+    23889.52
    ],
    [
-    1796125200,
-    24077.02
+    1796247600,
+    23892.92
    ],
    [
-    1796125500,
-    24080.81
+    1796247900,
+    23887.15
    ],
    [
-    1796125800,
-    24046.4
+    1796248200,
+    23886.68
    ],
    [
-    1796126100,
-    24057.9
+    1796248500,
+    23887.64
    ],
    [
-    1796126400,
-    24047.98
+    1796248800,
+    23885.29
    ],
    [
-    1796126700,
-    24047.3
+    1796249100,
+    23884.96
    ],
    [
-    1796127000,
-    24055.97
+    1796249400,
+    23878.39
    ],
    [
-    1796127300,
-    24054.5
+    1796249700,
+    23875.5
    ],
    [
-    1796127600,
-    24048.53
+    1796250000,
+    23876.12
    ],
    [
-    1796127900,
-    24039.49
+    1796250300,
+    23873.56
    ],
    [
-    1796128200,
-    24039.05
+    1796250600,
+    23868.22
    ],
    [
-    1796128500,
-    24058.3
-   ],
-   [
-    1796128800,
-    24054.17
-   ],
-   [
-    1796129100,
-    24045.86
-   ],
-   [
-    1796129400,
-    24046.73
-   ],
-   [
-    1796129700,
-    24036.55
-   ],
-   [
-    1796130000,
-    24043.89
-   ],
-   [
-    1796130300,
-    24031.17
-   ],
-   [
-    1796130600,
-    24019.67
-   ],
-   [
-    1796130900,
-    24004.79
-   ],
-   [
-    1796131200,
-    24006.42
-   ],
-   [
-    1796131500,
-    23999.38
-   ],
-   [
-    1796131800,
-    23997.93
-   ],
-   [
-    1796132100,
-    24000.66
-   ],
-   [
-    1796132400,
-    23983.19
-   ],
-   [
-    1796132700,
-    23984.09
-   ],
-   [
-    1796133000,
-    24008.38
-   ],
-   [
-    1796133300,
-    23991.34
-   ],
-   [
-    1796133600,
-    23990.34
-   ],
-   [
-    1796133900,
-    24005.07
-   ],
-   [
-    1796134200,
-    23978.84
-   ],
-   [
-    1796134500,
-    23980.7
-   ],
-   [
-    1796134800,
-    23980.52
-   ],
-   [
-    1796135100,
-    23973.54
-   ],
-   [
-    1796135400,
-    23953.23
-   ],
-   [
-    1796135700,
-    23904.05
-   ],
-   [
-    1796136000,
-    23891.05
-   ],
-   [
-    1796136300,
-    24000.38
-   ],
-   [
-    1796136600,
-    24070.64
-   ],
-   [
-    1796136900,
-    24040.56
-   ],
-   [
-    1796137200,
-    24100.0
-   ],
-   [
-    1796137500,
-    23981.94
-   ],
-   [
-    1796137800,
-    23946.89
-   ],
-   [
-    1796138100,
-    23877.34
-   ],
-   [
-    1796138400,
-    23884.58
-   ],
-   [
-    1796138700,
-    23904.52
-   ],
-   [
-    1796139000,
-    23930.35
-   ],
-   [
-    1796139300,
-    23965.0
-   ],
-   [
-    1796139600,
-    23976.24
-   ],
-   [
-    1796139900,
-    24014.79
-   ],
-   [
-    1796140200,
-    24018.78
-   ],
-   [
-    1796140500,
-    24010.1
-   ],
-   [
-    1796140800,
-    24038.48
-   ],
-   [
-    1796141100,
-    24029.18
-   ],
-   [
-    1796141400,
-    24048.87
-   ],
-   [
-    1796141700,
-    24031.57
-   ],
-   [
-    1796142000,
-    24007.42
-   ],
-   [
-    1796142300,
-    23998.33
-   ],
-   [
-    1796142600,
-    24016.3
-   ],
-   [
-    1796142900,
-    24029.7
-   ],
-   [
-    1796143200,
-    24015.9
-   ],
-   [
-    1796143500,
-    24019.45
-   ],
-   [
-    1796143800,
-    24048.86
-   ],
-   [
-    1796144100,
-    24060.92
-   ],
-   [
-    1796144400,
-    24020.05
-   ],
-   [
-    1796144700,
-    24028.21
-   ],
-   [
-    1796145000,
-    24026.53
-   ],
-   [
-    1796145300,
-    24025.86
-   ],
-   [
-    1796145600,
-    24043.88
-   ],
-   [
-    1796145900,
-    24044.74
-   ],
-   [
-    1796146200,
-    24041.72
-   ],
-   [
-    1796146500,
-    24020.66
-   ],
-   [
-    1796146800,
-    24037.17
-   ],
-   [
-    1796147100,
-    24051.97
-   ],
-   [
-    1796147400,
-    24058.69
-   ],
-   [
-    1796147700,
-    24067.48
-   ],
-   [
-    1796148000,
-    24029.45
-   ],
-   [
-    1796148300,
-    24038.26
-   ],
-   [
-    1796148600,
-    24046.79
-   ],
-   [
-    1796148900,
-    24068.21
-   ],
-   [
-    1796149200,
-    24088.16
-   ],
-   [
-    1796149500,
-    24067.61
-   ],
-   [
-    1796149800,
-    24072.02
-   ],
-   [
-    1796150100,
-    24081.46
-   ],
-   [
-    1796150400,
-    24080.93
-   ],
-   [
-    1796150700,
-    24081.67
-   ],
-   [
-    1796151000,
-    24096.01
-   ],
-   [
-    1796151300,
-    24106.75
-   ],
-   [
-    1796151600,
-    24090.61
-   ],
-   [
-    1796151900,
-    24123.7
-   ],
-   [
-    1796152200,
-    24112.75
-   ],
-   [
-    1796152500,
-    24125.81
-   ],
-   [
-    1796152800,
-    24143.65
-   ],
-   [
-    1796153100,
-    24147.19
-   ],
-   [
-    1796153400,
-    24149.42
-   ],
-   [
-    1796153700,
-    24160.63
-   ],
-   [
-    1796154000,
-    24153.11
-   ],
-   [
-    1796154300,
-    24150.4
-   ],
-   [
-    1796154600,
-    24156.91
-   ],
-   [
-    1796154900,
-    24152.82
-   ],
-   [
-    1796155200,
-    24141.66
-   ],
-   [
-    1796155500,
-    24138.59
-   ],
-   [
-    1796155800,
-    24135.04
-   ],
-   [
-    1796156100,
-    24128.59
-   ],
-   [
-    1796156400,
-    24134.4
-   ],
-   [
-    1796156700,
-    24159.51
-   ],
-   [
-    1796157000,
-    24157.7
-   ],
-   [
-    1796157300,
-    24175.68
-   ],
-   [
-    1796157600,
-    24186.88
-   ],
-   [
-    1796157900,
-    24163.04
-   ],
-   [
-    1796158200,
-    24173.54
-   ],
-   [
-    1796158500,
-    24157.24
-   ],
-   [
-    1796158800,
-    24160.5
-   ],
-   [
-    1796159100,
-    24151.01
-   ],
-   [
-    1796159400,
-    24132.49
-   ],
-   [
-    1796159700,
-    24124.07
-   ],
-   [
-    1796160000,
-    24101.83
-   ],
-   [
-    1796160300,
-    24140.81
-   ],
-   [
-    1796160600,
-    24154.07
-   ],
-   [
-    1796160900,
-    24159.72
-   ],
-   [
-    1796161200,
-    24169.39
-   ],
-   [
-    1796161500,
-    24156.09
-   ],
-   [
-    1796161800,
-    24138.53
-   ],
-   [
-    1796162100,
-    24128.58
-   ],
-   [
-    1796162400,
-    24137.11
-   ],
-   [
-    1796162700,
-    24108.95
-   ],
-   [
-    1796163000,
-    24080.59
-   ],
-   [
-    1796163300,
-    24089.53
-   ],
-   [
-    1796163600,
-    24097.98
-   ],
-   [
-    1796163900,
-    24077.0
-   ],
-   [
-    1796164200,
-    24056.06
-   ],
-   [
-    1796164500,
-    24070.09
+    1796250900,
+    23878.21
    ]
   ],
   "1W": [
@@ -3475,6 +3603,114 @@
    [
     1796158800,
     24160.5
+   ],
+   [
+    1796221800,
+    23943.07
+   ],
+   [
+    1796222700,
+    23866.4
+   ],
+   [
+    1796223600,
+    23891.25
+   ],
+   [
+    1796224500,
+    23885.7
+   ],
+   [
+    1796225400,
+    23833.25
+   ],
+   [
+    1796226300,
+    23847.9
+   ],
+   [
+    1796227200,
+    23892.16
+   ],
+   [
+    1796228100,
+    23922.51
+   ],
+   [
+    1796229000,
+    23896.8
+   ],
+   [
+    1796229900,
+    23905.11
+   ],
+   [
+    1796230800,
+    23900.42
+   ],
+   [
+    1796231700,
+    23898.99
+   ],
+   [
+    1796232600,
+    23910.99
+   ],
+   [
+    1796233500,
+    23929.08
+   ],
+   [
+    1796234400,
+    23931.35
+   ],
+   [
+    1796235300,
+    23921.47
+   ],
+   [
+    1796236200,
+    23936.22
+   ],
+   [
+    1796237100,
+    23941.12
+   ],
+   [
+    1796238000,
+    23929.32
+   ],
+   [
+    1796238900,
+    23961.28
+   ],
+   [
+    1796239800,
+    23955.54
+   ],
+   [
+    1796240700,
+    23939.09
+   ],
+   [
+    1796241600,
+    23948.29
+   ],
+   [
+    1796242500,
+    23931.63
+   ],
+   [
+    1796243400,
+    23925.09
+   ],
+   [
+    1796244300,
+    23937.38
+   ],
+   [
+    1796245200,
+    23897.58
    ]
   ],
   "1M": [
@@ -3909,6 +4145,34 @@
    [
     1796157000,
     24157.7
+   ],
+   [
+    1796221800,
+    23943.07
+   ],
+   [
+    1796225400,
+    23833.25
+   ],
+   [
+    1796229000,
+    23896.8
+   ],
+   [
+    1796232600,
+    23910.99
+   ],
+   [
+    1796236200,
+    23936.22
+   ],
+   [
+    1796239800,
+    23955.54
+   ],
+   [
+    1796243400,
+    23925.09
    ]
   ],
   "ALL": [
@@ -3977,13 +4241,81 @@
     23921.33
    ],
    [
-    1796164692,
-    24042.84
+    1796173200,
+    24162.88
+   ],
+   [
+    1796251136,
+    23879.14
    ]
   ]
  },
  "balance_history": {
   "rows": [
+   {
+    "time": "2026-12-02 10:55:38",
+    "balance_before": 24006.79,
+    "balance_after": 24011.56,
+    "realized_pnl": 4.77,
+    "action": "Close long position for symbol BE at price 222.33 for 1 units. Position AVG Price was 217.56",
+    "order_id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889"
+   },
+   {
+    "time": "2026-12-02 10:55:37",
+    "balance_before": 23992.48,
+    "balance_after": 24006.79,
+    "realized_pnl": 14.31,
+    "action": "Close long position for symbol BE at price 222.33 for 3 units. Position AVG Price was 217.56",
+    "order_id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889"
+   },
+   {
+    "time": "2026-12-02 10:55:37",
+    "balance_before": 23982.94,
+    "balance_after": 23992.48,
+    "realized_pnl": 9.54,
+    "action": "Close long position for symbol BE at price 222.33 for 2 units. Position AVG Price was 217.56",
+    "order_id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889"
+   },
+   {
+    "time": "2026-12-02 09:31:49",
+    "balance_before": 24019.88,
+    "balance_after": 23982.94,
+    "realized_pnl": -36.94,
+    "action": "Close short position for symbol SPY at price 739.05 for 1 units. Position AVG Price was 702.11333333",
+    "order_id": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6"
+   },
+   {
+    "time": "2026-12-02 09:31:34",
+    "balance_before": 24046.58,
+    "balance_after": 24019.88,
+    "realized_pnl": -26.7,
+    "action": "Close long position for symbol VRTX at price 524.91 for 3 units. Position AVG Price was 533.81",
+    "order_id": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70"
+   },
+   {
+    "time": "2026-12-02 09:31:04",
+    "balance_before": 24165.96,
+    "balance_after": 24046.58,
+    "realized_pnl": -119.38,
+    "action": "Close long position for symbol SNDK at price 89.34 for 28 units. Position AVG Price was 93.60357143",
+    "order_id": "3beea552-248c-4ea3-869b-59057c31e9d7"
+   },
+   {
+    "time": "2026-12-02 09:30:50",
+    "balance_before": 24239.13,
+    "balance_after": 24165.96,
+    "realized_pnl": -73.17,
+    "action": "Close short position for symbol SPY at price 738.7 for 2 units. Position AVG Price was 702.11333333",
+    "order_id": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6"
+   },
+   {
+    "time": "2026-12-02 09:30:11",
+    "balance_before": 24248.33,
+    "balance_after": 24239.13,
+    "realized_pnl": -9.2,
+    "action": "Close long position for symbol VRTX at price 524.61 for 1 units. Position AVG Price was 533.81",
+    "order_id": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70"
+   },
    {
     "time": "2026-11-30 09:36:44",
     "balance_before": 24089.6,
@@ -4297,15 +4629,103 @@
     "order_id": "68500d76-33b6-4a2a-b772-6987fd6bbc98"
    }
   ],
-  "realized": -751.67,
-  "unrealized": -204.45,
-  "equity": 24042.84,
-  "available": 16022.79,
-  "margin": 8020.05,
+  "realized": -988.44,
+  "unrealized": -131.37,
+  "equity": 23879.14,
+  "available": 17618.75,
+  "margin": 5033.33,
   "start_balance": 25000.0
  },
  "mode": "paper",
  "trades": [
+  {
+   "symbol": "BE",
+   "side": "long",
+   "qty": 1.0,
+   "entry_px": 217.56,
+   "exit_px": 222.33,
+   "exit_date": "2026-12-02",
+   "pnl": 4.77,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles."
+  },
+  {
+   "symbol": "BE",
+   "side": "long",
+   "qty": 3.0,
+   "entry_px": 217.56,
+   "exit_px": 222.33,
+   "exit_date": "2026-12-02",
+   "pnl": 14.31,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles."
+  },
+  {
+   "symbol": "BE",
+   "side": "long",
+   "qty": 2.0,
+   "entry_px": 217.56,
+   "exit_px": 222.33,
+   "exit_date": "2026-12-02",
+   "pnl": 9.54,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles."
+  },
+  {
+   "symbol": "SPY",
+   "side": "short",
+   "qty": 1.0,
+   "entry_px": 702.11333333,
+   "exit_px": 739.05,
+   "exit_date": "2026-12-02",
+   "pnl": -36.94,
+   "rating": "Overweight",
+   "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
+  },
+  {
+   "symbol": "VRTX",
+   "side": "long",
+   "qty": 3.0,
+   "entry_px": 533.81,
+   "exit_px": 524.91,
+   "exit_date": "2026-12-02",
+   "pnl": -26.7,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52."
+  },
+  {
+   "symbol": "SNDK",
+   "side": "long",
+   "qty": 28.0,
+   "entry_px": 93.60357143,
+   "exit_px": 89.34,
+   "exit_date": "2026-12-02",
+   "pnl": -119.38,
+   "rating": "Overweight",
+   "rationale": "Initiate a staged, scaled-in long position at current price levels of $85.36 to capture extreme valuation disconnects, while reserving capital to add exposure only upon a confirmed break above the 10 EMA ($104.14). Limit initial position size to minimize downside risk from current bearish momentum, and maintain a strict hard stop below the $77.10 structural support level. The time horizon for this recovery is 3-6 months."
+  },
+  {
+   "symbol": "SPY",
+   "side": "short",
+   "qty": 2.0,
+   "entry_px": 702.11333333,
+   "exit_px": 738.7,
+   "exit_date": "2026-12-02",
+   "pnl": -73.17,
+   "rating": "Overweight",
+   "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
+  },
+  {
+   "symbol": "VRTX",
+   "side": "long",
+   "qty": 1.0,
+   "entry_px": 533.81,
+   "exit_px": 524.61,
+   "exit_date": "2026-12-02",
+   "pnl": -9.2,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52."
+  },
   {
    "symbol": "ADI",
    "side": "long",
@@ -4738,46 +5158,13 @@
  ],
  "pending": [
   {
-   "symbol": "CPRT",
+   "symbol": "IQV",
    "side": "buy",
-   "qty": 39.0,
+   "qty": 9.0,
    "note": "open",
-   "stop": 29.4,
+   "stop": 214.0,
    "status": "accepted",
    "order_class": "oto"
-  },
-  {
-   "symbol": "NVDA",
-   "side": "buy",
-   "qty": 15.0,
-   "note": "resize",
-   "stop": 143.5,
-   "status": "accepted",
-   "order_class": "oto"
-  },
-  {
-   "symbol": "SNDK",
-   "side": "sell",
-   "qty": 28.0,
-   "note": "exit",
-   "stop": null,
-   "status": "accepted"
-  },
-  {
-   "symbol": "SPY",
-   "side": "buy",
-   "qty": 3.0,
-   "note": "flip: close first, open next night",
-   "stop": null,
-   "status": "accepted"
-  },
-  {
-   "symbol": "VRTX",
-   "side": "sell",
-   "qty": 4.0,
-   "note": "exit",
-   "stop": null,
-   "status": "accepted"
   }
  ],
  "plans": {
@@ -4803,24 +5190,50 @@
    "tp": null
   },
   "BE": {
-   "rating": "Overweight",
-   "side": "long",
-   "ref_price": 227.21,
-   "initial_x": 1.0,
-   "stop": 224.79,
-   "stop_type": "sma",
-   "tp": null,
-   "scale_in": [],
+   "base": 0.1,
    "exits": [],
    "horizon": "5-10 trading days",
-   "notes": [
-    "regulatory hurdles"
-   ],
+   "initial_x": 1.0,
+   "max_total_x": 1.0,
    "not_executed": [
     "scale-in near $223.11: initial entry already uses the 1x allowed"
    ],
+   "notes": [
+    "regulatory hurdles"
+   ],
+   "rating": "Overweight",
+   "ref_price": 227.21,
+   "scale_in": [],
+   "side": "long",
+   "stop": 224.79,
+   "stop_type": "sma",
+   "tp": null
+  },
+  "CPRT": {
    "base": 0.1,
-   "max_total_x": 1.0
+   "exits": [],
+   "horizon": null,
+   "initial_x": 0.5,
+   "max_total_x": 1.0,
+   "not_executed": [],
+   "notes": [
+    "oversold conditions",
+    "mean reversion"
+   ],
+   "rating": "Overweight",
+   "ref_price": 30.25,
+   "scale_in": [
+    {
+     "condition": "above",
+     "price": 31.5,
+     "size_x": 0.5,
+     "valid_days": 10
+    }
+   ],
+   "side": "long",
+   "stop": 29.4,
+   "stop_type": "price",
+   "tp": null
   },
   "CRM": {
    "base": null,
@@ -5038,22 +5451,21 @@
   "NVDA": {
    "rating": "Buy",
    "side": "long",
-   "ref_price": 156.75,
+   "ref_price": 151.83,
    "initial_x": 1.0,
-   "stop": 143.5,
+   "stop": 125.0,
    "stop_type": "price",
    "tp": null,
    "scale_in": [],
    "exits": [],
    "horizon": null,
    "notes": [
-    "regulatory or macro-driven downside"
+    "Fundamental value",
+    "High-volatility risks",
+    "Valuation disconnect",
+    "Technical resistance cluster as primary hurdle"
    ],
-   "not_executed": [
-    "initial size 0.025x unverified: using the default 1x",
-    "size cap 0.05x unverified: ignored",
-    "scale-in above $160: initial entry already uses the 1x allowed"
-   ],
+   "not_executed": [],
    "base": 0.2,
    "max_total_x": 1.0
   },
@@ -5095,28 +5507,27 @@
    "tp": null
   },
   "QQQ": {
-   "rating": "Hold",
+   "rating": "Overweight",
    "side": "long",
-   "ref_price": 670.16,
+   "ref_price": 666.21,
    "initial_x": 1.0,
-   "stop": null,
-   "stop_type": null,
+   "stop": 605.0,
+   "stop_type": "price",
    "tp": null,
    "scale_in": [],
-   "exits": [
-    {
-     "condition": "below",
-     "price": 619.32
-    }
-   ],
-   "horizon": null,
+   "exits": [],
+   "horizon": "one month",
    "notes": [
-    "Wait for a decisive daily close above the 200-day SMA to signal a confirmed trend reversal"
+    "technical recovery off recent lows",
+    "strictly managing volatility"
    ],
    "not_executed": [
-    "no stop in the paragraph"
+    "initial size 0.5x unverified: using the default 1x",
+    "size cap 1x unverified: ignored",
+    "scale-in above $658: initial entry already uses the 1x allowed",
+    "exit below $683.73 is already triggered at $666.21: skipped"
    ],
-   "base": null,
+   "base": 0.1,
    "max_total_x": 1.0
   },
   "SNDK": {
@@ -5141,9 +5552,9 @@
    "tp": null
   },
   "SPY": {
-   "rating": "Overweight",
-   "side": "long",
-   "ref_price": 739.16,
+   "rating": "Hold",
+   "side": null,
+   "ref_price": 738.845,
    "initial_x": 1.0,
    "stop": null,
    "stop_type": null,
@@ -5152,16 +5563,13 @@
    "exits": [],
    "horizon": null,
    "notes": [
-    "capture the technical bounce from the 200-day moving average",
-    "$14.25 ATR"
+    "high ATR ($13.56)",
+    "December 9th Fed meeting"
    ],
    "not_executed": [
-    "plan direction 'short' conflicts with the Overweight rating: rating wins",
-    "no stop in the paragraph",
-    "scale-in above $755.94: initial entry already uses the 1x allowed"
+    "no open position or no price to validate against: levels not executed"
    ],
-   "base": 0.1,
-   "max_total_x": 1.0
+   "base": null
   },
   "STE": {
    "base": 0.1,
@@ -5290,37 +5698,51 @@
    "stop_type": null,
    "tp": null
   },
-  "CPRT": {
-   "rating": "Overweight",
-   "side": "long",
-   "ref_price": 30.25,
-   "initial_x": 0.5,
-   "stop": 29.4,
-   "stop_type": "price",
+  "F": {
+   "rating": "Hold",
+   "side": null,
+   "ref_price": 11.47,
+   "initial_x": 1.0,
+   "stop": null,
+   "stop_type": null,
    "tp": null,
-   "scale_in": [
-    {
-     "condition": "above",
-     "price": 31.5,
-     "size_x": 0.5,
-     "valid_days": 10
-    }
-   ],
+   "scale_in": [],
    "exits": [],
    "horizon": null,
    "notes": [
-    "oversold conditions",
-    "mean reversion"
+    "technical stabilization",
+    "improved free cash flow clarity"
    ],
-   "not_executed": [],
+   "not_executed": [
+    "no open position or no price to validate against: levels not executed"
+   ],
+   "base": null
+  },
+  "IQV": {
+   "rating": "Overweight",
+   "side": "long",
+   "ref_price": 261.2,
+   "initial_x": 1.0,
+   "stop": 214.0,
+   "stop_type": "price",
+   "tp": null,
+   "scale_in": [],
+   "exits": [],
+   "horizon": null,
+   "notes": [
+    "capture fundamental strength while managing technical volatility"
+   ],
+   "not_executed": [
+    "initial size 0.5x unverified: using the default 1x",
+    "scale-in above $264.74: initial entry already uses the 1x allowed"
+   ],
    "base": 0.1,
    "max_total_x": 1.0
   }
  },
  "plan_events": [
-  "BE: protection FAILED: {\"code\":42210000,\"market_price\":\"223.6\",\"message\":\"stop price must be less than current pr",
-  "NVDA: waiting for the pending entry/rebalance order to fill before placing the stop",
-  "QQQ: cancelled 1 old protective order(s)"
+  "NVDA: cancelled 1 old protective order(s), placed GTC STOP stop $125 for 30 sh (order b4053ce7, accepted)",
+  "QQQ: placed GTC STOP stop $605 for 3 sh (order 8f378798, accepted)"
  ],
  "earnings_skips": []
 }
