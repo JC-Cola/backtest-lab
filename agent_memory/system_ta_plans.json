@@ -68,8 +68,16 @@
    "decision_id": "2026-12-01|CPRT",
    "exits": [],
    "log": [],
-   "opened": false,
-   "placed": null,
+   "opened": true,
+   "placed": {
+    "at": "2026-12-02T14:35:50+00:00",
+    "ids": [
+     "ceea811e-221a-454a-9d86-00281d83b5fe"
+    ],
+    "qty": 39,
+    "stop": 29.4,
+    "tp": null
+   },
    "plan": {
     "base": 0.1,
     "exits": [],
@@ -467,7 +475,15 @@
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": null,
+   "placed": {
+    "at": "2026-12-02T14:35:50+00:00",
+    "ids": [
+     "5874f232-2971-4fcf-a157-a0fd3c63b258"
+    ],
+    "qty": 30,
+    "stop": 143.5,
+    "tp": null
+   },
    "plan": {
     "base": 0.2,
     "exits": [],
@@ -491,8 +507,7 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
-   "waiting_on": "eea3a732-2c4f-4ab6-a46d-571ebfd55c2b"
+   "status": "active"
   },
   "PANW": {
    "date": "2026-11-18",
@@ -598,7 +613,9 @@
    "date": "2026-11-27",
    "decision_id": "2026-11-27|SNDK",
    "exits": [],
-   "log": [],
+   "log": [
+    "2026-12-02: position closed"
+   ],
    "opened": true,
    "placed": null,
    "plan": {
@@ -623,14 +640,16 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
+   "status": "closed",
    "waiting_on": "3beea552-248c-4ea3-869b-59057c31e9d7"
   },
   "SPY": {
    "date": "2026-12-01",
    "decision_id": "2026-12-01|SPY",
    "exits": [],
-   "log": [],
+   "log": [
+    "2026-12-02: position closed"
+   ],
    "opened": true,
    "placed": null,
    "plan": {
@@ -657,7 +676,7 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
+   "status": "closed",
    "waiting_on": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6"
   },
   "STE": {
@@ -803,7 +822,9 @@
    "date": "2026-11-27",
    "decision_id": "2026-11-27|VRTX",
    "exits": [],
-   "log": [],
+   "log": [
+    "2026-12-02: position closed"
+   ],
    "opened": true,
    "placed": null,
    "plan": {
@@ -825,7 +846,7 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
+   "status": "closed",
    "waiting_on": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70"
   },
   "WSM": {
