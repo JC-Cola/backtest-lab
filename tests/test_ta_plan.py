@@ -589,3 +589,59 @@ def test_monitor_replaces_partial_oto_leg_after_scale_in_fill():
     _fill_parent(b, "o2")
     ev = M.protect_all(b, st, now=NOW)
     assert b.log[-1][4] == 24 and b.log[-1][8] == "gtc" and "cancelled 2" in ev[0]
+
+
+# ---------- stop already breached (gap through the plan's stop) ----------
+BREACH = ('{"code":42210000,"market_price":"221.16","message":"stop price must be less than current price (221.16)"}')
+
+
+def _breach_setup(monkeypatch, err=BREACH):
+    b, st = FakeBroker({"NBIS": 19.0}), mkstate()
+    st["plans"]["NBIS"]["plan"]["stop"] = 224.79
+    calls = []
+
+    def boom(*a, **k):
+        calls.append(a)
+        raise RuntimeError(err)
+    monkeypatch.setattr(TB, "place_protection", boom)
+    return b, st, calls
+
+
+def test_breached_stop_alerts_once_and_is_recorded(monkeypatch):
+    b, st, calls = _breach_setup(monkeypatch)
+    ev = M.protect_all(b, st, now=NOW)
+    assert len(ev) == 1 and "$221.16 is already through the plan's $224.79 stop" in ev[0] and "protection FAILED" not in ev[0]
+    assert st["plans"]["NBIS"]["stop_breached"] == {"stop": 224.79, "price": 221.16, "at": NOW.isoformat(timespec="seconds")}
+    assert not [x for x in b.log if x[0] == "submit"]                     # nothing traded
+
+
+def test_breached_stop_same_day_skips_placement_and_is_silent(monkeypatch):
+    b, st, calls = _breach_setup(monkeypatch)
+    M.protect_all(b, st, now=NOW)
+    assert M.protect_all(b, st, now=NOW.replace(hour=16)) == [] and len(calls) == 1
+
+
+def test_breached_stop_retries_when_stop_changes(monkeypatch):
+    b, st, calls = _breach_setup(monkeypatch)
+    M.protect_all(b, st, now=NOW)
+    st["plans"]["NBIS"]["plan"]["stop"] = 220.0
+    ev = M.protect_all(b, st, now=NOW.replace(hour=16))
+    assert len(calls) == 2 and len(ev) == 1 and "$220 stop" in ev[0]
+    assert st["plans"]["NBIS"]["stop_breached"]["stop"] == 220.0
+
+
+def test_breached_stop_retries_next_day_and_clears_on_success(monkeypatch):
+    b, st, calls = _breach_setup(monkeypatch)
+    M.protect_all(b, st, now=NOW)
+    tomorrow = NOW.replace(day=14)
+    assert len(M.protect_all(b, st, now=tomorrow)) == 1 and len(calls) == 2    # re-attempts and re-alerts once a day
+    monkeypatch.undo()                                                         # price recovered: placement works again
+    ev = M.protect_all(b, st, now=NOW.replace(day=15))
+    assert "stop $224.79" in ev[0] and "stop_breached" not in st["plans"]["NBIS"]
+
+
+def test_other_placement_errors_still_report_protection_failed(monkeypatch):
+    b, st, calls = _breach_setup(monkeypatch, err="insufficient buying power")
+    ev = M.protect_all(b, st, now=NOW)
+    assert "protection FAILED: insufficient buying power" in ev[0] and "stop_breached" not in st["plans"]["NBIS"]
+    assert len(M.protect_all(b, st, now=NOW)) == 1 and len(calls) == 2         # still retried every run

@@ -18,6 +18,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -131,6 +132,34 @@ def _tif(o):
     return TB._v(getattr(o, "time_in_force", None) or getattr(o, "tif", None) or "")
 
 
+def _otype(o):
+    return TB._v(getattr(o, "type", None) or getattr(o, "order_type", None))   # alpaca-py: .order_type is deprecated
+
+
+def _stop_breach(ex):
+    """(True, market price or None) when Alpaca rejected the stop because the price is already through it."""
+    t = str(ex)
+    if "42210000" not in t and "stop price must be" not in t.lower():
+        return False, None
+    m = re.search(r'market_price\W+([0-9]+(?:\.[0-9]+)?)', t)
+    return True, float(m.group(1)) if m else None
+
+
+def _breach_active(rec, stop, now):
+    """A recorded breach of this same stop value from today (UTC): don't retry/re-alert until the stop changes or the day does."""
+    b = rec.get("stop_breached")
+    if not b:
+        return False
+    try:
+        same_day = datetime.fromisoformat(b["at"]).astimezone(timezone.utc).date() == now.astimezone(timezone.utc).date()
+    except (KeyError, TypeError, ValueError):
+        same_day = False
+    if b.get("stop") == stop and same_day:
+        return True
+    rec.pop("stop_breached", None)
+    return False
+
+
 def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     """Make the live protective orders for `sym` equal to the plan (stop / take-profit for the whole shares held).
     Cancels wrong/stale ones first and waits, then places. Returns an event string or None."""
@@ -159,8 +188,8 @@ def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
         return f"{sym}: could not cancel a leftover stop/target from the old position in time (retry next run)"
     ok = bool(live) and all(int(float(o.qty)) == n and _tif(o) != "day" for o in live)   # a DAY leg is the OTO's: upgrade to GTC
     if ok:
-        stops = [o for o in live if TB._v(o.order_type) in ("stop", "stop_limit")]
-        lims = [o for o in live if TB._v(o.order_type) == "limit"]
+        stops = [o for o in live if _otype(o) in ("stop", "stop_limit")]
+        lims = [o for o in live if _otype(o) == "limit"]
         ok = (bool(stop) == bool(stops) and bool(tp) == bool(lims)
               and all(abs(float(o.stop_price) - stop) < 0.005 for o in stops) and all(abs(float(o.limit_price) - tp) < 0.005 for o in lims)
               and len(live) <= (2 if stop and tp else 1))
@@ -174,10 +203,19 @@ def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     rec["placed"] = None
     if not rec.get("status") == "active" or n < 1:
         return f"{sym}: " + ", ".join(ev) if ev else None
+    if _breach_active(rec, stop, now):
+        return f"{sym}: " + ", ".join(ev) if ev else None
     try:
         got = TB.place_protection(broker, sym, qty, stop, tp, _stamp(now))
     except Exception as ex:
+        breached, px = _stop_breach(ex)
+        if breached:   # gapped through the stop: no automatic exit, tell the owner once (per day)
+            rec["stop_breached"] = {"stop": stop, "price": px, "at": now.isoformat(timespec="seconds")}
+            ev.append(f"price {'$' + format(px, 'g') if px is not None else '(unknown)'} is already through the plan's ${stop:g} stop, "
+                      "so the stop can't be placed; position is unprotected (no automatic exit - owner decision)")
+            return f"{sym}: " + ", ".join(ev)
         return f"{sym}: " + ", ".join(ev + [f"protection FAILED: {str(ex)[:90]}"])
+    rec.pop("stop_breached", None)
     if got:
         rec["placed"] = {"stop": stop, "tp": tp, "qty": n, "ids": [g[1] for g in got], "at": now.isoformat(timespec="seconds")}
         what = (f"stop ${stop:g}" if stop else "") + (" + " if stop and tp else "") + (f"target ${tp:g}" if tp else "")
