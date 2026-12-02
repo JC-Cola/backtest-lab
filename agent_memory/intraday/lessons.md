@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-02. 179971 trials in total: 177158 scored, 2813 rejected, 7 sent to the held-out test, 0 passed it.
+Updated 2026-12-02. 180269 trials in total: 177453 scored, 2816 rejected, 7 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -31,13 +31,13 @@ Updated 2026-12-02. 179971 trials in total: 177158 scored, 2813 rejected, 7 sent
 - vwap_dist: 0.90
 - orb5: 0.88
 - z_20d: 0.81
-- run_10d: 0.79
+- run_10d: 0.78
 - hi20_dist: 0.75
 
 ## Why ideas were rejected
 
-- too few trades: 2530
-- risk review: 259
+- too few trades: 2532
+- risk review: 260
 - invalid spec: 20
 - coverage 0% < 70%; pre-check, not evaluated: 3
 - coverage 50% < 70%; pre-check, not evaluated: 1
