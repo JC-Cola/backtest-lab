@@ -1,0 +1,75 @@
+name: study19
+# Study 19 (STUDY19_PLAN.md): trading the London / Frankfurt / Tokyo sessions. One job only: Dukascopy throttles per IP, so the
+# download must not be spread over parallel runners. Each hourly run restores data/global (cache), downloads newest-first for up to
+# ~5 h, saves the cache (even on failure/timeout) and exits; the next run resumes. When the held-out window is complete (or the
+# plan's 24 h fallback applies) src/study19_cloud.py writes the plan's freeze section, runs src/study19.py and the job commits
+# results/study19.json + STUDY19_PLAN.md. After the final results the script exits at once. No orders are placed by this study.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+concurrency:
+  group: study19
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  study19:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Already final?
+        id: gate
+        run: |
+          if python -c "import json,sys; sys.exit(0 if json.load(open('results/study19.json')).get('final') else 1)" 2>/dev/null; then
+            echo "final=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "final=false" >> "$GITHUB_OUTPUT"
+          fi
+      # The key carries the run id so every run saves a fresh cache; restore-keys picks the newest one (like nightly.yml).
+      - uses: actions/cache/restore@v4
+        if: steps.gate.outputs.final != 'true'
+        with:
+          path: data/global
+          key: study19-${{ github.run_id }}
+          restore-keys: |
+            study19-
+      - name: Download (16 workers, backoff + jitter, drops to 4 on exhausted retries), freeze checks, verdict
+        id: run
+        if: steps.gate.outputs.final != 'true'
+        env:
+          STUDY19_WORKERS: "16"
+          STUDY19_BUDGET_MIN: "300"     # stop downloading after 5 h to leave time to save the cache
+        run: cd src && python study19_cloud.py
+      - name: Drop rebuilt pickles from the cache (they are re-made from the raw files in a minute)
+        if: always() && steps.gate.outputs.final != 'true'
+        run: rm -f data/global/*.pkl
+      - uses: actions/cache/save@v4
+        if: always() && steps.gate.outputs.final != 'true'
+        with:
+          path: data/global
+          key: study19-${{ github.run_id }}
+      - name: Commit results (only once a verdict exists)
+        if: steps.run.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in results/study19.json STUDY19_PLAN.md; do
+            [ -e "$f" ] && git add -- "$f"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Study 19: session-trading results ($(date -u +%F))"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
