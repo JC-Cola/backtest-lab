@@ -1,28 +1,18 @@
 {
- "generated": "2026-12-03T18:02:03+00:00",
+ "generated": "2026-12-03T18:31:58+00:00",
  "start_equity": 25000.0,
- "equity": 25983.91,
- "cash": 13184.37,
+ "equity": 25983.7,
+ "cash": 25983.7,
  "last_equity": 25996.57,
- "positions": [
-  {
-   "symbol": "QQQ",
-   "qty": 19.0,
-   "avg_price": 674.326316,
-   "price": 673.66,
-   "value": 12799.54,
-   "pl": -12.660004,
-   "pl_pct": -0.00099
-  }
- ],
+ "positions": [],
  "orders": [
   {
    "date": "2026-12-03T18:02+00:00",
    "symbol": "QQQ",
    "side": "sell",
    "qty": 19.0,
-   "status": "pending_new",
-   "price": null,
+   "status": "filled",
+   "price": 673.648947,
    "id": "d1f24c22-970e-4635-bee8-a517e6fa287b",
    "cid": "noise-QQQ-day-20261203180203789088"
   },
@@ -366,9 +356,9 @@
   },
   {
    "date": "2026-12-03",
-   "pl": -12.66,
-   "pct": -0.049,
-   "equity": 25983.91
+   "pl": -12.87,
+   "pct": -0.05,
+   "equity": 25983.7
   }
  ],
  "history": {
@@ -808,6 +798,30 @@
    [
     1796320800,
     25985.1
+   ],
+   [
+    1796321100,
+    25983.7
+   ],
+   [
+    1796321400,
+    25983.7
+   ],
+   [
+    1796321700,
+    25983.7
+   ],
+   [
+    1796322000,
+    25983.7
+   ],
+   [
+    1796322300,
+    25983.7
+   ],
+   [
+    1796322600,
+    25983.7
    ]
   ],
   "1W": [
@@ -1254,6 +1268,14 @@
    [
     1796320800,
     25985.1
+   ],
+   [
+    1796321700,
+    25983.7
+   ],
+   [
+    1796322600,
+    25983.7
    ]
   ],
   "1M": [
@@ -1820,6 +1842,10 @@
    [
     1796319000,
     25981.63
+   ],
+   [
+    1796322600,
+    25983.7
    ]
   ],
   "ALL": [
@@ -1908,13 +1934,29 @@
     25996.57
    ],
    [
-    1796320924,
-    25983.91
+    1796322719,
+    25983.7
    ]
   ]
  },
  "balance_history": {
   "rows": [
+   {
+    "time": "2026-12-03 13:02:05",
+    "balance_before": 25990.83,
+    "balance_after": 25990.13,
+    "realized_pnl": -0.7,
+    "action": "Close long position for symbol QQQ at price 673.63 for 1 units. Position AVG Price was 674.32631579",
+    "order_id": "d1f24c22-970e-4635-bee8-a517e6fa287b"
+   },
+   {
+    "time": "2026-12-03 13:02:04",
+    "balance_before": 26003.0,
+    "balance_after": 25990.83,
+    "realized_pnl": -12.17,
+    "action": "Close long position for symbol QQQ at price 673.65 for 18 units. Position AVG Price was 674.32631579",
+    "order_id": "d1f24c22-970e-4635-bee8-a517e6fa287b"
+   },
    {
     "time": "2026-11-20 15:56:34",
     "balance_before": 25671.64,
@@ -2372,11 +2414,11 @@
     "order_id": "7d46f0c3-a02d-433e-a7d3-791597c57c26"
    }
   ],
-  "realized": 1003.0,
-  "unrealized": -12.66,
-  "equity": 25983.91,
-  "available": 19584.14,
-  "margin": 6399.77,
+  "realized": 990.13,
+  "unrealized": 0,
+  "equity": 25983.7,
+  "available": 25983.7,
+  "margin": 0.0,
   "start_balance": 25000.0
  }
 }
