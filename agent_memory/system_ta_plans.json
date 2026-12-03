@@ -79,7 +79,9 @@
    "date": "2026-12-01",
    "decision_id": "2026-12-01|CPRT",
    "exits": [],
-   "log": [],
+   "log": [
+    "2026-12-03: position closed"
+   ],
    "opened": true,
    "placed": {
     "at": "2026-12-02T14:35:50+00:00",
@@ -128,7 +130,7 @@
      "valid_days": 10
     }
    ],
-   "status": "active"
+   "status": "closed"
   },
   "CRM": {
    "date": "2026-11-17",
@@ -427,7 +429,15 @@
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": null,
+   "placed": {
+    "at": "2026-12-03T14:35:46+00:00",
+    "ids": [
+     "d0800d1e-c63f-4f45-927b-f7e87c5618b8"
+    ],
+    "qty": 9,
+    "stop": 214.0,
+    "tp": null
+   },
    "plan": {
     "base": 0.1,
     "exits": [],
@@ -450,8 +460,7 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
-   "waiting_on": "fd2d12ff-c2c1-490b-ad56-ad2a0958b53a"
+   "status": "active"
   },
   "NBIS": {
    "date": "2026-11-12",
