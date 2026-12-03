@@ -1,7 +1,8 @@
 """Data platform + backtest for the intraday agent. Same discipline as src/agent/platform.py:
 features are known at the decision close, trades fill at the next open, thresholds and the score
-come from the SEARCH window only (2016-2020), the reward is deflated by every trial ever run on the
-market, and the held-out window (2021+) is touched only by the one-shot holdout_test."""
+come from the SEARCH window only (US names 2016-2020), the reward is deflated by every trial ever run on the
+market, and the held-out window (2021+) is touched only by the one-shot holdout_test. Global session markets (study 19's six,
+global_sessions.py) use the search window 2021-01-01..2023-07-27, the held-out window 2023-07-28..2026-11-30 and their own cost."""
 from __future__ import annotations
 
 import math
@@ -13,6 +14,7 @@ import pandas as pd
 import intraday as I
 from iagent import bars5
 from iagent import features as F
+from iagent import global_sessions as G
 from iagent import spec as S
 from stats import deflated_sharpe
 
@@ -28,9 +30,13 @@ class Market:
         self.D = D if D is not None else bars5.load_days(symbol)
         D = self.D
         self.cube = F.build(D)
-        hi = int(D.dates.searchsorted(pd.Timestamp(I.IS_END), "right"))
+        self.cost = G.cost_for(symbol)       # per side: 1 bp (I.COST) for US names, G.COST_SIDE for global markets
+        # US names: I.IS_END / I.OOS_START; global markets: the study-19 split (G.SEARCH_END / G.HELD_START .. G.HELD_END)
+        is_end, oos_start = (G.SEARCH_END, G.HELD_START) if G.is_global(symbol) else (I.IS_END, I.OOS_START)
+        hi = int(D.dates.searchsorted(pd.Timestamp(is_end), "right"))
         self.search = slice(0, hi)
-        self.holdout = slice(int(D.dates.searchsorted(pd.Timestamp(I.OOS_START))), D.n)
+        end = int(D.dates.searchsorted(pd.Timestamp(G.HELD_END), "right")) if G.is_global(symbol) else D.n
+        self.holdout = slice(int(D.dates.searchsorted(pd.Timestamp(oos_start))), end)
         cuts = np.linspace(0, hi, 4).astype(int)
         self.folds = [slice(cuts[i], cuts[i + 1]) for i in range(3)]
         self.th = S.thresholds(self.cube, self.search)
@@ -67,7 +73,7 @@ def _daily(n: int, t: dict, vals: np.ndarray) -> np.ndarray:
 
 def _fold_sharpes_2x(m: Market, t: dict, ex: np.ndarray) -> list[float]:
     """Excess-return fold Sharpes with one more round trip of costs per trade (2x costs)."""
-    r2 = _daily(m.search.stop, t, ex - 2 * I.COST)
+    r2 = _daily(m.search.stop, t, ex - 2 * m.cost)
     return [I.sharpe(r2[f]) for f in m.folds]
 
 
@@ -122,25 +128,33 @@ def holdout_test(m: Market, s: dict, sid: str) -> dict:
     D, X = m.D, m.holdout
     t = S.trades(s, D, m.cube, m.th, X)
     r = _daily(D.n, t, t["ret"])[X]
-    r2 = _daily(D.n, t, t["ret"] - 2 * I.COST)[X]          # 2x costs: one more round trip per trade
+    r2 = _daily(D.n, t, t["ret"] - 2 * m.cost)[X]          # 2x costs: one more round trip per trade
     bh = np.r_[0.0, D.close[1:] / D.close[:-1] - 1][X]
     p = 1.0
     if len(t["ret"]):
         old, I.N_SIMS = I.N_SIMS, HOLDOUT_SIMS
         try:
-            p = I.coin_flip(D, t, I.SEED + zlib.crc32(f"iagent{sid}".encode()) % 100000)["p_value"]
+            p = I.coin_flip(D, t, I.SEED + zlib.crc32(f"iagent{sid}".encode()) % 100000, cost=m.cost)["p_value"]
         finally:
             I.N_SIMS = old
     return {"p_value": p, "n_sims": HOLDOUT_SIMS, "sharpe": I.sharpe(r), "sharpe_2x_cost": I.sharpe(r2),
             "buy_hold_sharpe": I.sharpe(bh), "trades": int(len(t["ret"])),
-            "window": [str(D.dates[X.start].date()), str(D.dates[-1].date())]}
+            "window": [str(D.dates[X.start].date()), str(D.dates[X.stop - 1].date())]}
 
 
 LOCK_MIN_NAMES, LOCK_MIN_TRADES = 3, 20
+NO_LOCKBOX = {"ok": True, "n_names": 0, "note": "global market: no lockbox"}
+
+
+def global_extra(m: Market) -> dict:
+    """Held-out record extras of a global session idea: the benchmark is the market's OWN buy-and-hold Sharpe over its
+    held-out window (not SPY's, not the noise band). No lockbox exists for these markets (documented limitation)."""
+    return {"own_bh_sharpe": spy_buy_hold_sharpe(m), "lockbox": dict(NO_LOCKBOX)}
 
 
 def spy_buy_hold_sharpe(m: Market) -> float:
-    """Buy-and-hold Sharpe of this market over the held-out window (SPY's, for the single-stock benchmark)."""
+    """Buy-and-hold Sharpe of this market over its held-out window (SPY's for the single-stock benchmark; a global
+    market's own for its verdict benchmark)."""
     D = m.D
     return I.sharpe(np.r_[0.0, D.close[1:] / D.close[:-1] - 1][m.holdout])
 
@@ -157,7 +171,7 @@ def lockbox_check(get_market, s: dict, names: list[str]) -> dict:
         try:
             m = get_market(nm)
             t = S.trades(s | {"market": nm}, m.D, m.cube, m.th, m.holdout)
-            r2 = _daily(m.D.n, t, t["ret"] - 2 * I.COST)[m.holdout]
+            r2 = _daily(m.D.n, t, t["ret"] - 2 * m.cost)[m.holdout]
             per[nm] = {"sharpe_2x_cost": round(I.sharpe(r2), 3), "trades": int(len(t["ret"]))}
         except Exception as ex:
             per[nm] = {"error": type(ex).__name__}

@@ -11,6 +11,7 @@ import numpy as np
 from agent.memory import Memory
 from iagent import shots as H
 from iagent import spec as S
+from iagent import universe as U
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / "agent_memory" / "intraday"
@@ -98,8 +99,10 @@ class IMemory(Memory):
             t = self.trials[v["n"] - 1]
             h = t["holdout"]
             v["stat_pass"] = v["pass"]                    # BH q < 0.10, Sharpe > 0 at 1x and 2x costs
-            # SPY/QQQ ideas must beat the live noise band; single-stock ideas must beat SPY buy-and-hold (same window), both at 2x costs
-            v["bench"] = band if t["spec"]["market"] in ("SPY", "QQQ") else h.get("spy_bh_sharpe")
+            # SPY/QQQ ideas must beat the live noise band; single-stock ideas must beat SPY buy-and-hold (same window); global
+            # session ideas must beat their own market's buy-and-hold over its held-out window; all at 2x costs
+            mk = t["spec"]["market"]
+            v["bench"] = band if mk in ("SPY", "QQQ") else h.get("own_bh_sharpe") if mk in U.GLOBAL else h.get("spy_bh_sharpe")
             v["beats_band"] = v["bench"] is not None and h["sharpe_2x_cost"] > v["bench"]
             v["lockbox_ok"] = bool((h.get("lockbox") or {}).get("ok", False))   # unseen names; fail closed when missing
             v["pass"] = bool(v["stat_pass"] and v["beats_band"] and v["lockbox_ok"])

@@ -91,8 +91,9 @@ def test_fetch_liquidity_uses_the_scanner_readers(monkeypatch):
 def test_run_names_rotate_and_keep_core():
     u = U.select(liq(), date(2026, 11, 23))
     a, b = U.run_names(u, 6, 1), U.run_names(u, 6, 2)
-    assert a[:2] == ["SPY", "QQQ"] and len(a) == 8 and set(a) <= set(u["search"]) and a != b
+    assert a[:2] == ["SPY", "QQQ"] and len(a) == 10 and set(a) <= set(u["search"]) | set(U.GLOBAL) and a != b
     assert not set(a) & set(u["lockbox"])
+    assert sum(x in U.GLOBAL for x in a) == 2                               # 2 rotating global markets, on top of 6 US names
 
 
 # ---------------------------------------------------------------- scanner families: no lookahead
@@ -176,7 +177,7 @@ def test_lockbox_names_are_never_searched_and_trials_count_across_names(tmp_path
     uni = {"search": ["SPY", "QQQ", "AAA"], "lockbox": ["LBX"], "ever_lockbox": ["LBX"], "ranked": []}
     S.register_markets(uni["search"] + uni["lockbox"])
     try:
-        days = {s: I.Days.from_arrays(*synth(60, seed=i)) for i, s in enumerate(["SPY", "QQQ", "AAA", "LBX"])}
+        days = {s: I.Days.from_arrays(*synth(60, seed=i)) for i, s in enumerate(["SPY", "QQQ", "AAA", "LBX"] + U.GLOBAL)}
         rng = random.Random(3)
         specs = [S.random_spec(rng, market=m) for m in ("AAA", "LBX", "AAA", "LBX", "SPY") for _ in range(2)]
 

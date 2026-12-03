@@ -148,7 +148,8 @@ def test_loop_writes_memory_in_tmp(tmp_path):
     real = Path(__file__).resolve().parent.parent / "agent_memory"
     snap = lambda: sorted((str(p), p.stat().st_mtime_ns) for p in real.rglob("*") if p.is_file())
     before = snap()
-    days = {s: I.Days.from_arrays(*synth(60, seed=i)) for i, s in enumerate(S.MARKETS)}
+    from iagent import universe as U
+    days = {s: I.Days.from_arrays(*synth(60, seed=i)) for i, s in enumerate(S.MARKETS + U.GLOBAL)}
     mem = run(rounds=2, per_round=5, seed=1, quiet=True, mem_root=tmp_path, days=days)
     assert len(mem.trials) == 10
     assert (tmp_path / "journal.jsonl").read_text().count("\n") == 10

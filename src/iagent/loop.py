@@ -12,6 +12,7 @@ from pathlib import Path
 
 from agent import claude_cli
 from agent.loop import emitter, holdout_outcome, make_proposer, pre_screen, score_detail
+from iagent import global_sessions as G
 from iagent import platform as P
 from iagent import shots as H
 from iagent import universe as U
@@ -30,7 +31,7 @@ def run(rounds=10, per_round=10, markets=None, seed=0, quiet=False, mem_root=Non
     mem = IMemory(Path(mem_root)) if mem_root else IMemory()
     # research universe: SPY/QQQ + liquid names; a rotating subset per run; lockbox names are never searched
     uni = universe or (U.ensure(mem.root) if days is None else (U.read(mem.root) or U.default()))
-    S.register_markets(uni["search"] + uni["lockbox"])
+    S.register_markets(uni["search"] + uni["lockbox"] + U.GLOBAL)   # global session markets are always search names
     markets = markets or U.run_names(uni, 6, int(time.time() // 1800) + seed)
     log = (lambda *a: None) if quiet else print
     log(f"memory: {len(mem.trials)} past trials, {len(mem.scored())} scored, "
@@ -96,7 +97,8 @@ def run(rounds=10, per_round=10, markets=None, seed=0, quiet=False, mem_root=Non
         log(f"round {rnd} ({time.time() - tr:.1f}s): {len(specs)} new ideas | trials {len(mem.trials)} | best reward now "
             f"{mem.current_reward(best[0]):.3f} ({S.describe(best[0]['spec'])})" if best else f"round {rnd}: nothing scored yet")
     spent = [] if not spend else H.spend(mem, market, lambda sp: P.robust_eval(market(sp), sp), P.holdout_test, log=log,
-                    extra=lambda mk, sp: {"spy_bh_sharpe": P.spy_buy_hold_sharpe(market({"market": "SPY"})),
+                    extra=lambda mk, sp: P.global_extra(mk) if G.is_global(sp["market"]) else
+                                         {"spy_bh_sharpe": P.spy_buy_hold_sharpe(market({"market": "SPY"})),
                                           "lockbox": P.lockbox_check(lambda nm: market({"market": nm}), sp, uni["lockbox"])},
                     emit=lambda sp, st, status, why, det: emit(sp, st, status, why, det))
     for n in spent:

@@ -20,6 +20,11 @@ from datetime import date, timedelta
 from pathlib import Path
 
 CORE = ["SPY", "QQQ"]
+# Study-19 global session markets (2026-12-03): frozen files in data/global_sessions/, NOT from the Yahoo liquidity scan, so the
+# monthly refresh must never drop them (they are unioned in at run time, never stored in universe.json) and the nightly 5-minute
+# prefetch never sees them. Search names only: they have no lockbox.
+GLOBAL = ["FTSE", "DAX", "N225", "EURUSD-L", "GBPUSD-L", "USDJPY-T"]
+N_GLOBAL_PER_RUN = 2
 ETFS = ["IWM", "DIA", "XLF", "XLE", "XLK", "XLV", "XLY", "XLP", "XLI", "XLU", "SMH", "TLT", "GLD", "SLV", "HYG", "EEM", "ARKK"]
 N_NAMES, LOCKBOX_FRAC, MIN_PRICE, REFRESH_DAYS, PRE_TOP, SESSIONS = 40, 0.2, 5.0, 30, 100, 250
 SCANNER_DIR = Path(__file__).resolve().parents[2] / "third_party" / "day_trader_skill" / "trader-scanner"
@@ -127,6 +132,8 @@ def ensure(root: Path, today: date | None = None, candidates=None, fetch=fetch_l
 
 
 def run_names(uni: dict, k: int = 6, seed: int = 0) -> list[str]:
-    """SPY/QQQ plus a rotating subset of k other search names (memory and download budget of one 30-minute run)."""
-    others = [s for s in uni["search"] if s not in CORE]
-    return CORE + sorted(random.Random(seed).sample(others, min(k, len(others))))
+    """SPY/QQQ plus a rotating subset of k other search names (memory and download budget of one 30-minute run), plus
+    N_GLOBAL_PER_RUN rotating global session markets (always from GLOBAL, whatever universe.json says)."""
+    others = [s for s in uni["search"] if s not in CORE and s not in GLOBAL]
+    picked = CORE + sorted(random.Random(seed).sample(others, min(k, len(others))))
+    return picked + sorted(random.Random(f"global{seed}").sample(GLOBAL, N_GLOBAL_PER_RUN))
