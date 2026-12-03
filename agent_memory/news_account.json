@@ -1,9 +1,9 @@
 {
  "label": "shadow · simulated $25k, no orders",
  "started": "2026-11-12",
- "asof": "2026-12-02",
+ "asof": "2026-12-03",
  "start_equity": 25000.0,
- "built": "2026-12-02T21:49:26+00:00",
+ "built": "2026-12-03T21:52:09+00:00",
  "accounts": {
   "momentum-1d": {
    "variant": "momentum-1d",
@@ -12,82 +12,42 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 25468.82,
-   "last_equity": 25587.24,
-   "cash": 6978.31,
-   "invested": 25629.13,
-   "realized": 267.7,
-   "unrealized": 201.13,
+   "equity": 25676.97,
+   "last_equity": 25468.82,
+   "cash": 20498.78,
+   "invested": 15334.31,
+   "realized": 600.19,
+   "unrealized": 76.78,
    "positions": [
     {
-     "symbol": "BE",
-     "side": "long",
-     "notional": 3655.32,
-     "entry_px": 218.86,
-     "price": 225.65,
-     "value": 3768.72,
-     "pl": 111.58,
-     "pl_pct": 3.052
-    },
-    {
-     "symbol": "CMI",
-     "side": "long",
-     "notional": 3655.32,
-     "entry_px": 454.235,
-     "price": 449.21,
-     "value": 3614.88,
-     "pl": -42.26,
-     "pl_pct": -1.156
-    },
-    {
-     "symbol": "CPRT",
+     "symbol": "F",
      "side": "short",
-     "notional": 3655.32,
-     "entry_px": 30.385,
-     "price": 29.67,
-     "value": 3569.31,
-     "pl": 84.19,
-     "pl_pct": 2.303
+     "notional": 5093.76,
+     "entry_px": 11.35,
+     "price": 11.315,
+     "value": 5078.06,
+     "pl": 13.16,
+     "pl_pct": 0.258
     },
     {
-     "symbol": "EMR",
+     "symbol": "IQV",
      "side": "long",
-     "notional": 3655.32,
-     "entry_px": 169.39,
-     "price": 167.74,
-     "value": 3619.71,
-     "pl": -37.43,
-     "pl_pct": -1.024
+     "notional": 5093.76,
+     "entry_px": 260.25,
+     "price": 260.5,
+     "value": 5098.66,
+     "pl": 2.35,
+     "pl_pct": 0.046
     },
     {
-     "symbol": "LYV",
+     "symbol": "MSI",
      "side": "long",
-     "notional": 3655.32,
-     "entry_px": 189.68,
-     "price": 190.48,
-     "value": 3670.74,
-     "pl": 13.59,
-     "pl_pct": 0.372
-    },
-    {
-     "symbol": "ODFL",
-     "side": "long",
-     "notional": 3655.32,
-     "entry_px": 183.57,
-     "price": 184.04,
-     "value": 3664.68,
-     "pl": 7.53,
-     "pl_pct": 0.206
-    },
-    {
-     "symbol": "PLTR",
-     "side": "long",
-     "notional": 3655.32,
-     "entry_px": 180.63,
-     "price": 183.88,
-     "value": 3721.09,
-     "pl": 63.94,
-     "pl_pct": 1.749
+     "notional": 5093.76,
+     "entry_px": 558.66,
+     "price": 565.66,
+     "value": 5157.59,
+     "pl": 61.28,
+     "pl_pct": 1.203
     }
    ],
    "calendar": [
@@ -174,6 +134,12 @@
      "pl": -118.42,
      "pct": -0.46,
      "equity": 25468.82
+    },
+    {
+     "date": "2026-12-03",
+     "pl": 208.15,
+     "pct": 0.82,
+     "equity": 25676.97
     }
    ],
    "history": {
@@ -237,6 +203,10 @@
      [
       1796245200,
       25468.82
+     ],
+     [
+      1796331600,
+      25676.97
      ]
     ],
     "1M": [
@@ -299,13 +269,13 @@
      [
       1796245200,
       25468.82
+     ],
+     [
+      1796331600,
+      25676.97
      ]
     ],
     "1W": [
-     [
-      1795554000,
-      26466.29
-     ],
      [
       1795640400,
       24745.51
@@ -325,21 +295,74 @@
      [
       1796245200,
       25468.82
+     ],
+     [
+      1796331600,
+      25676.97
      ]
     ],
     "1D": [
      [
-      1796158800,
-      25587.24
-     ],
-     [
       1796245200,
       25468.82
+     ],
+     [
+      1796331600,
+      25676.97
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25555.88,
+      "balance_after": 25600.19,
+      "realized_pnl": 44.31,
+      "action": "Close long position for symbol PLTR at price 183.0 (entered 2026-12-02 at 180.63, $3,655)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25579.65,
+      "balance_after": 25555.88,
+      "realized_pnl": -23.77,
+      "action": "Close long position for symbol ODFL at price 182.56 (entered 2026-12-02 at 183.57, $3,655)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25596.6,
+      "balance_after": 25579.65,
+      "realized_pnl": -16.95,
+      "action": "Close long position for symbol LYV at price 188.99 (entered 2026-12-02 at 189.68, $3,655)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25611.26,
+      "balance_after": 25596.6,
+      "realized_pnl": -14.66,
+      "action": "Close long position for symbol EMR at price 168.88 (entered 2026-12-02 at 169.39, $3,655)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25483.19,
+      "balance_after": 25611.26,
+      "realized_pnl": 128.07,
+      "action": "Close short position for symbol CPRT at price 29.29 (entered 2026-12-02 at 30.385, $3,655)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25479.16,
+      "balance_after": 25483.19,
+      "realized_pnl": 4.03,
+      "action": "Close long position for symbol CMI at price 455.19 (entered 2026-12-02 at 454.235, $3,655)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25267.7,
+      "balance_after": 25479.16,
+      "realized_pnl": 211.46,
+      "action": "Close long position for symbol BE at price 231.74 (entered 2026-12-02 at 218.86, $3,655)"
+     },
      {
       "time": "2026-12-02 09:30:00",
       "balance_before": 25223.57,
@@ -1216,128 +1239,176 @@
       "action": "Close short position for symbol DVA at price 175.48 (entered 2026-11-13 at 174.96, $3,125)"
      }
     ],
-    "realized": 267.7,
-    "unrealized": 201.13,
-    "equity": 25468.82,
-    "available": 6978.31,
-    "margin": 25629.13,
+    "realized": 600.19,
+    "unrealized": 76.78,
+    "equity": 25676.97,
+    "available": 20498.78,
+    "margin": 15334.31,
     "start_balance": 25000.0
    },
-   "n_trades": 132,
-   "n_closed": 125,
-   "n_open": 7,
-   "win_rate": 0.56,
+   "n_trades": 135,
+   "n_closed": 132,
+   "n_open": 3,
+   "win_rate": 0.5606,
    "trades": [
+    {
+     "id": "MSI|2026-12-02|momentum|1d",
+     "symbol": "MSI",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 558.66,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 565.66,
+     "notional": 5093.76,
+     "pl": 61.28,
+     "pct": 1.203,
+     "headline": "MS International Completes Sale of Petrol Station Superstructures and Branding Division"
+    },
+    {
+     "id": "IQV|2026-12-02|momentum|1d",
+     "symbol": "IQV",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 260.25,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 260.5,
+     "notional": 5093.76,
+     "pl": 2.35,
+     "pct": 0.046,
+     "headline": "Analyst Price Target Adjustments for IQVIA Holdings Inc."
+    },
+    {
+     "id": "F|2026-12-02|momentum|1d",
+     "symbol": "F",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 11.35,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 11.315,
+     "notional": 5093.76,
+     "pl": 13.16,
+     "pct": 0.258,
+     "headline": "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk"
+    },
     {
      "id": "PLTR|2026-12-01|momentum|1d",
      "symbol": "PLTR",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 180.63,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 183.88,
+     "exit_date": "2026-12-03",
+     "exit_px": 183.0,
+     "last_px": 183.0,
      "notional": 3655.32,
-     "pl": 63.94,
-     "pct": 1.749,
+     "pl": 44.31,
+     "pct": 1.212,
      "headline": "Palantir Signs Five-Year Enterprise Partnership with Italy's FIS"
     },
     {
      "id": "ODFL|2026-12-01|momentum|1d",
      "symbol": "ODFL",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 183.57,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 184.04,
+     "exit_date": "2026-12-03",
+     "exit_px": 182.56,
+     "last_px": 182.56,
      "notional": 3655.32,
-     "pl": 7.53,
-     "pct": 0.206,
+     "pl": -23.77,
+     "pct": -0.65,
      "headline": "Old Dominion Freight Line Launches OD Critical Shipping Service"
     },
     {
      "id": "LYV|2026-12-01|momentum|1d",
      "symbol": "LYV",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 189.68,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 190.48,
+     "exit_date": "2026-12-03",
+     "exit_px": 188.99,
+     "last_px": 188.99,
      "notional": 3655.32,
-     "pl": 13.59,
-     "pct": 0.372,
+     "pl": -16.95,
+     "pct": -0.464,
      "headline": "OCVIBE Announces Jerry Seinfeld Performance at New Anaheim Concert Hall"
     },
     {
      "id": "EMR|2026-12-01|momentum|1d",
      "symbol": "EMR",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 169.39,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 167.74,
+     "exit_date": "2026-12-03",
+     "exit_px": 168.88,
+     "last_px": 168.88,
      "notional": 3655.32,
-     "pl": -37.43,
-     "pct": -1.024,
+     "pl": -14.66,
+     "pct": -0.401,
      "headline": "Emerson Advances Industrial AI Platform with New Agentic Capabilities"
     },
     {
      "id": "CPRT|2026-12-01|momentum|1d",
      "symbol": "CPRT",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 30.385,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 29.67,
+     "exit_date": "2026-12-03",
+     "exit_px": 29.29,
+     "last_px": 29.29,
      "notional": 3655.32,
-     "pl": 84.19,
-     "pct": 2.303,
+     "pl": 128.07,
+     "pct": 3.504,
      "headline": "Copart, Inc. Reports Financial Results for the Period Ending October 31, 2026"
     },
     {
      "id": "CMI|2026-12-01|momentum|1d",
      "symbol": "CMI",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 454.235,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 449.21,
+     "exit_date": "2026-12-03",
+     "exit_px": 455.19,
+     "last_px": 455.19,
      "notional": 3655.32,
-     "pl": -42.26,
-     "pct": -1.156,
+     "pl": 4.03,
+     "pct": 0.11,
      "headline": "C-COM Receives $1.8 Million in Antenna Orders"
     },
     {
      "id": "BE|2026-12-01|momentum|1d",
      "symbol": "BE",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 218.86,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 225.65,
+     "exit_date": "2026-12-03",
+     "exit_px": 231.74,
+     "last_px": 231.74,
      "notional": 3655.32,
-     "pl": 111.58,
-     "pct": 3.052,
+     "pl": 211.46,
+     "pct": 5.785,
      "headline": "SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center"
     },
     {
@@ -3341,7 +3412,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-12-02T21:00:00+00:00"
+   "generated": "2026-12-03T21:00:00+00:00"
   },
   "momentum-5d": {
    "variant": "momentum-5d",
@@ -3350,372 +3421,252 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 25456.36,
-   "last_equity": 25530.29,
-   "cash": 13302.9,
-   "invested": 25938.75,
-   "realized": 489.69,
-   "unrealized": -33.33,
+   "equity": 26005.68,
+   "last_equity": 25456.36,
+   "cash": 12211.24,
+   "invested": 26093.05,
+   "realized": 68.77,
+   "unrealized": 936.91,
    "positions": [
-    {
-     "symbol": "A",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 180.75,
-     "price": 183.96,
-     "value": 348.19,
-     "pl": 5.9,
-     "pl_pct": 1.726
-    },
-    {
-     "symbol": "ABBV",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 301.75,
-     "price": 286.3,
-     "value": 324.59,
-     "pl": -17.69,
-     "pl_pct": -5.17
-    },
-    {
-     "symbol": "ADI",
-     "side": "short",
-     "notional": 342.11,
-     "entry_px": 302.32,
-     "price": 351.66,
-     "value": 397.94,
-     "pl": -56.0,
-     "pl_pct": -16.37
-    },
-    {
-     "symbol": "AMGN",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 471.34,
-     "price": 482.445,
-     "value": 350.17,
-     "pl": 7.89,
-     "pl_pct": 2.306
-    },
-    {
-     "symbol": "DLTR",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 155.2,
-     "price": 147.655,
-     "value": 325.48,
-     "pl": -16.8,
-     "pl_pct": -4.911
-    },
-    {
-     "symbol": "GILD",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 178.33,
-     "price": 174.28,
-     "value": 334.34,
-     "pl": -7.94,
-     "pl_pct": -2.321
-    },
-    {
-     "symbol": "HPE",
-     "side": "short",
-     "notional": 342.11,
-     "entry_px": 37.645,
-     "price": 46.15,
-     "value": 419.4,
-     "pl": -77.46,
-     "pl_pct": -22.643
-    },
-    {
-     "symbol": "MCHP",
-     "side": "short",
-     "notional": 342.11,
-     "entry_px": 54.56,
-     "price": 61.82,
-     "value": 387.63,
-     "pl": -45.69,
-     "pl_pct": -13.356
-    },
-    {
-     "symbol": "MDT",
-     "side": "short",
-     "notional": 342.11,
-     "entry_px": 96.37,
-     "price": 94.58,
-     "value": 335.76,
-     "pl": 6.18,
-     "pl_pct": 1.807
-    },
-    {
-     "symbol": "MRK",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 141.895,
-     "price": 142.74,
-     "value": 344.15,
-     "pl": 1.87,
-     "pl_pct": 0.546
-    },
-    {
-     "symbol": "MU",
-     "side": "short",
-     "notional": 342.11,
-     "entry_px": 575.73,
-     "price": 719.41,
-     "value": 427.49,
-     "pl": -85.55,
-     "pl_pct": -25.006
-    },
-    {
-     "symbol": "NKE",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 35.61,
-     "price": 35.46,
-     "value": 340.67,
-     "pl": -1.61,
-     "pl_pct": -0.471
-    },
-    {
-     "symbol": "PODD",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 140.88,
-     "price": 134.83,
-     "value": 327.42,
-     "pl": -14.86,
-     "pl_pct": -4.344
-    },
-    {
-     "symbol": "TSCO",
-     "side": "long",
-     "notional": 342.11,
-     "entry_px": 39.62,
-     "price": 37.73,
-     "value": 325.79,
-     "pl": -16.49,
-     "pl_pct": -4.82
-    },
-    {
-     "symbol": "TXN",
-     "side": "short",
-     "notional": 342.11,
-     "entry_px": 249.53,
-     "price": 284.75,
-     "value": 390.4,
-     "pl": -48.46,
-     "pl_pct": -14.165
-    },
     {
      "symbol": "DE",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 650.2,
-     "price": 645.37,
-     "value": 1265.27,
-     "pl": -10.11,
-     "pl_pct": -0.793
+     "price": 665.74,
+     "value": 1305.21,
+     "pl": 29.83,
+     "pl_pct": 2.34
     },
     {
      "symbol": "EXE",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 86.7,
-     "price": 87.69,
-     "value": 1289.3,
-     "pl": 13.92,
-     "pl_pct": 1.092
+     "price": 86.095,
+     "value": 1265.85,
+     "pl": -9.53,
+     "pl_pct": -0.748
     },
     {
      "symbol": "HPQ",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 31.14,
-     "price": 31.77,
-     "value": 1300.53,
-     "pl": 25.15,
-     "pl_pct": 1.973
+     "price": 31.535,
+     "value": 1290.91,
+     "pl": 15.53,
+     "pl_pct": 1.218
     },
     {
      "symbol": "HSY",
      "side": "long",
      "notional": 1274.74,
      "entry_px": 182.65,
-     "price": 177.99,
-     "value": 1242.22,
-     "pl": -33.16,
-     "pl_pct": -2.601
+     "price": 176.97,
+     "value": 1235.1,
+     "pl": -40.28,
+     "pl_pct": -3.16
     },
     {
      "symbol": "COHR",
      "side": "long",
      "notional": 1682.6,
      "entry_px": 232.31,
-     "price": 260.61,
-     "value": 1887.57,
-     "pl": 204.13,
-     "pl_pct": 12.132
+     "price": 270.1,
+     "value": 1956.3,
+     "pl": 272.87,
+     "pl_pct": 16.217
     },
     {
      "symbol": "SNDK",
      "side": "long",
      "notional": 1682.6,
      "entry_px": 90.6,
-     "price": 89.99,
-     "value": 1671.27,
-     "pl": -12.17,
-     "pl_pct": -0.723
+     "price": 101.17,
+     "value": 1878.9,
+     "pl": 195.46,
+     "pl_pct": 11.617
     },
     {
      "symbol": "VRTX",
      "side": "short",
      "notional": 1682.6,
      "entry_px": 532.46,
-     "price": 539.99,
-     "value": 1706.39,
-     "pl": -24.64,
-     "pl_pct": -1.464
+     "price": 532.68,
+     "value": 1683.29,
+     "pl": -1.54,
+     "pl_pct": -0.091
     },
     {
      "symbol": "AZO",
      "side": "short",
      "notional": 719.01,
      "entry_px": 3254.565,
-     "price": 3174.57,
-     "value": 701.34,
-     "pl": 17.31,
-     "pl_pct": 2.408
+     "price": 3156.08,
+     "value": 697.25,
+     "pl": 21.4,
+     "pl_pct": 2.976
     },
     {
      "symbol": "BE",
      "side": "long",
      "notional": 719.01,
      "entry_px": 209.63,
-     "price": 225.65,
-     "value": 773.96,
-     "pl": 54.59,
-     "pl_pct": 7.592
+     "price": 227.25,
+     "value": 779.44,
+     "pl": 60.08,
+     "pl_pct": 8.355
     },
     {
      "symbol": "CRWD",
      "side": "long",
      "notional": 719.01,
      "entry_px": 230.89,
-     "price": 239.27,
-     "value": 745.11,
-     "pl": 25.74,
-     "pl_pct": 3.579
+     "price": 271.5,
+     "value": 845.47,
+     "pl": 126.1,
+     "pl_pct": 17.538
     },
     {
      "symbol": "GOOG",
      "side": "long",
      "notional": 719.01,
      "entry_px": 292.22,
-     "price": 288.555,
-     "value": 709.99,
-     "pl": -9.38,
-     "pl_pct": -1.304
+     "price": 287.755,
+     "value": 708.02,
+     "pl": -11.35,
+     "pl_pct": -1.578
     },
     {
      "symbol": "HSIC",
      "side": "short",
      "notional": 719.01,
      "entry_px": 85.85,
-     "price": 83.94,
-     "value": 703.01,
-     "pl": 15.64,
-     "pl_pct": 2.175
+     "price": 83.91,
+     "value": 702.76,
+     "pl": 15.89,
+     "pl_pct": 2.21
     },
     {
      "symbol": "PANW",
      "side": "long",
      "notional": 719.01,
      "entry_px": 394.19,
-     "price": 404.58,
-     "value": 737.96,
-     "pl": 18.59,
-     "pl_pct": 2.586
+     "price": 461.95,
+     "value": 842.6,
+     "pl": 123.24,
+     "pl_pct": 17.14
     },
     {
      "symbol": "PGR",
      "side": "short",
      "notional": 719.01,
      "entry_px": 231.99,
-     "price": 229.41,
-     "value": 711.01,
-     "pl": 7.64,
-     "pl_pct": 1.062
+     "price": 228.27,
+     "value": 707.48,
+     "pl": 11.17,
+     "pl_pct": 1.554
     },
     {
      "symbol": "BE",
      "side": "long",
      "notional": 729.44,
      "entry_px": 218.86,
-     "price": 225.65,
-     "value": 752.07,
-     "pl": 22.27,
-     "pl_pct": 3.052
+     "price": 227.25,
+     "value": 757.4,
+     "pl": 27.6,
+     "pl_pct": 3.784
     },
     {
      "symbol": "CMI",
      "side": "long",
      "notional": 729.44,
      "entry_px": 454.235,
-     "price": 449.21,
-     "value": 721.37,
-     "pl": -8.43,
-     "pl_pct": -1.156
+     "price": 456.58,
+     "value": 733.2,
+     "pl": 3.4,
+     "pl_pct": 0.466
     },
     {
      "symbol": "CPRT",
      "side": "short",
      "notional": 729.44,
      "entry_px": 30.385,
-     "price": 29.67,
-     "value": 712.27,
-     "pl": 16.8,
-     "pl_pct": 2.303
+     "price": 27.77,
+     "value": 666.66,
+     "pl": 62.41,
+     "pl_pct": 8.556
     },
     {
      "symbol": "EMR",
      "side": "long",
      "notional": 729.44,
      "entry_px": 169.39,
-     "price": 167.74,
-     "value": 722.33,
-     "pl": -7.47,
-     "pl_pct": -1.024
+     "price": 169.46,
+     "value": 729.74,
+     "pl": -0.06,
+     "pl_pct": -0.009
     },
     {
      "symbol": "LYV",
      "side": "long",
      "notional": 729.44,
      "entry_px": 189.68,
-     "price": 190.48,
-     "value": 732.51,
-     "pl": 2.71,
-     "pl_pct": 0.372
+     "price": 189.32,
+     "value": 728.05,
+     "pl": -1.75,
+     "pl_pct": -0.24
     },
     {
      "symbol": "ODFL",
      "side": "long",
      "notional": 729.44,
      "entry_px": 183.57,
-     "price": 184.04,
-     "value": 731.3,
-     "pl": 1.5,
-     "pl_pct": 0.206
+     "price": 185.37,
+     "value": 736.59,
+     "pl": 6.79,
+     "pl_pct": 0.931
     },
     {
      "symbol": "PLTR",
      "side": "long",
      "notional": 729.44,
      "entry_px": 180.63,
-     "price": 183.88,
-     "value": 742.56,
-     "pl": 12.76,
-     "pl_pct": 1.749
+     "price": 181.73,
+     "value": 733.88,
+     "pl": 4.08,
+     "pl_pct": 0.559
+    },
+    {
+     "symbol": "F",
+     "side": "short",
+     "notional": 1697.09,
+     "entry_px": 11.35,
+     "price": 11.315,
+     "value": 1691.86,
+     "pl": 4.38,
+     "pl_pct": 0.258
+    },
+    {
+     "symbol": "IQV",
+     "side": "long",
+     "notional": 1697.09,
+     "entry_px": 260.25,
+     "price": 260.5,
+     "value": 1698.72,
+     "pl": 0.78,
+     "pl_pct": 0.046
+    },
+    {
+     "symbol": "MSI",
+     "side": "long",
+     "notional": 1697.09,
+     "entry_px": 558.66,
+     "price": 565.66,
+     "value": 1718.36,
+     "pl": 20.42,
+     "pl_pct": 1.203
     }
    ],
    "calendar": [
@@ -3802,6 +3753,12 @@
      "pl": -73.93,
      "pct": -0.29,
      "equity": 25456.36
+    },
+    {
+     "date": "2026-12-03",
+     "pl": 549.32,
+     "pct": 2.16,
+     "equity": 26005.68
     }
    ],
    "history": {
@@ -3865,6 +3822,10 @@
      [
       1796245200,
       25456.36
+     ],
+     [
+      1796331600,
+      26005.68
      ]
     ],
     "1M": [
@@ -3927,13 +3888,13 @@
      [
       1796245200,
       25456.36
+     ],
+     [
+      1796331600,
+      26005.68
      ]
     ],
     "1W": [
-     [
-      1795554000,
-      25658.25
-     ],
      [
       1795640400,
       25494.81
@@ -3953,21 +3914,130 @@
      [
       1796245200,
       25456.36
+     ],
+     [
+      1796331600,
+      26005.68
      ]
     ],
     "1D": [
      [
-      1796158800,
-      25530.29
-     ],
-     [
       1796245200,
       25456.36
+     ],
+     [
+      1796331600,
+      26005.68
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25119.22,
+      "balance_after": 25068.74,
+      "realized_pnl": -50.48,
+      "action": "Close short position for symbol TXN at price 286.1 (entered 2026-11-25 at 249.53, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25140.46,
+      "balance_after": 25119.22,
+      "realized_pnl": -21.24,
+      "action": "Close long position for symbol TSCO at price 37.2 (entered 2026-11-25 at 39.62, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25163.34,
+      "balance_after": 25140.46,
+      "realized_pnl": -22.88,
+      "action": "Close long position for symbol PODD at price 131.6 (entered 2026-11-25 at 140.88, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25172.33,
+      "balance_after": 25163.34,
+      "realized_pnl": -8.99,
+      "action": "Close long position for symbol NKE at price 34.71 (entered 2026-11-25 at 35.61, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25269.4,
+      "balance_after": 25172.33,
+      "realized_pnl": -97.07,
+      "action": "Close short position for symbol MU at price 738.51 (entered 2026-11-25 at 575.73, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25266.37,
+      "balance_after": 25269.4,
+      "realized_pnl": 3.03,
+      "action": "Close long position for symbol MRK at price 143.295 (entered 2026-11-25 at 141.895, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25256.03,
+      "balance_after": 25266.37,
+      "realized_pnl": 10.34,
+      "action": "Close short position for symbol MDT at price 93.36 (entered 2026-11-25 at 96.37, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25310.23,
+      "balance_after": 25256.03,
+      "realized_pnl": -54.2,
+      "action": "Close short position for symbol MCHP at price 63.15 (entered 2026-11-25 at 54.56, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25392.68,
+      "balance_after": 25310.23,
+      "realized_pnl": -82.45,
+      "action": "Close short position for symbol HPE at price 46.68 (entered 2026-11-25 at 37.645, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25401.61,
+      "balance_after": 25392.68,
+      "realized_pnl": -8.93,
+      "action": "Close long position for symbol GILD at price 173.855 (entered 2026-11-25 at 178.33, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25424.15,
+      "balance_after": 25401.61,
+      "realized_pnl": -22.54,
+      "action": "Close long position for symbol DLTR at price 145.13 (entered 2026-11-25 at 155.2, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25419.19,
+      "balance_after": 25424.15,
+      "realized_pnl": 4.96,
+      "action": "Close long position for symbol A at price 183.55 (entered 2026-11-25 at 180.75, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25411.91,
+      "balance_after": 25419.19,
+      "realized_pnl": 7.28,
+      "action": "Close long position for symbol AMGN at price 481.84 (entered 2026-11-25 at 471.34, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25471.04,
+      "balance_after": 25411.91,
+      "realized_pnl": -59.13,
+      "action": "Close short position for symbol ADI at price 354.27 (entered 2026-11-25 at 302.32, $342)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25489.67,
+      "balance_after": 25471.04,
+      "realized_pnl": -18.63,
+      "action": "Close long position for symbol ABBV at price 285.62 (entered 2026-11-25 at 301.75, $342)"
+     },
      {
       "time": "2026-12-02 09:30:00",
       "balance_before": 25501.21,
@@ -4641,18 +4711,66 @@
       "action": "Close short position for symbol DVA at price 160.71 (entered 2026-11-13 at 174.96, $625)"
      }
     ],
-    "realized": 489.69,
-    "unrealized": -33.33,
-    "equity": 25456.36,
-    "available": 13302.9,
-    "margin": 25938.75,
+    "realized": 68.77,
+    "unrealized": 936.91,
+    "equity": 26005.68,
+    "available": 12211.24,
+    "margin": 26093.05,
     "start_balance": 25000.0
    },
-   "n_trades": 132,
-   "n_closed": 96,
-   "n_open": 36,
-   "win_rate": 0.5312,
+   "n_trades": 135,
+   "n_closed": 111,
+   "n_open": 24,
+   "win_rate": 0.4955,
    "trades": [
+    {
+     "id": "MSI|2026-12-02|momentum|5d",
+     "symbol": "MSI",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 558.66,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 565.66,
+     "notional": 1697.09,
+     "pl": 20.42,
+     "pct": 1.203,
+     "headline": "MS International Completes Sale of Petrol Station Superstructures and Branding Division"
+    },
+    {
+     "id": "IQV|2026-12-02|momentum|5d",
+     "symbol": "IQV",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 260.25,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 260.5,
+     "notional": 1697.09,
+     "pl": 0.78,
+     "pct": 0.046,
+     "headline": "Analyst Price Target Adjustments for IQVIA Holdings Inc."
+    },
+    {
+     "id": "F|2026-12-02|momentum|5d",
+     "symbol": "F",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 11.35,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 11.315,
+     "notional": 1697.09,
+     "pl": 4.38,
+     "pct": 0.258,
+     "headline": "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk"
+    },
     {
      "id": "PLTR|2026-12-01|momentum|5d",
      "symbol": "PLTR",
@@ -4663,10 +4781,10 @@
      "entry_px": 180.63,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 183.88,
+     "last_px": 181.73,
      "notional": 729.44,
-     "pl": 12.76,
-     "pct": 1.749,
+     "pl": 4.08,
+     "pct": 0.559,
      "headline": "Palantir Signs Five-Year Enterprise Partnership with Italy's FIS"
     },
     {
@@ -4679,10 +4797,10 @@
      "entry_px": 183.57,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 184.04,
+     "last_px": 185.37,
      "notional": 729.44,
-     "pl": 1.5,
-     "pct": 0.206,
+     "pl": 6.79,
+     "pct": 0.931,
      "headline": "Old Dominion Freight Line Launches OD Critical Shipping Service"
     },
     {
@@ -4695,10 +4813,10 @@
      "entry_px": 189.68,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 190.48,
+     "last_px": 189.32,
      "notional": 729.44,
-     "pl": 2.71,
-     "pct": 0.372,
+     "pl": -1.75,
+     "pct": -0.24,
      "headline": "OCVIBE Announces Jerry Seinfeld Performance at New Anaheim Concert Hall"
     },
     {
@@ -4711,10 +4829,10 @@
      "entry_px": 169.39,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 167.74,
+     "last_px": 169.46,
      "notional": 729.44,
-     "pl": -7.47,
-     "pct": -1.024,
+     "pl": -0.06,
+     "pct": -0.009,
      "headline": "Emerson Advances Industrial AI Platform with New Agentic Capabilities"
     },
     {
@@ -4727,10 +4845,10 @@
      "entry_px": 30.385,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 29.67,
+     "last_px": 27.77,
      "notional": 729.44,
-     "pl": 16.8,
-     "pct": 2.303,
+     "pl": 62.41,
+     "pct": 8.556,
      "headline": "Copart, Inc. Reports Financial Results for the Period Ending October 31, 2026"
     },
     {
@@ -4743,10 +4861,10 @@
      "entry_px": 454.235,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 449.21,
+     "last_px": 456.58,
      "notional": 729.44,
-     "pl": -8.43,
-     "pct": -1.156,
+     "pl": 3.4,
+     "pct": 0.466,
      "headline": "C-COM Receives $1.8 Million in Antenna Orders"
     },
     {
@@ -4759,10 +4877,10 @@
      "entry_px": 218.86,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 225.65,
+     "last_px": 227.25,
      "notional": 729.44,
-     "pl": 22.27,
-     "pct": 3.052,
+     "pl": 27.6,
+     "pct": 3.784,
      "headline": "SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center"
     },
     {
@@ -4775,10 +4893,10 @@
      "entry_px": 231.99,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 229.41,
+     "last_px": 228.27,
      "notional": 719.01,
-     "pl": 7.64,
-     "pct": 1.062,
+     "pl": 11.17,
+     "pct": 1.554,
      "headline": "Morgan Stanley Downgrades The Progressive Corporation to Underweight"
     },
     {
@@ -4791,10 +4909,10 @@
      "entry_px": 394.19,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 404.58,
+     "last_px": 461.95,
      "notional": 719.01,
-     "pl": 18.59,
-     "pct": 2.586,
+     "pl": 123.24,
+     "pct": 17.14,
      "headline": "Palo Alto Networks Executive Comments on Surge in Cyber Breaches"
     },
     {
@@ -4807,10 +4925,10 @@
      "entry_px": 85.85,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 83.94,
+     "last_px": 83.91,
      "notional": 719.01,
-     "pl": 15.64,
-     "pct": 2.175,
+     "pl": 15.89,
+     "pct": 2.21,
      "headline": "vVARDIS and Henry Schein One Launch One-Click Auto Charting for Early-Stage Cavity Care"
     },
     {
@@ -4823,10 +4941,10 @@
      "entry_px": 292.22,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 288.555,
+     "last_px": 287.755,
      "notional": 719.01,
-     "pl": -9.38,
-     "pct": -1.304,
+     "pl": -11.35,
+     "pct": -1.578,
      "headline": "Alphabet's Google Plans to Turn Search Into Personal AI Agent"
     },
     {
@@ -4839,10 +4957,10 @@
      "entry_px": 230.89,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 239.27,
+     "last_px": 271.5,
      "notional": 719.01,
-     "pl": 25.74,
-     "pct": 3.579,
+     "pl": 126.1,
+     "pct": 17.538,
      "headline": "CrowdStrike Cloud Security Surpasses $1 Billion Ending ARR and Launches AI Security Innovations"
     },
     {
@@ -4855,10 +4973,10 @@
      "entry_px": 209.63,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 225.65,
+     "last_px": 227.25,
      "notional": 719.01,
-     "pl": 54.59,
-     "pct": 7.592,
+     "pl": 60.08,
+     "pct": 8.355,
      "headline": "Morgan Stanley Adds Bloom Energy to High-Conviction Buy List"
     },
     {
@@ -4871,10 +4989,10 @@
      "entry_px": 3254.565,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 3174.57,
+     "last_px": 3156.08,
      "notional": 719.01,
-     "pl": 17.31,
-     "pct": 2.408,
+     "pl": 21.4,
+     "pct": 2.976,
      "headline": "Analysts Adjust Price Targets for AutoZone"
     },
     {
@@ -4887,10 +5005,10 @@
      "entry_px": 532.46,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 539.99,
+     "last_px": 532.68,
      "notional": 1682.6,
-     "pl": -24.64,
-     "pct": -1.464,
+     "pl": -1.54,
+     "pct": -0.091,
      "headline": "Vertex Pharmaceuticals Announces FDA Extension for Povetacicept BLA Review"
     },
     {
@@ -4903,10 +5021,10 @@
      "entry_px": 90.6,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 89.99,
+     "last_px": 101.17,
      "notional": 1682.6,
-     "pl": -12.17,
-     "pct": -0.723,
+     "pl": 195.46,
+     "pct": 11.617,
      "headline": "Tradr ETFs Announces Launch of Triple Threat Series Including Memory ETF Featuring SanDisk"
     },
     {
@@ -4919,10 +5037,10 @@
      "entry_px": 232.31,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 260.61,
+     "last_px": 270.1,
      "notional": 1682.6,
-     "pl": 204.13,
-     "pct": 12.132,
+     "pl": 272.87,
+     "pct": 16.217,
      "headline": "Coherent Director Stephen G. Pagliuca Purchases $15.22 Million in Common Stock"
     },
     {
@@ -4935,10 +5053,10 @@
      "entry_px": 182.65,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 177.99,
+     "last_px": 176.97,
      "notional": 1274.74,
-     "pl": -33.16,
-     "pct": -2.601,
+     "pl": -40.28,
+     "pct": -3.16,
      "headline": "Hershey Canada Launches New REESE'S with HERSHEY'S COOKIES 'N' CREME Cup"
     },
     {
@@ -4951,10 +5069,10 @@
      "entry_px": 31.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 31.77,
+     "last_px": 31.535,
      "notional": 1274.74,
-     "pl": 25.15,
-     "pct": 1.973,
+     "pl": 15.53,
+     "pct": 1.218,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
@@ -4967,10 +5085,10 @@
      "entry_px": 86.7,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 87.69,
+     "last_px": 86.095,
      "notional": 1274.74,
-     "pl": 13.92,
-     "pct": 1.092,
+     "pl": -9.53,
+     "pct": -0.748,
      "headline": "Extendicare Central Table Unions to Hold Food Drives Across Ontario"
     },
     {
@@ -4983,250 +5101,250 @@
      "entry_px": 650.2,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 645.37,
+     "last_px": 665.74,
      "notional": 1274.74,
-     "pl": -10.11,
-     "pct": -0.793,
+     "pl": 29.83,
+     "pct": 2.34,
      "headline": "Deere & Company Reports Fourth Quarter and Fiscal Year 2026 Financial Results"
     },
     {
      "id": "TXN|2026-11-24|momentum|5d",
      "symbol": "TXN",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 249.53,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 284.75,
+     "exit_date": "2026-12-03",
+     "exit_px": 286.1,
+     "last_px": 286.1,
      "notional": 342.11,
-     "pl": -48.46,
-     "pct": -14.165,
+     "pl": -50.48,
+     "pct": -14.756,
      "headline": "Texas Instruments Reaches One Billion Chip Milestone at Melaka Facility"
     },
     {
      "id": "TSCO|2026-11-24|momentum|5d",
      "symbol": "TSCO",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 39.62,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 37.73,
+     "exit_date": "2026-12-03",
+     "exit_px": 37.2,
+     "last_px": 37.2,
      "notional": 342.11,
-     "pl": -16.49,
-     "pct": -4.82,
+     "pl": -21.24,
+     "pct": -6.208,
      "headline": "Tractor Supply Kicks Off Holiday Giving With 4-H Paper Clover Campaign"
     },
     {
      "id": "PODD|2026-11-24|momentum|5d",
      "symbol": "PODD",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 140.88,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 134.83,
+     "exit_date": "2026-12-03",
+     "exit_px": 131.6,
+     "last_px": 131.6,
      "notional": 342.11,
-     "pl": -14.86,
-     "pct": -4.344,
+     "pl": -22.88,
+     "pct": -6.687,
      "headline": "Insulet Appoints Todd Trapp as Chief Financial Officer"
     },
     {
      "id": "NKE|2026-11-24|momentum|5d",
      "symbol": "NKE",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 35.61,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 35.46,
+     "exit_date": "2026-12-03",
+     "exit_px": 34.71,
+     "last_px": 34.71,
      "notional": 342.11,
-     "pl": -1.61,
-     "pct": -0.471,
+     "pl": -8.99,
+     "pct": -2.627,
      "headline": "Nike and Michigan State Announce Eight-Year Partnership Extension"
     },
     {
      "id": "MU|2026-11-24|momentum|5d",
      "symbol": "MU",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 575.73,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 719.41,
+     "exit_date": "2026-12-03",
+     "exit_px": 738.51,
+     "last_px": 738.51,
      "notional": 342.11,
-     "pl": -85.55,
-     "pct": -25.006,
+     "pl": -97.07,
+     "pct": -28.374,
      "headline": "BNP Paribas Downgrades Micron Technology to Neutral"
     },
     {
      "id": "MRK|2026-11-24|momentum|5d",
      "symbol": "MRK",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 141.895,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 142.74,
+     "exit_date": "2026-12-03",
+     "exit_px": 143.295,
+     "last_px": 143.295,
      "notional": 342.11,
-     "pl": 1.87,
-     "pct": 0.546,
+     "pl": 3.03,
+     "pct": 0.887,
      "headline": "Merck Executives to Participate in 9th Annual Evercore Healthcare Conference"
     },
     {
      "id": "MDT|2026-11-24|momentum|5d",
      "symbol": "MDT",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 96.37,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 94.58,
+     "exit_date": "2026-12-03",
+     "exit_px": 93.36,
+     "last_px": 93.36,
      "notional": 342.11,
-     "pl": 6.18,
-     "pct": 1.807,
+     "pl": 10.34,
+     "pct": 3.023,
      "headline": "Medtronic Reports Second Quarter Fiscal 2027 Financial Results"
     },
     {
      "id": "MCHP|2026-11-24|momentum|5d",
      "symbol": "MCHP",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 54.56,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 61.82,
+     "exit_date": "2026-12-03",
+     "exit_px": 63.15,
+     "last_px": 63.15,
      "notional": 342.11,
-     "pl": -45.69,
-     "pct": -13.356,
+     "pl": -54.2,
+     "pct": -15.844,
      "headline": "Cantor Fitzgerald Initiates Coverage on Microchip Technology"
     },
     {
      "id": "HPE|2026-11-24|momentum|5d",
      "symbol": "HPE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 37.645,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 46.15,
+     "exit_date": "2026-12-03",
+     "exit_px": 46.68,
+     "last_px": 46.68,
      "notional": 342.11,
-     "pl": -77.46,
-     "pct": -22.643,
+     "pl": -82.45,
+     "pct": -24.101,
      "headline": "Barclays Adjusts Hewlett Packard Enterprise Price Target"
     },
     {
      "id": "GILD|2026-11-24|momentum|5d",
      "symbol": "GILD",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 178.33,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 174.28,
+     "exit_date": "2026-12-03",
+     "exit_px": 173.855,
+     "last_px": 173.855,
      "notional": 342.11,
-     "pl": -7.94,
-     "pct": -2.321,
+     "pl": -8.93,
+     "pct": -2.609,
      "headline": "William Blair Initiates Coverage of Gilead Sciences with Outperform Rating"
     },
     {
      "id": "DLTR|2026-11-24|momentum|5d",
      "symbol": "DLTR",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 155.2,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 147.655,
+     "exit_date": "2026-12-03",
+     "exit_px": 145.13,
+     "last_px": 145.13,
      "notional": 342.11,
-     "pl": -16.8,
-     "pct": -4.911,
+     "pl": -22.54,
+     "pct": -6.588,
      "headline": "Dollar Tree, Inc. Reports Q3 2026 Financial Results and Updates Full-Year Outlook"
     },
     {
      "id": "A|2026-11-24|momentum|5d",
      "symbol": "A",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 180.75,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 183.96,
+     "exit_date": "2026-12-03",
+     "exit_px": 183.55,
+     "last_px": 183.55,
      "notional": 342.11,
-     "pl": 5.9,
-     "pct": 1.726,
+     "pl": 4.96,
+     "pct": 1.449,
      "headline": "Analysts Adjust Price Targets for Agilent Technologies Following Fiscal Q4 Results"
     },
     {
      "id": "AMGN|2026-11-24|momentum|5d",
      "symbol": "AMGN",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 471.34,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 482.445,
+     "exit_date": "2026-12-03",
+     "exit_px": 481.84,
+     "last_px": 481.84,
      "notional": 342.11,
-     "pl": 7.89,
-     "pct": 2.306,
+     "pl": 7.28,
+     "pct": 2.128,
      "headline": "CICC Research Initiates Coverage on Amgen With Outperform Rating"
     },
     {
      "id": "ADI|2026-11-24|momentum|5d",
      "symbol": "ADI",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 302.32,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 351.66,
+     "exit_date": "2026-12-03",
+     "exit_px": 354.27,
+     "last_px": 354.27,
      "notional": 342.11,
-     "pl": -56.0,
-     "pct": -16.37,
+     "pl": -59.13,
+     "pct": -17.284,
      "headline": "Analog Devices, Inc. Reports Q4 2026 Financial Results"
     },
     {
      "id": "ABBV|2026-11-24|momentum|5d",
      "symbol": "ABBV",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 301.75,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 286.3,
+     "exit_date": "2026-12-03",
+     "exit_px": 285.62,
+     "last_px": 285.62,
      "notional": 342.11,
-     "pl": -17.69,
-     "pct": -5.17,
+     "pl": -18.63,
+     "pct": -5.445,
      "headline": "FDA Approves AbbVie's RINVOQ for Nonsegmental Vitiligo"
     },
     {
@@ -6766,7 +6884,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-12-02T21:00:00+00:00"
+   "generated": "2026-12-03T21:00:00+00:00"
   },
   "reversal-1d": {
    "variant": "reversal-1d",
@@ -6775,82 +6893,42 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 23788.63,
-   "last_equity": 23707.49,
-   "cash": 40920.75,
-   "invested": 23746.3,
-   "realized": -1001.31,
-   "unrealized": -210.06,
+   "equity": 23557.21,
+   "last_equity": 23788.63,
+   "cash": 28393.8,
+   "invested": 14322.69,
+   "realized": -1356.79,
+   "unrealized": -85.99,
    "positions": [
     {
-     "symbol": "BE",
-     "side": "short",
-     "notional": 3386.78,
-     "entry_px": 218.86,
-     "price": 225.65,
-     "value": 3491.86,
-     "pl": -106.77,
-     "pl_pct": -3.152
-    },
-    {
-     "symbol": "CMI",
-     "side": "short",
-     "notional": 3386.78,
-     "entry_px": 454.235,
-     "price": 449.21,
-     "value": 3349.32,
-     "pl": 35.77,
-     "pl_pct": 1.056
-    },
-    {
-     "symbol": "CPRT",
+     "symbol": "F",
      "side": "long",
-     "notional": 3386.78,
-     "entry_px": 30.385,
-     "price": 29.67,
-     "value": 3307.09,
-     "pl": -81.39,
-     "pl_pct": -2.403
+     "notional": 4757.73,
+     "entry_px": 11.35,
+     "price": 11.315,
+     "value": 4743.05,
+     "pl": -17.05,
+     "pl_pct": -0.358
     },
     {
-     "symbol": "EMR",
+     "symbol": "IQV",
      "side": "short",
-     "notional": 3386.78,
-     "entry_px": 169.39,
-     "price": 167.74,
-     "value": 3353.79,
-     "pl": 31.3,
-     "pl_pct": 0.924
+     "notional": 4757.73,
+     "entry_px": 260.25,
+     "price": 260.5,
+     "value": 4762.3,
+     "pl": -6.95,
+     "pl_pct": -0.146
     },
     {
-     "symbol": "LYV",
+     "symbol": "MSI",
      "side": "short",
-     "notional": 3386.78,
-     "entry_px": 189.68,
-     "price": 190.48,
-     "value": 3401.07,
-     "pl": -15.98,
-     "pl_pct": -0.472
-    },
-    {
-     "symbol": "ODFL",
-     "side": "short",
-     "notional": 3386.78,
-     "entry_px": 183.57,
-     "price": 184.04,
-     "value": 3395.46,
-     "pl": -10.36,
-     "pl_pct": -0.306
-    },
-    {
-     "symbol": "PLTR",
-     "side": "short",
-     "notional": 3386.78,
-     "entry_px": 180.63,
-     "price": 183.88,
-     "value": 3447.72,
-     "pl": -62.63,
-     "pl_pct": -1.849
+     "notional": 4757.73,
+     "entry_px": 558.66,
+     "price": 565.66,
+     "value": 4817.34,
+     "pl": -61.99,
+     "pl_pct": -1.303
     }
    ],
    "calendar": [
@@ -6937,6 +7015,12 @@
      "pl": 81.14,
      "pct": 0.34,
      "equity": 23788.63
+    },
+    {
+     "date": "2026-12-03",
+     "pl": -231.42,
+     "pct": -0.97,
+     "equity": 23557.21
     }
    ],
    "history": {
@@ -7000,6 +7084,10 @@
      [
       1796245200,
       23788.63
+     ],
+     [
+      1796331600,
+      23557.21
      ]
     ],
     "1M": [
@@ -7062,13 +7150,13 @@
      [
       1796245200,
       23788.63
+     ],
+     [
+      1796331600,
+      23557.21
      ]
     ],
     "1W": [
-     [
-      1795554000,
-      23240.76
-     ],
      [
       1795640400,
       24701.66
@@ -7088,21 +7176,74 @@
      [
       1796245200,
       23788.63
+     ],
+     [
+      1796331600,
+      23557.21
      ]
     ],
     "1D": [
      [
-      1796158800,
-      23707.49
-     ],
-     [
       1796245200,
       23788.63
+     ],
+     [
+      1796331600,
+      23557.21
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 23691.09,
+      "balance_after": 23643.27,
+      "realized_pnl": -47.82,
+      "action": "Close short position for symbol PLTR at price 183.0 (entered 2026-12-02 at 180.63, $3,387)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 23675.84,
+      "balance_after": 23691.09,
+      "realized_pnl": 15.25,
+      "action": "Close short position for symbol ODFL at price 182.56 (entered 2026-12-02 at 183.57, $3,387)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 23666.91,
+      "balance_after": 23675.84,
+      "realized_pnl": 8.93,
+      "action": "Close short position for symbol LYV at price 188.99 (entered 2026-12-02 at 189.68, $3,387)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 23660.1,
+      "balance_after": 23666.91,
+      "realized_pnl": 6.81,
+      "action": "Close short position for symbol EMR at price 168.88 (entered 2026-12-02 at 169.39, $3,387)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 23785.54,
+      "balance_after": 23660.1,
+      "realized_pnl": -125.44,
+      "action": "Close long position for symbol CPRT at price 29.29 (entered 2026-12-02 at 30.385, $3,387)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 23796.05,
+      "balance_after": 23785.54,
+      "realized_pnl": -10.51,
+      "action": "Close short position for symbol CMI at price 455.19 (entered 2026-12-02 at 454.235, $3,387)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 23998.75,
+      "balance_after": 23796.05,
+      "realized_pnl": -202.7,
+      "action": "Close short position for symbol BE at price 231.74 (entered 2026-12-02 at 218.86, $3,387)"
+     },
      {
       "time": "2026-12-02 09:30:00",
       "balance_before": 24049.35,
@@ -7979,128 +8120,176 @@
       "action": "Close long position for symbol DVA at price 175.48 (entered 2026-11-13 at 174.96, $3,125)"
      }
     ],
-    "realized": -1001.31,
-    "unrealized": -210.06,
-    "equity": 23788.63,
-    "available": 40920.75,
-    "margin": 23746.3,
+    "realized": -1356.79,
+    "unrealized": -85.99,
+    "equity": 23557.21,
+    "available": 28393.8,
+    "margin": 14322.69,
     "start_balance": 25000.0
    },
-   "n_trades": 132,
-   "n_closed": 125,
-   "n_open": 7,
-   "win_rate": 0.416,
+   "n_trades": 135,
+   "n_closed": 132,
+   "n_open": 3,
+   "win_rate": 0.4167,
    "trades": [
+    {
+     "id": "MSI|2026-12-02|reversal|1d",
+     "symbol": "MSI",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 558.66,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 565.66,
+     "notional": 4757.73,
+     "pl": -61.99,
+     "pct": -1.303,
+     "headline": "MS International Completes Sale of Petrol Station Superstructures and Branding Division"
+    },
+    {
+     "id": "IQV|2026-12-02|reversal|1d",
+     "symbol": "IQV",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 260.25,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 260.5,
+     "notional": 4757.73,
+     "pl": -6.95,
+     "pct": -0.146,
+     "headline": "Analyst Price Target Adjustments for IQVIA Holdings Inc."
+    },
+    {
+     "id": "F|2026-12-02|reversal|1d",
+     "symbol": "F",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 11.35,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 11.315,
+     "notional": 4757.73,
+     "pl": -17.05,
+     "pct": -0.358,
+     "headline": "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk"
+    },
     {
      "id": "PLTR|2026-12-01|reversal|1d",
      "symbol": "PLTR",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 180.63,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 183.88,
+     "exit_date": "2026-12-03",
+     "exit_px": 183.0,
+     "last_px": 183.0,
      "notional": 3386.78,
-     "pl": -62.63,
-     "pct": -1.849,
+     "pl": -47.82,
+     "pct": -1.412,
      "headline": "Palantir Signs Five-Year Enterprise Partnership with Italy's FIS"
     },
     {
      "id": "ODFL|2026-12-01|reversal|1d",
      "symbol": "ODFL",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 183.57,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 184.04,
+     "exit_date": "2026-12-03",
+     "exit_px": 182.56,
+     "last_px": 182.56,
      "notional": 3386.78,
-     "pl": -10.36,
-     "pct": -0.306,
+     "pl": 15.25,
+     "pct": 0.45,
      "headline": "Old Dominion Freight Line Launches OD Critical Shipping Service"
     },
     {
      "id": "LYV|2026-12-01|reversal|1d",
      "symbol": "LYV",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 189.68,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 190.48,
+     "exit_date": "2026-12-03",
+     "exit_px": 188.99,
+     "last_px": 188.99,
      "notional": 3386.78,
-     "pl": -15.98,
-     "pct": -0.472,
+     "pl": 8.93,
+     "pct": 0.264,
      "headline": "OCVIBE Announces Jerry Seinfeld Performance at New Anaheim Concert Hall"
     },
     {
      "id": "EMR|2026-12-01|reversal|1d",
      "symbol": "EMR",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 169.39,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 167.74,
+     "exit_date": "2026-12-03",
+     "exit_px": 168.88,
+     "last_px": 168.88,
      "notional": 3386.78,
-     "pl": 31.3,
-     "pct": 0.924,
+     "pl": 6.81,
+     "pct": 0.201,
      "headline": "Emerson Advances Industrial AI Platform with New Agentic Capabilities"
     },
     {
      "id": "CPRT|2026-12-01|reversal|1d",
      "symbol": "CPRT",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 30.385,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 29.67,
+     "exit_date": "2026-12-03",
+     "exit_px": 29.29,
+     "last_px": 29.29,
      "notional": 3386.78,
-     "pl": -81.39,
-     "pct": -2.403,
+     "pl": -125.44,
+     "pct": -3.704,
      "headline": "Copart, Inc. Reports Financial Results for the Period Ending October 31, 2026"
     },
     {
      "id": "CMI|2026-12-01|reversal|1d",
      "symbol": "CMI",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 454.235,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 449.21,
+     "exit_date": "2026-12-03",
+     "exit_px": 455.19,
+     "last_px": 455.19,
      "notional": 3386.78,
-     "pl": 35.77,
-     "pct": 1.056,
+     "pl": -10.51,
+     "pct": -0.31,
      "headline": "C-COM Receives $1.8 Million in Antenna Orders"
     },
     {
      "id": "BE|2026-12-01|reversal|1d",
      "symbol": "BE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 218.86,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 225.65,
+     "exit_date": "2026-12-03",
+     "exit_px": 231.74,
+     "last_px": 231.74,
      "notional": 3386.78,
-     "pl": -106.77,
-     "pct": -3.152,
+     "pl": -202.7,
+     "pct": -5.985,
      "headline": "SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center"
     },
     {
@@ -10104,7 +10293,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-12-02T21:00:00+00:00"
+   "generated": "2026-12-03T21:00:00+00:00"
   },
   "reversal-5d": {
    "variant": "reversal-5d",
@@ -10113,372 +10302,252 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 24434.42,
-   "last_equity": 24370.03,
-   "cash": 36120.95,
-   "invested": 25010.84,
-   "realized": -562.59,
-   "unrealized": -2.98,
+   "equity": 23886.62,
+   "last_equity": 24434.42,
+   "cash": 37166.73,
+   "invested": 25236.38,
+   "realized": -173.62,
+   "unrealized": -939.76,
    "positions": [
-    {
-     "symbol": "A",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 180.75,
-     "price": 183.96,
-     "value": 329.8,
-     "pl": -5.92,
-     "pl_pct": -1.826
-    },
-    {
-     "symbol": "ABBV",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 301.75,
-     "price": 286.3,
-     "value": 307.46,
-     "pl": 16.43,
-     "pl_pct": 5.07
-    },
-    {
-     "symbol": "ADI",
-     "side": "long",
-     "notional": 324.05,
-     "entry_px": 302.32,
-     "price": 351.66,
-     "value": 376.93,
-     "pl": 52.72,
-     "pl_pct": 16.27
-    },
-    {
-     "symbol": "AMGN",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 471.34,
-     "price": 482.445,
-     "value": 331.68,
-     "pl": -7.8,
-     "pl_pct": -2.406
-    },
-    {
-     "symbol": "DLTR",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 155.2,
-     "price": 147.655,
-     "value": 308.29,
-     "pl": 15.59,
-     "pl_pct": 4.811
-    },
-    {
-     "symbol": "GILD",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 178.33,
-     "price": 174.28,
-     "value": 316.69,
-     "pl": 7.2,
-     "pl_pct": 2.221
-    },
-    {
-     "symbol": "HPE",
-     "side": "long",
-     "notional": 324.05,
-     "entry_px": 37.645,
-     "price": 46.15,
-     "value": 397.26,
-     "pl": 73.05,
-     "pl_pct": 22.543
-    },
-    {
-     "symbol": "MCHP",
-     "side": "long",
-     "notional": 324.05,
-     "entry_px": 54.56,
-     "price": 61.82,
-     "value": 367.17,
-     "pl": 42.96,
-     "pl_pct": 13.256
-    },
-    {
-     "symbol": "MDT",
-     "side": "long",
-     "notional": 324.05,
-     "entry_px": 96.37,
-     "price": 94.58,
-     "value": 318.03,
-     "pl": -6.18,
-     "pl_pct": -1.907
-    },
-    {
-     "symbol": "MRK",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 141.895,
-     "price": 142.74,
-     "value": 325.98,
-     "pl": -2.09,
-     "pl_pct": -0.646
-    },
-    {
-     "symbol": "MU",
-     "side": "long",
-     "notional": 324.05,
-     "entry_px": 575.73,
-     "price": 719.41,
-     "value": 404.92,
-     "pl": 80.71,
-     "pl_pct": 24.906
-    },
-    {
-     "symbol": "NKE",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 35.61,
-     "price": 35.46,
-     "value": 322.68,
-     "pl": 1.2,
-     "pl_pct": 0.371
-    },
-    {
-     "symbol": "PODD",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 140.88,
-     "price": 134.83,
-     "value": 310.13,
-     "pl": 13.75,
-     "pl_pct": 4.244
-    },
-    {
-     "symbol": "TSCO",
-     "side": "short",
-     "notional": 324.05,
-     "entry_px": 39.62,
-     "price": 37.73,
-     "value": 308.59,
-     "pl": 15.3,
-     "pl_pct": 4.72
-    },
-    {
-     "symbol": "TXN",
-     "side": "long",
-     "notional": 324.05,
-     "entry_px": 249.53,
-     "price": 284.75,
-     "value": 369.79,
-     "pl": 45.58,
-     "pl_pct": 14.065
-    },
     {
      "symbol": "DE",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 650.2,
-     "price": 645.37,
-     "value": 1213.41,
-     "pl": 8.47,
-     "pl_pct": 0.693
+     "price": 665.74,
+     "value": 1251.71,
+     "pl": -29.83,
+     "pl_pct": -2.44
     },
     {
      "symbol": "EXE",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 86.7,
-     "price": 87.69,
-     "value": 1236.45,
-     "pl": -14.57,
-     "pl_pct": -1.192
+     "price": 86.095,
+     "value": 1213.96,
+     "pl": 7.92,
+     "pl_pct": 0.648
     },
     {
      "symbol": "HPQ",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 31.14,
-     "price": 31.77,
-     "value": 1247.22,
-     "pl": -25.34,
-     "pl_pct": -2.073
+     "price": 31.535,
+     "value": 1238.0,
+     "pl": -16.12,
+     "pl_pct": -1.318
     },
     {
      "symbol": "HSY",
      "side": "short",
      "notional": 1222.49,
      "entry_px": 182.65,
-     "price": 177.99,
-     "value": 1191.3,
-     "pl": 30.58,
-     "pl_pct": 2.501
+     "price": 176.97,
+     "value": 1184.47,
+     "pl": 37.41,
+     "pl_pct": 3.06
     },
     {
      "symbol": "COHR",
      "side": "short",
      "notional": 1645.46,
      "entry_px": 232.31,
-     "price": 260.61,
-     "value": 1845.91,
-     "pl": -201.27,
-     "pl_pct": -12.232
+     "price": 270.1,
+     "value": 1913.13,
+     "pl": -268.49,
+     "pl_pct": -16.317
     },
     {
      "symbol": "SNDK",
      "side": "short",
      "notional": 1645.46,
      "entry_px": 90.6,
-     "price": 89.99,
-     "value": 1634.39,
-     "pl": 10.26,
-     "pl_pct": 0.623
+     "price": 101.17,
+     "value": 1837.44,
+     "pl": -192.79,
+     "pl_pct": -11.717
     },
     {
      "symbol": "VRTX",
      "side": "long",
      "notional": 1645.46,
      "entry_px": 532.46,
-     "price": 539.99,
-     "value": 1668.73,
-     "pl": 22.45,
-     "pl_pct": 1.364
+     "price": 532.68,
+     "value": 1646.14,
+     "pl": -0.14,
+     "pl_pct": -0.009
     },
     {
      "symbol": "AZO",
      "side": "long",
      "notional": 706.79,
      "entry_px": 3254.565,
-     "price": 3174.57,
-     "value": 689.42,
-     "pl": -17.73,
-     "pl_pct": -2.508
+     "price": 3156.08,
+     "value": 685.41,
+     "pl": -21.74,
+     "pl_pct": -3.076
     },
     {
      "symbol": "BE",
      "side": "short",
      "notional": 706.79,
      "entry_px": 209.63,
-     "price": 225.65,
-     "value": 760.81,
-     "pl": -54.37,
-     "pl_pct": -7.692
+     "price": 227.25,
+     "value": 766.2,
+     "pl": -59.76,
+     "pl_pct": -8.455
     },
     {
      "symbol": "CRWD",
      "side": "short",
      "notional": 706.79,
      "entry_px": 230.89,
-     "price": 239.27,
-     "value": 732.45,
-     "pl": -26.01,
-     "pl_pct": -3.679
+     "price": 271.5,
+     "value": 831.11,
+     "pl": -124.67,
+     "pl_pct": -17.638
     },
     {
      "symbol": "GOOG",
      "side": "short",
      "notional": 706.79,
      "entry_px": 292.22,
-     "price": 288.555,
-     "value": 697.93,
-     "pl": 8.51,
-     "pl_pct": 1.204
+     "price": 287.755,
+     "value": 695.99,
+     "pl": 10.45,
+     "pl_pct": 1.478
     },
     {
      "symbol": "HSIC",
      "side": "long",
      "notional": 706.79,
      "entry_px": 85.85,
-     "price": 83.94,
-     "value": 691.07,
-     "pl": -16.08,
-     "pl_pct": -2.275
+     "price": 83.91,
+     "value": 690.82,
+     "pl": -16.33,
+     "pl_pct": -2.31
     },
     {
      "symbol": "PANW",
      "side": "short",
      "notional": 706.79,
      "entry_px": 394.19,
-     "price": 404.58,
-     "value": 725.42,
-     "pl": -18.98,
-     "pl_pct": -2.686
+     "price": 461.95,
+     "value": 828.29,
+     "pl": -121.85,
+     "pl_pct": -17.24
     },
     {
      "symbol": "PGR",
      "side": "long",
      "notional": 706.79,
      "entry_px": 231.99,
-     "price": 229.41,
-     "value": 698.93,
-     "pl": -8.21,
-     "pl_pct": -1.162
+     "price": 228.27,
+     "value": 695.46,
+     "pl": -11.69,
+     "pl_pct": -1.654
     },
     {
      "symbol": "BE",
      "side": "short",
      "notional": 696.29,
      "entry_px": 218.86,
-     "price": 225.65,
-     "value": 717.89,
-     "pl": -21.95,
-     "pl_pct": -3.152
+     "price": 227.25,
+     "value": 722.98,
+     "pl": -27.04,
+     "pl_pct": -3.884
     },
     {
      "symbol": "CMI",
      "side": "short",
      "notional": 696.29,
      "entry_px": 454.235,
-     "price": 449.21,
-     "value": 688.58,
-     "pl": 7.35,
-     "pl_pct": 1.056
+     "price": 456.58,
+     "value": 699.88,
+     "pl": -3.94,
+     "pl_pct": -0.566
     },
     {
      "symbol": "CPRT",
      "side": "long",
      "notional": 696.29,
      "entry_px": 30.385,
-     "price": 29.67,
-     "value": 679.9,
-     "pl": -16.73,
-     "pl_pct": -2.403
+     "price": 27.77,
+     "value": 636.36,
+     "pl": -60.27,
+     "pl_pct": -8.656
     },
     {
      "symbol": "EMR",
      "side": "short",
      "notional": 696.29,
      "entry_px": 169.39,
-     "price": 167.74,
-     "value": 689.5,
-     "pl": 6.43,
-     "pl_pct": 0.924
+     "price": 169.46,
+     "value": 696.57,
+     "pl": -0.64,
+     "pl_pct": -0.091
     },
     {
      "symbol": "LYV",
      "side": "short",
      "notional": 696.29,
      "entry_px": 189.68,
-     "price": 190.48,
-     "value": 699.22,
-     "pl": -3.28,
-     "pl_pct": -0.472
+     "price": 189.32,
+     "value": 694.97,
+     "pl": 0.97,
+     "pl_pct": 0.14
     },
     {
      "symbol": "ODFL",
      "side": "short",
      "notional": 696.29,
      "entry_px": 183.57,
-     "price": 184.04,
-     "value": 698.07,
-     "pl": -2.13,
-     "pl_pct": -0.306
+     "price": 185.37,
+     "value": 703.11,
+     "pl": -7.18,
+     "pl_pct": -1.031
     },
     {
      "symbol": "PLTR",
      "side": "short",
      "notional": 696.29,
      "entry_px": 180.63,
-     "price": 183.88,
-     "value": 708.81,
-     "pl": -12.88,
-     "pl_pct": -1.849
+     "price": 181.73,
+     "value": 700.53,
+     "pl": -4.59,
+     "pl_pct": -0.659
+    },
+    {
+     "symbol": "F",
+     "side": "long",
+     "notional": 1628.96,
+     "entry_px": 11.35,
+     "price": 11.315,
+     "value": 1623.94,
+     "pl": -5.84,
+     "pl_pct": -0.358
+    },
+    {
+     "symbol": "IQV",
+     "side": "short",
+     "notional": 1628.96,
+     "entry_px": 260.25,
+     "price": 260.5,
+     "value": 1630.53,
+     "pl": -2.38,
+     "pl_pct": -0.146
+    },
+    {
+     "symbol": "MSI",
+     "side": "short",
+     "notional": 1628.96,
+     "entry_px": 558.66,
+     "price": 565.66,
+     "value": 1649.37,
+     "pl": -21.23,
+     "pl_pct": -1.303
     }
    ],
    "calendar": [
@@ -10565,6 +10634,12 @@
      "pl": 64.39,
      "pct": 0.26,
      "equity": 24434.42
+    },
+    {
+     "date": "2026-12-03",
+     "pl": -547.8,
+     "pct": -2.24,
+     "equity": 23886.62
     }
    ],
    "history": {
@@ -10628,6 +10703,10 @@
      [
       1796245200,
       24434.42
+     ],
+     [
+      1796331600,
+      23886.62
      ]
     ],
     "1M": [
@@ -10690,13 +10769,13 @@
      [
       1796245200,
       24434.42
+     ],
+     [
+      1796331600,
+      23886.62
      ]
     ],
     "1W": [
-     [
-      1795554000,
-      24303.61
-     ],
      [
       1795640400,
       24449.81
@@ -10716,21 +10795,130 @@
      [
       1796245200,
       24434.42
+     ],
+     [
+      1796331600,
+      23886.62
      ]
     ],
     "1D": [
      [
-      1796158800,
-      24370.03
-     ],
-     [
       1796245200,
       24434.42
+     ],
+     [
+      1796331600,
+      23886.62
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24779.21,
+      "balance_after": 24826.38,
+      "realized_pnl": 47.17,
+      "action": "Close long position for symbol TXN at price 286.1 (entered 2026-11-25 at 249.53, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24759.74,
+      "balance_after": 24779.21,
+      "realized_pnl": 19.47,
+      "action": "Close short position for symbol TSCO at price 37.2 (entered 2026-11-25 at 39.62, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24738.72,
+      "balance_after": 24759.74,
+      "realized_pnl": 21.02,
+      "action": "Close short position for symbol PODD at price 131.6 (entered 2026-11-25 at 140.88, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24730.85,
+      "balance_after": 24738.72,
+      "realized_pnl": 7.87,
+      "action": "Close short position for symbol NKE at price 34.71 (entered 2026-11-25 at 35.61, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24639.55,
+      "balance_after": 24730.85,
+      "realized_pnl": 91.3,
+      "action": "Close long position for symbol MU at price 738.51 (entered 2026-11-25 at 575.73, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24643.07,
+      "balance_after": 24639.55,
+      "realized_pnl": -3.52,
+      "action": "Close short position for symbol MRK at price 143.295 (entered 2026-11-25 at 141.895, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24653.52,
+      "balance_after": 24643.07,
+      "realized_pnl": -10.45,
+      "action": "Close long position for symbol MDT at price 93.36 (entered 2026-11-25 at 96.37, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24602.83,
+      "balance_after": 24653.52,
+      "realized_pnl": 50.69,
+      "action": "Close long position for symbol MCHP at price 63.15 (entered 2026-11-25 at 54.56, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24525.38,
+      "balance_after": 24602.83,
+      "realized_pnl": 77.45,
+      "action": "Close long position for symbol HPE at price 46.68 (entered 2026-11-25 at 37.645, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24517.57,
+      "balance_after": 24525.38,
+      "realized_pnl": 7.81,
+      "action": "Close short position for symbol GILD at price 173.855 (entered 2026-11-25 at 178.33, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24496.87,
+      "balance_after": 24517.57,
+      "realized_pnl": 20.7,
+      "action": "Close short position for symbol DLTR at price 145.13 (entered 2026-11-25 at 155.2, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24502.21,
+      "balance_after": 24496.87,
+      "realized_pnl": -5.34,
+      "action": "Close short position for symbol A at price 183.55 (entered 2026-11-25 at 180.75, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24509.75,
+      "balance_after": 24502.21,
+      "realized_pnl": -7.54,
+      "action": "Close short position for symbol AMGN at price 481.84 (entered 2026-11-25 at 471.34, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24454.39,
+      "balance_after": 24509.75,
+      "realized_pnl": 55.36,
+      "action": "Close long position for symbol ADI at price 354.27 (entered 2026-11-25 at 302.32, $324)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24437.39,
+      "balance_after": 24454.39,
+      "realized_pnl": 17.0,
+      "action": "Close short position for symbol ABBV at price 285.62 (entered 2026-11-25 at 301.75, $324)"
+     },
      {
       "time": "2026-12-02 09:30:00",
       "balance_before": 24427.11,
@@ -11404,18 +11592,66 @@
       "action": "Close long position for symbol DVA at price 160.71 (entered 2026-11-13 at 174.96, $625)"
      }
     ],
-    "realized": -562.59,
-    "unrealized": -2.98,
-    "equity": 24434.42,
-    "available": 36120.95,
-    "margin": 25010.84,
+    "realized": -173.62,
+    "unrealized": -939.76,
+    "equity": 23886.62,
+    "available": 37166.73,
+    "margin": 25236.38,
     "start_balance": 25000.0
    },
-   "n_trades": 132,
-   "n_closed": 96,
-   "n_open": 36,
-   "win_rate": 0.4583,
+   "n_trades": 135,
+   "n_closed": 111,
+   "n_open": 24,
+   "win_rate": 0.4955,
    "trades": [
+    {
+     "id": "MSI|2026-12-02|reversal|5d",
+     "symbol": "MSI",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 558.66,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 565.66,
+     "notional": 1628.96,
+     "pl": -21.23,
+     "pct": -1.303,
+     "headline": "MS International Completes Sale of Petrol Station Superstructures and Branding Division"
+    },
+    {
+     "id": "IQV|2026-12-02|reversal|5d",
+     "symbol": "IQV",
+     "side": "short",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 260.25,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 260.5,
+     "notional": 1628.96,
+     "pl": -2.38,
+     "pct": -0.146,
+     "headline": "Analyst Price Target Adjustments for IQVIA Holdings Inc."
+    },
+    {
+     "id": "F|2026-12-02|reversal|5d",
+     "symbol": "F",
+     "side": "long",
+     "status": "open",
+     "signal_date": "2026-12-02",
+     "entry_date": "2026-12-03",
+     "entry_px": 11.35,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 11.315,
+     "notional": 1628.96,
+     "pl": -5.84,
+     "pct": -0.358,
+     "headline": "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk"
+    },
     {
      "id": "PLTR|2026-12-01|reversal|5d",
      "symbol": "PLTR",
@@ -11426,10 +11662,10 @@
      "entry_px": 180.63,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 183.88,
+     "last_px": 181.73,
      "notional": 696.29,
-     "pl": -12.88,
-     "pct": -1.849,
+     "pl": -4.59,
+     "pct": -0.659,
      "headline": "Palantir Signs Five-Year Enterprise Partnership with Italy's FIS"
     },
     {
@@ -11442,10 +11678,10 @@
      "entry_px": 183.57,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 184.04,
+     "last_px": 185.37,
      "notional": 696.29,
-     "pl": -2.13,
-     "pct": -0.306,
+     "pl": -7.18,
+     "pct": -1.031,
      "headline": "Old Dominion Freight Line Launches OD Critical Shipping Service"
     },
     {
@@ -11458,10 +11694,10 @@
      "entry_px": 189.68,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 190.48,
+     "last_px": 189.32,
      "notional": 696.29,
-     "pl": -3.28,
-     "pct": -0.472,
+     "pl": 0.97,
+     "pct": 0.14,
      "headline": "OCVIBE Announces Jerry Seinfeld Performance at New Anaheim Concert Hall"
     },
     {
@@ -11474,10 +11710,10 @@
      "entry_px": 169.39,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 167.74,
+     "last_px": 169.46,
      "notional": 696.29,
-     "pl": 6.43,
-     "pct": 0.924,
+     "pl": -0.64,
+     "pct": -0.091,
      "headline": "Emerson Advances Industrial AI Platform with New Agentic Capabilities"
     },
     {
@@ -11490,10 +11726,10 @@
      "entry_px": 30.385,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 29.67,
+     "last_px": 27.77,
      "notional": 696.29,
-     "pl": -16.73,
-     "pct": -2.403,
+     "pl": -60.27,
+     "pct": -8.656,
      "headline": "Copart, Inc. Reports Financial Results for the Period Ending October 31, 2026"
     },
     {
@@ -11506,10 +11742,10 @@
      "entry_px": 454.235,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 449.21,
+     "last_px": 456.58,
      "notional": 696.29,
-     "pl": 7.35,
-     "pct": 1.056,
+     "pl": -3.94,
+     "pct": -0.566,
      "headline": "C-COM Receives $1.8 Million in Antenna Orders"
     },
     {
@@ -11522,10 +11758,10 @@
      "entry_px": 218.86,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 225.65,
+     "last_px": 227.25,
      "notional": 696.29,
-     "pl": -21.95,
-     "pct": -3.152,
+     "pl": -27.04,
+     "pct": -3.884,
      "headline": "SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center"
     },
     {
@@ -11538,10 +11774,10 @@
      "entry_px": 231.99,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 229.41,
+     "last_px": 228.27,
      "notional": 706.79,
-     "pl": -8.21,
-     "pct": -1.162,
+     "pl": -11.69,
+     "pct": -1.654,
      "headline": "Morgan Stanley Downgrades The Progressive Corporation to Underweight"
     },
     {
@@ -11554,10 +11790,10 @@
      "entry_px": 394.19,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 404.58,
+     "last_px": 461.95,
      "notional": 706.79,
-     "pl": -18.98,
-     "pct": -2.686,
+     "pl": -121.85,
+     "pct": -17.24,
      "headline": "Palo Alto Networks Executive Comments on Surge in Cyber Breaches"
     },
     {
@@ -11570,10 +11806,10 @@
      "entry_px": 85.85,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 83.94,
+     "last_px": 83.91,
      "notional": 706.79,
-     "pl": -16.08,
-     "pct": -2.275,
+     "pl": -16.33,
+     "pct": -2.31,
      "headline": "vVARDIS and Henry Schein One Launch One-Click Auto Charting for Early-Stage Cavity Care"
     },
     {
@@ -11586,10 +11822,10 @@
      "entry_px": 292.22,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 288.555,
+     "last_px": 287.755,
      "notional": 706.79,
-     "pl": 8.51,
-     "pct": 1.204,
+     "pl": 10.45,
+     "pct": 1.478,
      "headline": "Alphabet's Google Plans to Turn Search Into Personal AI Agent"
     },
     {
@@ -11602,10 +11838,10 @@
      "entry_px": 230.89,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 239.27,
+     "last_px": 271.5,
      "notional": 706.79,
-     "pl": -26.01,
-     "pct": -3.679,
+     "pl": -124.67,
+     "pct": -17.638,
      "headline": "CrowdStrike Cloud Security Surpasses $1 Billion Ending ARR and Launches AI Security Innovations"
     },
     {
@@ -11618,10 +11854,10 @@
      "entry_px": 209.63,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 225.65,
+     "last_px": 227.25,
      "notional": 706.79,
-     "pl": -54.37,
-     "pct": -7.692,
+     "pl": -59.76,
+     "pct": -8.455,
      "headline": "Morgan Stanley Adds Bloom Energy to High-Conviction Buy List"
     },
     {
@@ -11634,10 +11870,10 @@
      "entry_px": 3254.565,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 3174.57,
+     "last_px": 3156.08,
      "notional": 706.79,
-     "pl": -17.73,
-     "pct": -2.508,
+     "pl": -21.74,
+     "pct": -3.076,
      "headline": "Analysts Adjust Price Targets for AutoZone"
     },
     {
@@ -11650,10 +11886,10 @@
      "entry_px": 532.46,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 539.99,
+     "last_px": 532.68,
      "notional": 1645.46,
-     "pl": 22.45,
-     "pct": 1.364,
+     "pl": -0.14,
+     "pct": -0.009,
      "headline": "Vertex Pharmaceuticals Announces FDA Extension for Povetacicept BLA Review"
     },
     {
@@ -11666,10 +11902,10 @@
      "entry_px": 90.6,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 89.99,
+     "last_px": 101.17,
      "notional": 1645.46,
-     "pl": 10.26,
-     "pct": 0.623,
+     "pl": -192.79,
+     "pct": -11.717,
      "headline": "Tradr ETFs Announces Launch of Triple Threat Series Including Memory ETF Featuring SanDisk"
     },
     {
@@ -11682,10 +11918,10 @@
      "entry_px": 232.31,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 260.61,
+     "last_px": 270.1,
      "notional": 1645.46,
-     "pl": -201.27,
-     "pct": -12.232,
+     "pl": -268.49,
+     "pct": -16.317,
      "headline": "Coherent Director Stephen G. Pagliuca Purchases $15.22 Million in Common Stock"
     },
     {
@@ -11698,10 +11934,10 @@
      "entry_px": 182.65,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 177.99,
+     "last_px": 176.97,
      "notional": 1222.49,
-     "pl": 30.58,
-     "pct": 2.501,
+     "pl": 37.41,
+     "pct": 3.06,
      "headline": "Hershey Canada Launches New REESE'S with HERSHEY'S COOKIES 'N' CREME Cup"
     },
     {
@@ -11714,10 +11950,10 @@
      "entry_px": 31.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 31.77,
+     "last_px": 31.535,
      "notional": 1222.49,
-     "pl": -25.34,
-     "pct": -2.073,
+     "pl": -16.12,
+     "pct": -1.318,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
@@ -11730,10 +11966,10 @@
      "entry_px": 86.7,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 87.69,
+     "last_px": 86.095,
      "notional": 1222.49,
-     "pl": -14.57,
-     "pct": -1.192,
+     "pl": 7.92,
+     "pct": 0.648,
      "headline": "Extendicare Central Table Unions to Hold Food Drives Across Ontario"
     },
     {
@@ -11746,250 +11982,250 @@
      "entry_px": 650.2,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 645.37,
+     "last_px": 665.74,
      "notional": 1222.49,
-     "pl": 8.47,
-     "pct": 0.693,
+     "pl": -29.83,
+     "pct": -2.44,
      "headline": "Deere & Company Reports Fourth Quarter and Fiscal Year 2026 Financial Results"
     },
     {
      "id": "TXN|2026-11-24|reversal|5d",
      "symbol": "TXN",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 249.53,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 284.75,
+     "exit_date": "2026-12-03",
+     "exit_px": 286.1,
+     "last_px": 286.1,
      "notional": 324.05,
-     "pl": 45.58,
-     "pct": 14.065,
+     "pl": 47.17,
+     "pct": 14.556,
      "headline": "Texas Instruments Reaches One Billion Chip Milestone at Melaka Facility"
     },
     {
      "id": "TSCO|2026-11-24|reversal|5d",
      "symbol": "TSCO",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 39.62,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 37.73,
+     "exit_date": "2026-12-03",
+     "exit_px": 37.2,
+     "last_px": 37.2,
      "notional": 324.05,
-     "pl": 15.3,
-     "pct": 4.72,
+     "pl": 19.47,
+     "pct": 6.008,
      "headline": "Tractor Supply Kicks Off Holiday Giving With 4-H Paper Clover Campaign"
     },
     {
      "id": "PODD|2026-11-24|reversal|5d",
      "symbol": "PODD",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 140.88,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 134.83,
+     "exit_date": "2026-12-03",
+     "exit_px": 131.6,
+     "last_px": 131.6,
      "notional": 324.05,
-     "pl": 13.75,
-     "pct": 4.244,
+     "pl": 21.02,
+     "pct": 6.487,
      "headline": "Insulet Appoints Todd Trapp as Chief Financial Officer"
     },
     {
      "id": "NKE|2026-11-24|reversal|5d",
      "symbol": "NKE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 35.61,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 35.46,
+     "exit_date": "2026-12-03",
+     "exit_px": 34.71,
+     "last_px": 34.71,
      "notional": 324.05,
-     "pl": 1.2,
-     "pct": 0.371,
+     "pl": 7.87,
+     "pct": 2.427,
      "headline": "Nike and Michigan State Announce Eight-Year Partnership Extension"
     },
     {
      "id": "MU|2026-11-24|reversal|5d",
      "symbol": "MU",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 575.73,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 719.41,
+     "exit_date": "2026-12-03",
+     "exit_px": 738.51,
+     "last_px": 738.51,
      "notional": 324.05,
-     "pl": 80.71,
-     "pct": 24.906,
+     "pl": 91.3,
+     "pct": 28.174,
      "headline": "BNP Paribas Downgrades Micron Technology to Neutral"
     },
     {
      "id": "MRK|2026-11-24|reversal|5d",
      "symbol": "MRK",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 141.895,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 142.74,
+     "exit_date": "2026-12-03",
+     "exit_px": 143.295,
+     "last_px": 143.295,
      "notional": 324.05,
-     "pl": -2.09,
-     "pct": -0.646,
+     "pl": -3.52,
+     "pct": -1.087,
      "headline": "Merck Executives to Participate in 9th Annual Evercore Healthcare Conference"
     },
     {
      "id": "MDT|2026-11-24|reversal|5d",
      "symbol": "MDT",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 96.37,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 94.58,
+     "exit_date": "2026-12-03",
+     "exit_px": 93.36,
+     "last_px": 93.36,
      "notional": 324.05,
-     "pl": -6.18,
-     "pct": -1.907,
+     "pl": -10.45,
+     "pct": -3.223,
      "headline": "Medtronic Reports Second Quarter Fiscal 2027 Financial Results"
     },
     {
      "id": "MCHP|2026-11-24|reversal|5d",
      "symbol": "MCHP",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 54.56,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 61.82,
+     "exit_date": "2026-12-03",
+     "exit_px": 63.15,
+     "last_px": 63.15,
      "notional": 324.05,
-     "pl": 42.96,
-     "pct": 13.256,
+     "pl": 50.69,
+     "pct": 15.644,
      "headline": "Cantor Fitzgerald Initiates Coverage on Microchip Technology"
     },
     {
      "id": "HPE|2026-11-24|reversal|5d",
      "symbol": "HPE",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 37.645,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 46.15,
+     "exit_date": "2026-12-03",
+     "exit_px": 46.68,
+     "last_px": 46.68,
      "notional": 324.05,
-     "pl": 73.05,
-     "pct": 22.543,
+     "pl": 77.45,
+     "pct": 23.901,
      "headline": "Barclays Adjusts Hewlett Packard Enterprise Price Target"
     },
     {
      "id": "GILD|2026-11-24|reversal|5d",
      "symbol": "GILD",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 178.33,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 174.28,
+     "exit_date": "2026-12-03",
+     "exit_px": 173.855,
+     "last_px": 173.855,
      "notional": 324.05,
-     "pl": 7.2,
-     "pct": 2.221,
+     "pl": 7.81,
+     "pct": 2.409,
      "headline": "William Blair Initiates Coverage of Gilead Sciences with Outperform Rating"
     },
     {
      "id": "DLTR|2026-11-24|reversal|5d",
      "symbol": "DLTR",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 155.2,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 147.655,
+     "exit_date": "2026-12-03",
+     "exit_px": 145.13,
+     "last_px": 145.13,
      "notional": 324.05,
-     "pl": 15.59,
-     "pct": 4.811,
+     "pl": 20.7,
+     "pct": 6.388,
      "headline": "Dollar Tree, Inc. Reports Q3 2026 Financial Results and Updates Full-Year Outlook"
     },
     {
      "id": "A|2026-11-24|reversal|5d",
      "symbol": "A",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 180.75,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 183.96,
+     "exit_date": "2026-12-03",
+     "exit_px": 183.55,
+     "last_px": 183.55,
      "notional": 324.05,
-     "pl": -5.92,
-     "pct": -1.826,
+     "pl": -5.34,
+     "pct": -1.649,
      "headline": "Analysts Adjust Price Targets for Agilent Technologies Following Fiscal Q4 Results"
     },
     {
      "id": "AMGN|2026-11-24|reversal|5d",
      "symbol": "AMGN",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 471.34,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 482.445,
+     "exit_date": "2026-12-03",
+     "exit_px": 481.84,
+     "last_px": 481.84,
      "notional": 324.05,
-     "pl": -7.8,
-     "pct": -2.406,
+     "pl": -7.54,
+     "pct": -2.328,
      "headline": "CICC Research Initiates Coverage on Amgen With Outperform Rating"
     },
     {
      "id": "ADI|2026-11-24|reversal|5d",
      "symbol": "ADI",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 302.32,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 351.66,
+     "exit_date": "2026-12-03",
+     "exit_px": 354.27,
+     "last_px": 354.27,
      "notional": 324.05,
-     "pl": 52.72,
-     "pct": 16.27,
+     "pl": 55.36,
+     "pct": 17.084,
      "headline": "Analog Devices, Inc. Reports Q4 2026 Financial Results"
     },
     {
      "id": "ABBV|2026-11-24|reversal|5d",
      "symbol": "ABBV",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 301.75,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 286.3,
+     "exit_date": "2026-12-03",
+     "exit_px": 285.62,
+     "last_px": 285.62,
      "notional": 324.05,
-     "pl": 16.43,
-     "pct": 5.07,
+     "pl": 17.0,
+     "pct": 5.245,
      "headline": "FDA Approves AbbVie's RINVOQ for Nonsegmental Vitiligo"
     },
     {
@@ -13529,7 +13765,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-12-02T21:00:00+00:00"
+   "generated": "2026-12-03T21:00:00+00:00"
   },
   "llm-1d": {
    "variant": "llm-1d",
@@ -13538,34 +13774,13 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 24835.64,
-   "last_equity": 24527.16,
-   "cash": 24568.02,
-   "invested": 9847.62,
-   "realized": -427.08,
-   "unrealized": 262.71,
-   "positions": [
-    {
-     "symbol": "BE",
-     "side": "long",
-     "notional": 4905.43,
-     "entry_px": 218.86,
-     "price": 225.65,
-     "value": 5057.62,
-     "pl": 149.74,
-     "pl_pct": 3.052
-    },
-    {
-     "symbol": "CPRT",
-     "side": "short",
-     "notional": 4905.43,
-     "entry_px": 30.385,
-     "price": 29.67,
-     "value": 4790.0,
-     "pl": 112.98,
-     "pl_pct": 2.303
-    }
-   ],
+   "equity": 25028.58,
+   "last_equity": 24835.64,
+   "cash": 25028.58,
+   "invested": 0.0,
+   "realized": 28.58,
+   "unrealized": 0.0,
+   "positions": [],
    "calendar": [
     {
      "date": "2026-11-12",
@@ -13650,6 +13865,12 @@
      "pl": 308.48,
      "pct": 1.26,
      "equity": 24835.64
+    },
+    {
+     "date": "2026-12-03",
+     "pl": 192.94,
+     "pct": 0.78,
+     "equity": 25028.58
     }
    ],
    "history": {
@@ -13713,6 +13934,10 @@
      [
       1796245200,
       24835.64
+     ],
+     [
+      1796331600,
+      25028.58
      ]
     ],
     "1M": [
@@ -13775,13 +14000,13 @@
      [
       1796245200,
       24835.64
+     ],
+     [
+      1796331600,
+      25028.58
      ]
     ],
     "1W": [
-     [
-      1795554000,
-      25521.65
-     ],
      [
       1795640400,
       24958.68
@@ -13801,21 +14026,39 @@
      [
       1796245200,
       24835.64
+     ],
+     [
+      1796331600,
+      25028.58
      ]
     ],
     "1D": [
      [
-      1796158800,
-      24527.16
-     ],
-     [
       1796245200,
       24835.64
+     ],
+     [
+      1796331600,
+      25028.58
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24856.71,
+      "balance_after": 25028.58,
+      "realized_pnl": 171.87,
+      "action": "Close short position for symbol CPRT at price 29.29 (entered 2026-12-02 at 30.385, $4,905)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 24572.93,
+      "balance_after": 24856.71,
+      "realized_pnl": 283.78,
+      "action": "Close long position for symbol BE at price 231.74 (entered 2026-12-02 at 218.86, $4,905)"
+     },
      {
       "time": "2026-12-02 09:30:00",
       "balance_before": 24644.15,
@@ -13957,48 +14200,48 @@
       "action": "Close short position for symbol GPN at price 91.875 (entered 2026-11-13 at 88.22, $5,000)"
      }
     ],
-    "realized": -427.08,
-    "unrealized": 262.71,
-    "equity": 24835.64,
-    "available": 24568.02,
-    "margin": 9847.62,
+    "realized": 28.58,
+    "unrealized": 0.0,
+    "equity": 25028.58,
+    "available": 25028.58,
+    "margin": 0.0,
     "start_balance": 25000.0
    },
    "n_trades": 22,
-   "n_closed": 20,
-   "n_open": 2,
-   "win_rate": 0.45,
+   "n_closed": 22,
+   "n_open": 0,
+   "win_rate": 0.5,
    "trades": [
     {
      "id": "CPRT|2026-12-01|llm|1d",
      "symbol": "CPRT",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 30.385,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 29.67,
+     "exit_date": "2026-12-03",
+     "exit_px": 29.29,
+     "last_px": 29.29,
      "notional": 4905.43,
-     "pl": 112.98,
-     "pct": 2.303,
+     "pl": 171.87,
+     "pct": 3.504,
      "headline": "Copart, Inc. Reports Financial Results for the Period Ending October 31, 2026"
     },
     {
      "id": "BE|2026-12-01|llm|1d",
      "symbol": "BE",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-01",
      "entry_date": "2026-12-02",
      "entry_px": 218.86,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 225.65,
+     "exit_date": "2026-12-03",
+     "exit_px": 231.74,
+     "last_px": 231.74,
      "notional": 4905.43,
-     "pl": 149.74,
-     "pct": 3.052,
+     "pl": 283.78,
+     "pct": 5.785,
      "headline": "SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center"
     },
     {
@@ -14322,7 +14565,7 @@
      "headline": "CD&R and GTCR End Pursuit of Global Payments"
     }
    ],
-   "generated": "2026-12-02T21:00:00+00:00"
+   "generated": "2026-12-03T21:00:00+00:00"
   },
   "llm-5d": {
    "variant": "llm-5d",
@@ -14331,102 +14574,52 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 25925.12,
-   "last_equity": 25293.35,
-   "cash": 16836.81,
-   "invested": 21084.51,
-   "realized": 1168.37,
-   "unrealized": -243.25,
+   "equity": 26004.46,
+   "last_equity": 25925.12,
+   "cash": 15337.27,
+   "invested": 15290.5,
+   "realized": 713.02,
+   "unrealized": 291.45,
    "positions": [
-    {
-     "symbol": "A",
-     "side": "long",
-     "notional": 1046.8,
-     "entry_px": 180.75,
-     "price": 183.96,
-     "value": 1065.39,
-     "pl": 18.07,
-     "pl_pct": 1.726
-    },
-    {
-     "symbol": "ADI",
-     "side": "short",
-     "notional": 1046.8,
-     "entry_px": 302.32,
-     "price": 351.66,
-     "value": 1217.64,
-     "pl": -171.37,
-     "pl_pct": -16.37
-    },
-    {
-     "symbol": "DLTR",
-     "side": "long",
-     "notional": 1046.8,
-     "entry_px": 155.2,
-     "price": 147.655,
-     "value": 995.91,
-     "pl": -51.41,
-     "pl_pct": -4.911
-    },
-    {
-     "symbol": "HPE",
-     "side": "short",
-     "notional": 1046.8,
-     "entry_px": 37.645,
-     "price": 46.15,
-     "value": 1283.29,
-     "pl": -237.02,
-     "pl_pct": -22.643
-    },
-    {
-     "symbol": "MDT",
-     "side": "short",
-     "notional": 1046.8,
-     "entry_px": 96.37,
-     "price": 94.58,
-     "value": 1027.35,
-     "pl": 18.92,
-     "pl_pct": 1.807
-    },
     {
      "symbol": "HPQ",
      "side": "long",
      "notional": 5249.76,
      "entry_px": 31.14,
-     "price": 31.77,
-     "value": 5355.97,
-     "pl": 103.58,
-     "pl_pct": 1.973
+     "price": 31.535,
+     "value": 5316.36,
+     "pl": 63.97,
+     "pl_pct": 1.218
     },
     {
      "symbol": "PGR",
      "side": "long",
      "notional": 5118.26,
      "entry_px": 231.99,
-     "price": 229.41,
-     "value": 5061.34,
-     "pl": -59.48,
-     "pl_pct": -1.162
+     "price": 228.27,
+     "value": 5036.19,
+     "pl": -84.63,
+     "pl_pct": -1.654
     },
     {
      "symbol": "BE",
      "side": "long",
      "notional": 2529.34,
      "entry_px": 218.86,
-     "price": 225.65,
-     "value": 2607.81,
-     "pl": 77.21,
-     "pl_pct": 3.052
+     "price": 227.25,
+     "value": 2626.3,
+     "pl": 95.7,
+     "pl_pct": 3.784
     },
     {
      "symbol": "CPRT",
      "side": "short",
      "notional": 2529.34,
      "entry_px": 30.385,
-     "price": 29.67,
-     "value": 2469.82,
-     "pl": 58.25,
-     "pl_pct": 2.303
+     "price": 27.77,
+     "value": 2311.66,
+     "pl": 216.42,
+     "pl_pct": 8.556
     }
    ],
    "calendar": [
@@ -14513,6 +14706,12 @@
      "pl": 631.77,
      "pct": 2.5,
      "equity": 25925.12
+    },
+    {
+     "date": "2026-12-03",
+     "pl": 79.34,
+     "pct": 0.31,
+     "equity": 26004.46
     }
    ],
    "history": {
@@ -14576,6 +14775,10 @@
      [
       1796245200,
       25925.12
+     ],
+     [
+      1796331600,
+      26004.46
      ]
     ],
     "1M": [
@@ -14638,13 +14841,13 @@
      [
       1796245200,
       25925.12
+     ],
+     [
+      1796331600,
+      26004.46
      ]
     ],
     "1W": [
-     [
-      1795554000,
-      26169.88
-     ],
      [
       1795640400,
       26248.82
@@ -14664,21 +14867,60 @@
      [
       1796245200,
       25925.12
+     ],
+     [
+      1796331600,
+      26004.46
      ]
     ],
     "1D": [
      [
-      1796158800,
-      25293.35
-     ],
-     [
       1796245200,
       25925.12
+     ],
+     [
+      1796331600,
+      26004.46
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25681.35,
+      "balance_after": 25713.0,
+      "realized_pnl": 31.65,
+      "action": "Close short position for symbol MDT at price 93.36 (entered 2026-11-25 at 96.37, $1,047)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25933.63,
+      "balance_after": 25681.35,
+      "realized_pnl": -252.28,
+      "action": "Close short position for symbol HPE at price 46.68 (entered 2026-11-25 at 37.645, $1,047)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 26002.6,
+      "balance_after": 25933.63,
+      "realized_pnl": -68.97,
+      "action": "Close long position for symbol DLTR at price 145.13 (entered 2026-11-25 at 155.2, $1,047)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 25987.43,
+      "balance_after": 26002.6,
+      "realized_pnl": 15.17,
+      "action": "Close long position for symbol A at price 183.55 (entered 2026-11-25 at 180.75, $1,047)"
+     },
+     {
+      "time": "2026-12-03 09:30:00",
+      "balance_before": 26168.36,
+      "balance_after": 25987.43,
+      "realized_pnl": -180.93,
+      "action": "Close short position for symbol ADI at price 354.27 (entered 2026-11-25 at 302.32, $1,047)"
+     },
      {
       "time": "2026-12-02 09:30:00",
       "balance_before": 26072.36,
@@ -14771,17 +15013,17 @@
       "action": "Close short position for symbol GPN at price 83.55 (entered 2026-11-13 at 88.22, $1,667)"
      }
     ],
-    "realized": 1168.37,
-    "unrealized": -243.25,
-    "equity": 25925.12,
-    "available": 16836.81,
-    "margin": 21084.51,
+    "realized": 713.02,
+    "unrealized": 291.45,
+    "equity": 26004.46,
+    "available": 15337.27,
+    "margin": 15290.5,
     "start_balance": 25000.0
    },
    "n_trades": 22,
-   "n_closed": 13,
-   "n_open": 9,
-   "win_rate": 0.7692,
+   "n_closed": 18,
+   "n_open": 4,
+   "win_rate": 0.6667,
    "trades": [
     {
      "id": "CPRT|2026-12-01|llm|5d",
@@ -14793,10 +15035,10 @@
      "entry_px": 30.385,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 29.67,
+     "last_px": 27.77,
      "notional": 2529.34,
-     "pl": 58.25,
-     "pct": 2.303,
+     "pl": 216.42,
+     "pct": 8.556,
      "headline": "Copart, Inc. Reports Financial Results for the Period Ending October 31, 2026"
     },
     {
@@ -14809,10 +15051,10 @@
      "entry_px": 218.86,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 225.65,
+     "last_px": 227.25,
      "notional": 2529.34,
-     "pl": 77.21,
-     "pct": 3.052,
+     "pl": 95.7,
+     "pct": 3.784,
      "headline": "SpaceX to Deploy Bloom Energy Systems for Texas AI Data Center"
     },
     {
@@ -14825,10 +15067,10 @@
      "entry_px": 231.99,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 229.41,
+     "last_px": 228.27,
      "notional": 5118.26,
-     "pl": -59.48,
-     "pct": -1.162,
+     "pl": -84.63,
+     "pct": -1.654,
      "headline": "Morgan Stanley Downgrades The Progressive Corporation to Underweight"
     },
     {
@@ -14841,90 +15083,90 @@
      "entry_px": 31.14,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 31.77,
+     "last_px": 31.535,
      "notional": 5249.76,
-     "pl": 103.58,
-     "pct": 1.973,
+     "pl": 63.97,
+     "pct": 1.218,
      "headline": "HP Inc. Reports Fiscal 2026 Fourth Quarter and Full Year Results and Announces Dividend Increase"
     },
     {
      "id": "MDT|2026-11-24|llm|5d",
      "symbol": "MDT",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 96.37,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 94.58,
+     "exit_date": "2026-12-03",
+     "exit_px": 93.36,
+     "last_px": 93.36,
      "notional": 1046.8,
-     "pl": 18.92,
-     "pct": 1.807,
+     "pl": 31.65,
+     "pct": 3.023,
      "headline": "Medtronic Reports Second Quarter Fiscal 2027 Financial Results"
     },
     {
      "id": "HPE|2026-11-24|llm|5d",
      "symbol": "HPE",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 37.645,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 46.15,
+     "exit_date": "2026-12-03",
+     "exit_px": 46.68,
+     "last_px": 46.68,
      "notional": 1046.8,
-     "pl": -237.02,
-     "pct": -22.643,
+     "pl": -252.28,
+     "pct": -24.101,
      "headline": "Barclays Adjusts Hewlett Packard Enterprise Price Target"
     },
     {
      "id": "DLTR|2026-11-24|llm|5d",
      "symbol": "DLTR",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 155.2,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 147.655,
+     "exit_date": "2026-12-03",
+     "exit_px": 145.13,
+     "last_px": 145.13,
      "notional": 1046.8,
-     "pl": -51.41,
-     "pct": -4.911,
+     "pl": -68.97,
+     "pct": -6.588,
      "headline": "Dollar Tree, Inc. Reports Q3 2026 Financial Results and Updates Full-Year Outlook"
     },
     {
      "id": "A|2026-11-24|llm|5d",
      "symbol": "A",
      "side": "long",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 180.75,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 183.96,
+     "exit_date": "2026-12-03",
+     "exit_px": 183.55,
+     "last_px": 183.55,
      "notional": 1046.8,
-     "pl": 18.07,
-     "pct": 1.726,
+     "pl": 15.17,
+     "pct": 1.449,
      "headline": "Analysts Adjust Price Targets for Agilent Technologies Following Fiscal Q4 Results"
     },
     {
      "id": "ADI|2026-11-24|llm|5d",
      "symbol": "ADI",
      "side": "short",
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-11-24",
      "entry_date": "2026-11-25",
      "entry_px": 302.32,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 351.66,
+     "exit_date": "2026-12-03",
+     "exit_px": 354.27,
+     "last_px": 354.27,
      "notional": 1046.8,
-     "pl": -171.37,
-     "pct": -16.37,
+     "pl": -180.93,
+     "pct": -17.284,
      "headline": "Analog Devices, Inc. Reports Q4 2026 Financial Results"
     },
     {
@@ -15136,7 +15378,7 @@
      "headline": "CD&R and GTCR End Pursuit of Global Payments"
     }
    ],
-   "generated": "2026-12-02T21:00:00+00:00"
+   "generated": "2026-12-03T21:00:00+00:00"
   }
  }
 }
