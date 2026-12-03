@@ -15,6 +15,7 @@ import pandas as pd
 
 import intraday as I
 import intraday_data
+from iagent import global_sessions as G
 
 DIR5 = intraday_data.DIR / "5m"
 NY = intraday_data.NY
@@ -49,6 +50,8 @@ def load_days(symbol: str, download: bool = False) -> "I.Days":
     """Days for any universe name: 1-minute cache when there is one (SPY, QQQ), else the 5-minute file. Research runs only
     READ (the nightly job prefetches, see prefetch()), so a missing file raises FileNotFoundError and the caller skips the
     name; download=True fetches it on the spot (needs Alpaca keys)."""
+    if G.is_global(symbol):     # frozen study-19 session files committed in data/global_sessions/ (never downloaded)
+        return I.Days.from_frame(G.load_frame(symbol))
     if has_minute(symbol):
         return I.Days(symbol)
     p = path5(symbol)

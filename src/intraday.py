@@ -371,8 +371,9 @@ def in_window(t, sl):
     return (t["day"] >= sl.start) & (t["day"] < sl.stop)
 
 
-def coin_vals(D, t, seed):
-    """N_SIMS random-timing values for a trade list (see coin_flip)."""
+def coin_vals(D, t, seed, cost=None):
+    """N_SIMS random-timing values for a trade list (see coin_flip). cost = per side (default COST)."""
+    cost = COST if cost is None else cost
     k = len(t["ret"])
     if k == 0:
         return np.zeros(N_SIMS)
@@ -386,18 +387,18 @@ def coin_vals(D, t, seed):
         p_in = D.P[day, e]
         p_out = D.P[day, e + h]
         dirs = np.take_along_axis(np.tile(t["dir"], (b - a, 1)), np.argsort(rng.random((b - a, k)), axis=1), axis=1)
-        vals[a:b] = np.nansum(dirs * (p_out / p_in - 1) - 2 * COST, axis=1)
+        vals[a:b] = np.nansum(dirs * (p_out / p_in - 1) - 2 * cost, axis=1)
     return vals
 
 
-def coin_flip(D, t, seed, vals=None):
+def coin_flip(D, t, seed, vals=None, cost=None):
     """Same days, same number of trades, same holding times, shuffled long/short mix; only the entry
     minute moves (uniform within the session). Value = sum of trade returns net of costs."""
     k = len(t["ret"])
     if k == 0:
         return None
     strat = float(t["ret"].sum())
-    vals = coin_vals(D, t, seed) if vals is None else vals
+    vals = coin_vals(D, t, seed, cost) if vals is None else vals
     counts, edges = np.histogram(vals, bins=30)
     return {"p_value": (1 + int(np.sum(vals >= strat))) / (1 + N_SIMS), "strategy_value": strat,
             "median_random": float(np.median(vals)), "hist": {"edges": edges.tolist(), "counts": counts.tolist()}}

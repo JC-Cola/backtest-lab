@@ -17,10 +17,10 @@ import numpy as np
 
 from iagent import spec as S
 
-K_PER_MONTH = 3            # hard cap per calendar month
+K_PER_MONTH = 5            # hard cap per calendar month (3 until 2026-12-03, raised to 5 when the global markets joined)
 FAIL_Q = 0.5               # only a CLEAR failure (BH q >= 0.5) blocks its family; near-misses do not
 FAMILY_BLOCK_DAYS = 180    # a family block expires 180 days after the failed shot (new held-out data by then)
-PACE_DAYS = 9              # and at most 1 shot per 9 days since the latest shot record, so the 3 are spread out
+PACE_DAYS = 6              # at most 1 shot per 6 days since the latest shot record (9 until 2026-12-03; 6 lets K=5 fit in a month)
 MIN_ROBUST_TRADES = 150     # search-year trades (about 1 per 8 trading days) for a fold-level Sharpe to mean anything
 SIM_Q = 5                   # percentile tolerance of the similarity rule
 MAX_EVALS = 200             # cap on 2x-cost re-evaluations of old journal records per pick

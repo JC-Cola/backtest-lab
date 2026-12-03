@@ -58,3 +58,23 @@ is missing; loads in ~4 s).
 `orb5/orb15/orb30` (opening-range breakout distance), `run_10d`, `range_5d`, `consol_30`, `hi20_dist` (bull flag / 20-day
 breakout), `rsi_14d`, `z_20d` (oversold bounce), `gap_fill` (gap-and-go / fade), `rvol_30` (relative-volume spike). All use bars before
 the decision close and daily closes before today; tests perturb the future and check nothing changes.
+
+## Methods change 2026-12-03: six global session markets, K 3 -> 5
+* **Markets** (`src/iagent/global_sessions.py`, search names only, `universe.GLOBAL`): FTSE, DAX, N225 (index CFDs), EURUSD-L, GBPUSD-L
+  (London session), USDJPY-T (Tokyo session): study 19's six markets. Minute 0 of every session is that market's own open, 390 minutes
+  kept, mapped onto the 09:30 NY grid. Frozen files `data/global_sessions/<ID>.pkl.gz` (about 43 MB in all, committed; Dukascopy BID minute
+  bars of every valid study-19 session, 2021-01-04..2026-11-30, **never refreshed**), built from the local study-19 cache. A missing
+  file is skipped like a missing 5-minute name; `research.yml` needs no change (the files are in the checkout).
+* **Windows** (the study-19 split, pre-agreed): search 2021-01-01..2023-07-27 (3 folds, thresholds, score), held-out 2023-07-28..2026-11-30.
+* **Costs**: per side max(1 bp, half the search-window median spread of study 19): FTSE/DAX/EURUSD-L/GBPUSD-L/USDJPY-T 1 bp, N225 1.245 bp.
+  Threaded through trades, the 2x-cost Sharpes, the coin flip, `holdout_test` and `lockbox_check`; US names unchanged (1 bp).
+* **Run rotation**: every run searches SPY, QQQ, 6 rotating US names and 2 rotating global markets.
+* **Held-out gate**: the benchmark of a global idea is that market's OWN buy-and-hold Sharpe over its held-out window (not SPY's, not the
+  noise band); BH across all shots ever and Sharpe > 0 at 1x and 2x costs are unchanged. **No lockbox exists for these markets**, so the
+  record carries `lockbox {"ok": true, "n_names": 0, "note": "global market: no lockbox"}` (documented limitation: a global pass has no
+  unseen-names confirmation).
+* **Reuse caveat**: study 19 already ran 14 fixed rules on these same held-out years (mild reuse of that window); the search itself never
+  sees held-out results, and the shots count in the BH family like every other.
+* **Data caveat**: the ASK side exists only on a 1-in-20 sample of days, so the bars are BID quotes (study 19's own convention) and the
+  spread is charged as cost.
+* **K_PER_MONTH 3 -> 5** (owner decision 2026-12-01, raised now that the global markets joined). Pacing lowered from 9 to 6 days (PACE_DAYS) so 5 shots fit in a calendar month.

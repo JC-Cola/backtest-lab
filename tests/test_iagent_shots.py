@@ -119,13 +119,13 @@ def test_monthly_budget_and_pacing(tmp_path):
     ev = lambda s: pytest.fail("all records already have 2x folds")
     got = H.spend(m, lambda s: None, ev, ho, now=NOW)
     assert len(got) == 1 and spent_on == [150]
-    assert H.spend(m, lambda s: None, ev, ho, now=NOW + timedelta(days=8, hours=23)) == []        # < 9 days: paced out
+    assert H.spend(m, lambda s: None, ev, ho, now=NOW + timedelta(days=H.PACE_DAYS) - timedelta(hours=1)) == []   # just under PACE_DAYS: paced out
     assert H.next_allowed(m) == NOW + timedelta(days=H.PACE_DAYS)
-    d2 = NOW + timedelta(days=9)
-    assert len(H.spend(m, lambda s: None, ev, ho, now=d2)) == 1 and spent_on == [150, 120]       # allowed after 9 days
-    d3 = d2 + timedelta(days=9)                                                                   # 2026-12-28
+    d2 = NOW + timedelta(days=H.PACE_DAYS)
+    assert len(H.spend(m, lambda s: None, ev, ho, now=d2)) == 1 and spent_on == [150, 120]       # allowed after PACE_DAYS
+    d3 = d2 + timedelta(days=H.PACE_DAYS)
     assert len(H.spend(m, lambda s: None, ev, ho, now=d3)) == 1 and H.shots_this_month(m, d3) == 3
-    assert H.spend(m, lambda s: None, ev, ho, now=d3 + timedelta(days=1)) == []                   # 4th in December: paced out AND capped
+    assert H.spend(m, lambda s: None, ev, ho, now=d3 + timedelta(days=1)) == []                   # 4th in December: paced out (the cap is 5)
     assert all(m.trials[n - 1]["status"] == "promoted" for n in got)
     nxt = datetime(2027, 1, 20, tzinfo=timezone.utc)                       # new calendar month and paced: budget refills
     assert H.shots_this_month(m, nxt) == 0
@@ -134,10 +134,10 @@ def test_monthly_budget_and_pacing(tmp_path):
 
 
 def test_hard_cap_k_per_month(tmp_path, monkeypatch):
-    monkeypatch.setattr(H, "PACE_DAYS", 0)                                 # pacing off: the monthly cap alone must stop at 3
-    m = mem_with(tmp_path, [rec(spec(time=t)) for t in (30, 60, 90, 120, 150)])
+    monkeypatch.setattr(H, "PACE_DAYS", 0)                                 # pacing off: the monthly cap alone must stop at 5
+    m = mem_with(tmp_path, [rec(spec(time=t)) for t in (30, 60, 90, 120, 150, 180)])
     got = H.spend(m, lambda s: None, lambda s: pytest.fail("x"), _ho([]), now=NOW)
-    assert len(got) == H.K_PER_MONTH == 3 and H.spend(m, lambda s: None, None, _ho([]), now=NOW) == []
+    assert len(got) == H.K_PER_MONTH == 5 and H.spend(m, lambda s: None, None, _ho([]), now=NOW) == []
 
 
 # ---------------------------------------------------------------- family rule
@@ -200,8 +200,8 @@ def test_plan_honours_pacing(tmp_path):
     ts = NOW.isoformat(timespec="seconds")
     m.update(1, holdout={"p_value": 0.5, "sharpe": 0, "sharpe_2x_cost": 0, "ts": ts})
     ev = lambda s: pytest.fail("x")
-    assert H.plan(m, ev, 3, now=NOW + timedelta(days=8)) == []
-    assert len(H.plan(m, ev, 3, now=NOW + timedelta(days=9))) == 1
+    assert H.plan(m, ev, 3, now=NOW + timedelta(days=H.PACE_DAYS - 1)) == []
+    assert len(H.plan(m, ev, 3, now=NOW + timedelta(days=H.PACE_DAYS))) == 1
 
 
 # ---------------------------------------------------------------- BH across ALL shots + noise band

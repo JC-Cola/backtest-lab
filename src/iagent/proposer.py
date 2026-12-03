@@ -29,6 +29,15 @@ MEANING = {
 }
 
 
+GLOBAL_TEXT = """Global session markets (research only: they cannot be traded on Alpaca for now; a name from this list may appear among the
+markets above): FTSE (FTSE 100 index CFD), DAX (DAX index CFD) and N225 (Nikkei 225 index CFD), plus EURUSD-L and GBPUSD-L (EUR/USD and
+GBP/USD in the London session) and USDJPY-T (USD/JPY in the Tokyo session). On these, minute 0 is THAT market's own session open
+(FTSE and the two London FX pairs 08:00 London, DAX 09:00 Frankfurt, N225 and USDJPY-T 09:00 Tokyo), not 09:30 New York: "time" is
+minutes after that open and only the first 390 minutes of each session exist. Bars are 1-minute price bars (bid-side quotes; the spread is charged
+as cost, i.e. the mid-price convention; volume is quote-tick count, so the volume features are weaker there). Costs per side: 1 bp (N225 1.25 bp); stops and targets use the same basis points. The
+search years are 2021-01 to 2023-07; their held-out years are 2023-08 to 2026-11. Each market's own thresholds apply."""
+
+
 class IEvolutionProposer(EvolutionProposer):
     S = S
 
@@ -44,6 +53,7 @@ class IClaudeProposer(ClaudeProposer):
 for these markets: {markets} (SPY and QQQ on minute bars; the other names are the most-traded liquid US stocks/ETFs on 5-minute
 bars; you may only use the markets listed, the lab keeps other names untouched for confirmation). Each spec trades ONE name and
 makes at most one trade a day; there are no cross-sectional specs.
+{GLOBAL_TEXT}
 Idea families (from the day-trader scanner): opening-range breakout (orb5/orb15/orb30 > p90 long, or < p10 short), bull flag /
 consolidation breakout (run_10d high with range_5d or consol_30 small, then hi20_dist or an orb feature turning positive), oversold
 bounce (rsi_14d or z_20d low, then ret_30 / ret_open turning up), gap-and-go (gap high with ret_open high) versus gap fade (gap
@@ -63,7 +73,7 @@ optional take-profit placed at target_r x the stop distance (1.5, 2, 3 or 4, e.g
 Omit "target_r" (or use null) for no target. Hold exits take n of 5, 15, 30, 60, 120 or 240 minutes.
 Features (all known at the decision time):
 {feats}
-"q" is a percentile 1-99 of that feature at that decision time over 2016-2020.
+"q" is a percentile 1-99 of that feature at that decision time over the search years (US names 2016-2020, global markets 2021-01 to 2023-07).
 
 What the lab has learned so far:
 {lessons}
@@ -74,5 +84,7 @@ Most recent trials:
 
 
 class IWebResearchProposer(WebResearchProposer, IClaudeProposer):
-    FOCUS = ("intraday rules on SPY, QQQ and the most-traded liquid US stocks (at most one trade a day per name, decided at a fixed time "
-             "after the open): opening-range breakouts, flags, oversold bounces, gap-and-go/fade, relative-volume spikes")
+    FOCUS = ("intraday rules on SPY, QQQ, the most-traded liquid US stocks and six global session markets (FTSE 100 / DAX / Nikkei 225 "
+             "index CFDs, EUR/USD and GBP/USD in the London session, USD/JPY in the Tokyo session; minute 0 = that market's open, research "
+             "only, not tradable on Alpaca) (at most one trade a day per name, decided at a fixed time after the open): "
+             "opening-range breakouts, flags, oversold bounces, gap-and-go/fade, relative-volume spikes")

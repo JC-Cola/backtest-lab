@@ -10,7 +10,7 @@ spec = {
   "target_r": null | 1.5 | 2 | 3 | 4     # optional take-profit at target_r x the stop distance; needs stop_bp
 }
 Thresholds are percentiles q (1-99) of the feature at that decision time over the SEARCH window only.
-One trade at most per day. Costs: 1 bp per side (intraday.COST).
+One trade at most per day. Costs: 1 bp per side (intraday.COST) for US names; global markets use global_sessions.COST_SIDE.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ import random
 import numpy as np
 
 import intraday as I
+from iagent import global_sessions as G
 from iagent.features import DECISIONS, FEATURES
 
 MARKETS = ["SPY", "QQQ"]      # the core markets; more names come from the research universe (register_markets)
@@ -159,8 +160,9 @@ def trades(s: dict, D, cube: np.ndarray, th: dict, sl: slice | None = None) -> d
     Entry at P[d, m]; hold exits at P[d, min(m+n, last+1)], close exits at P[d, last+1]. A stop exits
     at its level when the bar's L (long) / H (short) crosses it, or at the bar's open if it opens
     through it (never on the entry bar's open). target_r adds a take-profit at target_r x the stop distance with
-    the same fill rules; a bar that touches both takes the stop. Net of 2*COST."""
+    the same fill rules; a bar that touches both takes the stop. Net of 2 x the market's cost per side (intraday.COST for US names)."""
     m, dr = s["time"], 1.0 if s["side"] == "long" else -1.0
+    cost = G.cost_for(s["market"])
     off = sl.start if sl is not None and sl.start else 0
     d = np.flatnonzero(entry_mask(s, cube, th, sl)) + off
     if len(d) == 0:
@@ -196,7 +198,7 @@ def trades(s: dict, D, cube: np.ndarray, th: dict, sl: slice | None = None) -> d
         p_out = np.where(has, px, p_out)
         exit_m = np.where(has, np.maximum(m + f, m + 1), j)
     return {"day": d, "entry_m": np.full(len(d), m), "exit_m": exit_m, "dir": np.full(len(d), dr),
-            "ret": I._ret(dr, p_in, p_out)}
+            "ret": dr * (p_out / p_in - 1) - 2 * cost}
 
 
 # ------------------------------------------------------------------ variation operators
