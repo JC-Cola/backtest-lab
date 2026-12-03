@@ -75,6 +75,34 @@
     "tries": 1
    }
   },
+  "BIIB": {
+   "date": "2026-12-03",
+   "decision_id": "2026-12-03|BIIB",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": null,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 1.0,
+    "not_executed": [],
+    "notes": [
+     "Navigate extreme technical exhaustion following recent breakout",
+     "High Average True Range indicates potential for sharp volatility"
+    ],
+    "rating": "Hold",
+    "ref_price": 308.115,
+    "scale_in": [],
+    "side": null,
+    "stop": null,
+    "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
   "CPRT": {
    "date": "2026-12-01",
    "decision_id": "2026-12-01|CPRT",
@@ -264,6 +292,39 @@
     "side": null,
     "stop": null,
     "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
+  "DXCM": {
+   "date": "2026-12-03",
+   "decision_id": "2026-12-03|DXCM",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": "2-4 weeks",
+    "initial_x": 1.0,
+    "max_total_x": 1.0,
+    "not_executed": [
+     "initial size 0.25x unverified: using the default 1x",
+     "size cap 1x unverified: ignored",
+     "scale-in above $70: initial entry already uses the 1x allowed"
+    ],
+    "notes": [
+     "volume recession",
+     "earnings revisions"
+    ],
+    "rating": "Overweight",
+    "ref_price": 71.58,
+    "scale_in": [],
+    "side": "long",
+    "stop": 65.0,
+    "stop_type": "price",
     "tp": null
    },
    "scale": [],
@@ -553,39 +614,32 @@
    "status": "closed"
   },
   "NVDA": {
-   "date": "2026-12-02",
-   "decision_id": "2026-12-02|NVDA",
+   "date": "2026-12-03",
+   "decision_id": "2026-12-03|NVDA",
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": {
-    "at": "2026-12-02T22:38:54+00:00",
-    "ids": [
-     "b4053ce7-a0b9-4ab1-8ab4-3eae62ffa11d"
-    ],
-    "qty": 30,
-    "stop": 125.0,
-    "tp": null
-   },
+   "placed": null,
    "plan": {
-    "base": 0.2,
+    "base": 0.1,
     "exits": [],
     "horizon": null,
     "initial_x": 1.0,
     "max_total_x": 1.0,
-    "not_executed": [],
-    "notes": [
-     "Fundamental value",
-     "High-volatility risks",
-     "Valuation disconnect",
-     "Technical resistance cluster as primary hurdle"
+    "not_executed": [
+     "initial size 0.5x unverified: using the default 1x",
+     "stop $131.48 is not worded as a stop in the paragraph: skipped"
     ],
-    "rating": "Buy",
-    "ref_price": 151.83,
+    "notes": [
+     "utilize a staggered entry approach to mitigate the high $11.33 ATR",
+     "widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility"
+    ],
+    "rating": "Overweight",
+    "ref_price": 150.5,
     "scale_in": [],
     "side": "long",
-    "stop": 125.0,
-    "stop_type": "price",
+    "stop": null,
+    "stop_type": null,
     "tp": null
    },
    "scale": [],
@@ -651,42 +705,31 @@
    "status": "closed"
   },
   "QQQ": {
-   "date": "2026-12-02",
-   "decision_id": "2026-12-02|QQQ",
+   "date": "2026-12-03",
+   "decision_id": "2026-12-03|QQQ",
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": {
-    "at": "2026-12-02T22:38:54+00:00",
-    "ids": [
-     "8f378798-73fd-4b00-8aa5-db7f2bbd8ccd"
-    ],
-    "qty": 3,
-    "stop": 605.0,
-    "tp": null
-   },
+   "placed": null,
    "plan": {
-    "base": 0.1,
+    "base": null,
     "exits": [],
-    "horizon": "one month",
+    "horizon": null,
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "initial size 0.5x unverified: using the default 1x",
-     "size cap 1x unverified: ignored",
-     "scale-in above $658: initial entry already uses the 1x allowed",
-     "exit below $683.73 is already triggered at $666.21: skipped"
+     "no stop in the paragraph"
     ],
     "notes": [
-     "technical recovery off recent lows",
-     "strictly managing volatility"
+     "index remains trapped below critical overhead resistance",
+     "current bounce speculative rather than structural"
     ],
-    "rating": "Overweight",
-    "ref_price": 666.21,
+    "rating": "Hold",
+    "ref_price": 672.095,
     "scale_in": [],
     "side": "long",
-    "stop": 605.0,
-    "stop_type": "price",
+    "stop": null,
+    "stop_type": null,
     "tp": null
    },
    "scale": [],
@@ -727,8 +770,8 @@
    "waiting_on": "3beea552-248c-4ea3-869b-59057c31e9d7"
   },
   "SPY": {
-   "date": "2026-12-02",
-   "decision_id": "2026-12-02|SPY",
+   "date": "2026-12-03",
+   "decision_id": "2026-12-03|SPY",
    "exits": [],
    "log": [],
    "opened": false,
@@ -738,12 +781,11 @@
     "exits": [],
     "horizon": null,
     "initial_x": 1.0,
-    "not_executed": [
-     "no open position or no price to validate against: levels not executed"
-    ],
+    "not_executed": [],
     "notes": [
-     "high ATR ($13.56)",
-     "December 9th Fed meeting"
+     "Maintain current exposure to SPY",
+     "Neutral stance until a definitive technical breakout or breakdown occurs",
+     "Avoid new capital deployment until these levels are cleared to mitigate risks from the elevated $13.14 ATR"
     ],
     "rating": "Hold",
     "ref_price": 738.845,
