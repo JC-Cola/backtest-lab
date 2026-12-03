@@ -145,11 +145,52 @@ in `.gitignore`.
 ## Addendum A: data freeze (written after the download, before any rule was run)
 
 <!-- FREEZE -->
-*(to be filled in)*
+Frozen 2026-12-03 07:54 UTC, by `src/study19_cloud.py` (run locally on the Mac after the cloud run was paused), **before any rule was run**. 10322 raw files cached.
+
+**Amendment (option 2 of the plan, dated 2026-12-03 07:54 UTC).** The full held-out window 2023-01-01..2026-11-30 was still incomplete 24 h after the first cloud run (the Dukascopy server throttles to well under 1 file/s). The held-out window is therefore **2023-07-28 .. 2026-11-30**, the contiguous span present for all six instruments (at least 2024-12-01..2026-11-30, as pre-agreed); the search window is 2021-01-01 to the day before it, where files exist. Rules, costs, gates and the pass rule are unchanged. **Statistical power is lower:** about 3 years of sessions instead of 3.9, so Sharpe estimates carry a standard error near 0.7 and only large effects can pass.
+
+**Run order.** Parameters are fixed, so the held-out verdict is run as soon as its window is complete; the search-year columns are filled in afterwards, when the older files (2021-2022) have arrived (`final: true` in `results/study19.json`). The search columns are descriptive and never feed a gate.
+
+**Download.** Newest first, `STUDY19_WORKERS=16`, 40 s timeout, at most 5 attempts per file with exponential backoff + jitter; drops to 4 workers if more than 10% of a batch exhausts its retries. Sunday files are fetched for EURUSD/GBPUSD (Monday's 00:00 London is Sunday 23:00 UTC in summer).
+
+| Market | first..last valid session | weekdays | valid | dropped | held-out sessions | search sessions | spread bp (search / held-out) | ASK-sample minutes (search / held-out) |
+|---|---|---|---|---|---|---|---|---|
+| FTSE | 2021-01-04..2026-11-30 | 1542 | 1504 | 38 | 857 | 633 | 1.57 / 1.22 | 290 / 430 |
+| DAX | 2014-01-02..2026-11-30 | 3369 | 1554 | 1815 | 861 | 657 | 0.90 / 0.63 | 330 / 430 |
+| N225 | 2021-01-04..2026-11-30 | 1542 | 1506 | 36 | 856 | 636 | 2.49 / 1.72 | 256 / 336 |
+| EURUSD-L | 2021-01-04..2026-11-30 | 1542 | 1526 | 16 | 866 | 646 | 0.27 / 0.19 | 374 / 473 |
+| GBPUSD-L | 2021-01-04..2026-11-30 | 1542 | 1528 | 14 | 866 | 648 | 0.67 / 0.52 | 374 / 473 |
+| USDJPY-T | 2021-01-04..2026-11-30 | 1542 | 1523 | 19 | 865 | 644 | 0.44 / 0.38 | 272 / 344 |
 <!-- /FREEZE -->
 
 ## Results
 
 <!-- RESULTS -->
-*(to be filled in)*
+Generated 2026-12-03T07:55:58.777604+00:00 by `src/study19.py`. Windows: search 2021-01-01..2023-07-27 (**incomplete**: older files still downloading, search columns will be refreshed), held-out 2023-07-28..2026-11-30.
+
+- Study 19: does trading the London, Frankfurt or Tokyo session earn money? (CFD/FX minute data from Dukascopy; costs = the real quoted spread, 1x and 2x.)
+- Candidates passing the pre-registered gate (held-out BH q < 0.05 at 2x costs AND 2x Sharpe above buy-and-hold AND above 0): none.
+- 14 candidates tested on 2023-07-28 .. 2026-11-30; search window 2021-01-01 .. 2023-07-27 is descriptive (no parameters were tuned).
+- Alpaca cannot trade these instruments; anything that passed would need another paper broker (e.g. Interactive Brokers paper).
+
+| Market | Rule | Search Sh 1x / 2x | Held-out Sh 1x / 2x | B&H gross Sh | Trades | Spread bp | Coin-flip p | BH q | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| FTSE | noise | -0.39 / -0.85 | -0.65 / -1.12 | 0.54 | 663 | 1.22 | 0.624 | 0.873 | not shown |
+| FTSE | orb | -0.02 / -0.41 | -0.88 / -1.27 | 0.54 | 853 | 1.22 | 0.816 | 0.879 | not shown |
+| DAX | noise | 0.38 / 0.15 | 0.53 / 0.31 | 0.23 | 710 | 0.63 | 0.138 | 0.563 | not shown |
+| DAX | orb | 1.02 / 0.85 | -0.15 / -0.30 | 0.23 | 854 | 0.63 | 0.504 | 0.873 | not shown |
+| N225 | noise | -0.84 / -1.57 | -0.59 / -1.00 | -0.09 | 515 | 1.72 | 0.607 | 0.873 | not shown |
+| N225 | orb | -0.60 / -1.22 | -0.79 / -1.14 | -0.09 | 837 | 1.72 | 0.770 | 0.879 | not shown |
+| EURUSD-L | noise | -0.33 / -0.51 | -0.26 / -0.41 | 0.07 | 758 | 0.19 | 0.555 | 0.873 | not shown |
+| EURUSD-L | orb | -0.23 / -0.34 | 0.45 / 0.35 | 0.07 | 866 | 0.19 | 0.161 | 0.563 | not shown |
+| EURUSD-L | asian | -0.13 / -0.24 | 0.09 / -0.01 | 0.07 | 789 | 0.19 | 0.381 | 0.873 | not shown |
+| GBPUSD-L | noise | 0.03 / -0.34 | -0.89 / -1.30 | 0.40 | 760 | 0.52 | 0.788 | 0.879 | not shown |
+| GBPUSD-L | orb | 0.21 / -0.02 | -0.08 / -0.34 | 0.40 | 866 | 0.52 | 0.360 | 0.873 | not shown |
+| GBPUSD-L | asian | -0.33 / -0.54 | -1.04 / -1.30 | 0.40 | 821 | 0.52 | 0.928 | 0.928 | not shown |
+| USDJPY-T | noise | -0.97 / -1.29 | 0.64 / 0.43 | -0.25 | 471 | 0.38 | 0.106 | 0.563 | not shown |
+| USDJPY-T | orb | -0.39 / -0.64 | 0.32 / 0.09 | -0.25 | 861 | 0.38 | 0.151 | 0.563 | not shown |
+
+US reference (live Noise rule, context only): {"SPY": {"search": {"sharpe_1x": 1.2028205606608433, "sharpe_2x": 0.7223466386597048, "trades": 425, "intraday_bh_gross_sharpe": 0.6210672917165798}, "held": {"sharpe_1x": -0.42436779139517045, "sharpe_2x": -1.1015148332972389, "trades": 555, "intraday_bh_gross_sharpe": 0.2572220121074096}}, "QQQ": {"search": {"sharpe_1x": 1.9729599022511926, "sharpe_2x": 1.5967291584585193, "trades": 421, "intraday_bh_gross_sharpe": 0.5466084771939854}, "held": {"sharpe_1x": 0.9291426105245142, "sharpe_2x": 0.5301256613774252, "trades": 516, "intraday_bh_gross_sharpe": 0.16258706590740823}}}
+
+Alpaca cannot trade these instruments; anything that passed would need another paper broker (e.g. Interactive Brokers paper).
 <!-- /RESULTS -->

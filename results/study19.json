@@ -1,0 +1,756 @@
+{
+ "summary": [
+  "Study 19: does trading the London, Frankfurt or Tokyo session earn money? (CFD/FX minute data from Dukascopy; costs = the real quoted spread, 1x and 2x.)",
+  "Candidates passing the pre-registered gate (held-out BH q < 0.05 at 2x costs AND 2x Sharpe above buy-and-hold AND above 0): none.",
+  "14 candidates tested on 2023-07-28 .. 2026-11-30; search window 2021-01-01 .. 2023-07-27 is descriptive (no parameters were tuned).",
+  "Alpaca cannot trade these instruments; anything that passed would need another paper broker (e.g. Interactive Brokers paper)."
+ ],
+ "study": 19,
+ "plan": "STUDY19_PLAN.md",
+ "generated": "2026-12-03T07:55:58.777604+00:00",
+ "windows": {
+  "search": [
+   "2021-01-01",
+   "2023-07-27"
+  ],
+  "held_out": [
+   "2023-07-28",
+   "2026-11-30"
+  ]
+ },
+ "n_sims": 2000,
+ "final": false,
+ "search_complete": false,
+ "coverage": {
+  "FTSE": {
+   "first": "2021-01-04",
+   "last": "2026-11-30",
+   "weekdays_in_range": 1542,
+   "valid_sessions": 1504,
+   "dropped": 38,
+   "held_sessions": 857,
+   "search_sessions": 633
+  },
+  "DAX": {
+   "first": "2014-01-02",
+   "last": "2026-11-30",
+   "weekdays_in_range": 3369,
+   "valid_sessions": 1554,
+   "dropped": 1815,
+   "held_sessions": 861,
+   "search_sessions": 657
+  },
+  "N225": {
+   "first": "2021-01-04",
+   "last": "2026-11-30",
+   "weekdays_in_range": 1542,
+   "valid_sessions": 1506,
+   "dropped": 36,
+   "held_sessions": 856,
+   "search_sessions": 636
+  },
+  "EURUSD-L": {
+   "first": "2021-01-04",
+   "last": "2026-11-30",
+   "weekdays_in_range": 1542,
+   "valid_sessions": 1526,
+   "dropped": 16,
+   "held_sessions": 866,
+   "search_sessions": 646
+  },
+  "GBPUSD-L": {
+   "first": "2021-01-04",
+   "last": "2026-11-30",
+   "weekdays_in_range": 1542,
+   "valid_sessions": 1528,
+   "dropped": 14,
+   "held_sessions": 866,
+   "search_sessions": 648
+  },
+  "USDJPY-T": {
+   "first": "2021-01-04",
+   "last": "2026-11-30",
+   "weekdays_in_range": 1542,
+   "valid_sessions": 1523,
+   "dropped": 19,
+   "held_sessions": 865,
+   "search_sessions": 644
+  }
+ },
+ "verdict_table": [
+  {
+   "market": "FTSE",
+   "rule": "noise",
+   "search": {
+    "sessions": 633,
+    "sharpe_1x": -0.3895135952387414,
+    "sharpe_2x": -0.8458677902860513,
+    "bh_gross_sharpe": 0.6791077033385934,
+    "trades": 491
+   },
+   "held": {
+    "sessions": 857,
+    "sharpe_1x": -0.6451538948131139,
+    "sharpe_2x": -1.1175237149504769,
+    "total_2x": -0.17696175033255712,
+    "max_dd_2x": -0.18531997849594684,
+    "trades": 663,
+    "avg_trade_bp_1x": -1.6495707071673444,
+    "avg_trade_bp_2x": -2.8729584695169668,
+    "days_traded": 0.5915985997666278,
+    "bh_gross_sharpe": 0.5437763560016503,
+    "bh_net_sharpe_1x": 0.20240024691343142,
+    "coin_flip_p_2x": 0.623688155922039,
+    "strategy_value_2x": -0.1904771465289749,
+    "median_random_value_2x": -0.15623665409371532,
+    "yearly_sharpe_2x": {
+     "2023": -3.045909492713428,
+     "2024": -2.449740543162167,
+     "2025": -0.44344598661852197,
+     "2026": -0.27564100012769494
+    },
+    "coin_flip_q": 0.8731634182908545
+   },
+   "spread_bp": {
+    "search": 1.5743855211395523,
+    "held": 1.2233877623496214,
+    "observations": {
+     "search": 290,
+     "held": 430
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "FTSE",
+   "rule": "orb",
+   "search": {
+    "sessions": 633,
+    "sharpe_1x": -0.019796641642283896,
+    "sharpe_2x": -0.41442662227276206,
+    "bh_gross_sharpe": 0.6791077033385934,
+    "trades": 633
+   },
+   "held": {
+    "sessions": 857,
+    "sharpe_1x": -0.8791280189220345,
+    "sharpe_2x": -1.2659717362959575,
+    "total_2x": -0.29689263000310484,
+    "max_dd_2x": -0.36080392035934794,
+    "trades": 853,
+    "avg_trade_bp_1x": -2.780159544813854,
+    "avg_trade_bp_2x": -4.003547307163474,
+    "days_traded": 0.9953325554259043,
+    "bh_gross_sharpe": 0.5437763560016503,
+    "bh_net_sharpe_1x": 0.20240024691343142,
+    "coin_flip_p_2x": 0.8160919540229885,
+    "strategy_value_2x": -0.3415025853010444,
+    "median_random_value_2x": -0.2063117158015971,
+    "yearly_sharpe_2x": {
+     "2023": -3.557031534725561,
+     "2024": -2.8822517751816985,
+     "2025": -1.0819130587741694,
+     "2026": 0.6906240693123651
+    },
+    "coin_flip_q": 0.8788682581786029
+   },
+   "spread_bp": {
+    "search": 1.5743855211395523,
+    "held": 1.2233877623496214,
+    "observations": {
+     "search": 290,
+     "held": 430
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "DAX",
+   "rule": "noise",
+   "search": {
+    "sessions": 657,
+    "sharpe_1x": 0.3822800336235545,
+    "sharpe_2x": 0.15276221793157432,
+    "bh_gross_sharpe": 0.35144806971731196,
+    "trades": 500
+   },
+   "held": {
+    "sessions": 861,
+    "sharpe_1x": 0.5313754400345595,
+    "sharpe_2x": 0.31142559131664355,
+    "total_2x": 0.05934412008556311,
+    "max_dd_2x": -0.10180372105298185,
+    "trades": 710,
+    "avg_trade_bp_1x": 1.5301812622250608,
+    "avg_trade_bp_2x": 0.8979330121707488,
+    "days_traded": 0.6248548199767712,
+    "bh_gross_sharpe": 0.23464849948634417,
+    "bh_net_sharpe_1x": 0.09972543346094966,
+    "coin_flip_p_2x": 0.13793103448275862,
+    "strategy_value_2x": 0.06375324386412316,
+    "median_random_value_2x": -0.09168108458477586,
+    "yearly_sharpe_2x": {
+     "2023": -3.662642734568383,
+     "2024": 0.19548717583640413,
+     "2025": 0.7436414583982041,
+     "2026": 1.157512481215257
+    },
+    "coin_flip_q": 0.5632183908045977
+   },
+   "spread_bp": {
+    "search": 0.9013671436047341,
+    "held": 0.6322482500543123,
+    "observations": {
+     "search": 330,
+     "held": 430
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "DAX",
+   "rule": "orb",
+   "search": {
+    "sessions": 657,
+    "sharpe_1x": 1.0216973686768063,
+    "sharpe_2x": 0.8495965203062203,
+    "bh_gross_sharpe": 0.35144806971731196,
+    "trades": 648
+   },
+   "held": {
+    "sessions": 861,
+    "sharpe_1x": -0.14643561387520068,
+    "sharpe_2x": -0.2989703231175645,
+    "total_2x": -0.11674921928463888,
+    "max_dd_2x": -0.2933629915788928,
+    "trades": 854,
+    "avg_trade_bp_1x": -0.6069665084004844,
+    "avg_trade_bp_2x": -1.239214758454795,
+    "days_traded": 0.991869918699187,
+    "bh_gross_sharpe": 0.23464849948634417,
+    "bh_net_sharpe_1x": 0.09972543346094966,
+    "coin_flip_p_2x": 0.504247876061969,
+    "strategy_value_2x": -0.10582894037203949,
+    "median_random_value_2x": -0.1032521024483775,
+    "yearly_sharpe_2x": {
+     "2023": -2.5047802109913575,
+     "2024": -1.7959819215949806,
+     "2025": 0.5367421716113323,
+     "2026": 0.7922010195394242
+    },
+    "coin_flip_q": 0.8731634182908545
+   },
+   "spread_bp": {
+    "search": 0.9013671436047341,
+    "held": 0.6322482500543123,
+    "observations": {
+     "search": 330,
+     "held": 430
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "N225",
+   "rule": "noise",
+   "search": {
+    "sessions": 636,
+    "sharpe_1x": -0.8372907315217143,
+    "sharpe_2x": -1.5724629464393067,
+    "bh_gross_sharpe": 0.09521607191092646,
+    "trades": 386
+   },
+   "held": {
+    "sessions": 856,
+    "sharpe_1x": -0.5934269308326346,
+    "sharpe_2x": -0.9981675417303953,
+    "total_2x": -0.201289441977078,
+    "max_dd_2x": -0.25082354335140056,
+    "trades": 515,
+    "avg_trade_bp_1x": -2.5060794190678237,
+    "avg_trade_bp_2x": -4.228311960162767,
+    "days_traded": 0.4824766355140187,
+    "bh_gross_sharpe": -0.08678601427326357,
+    "bh_net_sharpe_1x": -0.3794905002715646,
+    "coin_flip_p_2x": 0.6071964017991005,
+    "strategy_value_2x": -0.21775806594838248,
+    "median_random_value_2x": -0.17475894112636642,
+    "yearly_sharpe_2x": {
+     "2023": -1.6504029067183774,
+     "2024": -1.4476487950469787,
+     "2025": -1.9456003819484409,
+     "2026": 0.3441095456178978
+    },
+    "coin_flip_q": 0.8731634182908545
+   },
+   "spread_bp": {
+    "search": 2.492643858098654,
+    "held": 1.7222325410949424,
+    "observations": {
+     "search": 256,
+     "held": 336
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "N225",
+   "rule": "orb",
+   "search": {
+    "sessions": 636,
+    "sharpe_1x": -0.6034000705068524,
+    "sharpe_2x": -1.2224147737490698,
+    "bh_gross_sharpe": 0.09521607191092646,
+    "trades": 607
+   },
+   "held": {
+    "sessions": 856,
+    "sharpe_1x": -0.7920674724679548,
+    "sharpe_2x": -1.1393652159601557,
+    "total_2x": -0.39266504133104385,
+    "max_dd_2x": -0.4544313172794051,
+    "trades": 837,
+    "avg_trade_bp_1x": -3.9274341324132958,
+    "avg_trade_bp_2x": -5.649666673508238,
+    "days_traded": 0.977803738317757,
+    "bh_gross_sharpe": -0.08678601427326357,
+    "bh_net_sharpe_1x": -0.3794905002715646,
+    "coin_flip_p_2x": 0.769615192403798,
+    "strategy_value_2x": -0.4728771005726396,
+    "median_random_value_2x": -0.2889136206020195,
+    "yearly_sharpe_2x": {
+     "2023": -0.20811677769227216,
+     "2024": -0.9105248582218781,
+     "2025": -1.531851134985779,
+     "2026": -1.4671982163331914
+    },
+    "coin_flip_q": 0.8788682581786029
+   },
+   "spread_bp": {
+    "search": 2.492643858098654,
+    "held": 1.7222325410949424,
+    "observations": {
+     "search": 256,
+     "held": 336
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "EURUSD-L",
+   "rule": "noise",
+   "search": {
+    "sessions": 646,
+    "sharpe_1x": -0.33187209474885454,
+    "sharpe_2x": -0.5118085829278857,
+    "bh_gross_sharpe": -0.14930407414461927,
+    "trades": 599
+   },
+   "held": {
+    "sessions": 866,
+    "sharpe_1x": -0.25735022114209843,
+    "sharpe_2x": -0.4095758307116753,
+    "total_2x": -0.039616545870390985,
+    "max_dd_2x": -0.09359010017967062,
+    "trades": 758,
+    "avg_trade_bp_1x": -0.3237287658578327,
+    "avg_trade_bp_2x": -0.5157853073027602,
+    "days_traded": 0.6177829099307159,
+    "bh_gross_sharpe": 0.07000096862913058,
+    "bh_net_sharpe_1x": -0.025253512257507795,
+    "coin_flip_p_2x": 0.5552223888055972,
+    "strategy_value_2x": -0.03909652629354922,
+    "median_random_value_2x": -0.03041592162286133,
+    "yearly_sharpe_2x": {
+     "2023": 1.6292178766761678,
+     "2024": -0.5702897190830106,
+     "2025": -0.9196397845464874,
+     "2026": -0.7471513523453476
+    },
+    "coin_flip_q": 0.8731634182908545
+   },
+   "spread_bp": {
+    "search": 0.27066898609732437,
+    "held": 0.19205654144492756,
+    "observations": {
+     "search": 374,
+     "held": 473
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "EURUSD-L",
+   "rule": "orb",
+   "search": {
+    "sessions": 646,
+    "sharpe_1x": -0.2282116161545432,
+    "sharpe_2x": -0.33762527709189566,
+    "bh_gross_sharpe": -0.14930407414461927,
+    "trades": 645
+   },
+   "held": {
+    "sessions": 866,
+    "sharpe_1x": 0.45446404467080703,
+    "sharpe_2x": 0.3521770108211883,
+    "total_2x": 0.05487513575305303,
+    "max_dd_2x": -0.05443963931381757,
+    "trades": 866,
+    "avg_trade_bp_1x": 0.8533123832573953,
+    "avg_trade_bp_2x": 0.6612558418124683,
+    "days_traded": 1.0,
+    "bh_gross_sharpe": 0.07000096862913058,
+    "bh_net_sharpe_1x": -0.025253512257507795,
+    "coin_flip_p_2x": 0.16091954022988506,
+    "strategy_value_2x": 0.05726475590095976,
+    "median_random_value_2x": -0.03240267661087423,
+    "yearly_sharpe_2x": {
+     "2023": 1.9418775213321664,
+     "2024": -0.001488047995575116,
+     "2025": 0.2525228169099266,
+     "2026": -0.11869579858417971
+    },
+    "coin_flip_q": 0.5632183908045977
+   },
+   "spread_bp": {
+    "search": 0.27066898609732437,
+    "held": 0.19205654144492756,
+    "observations": {
+     "search": 374,
+     "held": 473
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "EURUSD-L",
+   "rule": "asian",
+   "search": {
+    "sessions": 646,
+    "sharpe_1x": -0.13188169159026922,
+    "sharpe_2x": -0.23713858432209164,
+    "bh_gross_sharpe": -0.14930407414461927,
+    "trades": 608
+   },
+   "held": {
+    "sessions": 866,
+    "sharpe_1x": 0.08757675255252134,
+    "sharpe_2x": -0.007923955356186693,
+    "total_2x": -0.004903194503304675,
+    "max_dd_2x": -0.08368998406202233,
+    "trades": 789,
+    "avg_trade_bp_1x": 0.17612110561838426,
+    "avg_trade_bp_2x": -0.015935435826542752,
+    "days_traded": 0.9110854503464203,
+    "bh_gross_sharpe": 0.07000096862913058,
+    "bh_net_sharpe_1x": -0.025253512257507795,
+    "coin_flip_p_2x": 0.3808095952023988,
+    "strategy_value_2x": -0.0012573058867142231,
+    "median_random_value_2x": -0.02915593486828022,
+    "yearly_sharpe_2x": {
+     "2023": -1.0122025718638252,
+     "2024": -0.12408399650595393,
+     "2025": -0.034140272609241816,
+     "2026": 0.9587947747836606
+    },
+    "coin_flip_q": 0.8731634182908545
+   },
+   "spread_bp": {
+    "search": 0.27066898609732437,
+    "held": 0.19205654144492756,
+    "observations": {
+     "search": 374,
+     "held": 473
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "GBPUSD-L",
+   "rule": "noise",
+   "search": {
+    "sessions": 648,
+    "sharpe_1x": 0.030596069480046725,
+    "sharpe_2x": -0.3429066451340693,
+    "bh_gross_sharpe": -0.1194543267193632,
+    "trades": 575
+   },
+   "held": {
+    "sessions": 866,
+    "sharpe_1x": -0.8892643734808173,
+    "sharpe_2x": -1.2974037578896485,
+    "total_2x": -0.11931396453830645,
+    "max_dd_2x": -0.14679618110881187,
+    "trades": 760,
+    "avg_trade_bp_1x": -1.1294428508688783,
+    "avg_trade_bp_2x": -1.6537167315442518,
+    "days_traded": 0.6454965357967667,
+    "bh_gross_sharpe": 0.3994380529883516,
+    "bh_net_sharpe_1x": 0.14777135727069698,
+    "coin_flip_p_2x": 0.7876061969015492,
+    "strategy_value_2x": -0.12568247159736312,
+    "median_random_value_2x": -0.07778962552614446,
+    "yearly_sharpe_2x": {
+     "2023": 0.5802095844575235,
+     "2024": -1.248422602523557,
+     "2025": -1.4818221637464453,
+     "2026": -2.7498256410502444
+    },
+    "coin_flip_q": 0.8788682581786029
+   },
+   "spread_bp": {
+    "search": 0.6654107214675375,
+    "held": 0.5242738806753733,
+    "observations": {
+     "search": 374,
+     "held": 473
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "GBPUSD-L",
+   "rule": "orb",
+   "search": {
+    "sessions": 648,
+    "sharpe_1x": 0.2074483148976351,
+    "sharpe_2x": -0.01758121079545025,
+    "bh_gross_sharpe": -0.1194543267193632,
+    "trades": 648
+   },
+   "held": {
+    "sessions": 866,
+    "sharpe_1x": -0.07736129800863549,
+    "sharpe_2x": -0.34249451193772007,
+    "total_2x": -0.06097742748504342,
+    "max_dd_2x": -0.07720047551131393,
+    "trades": 866,
+    "avg_trade_bp_1x": -0.15297407412682573,
+    "avg_trade_bp_2x": -0.6772479548021987,
+    "days_traded": 1.0,
+    "bh_gross_sharpe": 0.3994380529883516,
+    "bh_net_sharpe_1x": 0.14777135727069698,
+    "coin_flip_p_2x": 0.36031984007996004,
+    "strategy_value_2x": -0.058649672885870405,
+    "median_random_value_2x": -0.09453671051297177,
+    "yearly_sharpe_2x": {
+     "2023": 0.012662573602487945,
+     "2024": -0.46851361059164137,
+     "2025": -0.16801006446988742,
+     "2026": -0.6569061339010323
+    },
+    "coin_flip_q": 0.8731634182908545
+   },
+   "spread_bp": {
+    "search": 0.6654107214675375,
+    "held": 0.5242738806753733,
+    "observations": {
+     "search": 374,
+     "held": 473
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "GBPUSD-L",
+   "rule": "asian",
+   "search": {
+    "sessions": 648,
+    "sharpe_1x": -0.3289955752838741,
+    "sharpe_2x": -0.5432668346090893,
+    "bh_gross_sharpe": -0.1194543267193632,
+    "trades": 627
+   },
+   "held": {
+    "sessions": 866,
+    "sharpe_1x": -1.0435267917237718,
+    "sharpe_2x": -1.3019895942904105,
+    "total_2x": -0.19814334724713445,
+    "max_dd_2x": -0.20666773874825595,
+    "trades": 821,
+    "avg_trade_bp_1x": -2.1160179647146604,
+    "avg_trade_bp_2x": -2.640291845390034,
+    "days_traded": 0.9480369515011547,
+    "bh_gross_sharpe": 0.3994380529883516,
+    "bh_net_sharpe_1x": 0.14777135727069698,
+    "coin_flip_p_2x": 0.927536231884058,
+    "strategy_value_2x": -0.21676796050652175,
+    "median_random_value_2x": -0.08557641957904161,
+    "yearly_sharpe_2x": {
+     "2023": -3.2536138573460294,
+     "2024": -1.2274060854954754,
+     "2025": -0.070958911804255,
+     "2026": -1.6946592035663233
+    },
+    "coin_flip_q": 0.927536231884058
+   },
+   "spread_bp": {
+    "search": 0.6654107214675375,
+    "held": 0.5242738806753733,
+    "observations": {
+     "search": 374,
+     "held": 473
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "USDJPY-T",
+   "rule": "noise",
+   "search": {
+    "sessions": 644,
+    "sharpe_1x": -0.9712643946764692,
+    "sharpe_2x": -1.2908951702695,
+    "bh_gross_sharpe": 0.9716013183752059,
+    "trades": 363
+   },
+   "held": {
+    "sessions": 865,
+    "sharpe_1x": 0.6391301045785166,
+    "sharpe_2x": 0.43272664582979475,
+    "total_2x": 0.03662201302108814,
+    "max_dd_2x": -0.030304106318546187,
+    "trades": 471,
+    "avg_trade_bp_1x": 1.1615094391251286,
+    "avg_trade_bp_2x": 0.7862467540573813,
+    "days_traded": 0.4728323699421965,
+    "bh_gross_sharpe": -0.24910224054572147,
+    "bh_net_sharpe_1x": -0.4568322217969,
+    "coin_flip_p_2x": 0.10644677661169415,
+    "strategy_value_2x": 0.03703222211610266,
+    "median_random_value_2x": -0.03381641896600521,
+    "yearly_sharpe_2x": {
+     "2023": 3.15024118468776,
+     "2024": 0.2647419383093512,
+     "2025": -0.3610825161463831,
+     "2026": 0.7843609963866688
+    },
+    "coin_flip_q": 0.5632183908045977
+   },
+   "spread_bp": {
+    "search": 0.43618666180668086,
+    "held": 0.37526268506774796,
+    "observations": {
+     "search": 272,
+     "held": 344
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  },
+  {
+   "market": "USDJPY-T",
+   "rule": "orb",
+   "search": {
+    "sessions": 644,
+    "sharpe_1x": -0.3893382604214286,
+    "sharpe_2x": -0.6422166526843304,
+    "bh_gross_sharpe": 0.9716013183752059,
+    "trades": 640
+   },
+   "held": {
+    "sessions": 865,
+    "sharpe_1x": 0.3232447546347867,
+    "sharpe_2x": 0.08792688169572527,
+    "total_2x": 0.009376456241170672,
+    "max_dd_2x": -0.0639135420717567,
+    "trades": 861,
+    "avg_trade_bp_1x": 0.5154799870176073,
+    "avg_trade_bp_2x": 0.14021730194986012,
+    "days_traded": 0.9953757225433526,
+    "bh_gross_sharpe": -0.24910224054572147,
+    "bh_net_sharpe_1x": -0.4568322217969,
+    "coin_flip_p_2x": 0.15092453773113443,
+    "strategy_value_2x": 0.012072709697882957,
+    "median_random_value_2x": -0.06366641238751933,
+    "yearly_sharpe_2x": {
+     "2023": -0.03241931723837825,
+     "2024": 0.9118339460667189,
+     "2025": -0.46338663504202554,
+     "2026": -0.4466257888161615
+    },
+    "coin_flip_q": 0.5632183908045977
+   },
+   "spread_bp": {
+    "search": 0.43618666180668086,
+    "held": 0.37526268506774796,
+    "observations": {
+     "search": 272,
+     "held": 344
+    },
+    "fallback_used": []
+   },
+   "pass": false,
+   "inconsistent": false,
+   "verdict": "not shown"
+  }
+ ],
+ "us_noise_reference": {
+  "SPY": {
+   "search": {
+    "sharpe_1x": 1.2028205606608433,
+    "sharpe_2x": 0.7223466386597048,
+    "trades": 425,
+    "intraday_bh_gross_sharpe": 0.6210672917165798
+   },
+   "held": {
+    "sharpe_1x": -0.42436779139517045,
+    "sharpe_2x": -1.1015148332972389,
+    "trades": 555,
+    "intraday_bh_gross_sharpe": 0.2572220121074096
+   }
+  },
+  "QQQ": {
+   "search": {
+    "sharpe_1x": 1.9729599022511926,
+    "sharpe_2x": 1.5967291584585193,
+    "trades": 421,
+    "intraday_bh_gross_sharpe": 0.5466084771939854
+   },
+   "held": {
+    "sharpe_1x": 0.9291426105245142,
+    "sharpe_2x": 0.5301256613774252,
+    "trades": 516,
+    "intraday_bh_gross_sharpe": 0.16258706590740823
+   }
+  }
+ }
+}
