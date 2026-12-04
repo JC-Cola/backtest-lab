@@ -1011,6 +1011,56 @@
    "rationale": "dropped off tonight's watchlist: position closed at the next open",
    "horizon": null,
    "source": "rotation"
+  },
+  {
+   "id": "2026-12-04|QQQ",
+   "date": "2026-12-04",
+   "symbol": "QQQ",
+   "rating": "Underweight",
+   "target": -0.1,
+   "rationale": "Reduce current QQQ exposure by 25-30% to align with the persistent structural downtrend and mitigate risks from institutional distribution. We will not deploy new capital until the index reclaims the 200-day SMA ($684.33) on significant volume, prioritizing defensive capital preservation over speculative attempts to front-run mean-reversion.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-04|NVDA",
+   "date": "2026-12-04",
+   "symbol": "NVDA",
+   "rating": "Buy",
+   "target": 0.2,
+   "rationale": "Initiate a long position in NVDA using a disciplined, tiered scaling strategy rather than a lump-sum 1.5x allocation to mitigate ongoing technical volatility. Deploy an initial tranche at current levels to capture fundamental value while reserving capital for potential downside, maintaining a strict hard stop-loss at $115.0 to protect against structural failure.",
+   "horizon": "6-12 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-04|ULTA",
+   "date": "2026-12-04",
+   "symbol": "ULTA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate or increase exposure to ULTA using a 0.75x to 1.0x allocation, prioritizing limit orders at the $646.82 level to capture pullbacks rather than chasing current upper Bollinger Band resistance. Manage downside risk by placing stops below structural support, accounting for the $20.12 ATR to avoid premature stop-outs during normal volatility.",
+   "horizon": null,
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-04|COO",
+   "date": "2026-12-04",
+   "symbol": "COO",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position size with no new capital deployment until operational execution clarifies. We seek a catalyst from the upcoming earnings report to validate the turnaround in top-line growth and leadership stability. The current technical stance below the 200-day moving average of $66.48 warrants patience rather than premature accumulation.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-04|IQV",
+   "date": "2026-12-04",
+   "symbol": "IQV",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
   }
  ],
  "runs": [
@@ -1221,50 +1271,62 @@
    },
    "calls": 86,
    "seconds": 573
+  },
+  {
+   "date": "2026-12-04",
+   "tickers": {
+    "SPY": "no decision",
+    "QQQ": "Underweight",
+    "NVDA": "Buy",
+    "ULTA": "Overweight",
+    "COO": "Hold"
+   },
+   "calls": 73,
+   "seconds": 480
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-03"
+  "last_ok": "2026-12-04"
  },
  "shadow": {
-  "equity": 26860.14,
+  "equity": 26246.06,
   "positions": [
-   {
-    "symbol": "CPRT",
-    "side": "long",
-    "qty": 85.8045,
-    "avg_price": 30.3911,
-    "price": 27.77,
-    "value": 2382.79,
-    "pl": -224.9,
-    "pl_pct": -0.08624,
-    "entry_date": "2026-12-02",
-    "rating": "Overweight",
-    "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50."
-   },
    {
     "symbol": "CRWD",
     "side": "long",
     "qty": 11.0194,
     "avg_price": 230.9362,
-    "price": 271.5,
-    "value": 2991.77,
-    "pl": 446.99,
-    "pl_pct": 0.17565,
+    "price": 267.36,
+    "value": 2946.15,
+    "pl": 401.37,
+    "pl_pct": 0.15772,
     "entry_date": "2026-12-01",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5% to 0.75% portfolio allocation at current levels (~$235.24). Place a firm stop-loss at $204.0 to account for volatility, and scale into the full position only upon a confirmed breakout above the 50 SMA resistance at $244.63."
+   },
+   {
+    "symbol": "DXCM",
+    "side": "long",
+    "qty": 37.5561,
+    "avg_price": 71.5343,
+    "price": 72.515,
+    "value": 2723.38,
+    "pl": 36.83,
+    "pl_pct": 0.01371,
+    "entry_date": "2026-12-04",
+    "rating": "Overweight",
+    "rationale": "Initiate an initial position at 25% of standard allocation to capitalize on the oversold conditions while managing volatility risk. Stagger the remaining exposure over the next 2-4 weeks, contingent on volume recession and price stabilization above the $70 support level. Maintain a hard stop-loss at $65 to mitigate downside risk from potential earnings revisions."
    },
    {
     "symbol": "IQV",
     "side": "long",
     "qty": 9.9597,
     "avg_price": 260.3021,
-    "price": 260.5,
-    "value": 2594.5,
-    "pl": 1.97,
-    "pl_pct": 0.00076,
+    "price": 265.32,
+    "value": 2642.51,
+    "pl": 49.98,
+    "pl_pct": 0.01928,
     "entry_date": "2026-12-03",
     "rating": "Overweight",
     "rationale": "Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk."
@@ -1274,10 +1336,10 @@
     "side": "long",
     "qty": 20.951,
     "avg_price": 123.4797,
-    "price": 114.88,
-    "value": 2406.85,
-    "pl": -180.17,
-    "pl_pct": -0.06964,
+    "price": 101.76,
+    "value": 2131.97,
+    "pl": -455.05,
+    "pl_pct": -0.1759,
     "entry_date": "2026-11-13",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5x position in NBIS at current levels near $128.64 to capture the oversold bounce. Limit downside with a stop-loss at $110.00, acknowledging the high Average True Range, and look to scale to a full 1.0x position only if the stock sustains support above $118.94. Monitor quarterly CapEx efficiency as the primary indicator for long-term thesis viability."
@@ -1285,25 +1347,25 @@
    {
     "symbol": "NVDA",
     "side": "long",
-    "qty": 34.0606,
-    "avg_price": 153.1206,
-    "price": 150.5,
-    "value": 5126.12,
-    "pl": -89.26,
-    "pl_pct": -0.01711,
-    "entry_date": "2026-12-02",
-    "rating": "Buy",
-    "rationale": "Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside."
+    "qty": 19.1735,
+    "avg_price": 140.118,
+    "price": 138.66,
+    "value": 2658.6,
+    "pl": -27.96,
+    "pl_pct": -0.01041,
+    "entry_date": "2026-12-04",
+    "rating": "Overweight",
+    "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
    },
    {
     "symbol": "PANW",
     "side": "long",
     "qty": 7.0696,
     "avg_price": 355.7261,
-    "price": 461.95,
-    "value": 3265.8,
-    "pl": 750.96,
-    "pl_pct": 0.29861,
+    "price": 466.69,
+    "value": 3299.31,
+    "pl": 784.47,
+    "pl_pct": 0.31194,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a long position in PANW with a 0.5% to 0.75% portfolio allocation, utilizing the current market price near $339.92. Manage risk by placing a tight stop-loss near the recent swing lows around $309-$311 rather than the distant 200 SMA, ensuring disciplined exposure while the stock works to reclaim the 50-day moving average."
@@ -1313,10 +1375,10 @@
     "side": "long",
     "qty": 3.8134,
     "avg_price": 655.8962,
-    "price": 672.095,
-    "value": 2562.97,
-    "pl": 61.77,
-    "pl_pct": 0.0247,
+    "price": 654.57,
+    "value": 2496.14,
+    "pl": -5.06,
+    "pl_pct": -0.00202,
     "entry_date": "2026-11-30",
     "rating": "Overweight",
     "rationale": "Initiate an Overweight position at the current $650.99 level using a measured, incremental entry to account for high volatility. We will allocate half of the intended position now to capture institutional stabilization, while maintaining a strict stop-loss at $605.00 to mitigate drawdown risks. Further capital deployment is contingent upon the index reclaiming the 200-day moving average ($682.74)."
@@ -1326,10 +1388,10 @@
     "side": "long",
     "qty": 3.533,
     "avg_price": 738.0976,
-    "price": 739.03,
-    "value": 2610.99,
-    "pl": 3.29,
-    "pl_pct": 0.00126,
+    "price": 728.16,
+    "value": 2572.59,
+    "pl": -35.11,
+    "pl_pct": -0.01346,
     "entry_date": "2026-12-02",
     "rating": "Overweight",
     "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
@@ -1339,10 +1401,10 @@
     "side": "long",
     "qty": 7.1163,
     "avg_price": 353.3907,
-    "price": 362.98,
-    "value": 2583.07,
-    "pl": 68.24,
-    "pl_pct": 0.02714,
+    "price": 362.2,
+    "value": 2577.52,
+    "pl": 62.69,
+    "pl_pct": 0.02493,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a staggered long position in UNH to capture fundamental value during this liquidity-driven dislocation. Deploy half of the target 5% allocation at current levels (~$349) and reserve the remainder for accumulation upon signs of price consolidation or if the stock probes support at $325. Maintain a firm stop-loss below $325 to manage exposure to the ongoing technical breakdown and regulatory volatility."
@@ -1350,20 +1412,26 @@
   ],
   "pending": [
    {
-    "symbol": "CPRT",
-    "signal_date": "2026-12-03",
+    "symbol": "IQV",
+    "signal_date": "2026-12-04",
     "rating": "Exit",
     "target": 0.0
    },
    {
-    "symbol": "DXCM",
-    "signal_date": "2026-12-03",
-    "rating": "Overweight",
-    "target": 0.1
+    "symbol": "NVDA",
+    "signal_date": "2026-12-04",
+    "rating": "Buy",
+    "target": 0.2
    },
    {
-    "symbol": "NVDA",
-    "signal_date": "2026-12-03",
+    "symbol": "QQQ",
+    "signal_date": "2026-12-04",
+    "rating": "Underweight",
+    "target": -0.1
+   },
+   {
+    "symbol": "ULTA",
+    "signal_date": "2026-12-04",
     "rating": "Overweight",
     "target": 0.1
    }
@@ -1788,6 +1856,36 @@
     "rationale": "Initiate an Overweight position in BE to capture the structural AI data center power demand tailwind. Deploy a 0.5x standard allocation, scaling into the position over 2-3 weeks to mitigate the high $21.53 ATR, and set a hard stop-loss near the 200-day moving average area.",
     "exit_reason": "exit",
     "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "CPRT",
+    "side": "long",
+    "qty": 85.8045,
+    "entry_date": "2026-12-02",
+    "entry_px": 30.3911,
+    "exit_date": "2026-12-04",
+    "exit_px": 28.7443,
+    "pnl": -141.81,
+    "pnl_pct": -5.438,
+    "rating": "Overweight",
+    "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "NVDA",
+    "side": "long",
+    "qty": 34.0606,
+    "entry_date": "2026-12-02",
+    "entry_px": 153.1206,
+    "exit_date": "2026-12-04",
+    "exit_px": 140.062,
+    "pnl": -445.78,
+    "pnl_pct": -8.547,
+    "rating": "Buy",
+    "rationale": "Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside.",
+    "exit_reason": "re-decided",
+    "exit_rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
    }
   ],
   "calendar": [
@@ -1892,16 +1990,22 @@
     "pl": 940.08,
     "pct": 3.627,
     "equity": 26860.14
+   },
+   {
+    "date": "2026-12-04",
+    "pl": -614.08,
+    "pct": -2.286,
+    "equity": 26246.06
    }
   ],
   "stats": {
-   "total_pct": 7.441,
+   "total_pct": 4.984,
    "max_dd_pct": -8.818,
-   "sharpe": 2.819,
-   "trades": 28,
-   "win_rate": 0.393,
-   "days": 17,
-   "equity": 26860.14
+   "sharpe": 1.868,
+   "trades": 30,
+   "win_rate": 0.367,
+   "days": 18,
+   "equity": 26246.06
   }
  },
  "orders_log": [
@@ -2362,78 +2466,186 @@
    "note": "resize",
    "stop": null,
    "status": "accepted"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "IQV",
+   "side": "sell",
+   "qty": 9.0,
+   "note": "exit",
+   "stop": null,
+   "status": "accepted"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "NVDA",
+   "side": "buy",
+   "qty": 18.0,
+   "note": "resize",
+   "stop": 115.0,
+   "status": "accepted",
+   "order_class": "oto"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "QQQ",
+   "side": "sell",
+   "qty": 3.0,
+   "note": "flip: close first, open next night",
+   "stop": null,
+   "status": "accepted"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "ULTA",
+   "side": "buy",
+   "qty": 2.0,
+   "note": "open",
+   "stop": null,
+   "status": "accepted"
   }
  ],
- "generated": "2026-12-03T22:40:44+00:00",
+ "generated": "2026-12-04T22:39:02+00:00",
  "start_equity": 25000.0,
- "equity": 23835.84,
- "cash": 14947.15,
- "last_equity": 23894.0,
+ "equity": 23462.33,
+ "cash": 14704.82,
+ "last_equity": 23827.26,
  "positions": [
+  {
+   "symbol": "DXCM",
+   "qty": 33.0,
+   "avg_price": 70.848788,
+   "price": 72.15,
+   "value": 2380.95,
+   "pl": 42.939996,
+   "pl_pct": 0.01837,
+   "rating": "Overweight",
+   "rationale": "Initiate an initial position at 25% of standard allocation to capitalize on the oversold conditions while managing volatility risk. Stagger the remaining exposure over the next 2-4 weeks, contingent on volume recession and price stabilization above the $70 support level. Maintain a hard stop-loss at $65 to mitigate downside risk from potential earnings revisions."
+  },
   {
    "symbol": "IQV",
    "qty": 9.0,
    "avg_price": 262.838889,
-   "price": 260.8334,
-   "value": 2347.5006,
-   "pl": -18.049401,
-   "pl_pct": -0.00763,
+   "price": 265.18,
+   "value": 2386.62,
+   "pl": 21.069999,
+   "pl_pct": 0.00891,
    "rating": "Overweight",
    "rationale": "Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk."
   },
   {
    "symbol": "NVDA",
-   "qty": 30.0,
+   "qty": 15.0,
    "avg_price": 154.899333,
-   "price": 150.7597,
-   "value": 4522.791,
-   "pl": -124.18899,
-   "pl_pct": -0.02672,
-   "rating": "Overweight",
-   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
+   "price": 135.28,
+   "value": 2029.2,
+   "pl": -294.289995,
+   "pl_pct": -0.12666,
+   "rating": "Buy",
+   "rationale": "Initiate a long position in NVDA using a disciplined, tiered scaling strategy rather than a lump-sum 1.5x allocation to mitigate ongoing technical volatility. Deploy an initial tranche at current levels to capture fundamental value while reserving capital for potential downside, maintaining a strict hard stop-loss at $115.0 to protect against structural failure."
   },
   {
    "symbol": "QQQ",
    "qty": 3.0,
    "avg_price": 661.646667,
-   "price": 672.8,
-   "value": 2018.4,
-   "pl": 33.459999,
-   "pl_pct": 0.01686,
-   "rating": "Hold",
-   "rationale": "Maintain existing positions in QQQ but prohibit new capital deployment. The index remains trapped below critical overhead resistance at the 200-day SMA ($684.07) and 50-day SMA ($700.03), rendering the current bounce speculative rather than structural. Wait for a decisive daily close above these levels before increasing exposure."
+   "price": 653.5801,
+   "value": 1960.7403,
+   "pl": -24.199701,
+   "pl_pct": -0.01219,
+   "rating": "Underweight",
+   "rationale": "Reduce current QQQ exposure by 25-30% to align with the persistent structural downtrend and mitigate risks from institutional distribution. We will not deploy new capital until the index reclaims the 200-day SMA ($684.33) on significant volume, prioritizing defensive capital preservation over speculative attempts to front-run mean-reversion."
   }
  ],
  "orders": [
   {
-   "date": "2026-12-03T22:40+00:00",
-   "symbol": "NVDA",
-   "side": "sell",
-   "qty": 15.0,
+   "date": "2026-12-04T22:39+00:00",
+   "symbol": "ULTA",
+   "side": "buy",
+   "qty": 2.0,
    "status": "accepted",
    "price": null,
-   "id": "fc306c39-e0ae-4939-af54-8cba82331e9b",
-   "cid": "ta-202612032240-NVDA"
+   "id": "f1957246-a6bd-4896-8fa8-a320373eeb21",
+   "cid": "ta-202612042239-ULTA"
   },
   {
-   "date": "2026-12-03T22:40+00:00",
+   "date": "2026-12-04T22:39+00:00",
+   "symbol": "QQQ",
+   "side": "sell",
+   "qty": 3.0,
+   "status": "accepted",
+   "price": null,
+   "id": "ddef4951-652d-4773-a76b-4448de227cb6",
+   "cid": "ta-202612042239-QQQ"
+  },
+  {
+   "date": "2026-12-04T22:39+00:00",
+   "symbol": "NVDA",
+   "side": "sell",
+   "qty": 18.0,
+   "status": "held",
+   "price": null,
+   "id": "440a88b4-742d-4466-862d-2e4565496418",
+   "cid": "bcf79b21-a92b-42d6-b165-3a1b8133e4ec"
+  },
+  {
+   "date": "2026-12-04T22:39+00:00",
+   "symbol": "NVDA",
+   "side": "buy",
+   "qty": 18.0,
+   "status": "accepted",
+   "price": null,
+   "id": "24feb69d-8fc4-46fb-ac5d-193645f1e4c2",
+   "cid": "ta-202612042239-NVDA"
+  },
+  {
+   "date": "2026-12-04T22:39+00:00",
+   "symbol": "IQV",
+   "side": "sell",
+   "qty": 9.0,
+   "status": "accepted",
+   "price": null,
+   "id": "bd3e4e71-31ac-4b08-8056-f3d61f6a1f34",
+   "cid": "ta-202612042239-IQV"
+  },
+  {
+   "date": "2026-12-04T14:40+00:00",
+   "symbol": "DXCM",
+   "side": "sell",
+   "qty": 33.0,
+   "status": "new",
+   "price": null,
+   "id": "d2ab113a-6919-4512-b19d-7baaf28a79ca",
+   "cid": "tap-stop-DXCM-202612041440-02a35c"
+  },
+  {
+   "date": "2026-12-04T14:33+00:00",
+   "symbol": "DXCM",
+   "side": "sell",
+   "qty": 33.0,
+   "status": "canceled",
+   "price": null,
+   "id": "1cdc85e2-9dbc-44ec-bf26-10cb0b102492",
+   "cid": "1c0cae48-4d4a-4363-930e-6ce92aeee065"
+  },
+  {
+   "date": "2026-12-04T09:00+00:00",
    "symbol": "DXCM",
    "side": "buy",
    "qty": 33.0,
-   "status": "accepted",
-   "price": null,
+   "status": "filled",
+   "price": 70.848788,
    "id": "77e0f93b-d736-4146-aa69-1a9901f44e70",
    "cid": "ta-202612032240-DXCM"
   },
   {
-   "date": "2026-12-03T22:40+00:00",
-   "symbol": "DXCM",
+   "date": "2026-12-04T09:00+00:00",
+   "symbol": "NVDA",
    "side": "sell",
-   "qty": 33.0,
-   "status": "held",
-   "price": null,
-   "id": "1cdc85e2-9dbc-44ec-bf26-10cb0b102492",
-   "cid": "1c0cae48-4d4a-4363-930e-6ce92aeee065"
+   "qty": 15.0,
+   "status": "filled",
+   "price": 139.714667,
+   "id": "fc306c39-e0ae-4939-af54-8cba82331e9b",
+   "cid": "ta-202612032240-NVDA"
   },
   {
    "date": "2026-12-03T14:35+00:00",
@@ -2470,7 +2682,7 @@
    "symbol": "QQQ",
    "side": "sell",
    "qty": 3.0,
-   "status": "new",
+   "status": "canceled",
    "price": null,
    "id": "8f378798-73fd-4b00-8aa5-db7f2bbd8ccd",
    "cid": "tap-stop-QQQ-202612022238-580b9e"
@@ -2494,66 +2706,6 @@
    "price": 222.33,
    "id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889",
    "cid": "tap-bx-BE-2026-12-01-20261202"
-  },
-  {
-   "date": "2026-12-02T14:35+00:00",
-   "symbol": "NVDA",
-   "side": "sell",
-   "qty": 30.0,
-   "status": "canceled",
-   "price": null,
-   "id": "5874f232-2971-4fcf-a157-a0fd3c63b258",
-   "cid": "tap-stop-NVDA-202612021435-d4677e"
-  },
-  {
-   "date": "2026-12-02T14:35+00:00",
-   "symbol": "CPRT",
-   "side": "sell",
-   "qty": 39.0,
-   "status": "filled",
-   "price": 28.867179,
-   "id": "ceea811e-221a-454a-9d86-00281d83b5fe",
-   "cid": "tap-stop-CPRT-202612021435-e82b07"
-  },
-  {
-   "date": "2026-12-02T14:34+00:00",
-   "symbol": "CPRT",
-   "side": "sell",
-   "qty": 39.0,
-   "status": "canceled",
-   "price": null,
-   "id": "6bcf71cb-8095-487b-a8c1-baee29fd8301",
-   "cid": "61408dbb-7f50-4aa8-9aed-790b63e89509"
-  },
-  {
-   "date": "2026-12-02T14:32+00:00",
-   "symbol": "NVDA",
-   "side": "sell",
-   "qty": 15.0,
-   "status": "canceled",
-   "price": null,
-   "id": "232f62cf-d238-4a98-8ca9-b83662916171",
-   "cid": "578257dd-912b-4b90-bab8-fcb8e9b78418"
-  },
-  {
-   "date": "2026-12-02T09:00+00:00",
-   "symbol": "SPY",
-   "side": "buy",
-   "qty": 3.0,
-   "status": "filled",
-   "price": 738.816667,
-   "id": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6",
-   "cid": "ta-202612012238-SPY"
-  },
-  {
-   "date": "2026-12-02T09:00+00:00",
-   "symbol": "VRTX",
-   "side": "sell",
-   "qty": 4.0,
-   "status": "filled",
-   "price": 524.835,
-   "id": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70",
-   "cid": "ta-202612012238-VRTX"
   }
  ],
  "calendar": [
@@ -2655,672 +2807,674 @@
   },
   {
    "date": "2026-12-03",
-   "pl": -58.16,
-   "pct": -0.243,
-   "equity": 23835.84
+   "pl": -66.74,
+   "pct": -0.28,
+   "equity": 23827.26
+  },
+  {
+   "date": "2026-12-04",
+   "pl": -364.93,
+   "pct": -1.532,
+   "equity": 23462.33
   }
  ],
  "history": {
   "1D": [
    [
-    1796288400,
-    23852.69
+    1796374800,
+    23555.19
    ],
    [
-    1796288700,
-    23852.69
+    1796375100,
+    23555.19
    ],
    [
-    1796289000,
-    23862.2
+    1796375400,
+    23604.5
    ],
    [
-    1796289300,
-    23867.81
+    1796375700,
+    23599.54
    ],
    [
-    1796289600,
-    23847.2
+    1796376000,
+    23599.11
    ],
    [
-    1796289900,
-    23837.76
+    1796376300,
+    23617.8
    ],
    [
-    1796290200,
-    23853.14
+    1796376600,
+    23617.19
    ],
    [
-    1796290500,
-    23855.75
+    1796376900,
+    23625.81
    ],
    [
-    1796290800,
-    23838.86
+    1796377200,
+    23626.41
    ],
    [
-    1796291100,
-    23830.61
+    1796377500,
+    23614.56
    ],
    [
-    1796291400,
-    23832.53
+    1796377800,
+    23612.82
    ],
    [
-    1796291700,
-    23794.52
+    1796378100,
+    23605.23
    ],
    [
-    1796292000,
-    23784.01
+    1796378400,
+    23607.99
    ],
    [
-    1796292300,
-    23804.84
+    1796378700,
+    23622.88
    ],
    [
-    1796292600,
-    23809.19
+    1796379000,
+    23623.65
    ],
    [
-    1796292900,
-    23820.35
+    1796379300,
+    23626.65
    ],
    [
-    1796293200,
-    23814.85
+    1796379600,
+    23629.8
    ],
    [
-    1796293500,
-    23820.38
+    1796379900,
+    23642.64
    ],
    [
-    1796293800,
-    23817.14
+    1796380200,
+    23643.75
    ],
    [
-    1796294100,
-    23802.77
+    1796380500,
+    23644.98
    ],
    [
-    1796294400,
-    23790.29
+    1796380800,
+    23635.35
    ],
    [
-    1796294700,
-    23805.65
+    1796381100,
+    23632.92
    ],
    [
-    1796295000,
-    23809.12
+    1796381400,
+    23632.68
    ],
    [
-    1796295300,
-    23800.94
+    1796381700,
+    23605.32
    ],
    [
-    1796295600,
-    23789.18
+    1796382000,
+    23609.04
    ],
    [
-    1796295900,
-    23782.49
+    1796382300,
+    23605.82
    ],
    [
-    1796296200,
-    23765.8
+    1796382600,
+    23617.51
    ],
    [
-    1796296500,
-    23777.03
+    1796382900,
+    23621.16
    ],
    [
-    1796296800,
-    23786.54
+    1796383200,
+    23623.86
    ],
    [
-    1796297100,
-    23775.65
+    1796383500,
+    23623.83
    ],
    [
-    1796297400,
-    23769.86
+    1796383800,
+    23616.87
    ],
    [
-    1796297700,
-    23748.98
+    1796384100,
+    23627.64
    ],
    [
-    1796298000,
-    23743.31
+    1796384400,
+    23622.0
    ],
    [
-    1796298300,
-    23753.33
+    1796384700,
+    23628.15
    ],
    [
-    1796298600,
-    23747.27
+    1796385000,
+    23613.57
    ],
    [
-    1796298900,
-    23756.21
+    1796385300,
+    23611.53
    ],
    [
-    1796299200,
-    23742.38
+    1796385600,
+    23611.86
    ],
    [
-    1796299500,
-    23720.97
+    1796385900,
+    23617.5
    ],
    [
-    1796299800,
-    23710.73
+    1796386200,
+    23624.1
    ],
    [
-    1796300100,
-    23691.14
+    1796386500,
+    23623.19
    ],
    [
-    1796300400,
-    23693.45
+    1796386800,
+    23611.62
    ],
    [
-    1796300700,
-    23705.99
+    1796387100,
+    23611.01
    ],
    [
-    1796301000,
-    23696.32
+    1796387400,
+    23614.64
    ],
    [
-    1796301300,
-    23703.44
+    1796387700,
+    23610.87
    ],
    [
-    1796301600,
-    23687.09
+    1796388000,
+    23608.89
    ],
    [
-    1796301900,
-    23675.18
+    1796388300,
+    23606.15
    ],
    [
-    1796302200,
-    23656.07
+    1796388600,
+    23597.55
    ],
    [
-    1796302500,
-    23655.5
+    1796388900,
+    23608.98
    ],
    [
-    1796302800,
-    23678.13
+    1796389200,
+    23618.56
    ],
    [
-    1796303100,
-    23703.5
+    1796389500,
+    23611.32
    ],
    [
-    1796303400,
-    23734.55
+    1796389800,
+    23604.74
    ],
    [
-    1796303700,
-    23730.62
+    1796390100,
+    23605.68
    ],
    [
-    1796304000,
-    23725.58
+    1796390400,
+    23615.82
    ],
    [
-    1796304300,
-    23722.72
+    1796390700,
+    23609.49
    ],
    [
-    1796304600,
-    23730.77
+    1796391000,
+    23612.7
    ],
    [
-    1796304900,
-    23741.66
+    1796391300,
+    23624.36
    ],
    [
-    1796305200,
-    23735.9
+    1796391600,
+    23623.98
    ],
    [
-    1796305500,
-    23746.31
+    1796391900,
+    23638.35
    ],
    [
-    1796305800,
-    23745.68
+    1796392200,
+    23624.15
    ],
    [
-    1796306100,
-    23750.97
+    1796392500,
+    23622.69
    ],
    [
-    1796306400,
-    23744.17
+    1796392800,
+    23508.3
    ],
    [
-    1796306700,
-    23732.27
+    1796393100,
+    23534.61
    ],
    [
-    1796307000,
-    23732.69
+    1796393400,
+    23527.43
    ],
    [
-    1796307300,
-    23734.19
+    1796393700,
+    23488.29
    ],
    [
-    1796307600,
-    23722.88
+    1796394000,
+    23492.9
    ],
    [
-    1796307900,
-    23725.94
+    1796394300,
+    23485.36
    ],
    [
-    1796308200,
-    23700.95
+    1796394600,
+    23497.08
    ],
    [
-    1796308500,
-    23715.3
+    1796394900,
+    23532.29
    ],
    [
-    1796308800,
-    23776.53
+    1796395200,
+    23471.81
    ],
    [
-    1796309100,
-    23763.8
+    1796395500,
+    23461.06
    ],
    [
-    1796309400,
-    23738.01
+    1796395800,
+    23444.33
    ],
    [
-    1796309700,
-    23758.42
+    1796396100,
+    23496.31
    ],
    [
-    1796310000,
-    23779.56
+    1796396400,
+    23510.7
    ],
    [
-    1796310300,
-    23780.05
+    1796396700,
+    23479.48
    ],
    [
-    1796310600,
-    23773.3
+    1796397000,
+    23436.45
    ],
    [
-    1796310900,
-    23740.51
+    1796397300,
+    23442.85
    ],
    [
-    1796311200,
-    23790.4
+    1796397600,
+    23452.45
    ],
    [
-    1796311500,
-    23755.44
+    1796397900,
+    23428.87
    ],
    [
-    1796311800,
-    23776.09
+    1796398200,
+    23431.5
    ],
    [
-    1796312100,
-    23781.08
+    1796398500,
+    23421.45
    ],
    [
-    1796312400,
-    23761.45
+    1796398800,
+    23438.43
    ],
    [
-    1796312700,
-    23770.42
+    1796399100,
+    23456.74
    ],
    [
-    1796313000,
-    23763.13
+    1796399400,
+    23460.6
    ],
    [
-    1796313300,
-    23816.42
+    1796399700,
+    23497.72
    ],
    [
-    1796313600,
-    23842.69
+    1796400000,
+    23496.16
    ],
    [
-    1796313900,
-    23888.25
+    1796400300,
+    23500.79
    ],
    [
-    1796314200,
-    23869.98
+    1796400600,
+    23507.01
    ],
    [
-    1796314500,
-    23820.2
+    1796400900,
+    23504.65
    ],
    [
-    1796314800,
-    23812.02
+    1796401200,
+    23503.93
    ],
    [
-    1796315100,
-    23838.49
+    1796401500,
+    23500.22
    ],
    [
-    1796315400,
-    23833.26
+    1796401800,
+    23515.01
    ],
    [
-    1796315700,
-    23827.63
+    1796402100,
+    23512.67
    ],
    [
-    1796316000,
-    23838.3
+    1796402400,
+    23522.23
    ],
    [
-    1796316300,
-    23850.38
+    1796402700,
+    23516.3
    ],
    [
-    1796316600,
-    23855.89
+    1796403000,
+    23526.68
    ],
    [
-    1796316900,
-    23845.57
+    1796403300,
+    23541.47
    ],
    [
-    1796317200,
-    23846.63
+    1796403600,
+    23540.13
    ],
    [
-    1796317500,
-    23860.74
+    1796403900,
+    23525.11
    ],
    [
-    1796317800,
-    23884.03
+    1796404200,
+    23515.48
    ],
    [
-    1796318100,
-    23860.3
+    1796404500,
+    23528.03
    ],
    [
-    1796318400,
-    23835.64
+    1796404800,
+    23512.75
    ],
    [
-    1796318700,
-    23849.38
+    1796405100,
+    23520.04
    ],
    [
-    1796319000,
-    23841.76
+    1796405400,
+    23521.86
    ],
    [
-    1796319300,
-    23848.98
+    1796405700,
+    23509.19
    ],
    [
-    1796319600,
-    23837.91
+    1796406000,
+    23480.19
    ],
    [
-    1796319900,
-    23858.05
+    1796406300,
+    23484.98
    ],
    [
-    1796320200,
-    23866.6
+    1796406600,
+    23485.31
    ],
    [
-    1796320500,
-    23857.09
+    1796406900,
+    23502.6
    ],
    [
-    1796320800,
-    23850.97
+    1796407200,
+    23490.86
    ],
    [
-    1796321100,
-    23852.27
+    1796407500,
+    23489.25
    ],
    [
-    1796321400,
-    23817.46
+    1796407800,
+    23488.94
    ],
    [
-    1796321700,
-    23821.16
+    1796408100,
+    23499.34
    ],
    [
-    1796322000,
-    23786.56
+    1796408400,
+    23510.7
    ],
    [
-    1796322300,
-    23795.29
+    1796408700,
+    23526.75
    ],
    [
-    1796322600,
-    23794.44
+    1796409000,
+    23527.42
    ],
    [
-    1796322900,
-    23793.57
+    1796409300,
+    23536.05
    ],
    [
-    1796323200,
-    23793.15
+    1796409600,
+    23532.77
    ],
    [
-    1796323500,
-    23794.87
+    1796409900,
+    23523.18
    ],
    [
-    1796323800,
-    23814.28
+    1796410200,
+    23532.35
    ],
    [
-    1796324100,
-    23806.87
+    1796410500,
+    23528.09
    ],
    [
-    1796324400,
-    23795.97
+    1796410800,
+    23519.31
    ],
    [
-    1796324700,
-    23803.99
+    1796411100,
+    23526.53
    ],
    [
-    1796325000,
-    23802.67
+    1796411400,
+    23526.63
    ],
    [
-    1796325300,
-    23797.66
+    1796411700,
+    23535.71
    ],
    [
-    1796325600,
-    23797.48
+    1796412000,
+    23524.03
    ],
    [
-    1796325900,
-    23794.11
+    1796412300,
+    23520.71
    ],
    [
-    1796326200,
-    23770.54
+    1796412600,
+    23520.8
    ],
    [
-    1796326500,
-    23772.79
+    1796412900,
+    23527.18
    ],
    [
-    1796326800,
-    23774.2
+    1796413200,
+    23533.8
    ],
    [
-    1796327100,
-    23783.32
+    1796413500,
+    23530.73
    ],
    [
-    1796327400,
-    23755.43
+    1796413800,
+    23529.4
    ],
    [
-    1796327700,
-    23769.88
+    1796414100,
+    23525.23
    ],
    [
-    1796328000,
-    23753.92
+    1796414400,
+    23515.7
    ],
    [
-    1796328300,
-    23778.16
+    1796414700,
+    23488.37
    ],
    [
-    1796328600,
-    23783.55
+    1796415000,
+    23486.89
    ],
    [
-    1796328900,
-    23791.88
+    1796415300,
+    23488.67
    ],
    [
-    1796329200,
-    23791.68
+    1796415600,
+    23490.28
    ],
    [
-    1796329500,
-    23791.9
+    1796415900,
+    23470.22
    ],
    [
-    1796329800,
-    23784.13
+    1796416200,
+    23475.23
    ],
    [
-    1796330100,
-    23791.33
+    1796416500,
+    23490.0
    ],
    [
-    1796330400,
-    23784.85
+    1796416800,
+    23493.23
    ],
    [
-    1796330700,
-    23791.54
+    1796417100,
+    23503.84
    ],
    [
-    1796331000,
-    23792.66
+    1796417400,
+    23516.13
    ],
    [
-    1796331300,
-    23808.97
+    1796417700,
+    23511.89
    ],
    [
-    1796331600,
-    23824.39
+    1796418000,
+    23529.0
    ],
    [
-    1796331900,
-    23823.26
+    1796418300,
+    23516.6
    ],
    [
-    1796332200,
-    23825.74
+    1796418600,
+    23518.0
    ],
    [
-    1796332500,
-    23822.12
+    1796418900,
+    23523.08
    ],
    [
-    1796332800,
-    23841.49
+    1796419200,
+    23522.21
    ],
    [
-    1796333100,
-    23836.66
+    1796419500,
+    23520.81
    ],
    [
-    1796333400,
-    23839.38
+    1796419800,
+    23516.96
    ],
    [
-    1796333700,
-    23830.53
+    1796420100,
+    23510.44
    ],
    [
-    1796334000,
-    23825.91
+    1796420400,
+    23513.06
    ],
    [
-    1796334300,
-    23824.75
+    1796420700,
+    23512.59
    ],
    [
-    1796334600,
-    23818.99
+    1796421000,
+    23471.45
    ],
    [
-    1796334900,
-    23823.12
+    1796421300,
+    23484.95
    ],
    [
-    1796335200,
-    23824.99
+    1796421600,
+    23497.98
    ],
    [
-    1796335500,
-    23823.84
+    1796421900,
+    23499.05
    ],
    [
-    1796335800,
-    23826.58
+    1796422200,
+    23498.63
    ],
    [
-    1796336100,
-    23829.92
+    1796422500,
+    23493.69
    ],
    [
-    1796336400,
-    23827.99
+    1796422800,
+    23485.09
    ],
    [
-    1796336700,
-    23836.09
+    1796423100,
+    23487.95
    ],
    [
-    1796337000,
-    23839.66
+    1796423400,
+    23486.9
    ],
    [
-    1796337300,
-    23841.99
-   ],
-   [
-    1796337600,
-    23834.74
+    1796423700,
+    23483.89
    ]
   ],
   "1W": [
@@ -3815,6 +3969,114 @@
    [
     1796331600,
     23824.39
+   ],
+   [
+    1796394600,
+    23496.7
+   ],
+   [
+    1796395500,
+    23461.06
+   ],
+   [
+    1796396400,
+    23510.7
+   ],
+   [
+    1796397300,
+    23442.85
+   ],
+   [
+    1796398200,
+    23431.5
+   ],
+   [
+    1796399100,
+    23456.74
+   ],
+   [
+    1796400000,
+    23496.16
+   ],
+   [
+    1796400900,
+    23504.65
+   ],
+   [
+    1796401800,
+    23515.01
+   ],
+   [
+    1796402700,
+    23516.3
+   ],
+   [
+    1796403600,
+    23540.13
+   ],
+   [
+    1796404500,
+    23528.03
+   ],
+   [
+    1796405400,
+    23521.86
+   ],
+   [
+    1796406300,
+    23484.98
+   ],
+   [
+    1796407200,
+    23490.86
+   ],
+   [
+    1796408100,
+    23499.34
+   ],
+   [
+    1796409000,
+    23527.42
+   ],
+   [
+    1796409900,
+    23523.18
+   ],
+   [
+    1796410800,
+    23519.31
+   ],
+   [
+    1796411700,
+    23535.71
+   ],
+   [
+    1796412600,
+    23520.8
+   ],
+   [
+    1796413500,
+    23530.73
+   ],
+   [
+    1796414400,
+    23515.7
+   ],
+   [
+    1796415300,
+    23488.67
+   ],
+   [
+    1796416200,
+    23475.23
+   ],
+   [
+    1796417100,
+    23503.84
+   ],
+   [
+    1796418000,
+    23529.0
    ]
   ],
   "1M": [
@@ -4305,6 +4567,34 @@
    [
     1796329800,
     23784.13
+   ],
+   [
+    1796394600,
+    23496.7
+   ],
+   [
+    1796398200,
+    23431.5
+   ],
+   [
+    1796401800,
+    23515.01
+   ],
+   [
+    1796405400,
+    23521.86
+   ],
+   [
+    1796409000,
+    23527.42
+   ],
+   [
+    1796412600,
+    23520.8
+   ],
+   [
+    1796416200,
+    23475.23
    ]
   ],
   "ALL": [
@@ -4381,13 +4671,57 @@
     23894.0
    ],
    [
-    1796337644,
-    23835.84
+    1796346000,
+    23827.26
+   ],
+   [
+    1796423942,
+    23462.33
    ]
   ]
  },
  "balance_history": {
   "rows": [
+   {
+    "time": "2026-12-04 09:34:45",
+    "balance_before": 23745.88,
+    "balance_after": 23718.04,
+    "realized_pnl": -27.84,
+    "action": "Close long position for symbol NVDA at price 140.98 for 2 units. Position AVG Price was 154.89933333",
+    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+   },
+   {
+    "time": "2026-12-04 09:34:37",
+    "balance_before": 23760.03,
+    "balance_after": 23745.88,
+    "realized_pnl": -14.15,
+    "action": "Close long position for symbol NVDA at price 140.75 for 1 units. Position AVG Price was 154.89933333",
+    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+   },
+   {
+    "time": "2026-12-04 09:34:02",
+    "balance_before": 23774.13,
+    "balance_after": 23760.03,
+    "realized_pnl": -14.1,
+    "action": "Close long position for symbol NVDA at price 140.8 for 1 units. Position AVG Price was 154.89933333",
+    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+   },
+   {
+    "time": "2026-12-04 09:33:05",
+    "balance_before": 23789.02,
+    "balance_after": 23774.13,
+    "realized_pnl": -14.89,
+    "action": "Close long position for symbol NVDA at price 140.01 for 1 units. Position AVG Price was 154.89933333",
+    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+   },
+   {
+    "time": "2026-12-04 09:31:40",
+    "balance_before": 23945.81,
+    "balance_after": 23789.02,
+    "realized_pnl": -156.79,
+    "action": "Close long position for symbol NVDA at price 139.22 for 10 units. Position AVG Price was 154.89933333",
+    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+   },
    {
     "time": "2026-12-03 09:34:06",
     "balance_before": 23947.68,
@@ -4797,15 +5131,70 @@
     "order_id": "68500d76-33b6-4a2a-b772-6987fd6bbc98"
    }
   ],
-  "realized": -1054.19,
-  "unrealized": -108.78,
-  "equity": 23835.84,
-  "available": 18207.61,
-  "margin": 5628.23,
+  "realized": -1281.96,
+  "unrealized": -254.48,
+  "equity": 23462.33,
+  "available": 17192.13,
+  "margin": 6270.2,
   "start_balance": 25000.0
  },
  "mode": "paper",
  "trades": [
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 2.0,
+   "entry_px": 154.89933333,
+   "exit_px": 140.98,
+   "exit_date": "2026-12-04",
+   "pnl": -27.84,
+   "rating": "Overweight",
+   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 1.0,
+   "entry_px": 154.89933333,
+   "exit_px": 140.75,
+   "exit_date": "2026-12-04",
+   "pnl": -14.15,
+   "rating": "Overweight",
+   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 1.0,
+   "entry_px": 154.89933333,
+   "exit_px": 140.8,
+   "exit_date": "2026-12-04",
+   "pnl": -14.1,
+   "rating": "Overweight",
+   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 1.0,
+   "entry_px": 154.89933333,
+   "exit_px": 140.01,
+   "exit_date": "2026-12-04",
+   "pnl": -14.89,
+   "rating": "Overweight",
+   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 10.0,
+   "entry_px": 154.89933333,
+   "exit_px": 139.22,
+   "exit_date": "2026-12-04",
+   "pnl": -156.79,
+   "rating": "Overweight",
+   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
+  },
   {
    "symbol": "CPRT",
    "side": "long",
@@ -5370,19 +5759,35 @@
  ],
  "pending": [
   {
-   "symbol": "DXCM",
+   "symbol": "IQV",
+   "side": "sell",
+   "qty": 9.0,
+   "note": "exit",
+   "stop": null,
+   "status": "accepted"
+  },
+  {
+   "symbol": "NVDA",
    "side": "buy",
-   "qty": 33.0,
-   "note": "open",
-   "stop": 65.0,
+   "qty": 18.0,
+   "note": "resize",
+   "stop": 115.0,
    "status": "accepted",
    "order_class": "oto"
   },
   {
-   "symbol": "NVDA",
+   "symbol": "QQQ",
    "side": "sell",
-   "qty": 15.0,
-   "note": "resize",
+   "qty": 3.0,
+   "note": "flip: close first, open next night",
+   "stop": null,
+   "status": "accepted"
+  },
+  {
+   "symbol": "ULTA",
+   "side": "buy",
+   "qty": 2.0,
+   "note": "open",
    "stop": null,
    "status": "accepted"
   }
@@ -5427,6 +5832,24 @@
    "side": "long",
    "stop": 224.79,
    "stop_type": "sma",
+   "tp": null
+  },
+  "BIIB": {
+   "base": null,
+   "exits": [],
+   "horizon": null,
+   "initial_x": 1.0,
+   "not_executed": [],
+   "notes": [
+    "Navigate extreme technical exhaustion following recent breakout",
+    "High Average True Range indicates potential for sharp volatility"
+   ],
+   "rating": "Hold",
+   "ref_price": 308.115,
+   "scale_in": [],
+   "side": null,
+   "stop": null,
+   "stop_type": null,
    "tp": null
   },
   "CPRT": {
@@ -5537,6 +5960,29 @@
    "side": null,
    "stop": null,
    "stop_type": null,
+   "tp": null
+  },
+  "DXCM": {
+   "base": 0.1,
+   "exits": [],
+   "horizon": "2-4 weeks",
+   "initial_x": 1.0,
+   "max_total_x": 1.0,
+   "not_executed": [
+    "initial size 0.25x unverified: using the default 1x",
+    "size cap 1x unverified: ignored",
+    "scale-in above $70: initial entry already uses the 1x allowed"
+   ],
+   "notes": [
+    "volume recession",
+    "earnings revisions"
+   ],
+   "rating": "Overweight",
+   "ref_price": 71.58,
+   "scale_in": [],
+   "side": "long",
+   "stop": 65.0,
+   "stop_type": "price",
    "tp": null
   },
   "EXE": {
@@ -5710,25 +6156,21 @@
    "tp": null
   },
   "NVDA": {
-   "rating": "Overweight",
+   "rating": "Buy",
    "side": "long",
-   "ref_price": 150.5,
+   "ref_price": 138.66,
    "initial_x": 1.0,
-   "stop": null,
-   "stop_type": null,
+   "stop": 115.0,
+   "stop_type": "price",
    "tp": null,
    "scale_in": [],
    "exits": [],
    "horizon": null,
    "notes": [
-    "utilize a staggered entry approach to mitigate the high $11.33 ATR",
-    "widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility"
+    "mitigate ongoing technical volatility"
    ],
-   "not_executed": [
-    "initial size 0.5x unverified: using the default 1x",
-    "stop $131.48 is not worded as a stop in the paragraph: skipped"
-   ],
-   "base": 0.1,
+   "not_executed": [],
+   "base": 0.2,
    "max_total_x": 1.0
   },
   "PANW": {
@@ -5769,9 +6211,9 @@
    "tp": null
   },
   "QQQ": {
-   "rating": "Hold",
-   "side": "long",
-   "ref_price": 672.095,
+   "rating": "Underweight",
+   "side": "short",
+   "ref_price": 654.57,
    "initial_x": 1.0,
    "stop": null,
    "stop_type": null,
@@ -5780,13 +6222,15 @@
    "exits": [],
    "horizon": null,
    "notes": [
-    "index remains trapped below critical overhead resistance",
-    "current bounce speculative rather than structural"
+    "persistent structural downtrend",
+    "mitigate risks from institutional distribution",
+    "prioritizing defensive capital preservation"
    ],
    "not_executed": [
+    "plan direction 'long' conflicts with the Underweight rating: rating wins",
     "no stop in the paragraph"
    ],
-   "base": null,
+   "base": 0.1,
    "max_total_x": 1.0
   },
   "SNDK": {
@@ -5956,33 +6400,38 @@
    "stop_type": null,
    "tp": null
   },
-  "DXCM": {
+  "ULTA": {
    "rating": "Overweight",
    "side": "long",
-   "ref_price": 71.58,
-   "initial_x": 1.0,
-   "stop": 65.0,
-   "stop_type": "price",
+   "ref_price": 673.74,
+   "initial_x": 0.75,
+   "stop": null,
+   "stop_type": null,
    "tp": null,
-   "scale_in": [],
+   "scale_in": [
+    {
+     "condition": "near",
+     "price": 646.82,
+     "size_x": 0.25,
+     "valid_days": 10
+    }
+   ],
    "exits": [],
-   "horizon": "2-4 weeks",
+   "horizon": null,
    "notes": [
-    "volume recession",
-    "earnings revisions"
+    "Prioritize limit orders to capture pullbacks rather than chasing current upper Bollinger Band resistance",
+    "Account for the ATR to avoid premature stop-outs during normal volatility"
    ],
    "not_executed": [
-    "initial size 0.25x unverified: using the default 1x",
-    "size cap 1x unverified: ignored",
-    "scale-in above $70: initial entry already uses the 1x allowed"
+    "no stop in the paragraph"
    ],
    "base": 0.1,
    "max_total_x": 1.0
   },
-  "BIIB": {
+  "COO": {
    "rating": "Hold",
    "side": null,
-   "ref_price": 308.115,
+   "ref_price": 61.06,
    "initial_x": 1.0,
    "stop": null,
    "stop_type": null,
@@ -5991,15 +6440,18 @@
    "exits": [],
    "horizon": null,
    "notes": [
-    "Navigate extreme technical exhaustion following recent breakout",
-    "High Average True Range indicates potential for sharp volatility"
+    "operational execution",
+    "upcoming earnings report",
+    "turnaround in top-line growth",
+    "leadership stability",
+    "technical stance below the 200-day moving average of $66.48"
    ],
    "not_executed": [],
    "base": null
   }
  },
  "plan_events": [
-  "QQQ: cancelled 1 old protective order(s)"
+  "NVDA: waiting for the pending entry/rebalance order to fill before placing the stop"
  ],
  "earnings_skips": []
 }

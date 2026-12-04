@@ -799,7 +799,7 @@ The 5-day alpha of -5.0% and raw return of -2.2% demonstrate immediate downward 
 
 <!-- ENTRY_END -->
 
-[2026-11-24 | SPY | Underweight | pending]
+[2026-11-24 | SPY | Underweight | +3.1% | +0.0% | 5d | resolved:2026-12-03]
 
 DECISION:
 **Rating**: Underweight
@@ -812,9 +812,12 @@ DECISION:
 
 **Time Horizon**: 1-3 months
 
+REFLECTION:
+The 5-day alpha of 0.0% on a +3.1% raw return reflects flat relative performance during a short bounce, though this window is far too brief to judge a 1 to 3-month tactical underweight stance. This muted relative return undercuts the urgency of the bearish technical breakdown thesis, as the market absorbed high volatility without immediate further deterioration. Future analyses of high ATR regimes should incorporate a broader sentiment filter to avoid premature trimming during oversold consolidation phases.
+
 <!-- ENTRY_END -->
 
-[2026-11-24 | QQQ | Underweight | pending]
+[2026-11-24 | QQQ | Underweight | +6.0% | +2.9% | 5d | resolved:2026-12-03]
 
 DECISION:
 **Rating**: Underweight
@@ -827,9 +830,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 2.9 percent and raw gain of 6.0 percent directly contradict the bearish directional call, though this 5-day window is far too short to judge a three-to-six-month structural thesis. This brief price surge undercuts the thesis that institutional distribution and moving average breakdowns preclude sharp, near-term counter-trend rallies. A concrete lesson for future analyses is to incorporate short-term oversold oscillators and mean-reversion exhaustion signals to avoid fading strong momentum right at inflection points, even when moving averages point lower.
+
 <!-- ENTRY_END -->
 
-[2026-11-24 | NVDA | Overweight | pending]
+[2026-11-24 | NVDA | Overweight | +1.0% | -2.1% | 5d | resolved:2026-12-03]
 
 DECISION:
 **Rating**: Overweight
@@ -842,9 +848,13 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 
+5-day alpha of -2.1% shows underperformance against the broader market, though this short window is far too brief to judge a three-to-six-month thesis predicated on deep fundamental value. This initial downward drift undercuts the near-term timing of the scale-in approach by highlighting immediate technical weakness, even if the long-term earnings power remains intact. Future analyses of high-momentum stocks should incorporate short-term momentum filters to better time initial tranche entries and avoid catching falling knives.
+
 <!-- ENTRY_END -->
 
-[2026-11-24 | ADI | Overweight | pending]
+[2026-11-24 | ADI | Overweight | +9.8% | +6.7% | 5d | resolved:2026-12-03]
 
 DECISION:
 **Rating**: Overweight
@@ -857,9 +867,13 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 6.7 percent validates the immediate directional call, though this window is far too brief to judge a three to six month fundamental thesis. This rapid rebound supports the argument that extreme technical washouts on high ATR stocks often mark capitulation rather than structural decay. Future analyses of high-volatility names
+ should weight short-term momentum oscillators more heavily to better time the initial scaling tranche.
+
 <!-- ENTRY_END -->
 
-[2026-11-24 | DLTR | Hold | pending]
+[2026-11-24 | DLTR | Hold | -2.5% | -5.6% | 5d | resolved:2026-12-03]
 
 DECISION:
 **Rating**: Hold
@@ -871,6 +885,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of -5.6% correctly validates the tactical call to avoid new capital deployment into an overextended stock, though this short window is insufficient to judge the 3-6 month structural thesis. This pullback directly supports our warning regarding technical exhaustion above the upper Bollinger Band. Future analyses should incorporate short-term mean-reversion probabilities more aggressively when a stock experiences a double-digit vertical spike.
 
 <!-- ENTRY_END -->
 
@@ -1317,6 +1334,66 @@ DECISION:
 **Executive Summary**: Maintain a Hold position while BIIB navigates extreme technical exhaustion following its recent breakout. Avoid chasing the current $308.25 price point; wait for a consolidation or a mean-reversion toward the $283.00 level before considering a tactical entry. Manage risk strictly, as the high Average True Range (ATR) indicates potential for sharp volatility.
 
 **Investment Thesis**: The investment case is currently split between a compelling long-term catalyst and severe short-term technical overextension. The bull case is anchored by the successful litifilimab CLE trial, which addresses a significant market, and a reasonable forward P/E of ~19, signaling a potential fundamental pivot for the company. However, these factors are currently countered by extreme technical signals: an RSI of 76.89 and a breach of the upper Bollinger Band indicate that the stock is highly vulnerable to a sharp, swift pullback. The recent failures in systemic lupus (SLE) trials further temper the excitement, suggesting the fundamental turnaround is not yet de-risked. We are opting for a Hold to protect capital from an imminent mean-reversion, requiring either a breakout consolidation pattern or a re-test of the $283 support level before justifying further exposure.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-04 | QQQ | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Reduce current QQQ exposure by 25-30% to align with the persistent structural downtrend and mitigate risks from institutional distribution. We will not deploy new capital until the index reclaims the 200-day SMA ($684.33) on significant volume, prioritizing defensive capital preservation over speculative attempts to front-run mean-reversion.
+
+**Investment Thesis**: The Underweight rating is anchored in the persistent violation of the 200-day SMA ($684.33) and 50-day SMA ($698.30), which serves as a definitive signal of institutional distribution rather than a temporary correction. We reject the aggressive case for bottom-fishing; our internal history confirms that betting on RSI divergence or news-driven catalysts like the Anthropic IPO without structural support consistently leads to capital erosion in high-volatility environments. With the macroeconomic backdrop heavily discounting any rate relief in 2026, the high-multiple valuation of the index remains fundamentally pressured. This defensive posture remains active until QQQ provides a confirmed, volume-backed reclamation of the 200-day SMA, which would be the necessary technical validation of renewed institutional accumulation.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-04 | NVDA | Buy | pending]
+
+DECISION:
+**Rating**: Buy
+
+**Executive Summary**: Initiate a long position in NVDA using a disciplined, tiered scaling strategy rather than a lump-sum 1.5x allocation to mitigate ongoing technical volatility. Deploy an initial tranche at current levels to capture fundamental value while reserving capital for potential downside, maintaining a strict hard stop-loss at $115.0 to protect against structural failure.
+
+**Investment Thesis**: The investment thesis is driven by the extreme disconnect between NVDA's fundamental financial health and sentiment-driven market pricing; with a forward P/E of 8.36 and PEG of 0.17, the market is discounting the company's massive cash-generating capacity due to transitory governance noise. While the conservative analyst correctly highlights legitimate technical and compliance risks, the aggressive fundamental outlook is the stronger driver for long-term value. Consistent with lessons from prior NVDA trades, we avoid the 'falling knife' trap by moderating the position size to a standard allocation and employing a tiered entry to dampen the impact of the $11.52 ATR. This thesis is invalidated if the price breaches the $115.0 support level, which would signal that institutional distribution has overwhelmed the company's fundamental valuation floor.
+
+**Price Target**: not provided
+
+**Time Horizon**: 6-12 months
+
+<!-- ENTRY_END -->
+
+[2026-12-04 | ULTA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate or increase exposure to ULTA using a 0.75x to 1.0x allocation, prioritizing limit orders at the $646.82 level to capture pullbacks rather than chasing current upper Bollinger Band resistance. Manage downside risk by placing stops below structural support, accounting for the $20.12 ATR to avoid premature stop-outs during normal volatility.
+
+**Investment Thesis**: The investment case is anchored in ULTA's strong Q3 operational performance, featuring a revenue and EPS beat alongside raised full-year guidance, which validates its fundamental momentum. While the bear case correctly identifies risks from a 116.99% debt-to-equity ratio and technical overextension, the company's 47-million-member loyalty program and healthy free cash flow generation provide a solid defensive floor. We favor an Overweight stance to capture the growth potential from the new NFL partnership and underlying retail dominance, provided entry is disciplined to avoid buying into technical exhaustion. This thesis would be negatively reassessed if future earnings reports show margin compression or if the stock fails to maintain its support levels above the 50-day moving average.
+
+**Price Target**: not provided
+
+**Time Horizon**: not provided
+
+<!-- ENTRY_END -->
+
+[2026-12-04 | COO | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position size with no new capital deployment until operational execution clarifies. We seek a catalyst from the upcoming earnings report to validate the turnaround in top-line growth and leadership stability. The current technical stance below the 200-day moving average of $66.48 warrants patience rather than premature accumulation.
+
+**Investment Thesis**: The investment thesis remains anchored in the conflict between robust cash flow generation ($796M FY2025 operating cash flow) and tangible structural headwinds. While the Aggressive Analyst rightly points to the attractive forward P/E of 12.28 and insider buying as signals of fundamental value, these are offset by significant operational risks, including 1% YoY growth stagnation and the dual uncertainty of an ongoing CEO search and Hungary plant restructuring. The Neutral Analyst’s proposal for a starter position is compelling but technically premature; the 200-day SMA at $66.48 remains a critical barrier, and the MACD bearish crossover has not yet resolved. We prioritize capital preservation until either price action confirms a breach of the 200-day SMA on high volume or subsequent quarterly reports provide concrete evidence of organic growth acceleration in the CooperVision segment.
 
 **Price Target**: not provided
 
