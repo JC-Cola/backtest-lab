@@ -195,11 +195,11 @@ def noise_checks(check=30):
     return [m for m in range(29, 389) if (m + 1 - 30) % check == 0]
 
 
-def noise_decisions(D, d, lookback=14, check=30, minutes=None):
+def noise_decisions(D, d, lookback=14, check=30, minutes=None, sig_fn=None):
     """The noise-band decisions of session d, in order: [(m, side, price, vwap, upper, lower)], side +1/-1/0.
     Shared by noise_breakout and the live-vs-backtest reconciliation (reconcile.py) so both use one rule."""
     move = np.abs(D.C / D.O[:, :1] - 1)
-    sig = move[d - lookback:d].mean(axis=0)
+    sig = move[d - lookback:d].mean(axis=0) if sig_fn is None else sig_fn(move, d)   # sig_fn(move, d) -> per-minute sigma (study 21)
     up = max(D.O[d, 0], D.prev_close[d]) * (1 + sig)
     dn = min(D.O[d, 0], D.prev_close[d]) * (1 - sig)
     end = D.last[d] + 1
