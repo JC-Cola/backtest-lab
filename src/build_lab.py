@@ -413,6 +413,18 @@ def slim_finrl(d, max_closed=150, max_rows=40):
     return {**{k: d.get(k) for k in keep}, "accounts": {"finrl-sac": a}, "replay": rp}
 
 
+def slim_noise_shadow(d, max_daily=90, max_trades=20):
+    """The Noise band shadows (agent_memory/noise_shadow.json) for the page: per track equity / return / position / last decisions, the newest
+    daily equity points and trades only, plus the real Intraday account's equity for context. None when the file is missing."""
+    if not isinstance(d, dict) or not d.get("tracks"):
+        return None
+    keep = ("started", "start_equity", "equity", "return", "position", "last", "day")
+    tracks = {k: {**{f: v.get(f) for f in keep}, "daily": (v.get("daily") or [])[-max_daily:], "trades": (v.get("trades") or [])[-max_trades:]}
+              for k, v in d["tracks"].items() if isinstance(v, dict)}
+    return {"label": d.get("label"), "asof": d.get("asof"), "rule": d.get("rule"), "order": d.get("tracks_order") or list(tracks),
+            "intraday_account": d.get("intraday_account"), "tracks": tracks}
+
+
 def slim_qlib_backtest(q):
     """The small 'Backtest' box for qlib: test-years numbers at 0.10%/side from results/qlib15.json (no daily series or weights)."""
     try:
@@ -453,7 +465,8 @@ def main():
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": _snapshot("system_ta.json"),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "finrl_shadow": slim_finrl(_snapshot("finrl_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "finrl_shadow": slim_finrl(_snapshot("finrl_shadow.json")),
+                       "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
                        "adjustments": adjustments.load(), "generated": results_meta["generated"]},
                       separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "report" / "lab_template.html").read_text().replace("/*LAB*/", blob)

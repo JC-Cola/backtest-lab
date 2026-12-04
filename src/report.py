@@ -316,6 +316,20 @@ def shadow_row(na, day, key="momentum-5d", name=None):
             f"{usd(a['equity'] - a['start_equity'], True)} ({pct((a['equity'] - a['start_equity']) / a['start_equity'])})"]
 
 
+def noise_shadow_rows(st, day):
+    """All accounts rows for the simulated Noise band shadows (live_sim, ewm_h10, ewm_h3); [] without data. Never in the Total."""
+    out = []
+    for k in ((st or {}).get("tracks_order") or []):
+        t = (st.get("tracks") or {}).get(k) or {}
+        if t.get("equity") is None or not t.get("start_equity"):
+            continue
+        dl = t.get("daily") or []
+        d = t["equity"] - dl[-2][1] if len(dl) > 1 and dl[-1][0] == str(day) else None
+        out.append([f"Noise band shadow ({k}, simulated)", usd(t["equity"]), f"{usd(d, True)} ({pct(d / dl[-2][1])})" if d is not None else "n/a",
+                    f"{usd(t['equity'] - t['start_equity'], True)} ({pct(t['equity'] / t['start_equity'] - 1)})"])
+    return out
+
+
 def all_table(rows, shadow=None):
     out = []
     for name, e, d, le in rows:
@@ -404,7 +418,7 @@ def build(day, accts, noise_rows, intra_lessons, cands, extras=None):
     prob = problems(day, accts, noise_rows)
     return (pl_header(pls) + f"# Trading report {day} ({day:%A})\n\nAll times are New York time. Paper money only. "
             "Live paper accounts: Intraday (strategy: Noise band), qlib, TradingAgents; the news shadow test and the FinRL shadow account are simulated (no orders). "
-            "The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.\n\n## All accounts\n\n" + all_table(rows, [shadow_row(ex.get("news_account"), day), shadow_row(ex.get("finrl"), day, "finrl-sac", "FinRL (shadow)")]) + body + news_section(ex.get("news"), day, len(SYSTEMS) + 1) +
+            "The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.\n\n## All accounts\n\n" + all_table(rows, [shadow_row(ex.get("news_account"), day), shadow_row(ex.get("finrl"), day, "finrl-sac", "FinRL (shadow)"), *noise_shadow_rows(ex.get("noise"), day)]) + body + news_section(ex.get("news"), day, len(SYSTEMS) + 1) +
             "\n## Problems\n\n" + ("".join(f"- {p}\n" for p in prob) if prob else "None.\n") +
             "\n## Research\n\n" + research(intra_lessons, cands))
 
@@ -433,7 +447,7 @@ def get_system_account(key, kenv, senv, path, day):
 def main(date_str=None):
     day = date.fromisoformat(date_str) if date_str else datetime.now(NY).date()
     accts = {k: get_system_account(k, ke, se, p, day) for k, _t, ke, se, p, _c in SYSTEMS}
-    extras = {"cards": read_json(MEM / "report_cards.json"), "plans": read_json(MEM / "system_ta_plans.json"), "news": read_json(MEM / "news_shadow.json"), "news_account": read_json(MEM / "news_account.json"), "finrl": read_json(MEM / "finrl_shadow.json"),
+    extras = {"cards": read_json(MEM / "report_cards.json"), "plans": read_json(MEM / "system_ta_plans.json"), "news": read_json(MEM / "news_shadow.json"), "news_account": read_json(MEM / "news_account.json"), "finrl": read_json(MEM / "finrl_shadow.json"), "noise": read_json(MEM / "noise_shadow.json"),
               "states": {k: read_json(p) for k, _t, _ke, _se, p, _c in SYSTEMS}}
     text = build(day, accts, read_csv(MEM / "noise_live.csv"),
                  (MEM / "intraday" / "lessons.md").read_text() if (MEM / "intraday" / "lessons.md").exists() else "",

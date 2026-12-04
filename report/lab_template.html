@@ -1015,7 +1015,8 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   let newsVar = "momentum-5d"; try { const v = localStorage.getItem("lab-newsvar"); if (NA && NA.accounts[v]) newsVar = v; } catch (e) {}
   const newsAcc = () => ({ f: "news_shadow", key: null, nm: "News trader " + newsVar + " (" + NLABEL + ")", short: "News " + newsVar, color: "--muted", snap: "news_acct_" + newsVar });
   // The FinRL shadow account (finrl_shadow.json, one account "finrl-sac"): offline-only like the News accounts, shown in its own view (renderFinrl).
-  const FA = D.finrl_shadow && D.finrl_shadow.accounts && D.finrl_shadow.accounts["finrl-sac"] ? D.finrl_shadow : null;
+  // `let`: refreshed live from the repo through Supabase private.repo_json (shadowPoll below) when newer than the snapshot.
+  let FA = D.finrl_shadow && D.finrl_shadow.accounts && D.finrl_shadow.accounts["finrl-sac"] ? D.finrl_shadow : null;
   const FLABEL = "shadow · simulated $25k, monthly retrain, no orders", FNAME = "FinRL (" + FLABEL + ")";
   if (FA) D.finrl_acct = FA.accounts["finrl-sac"];
   const finAcc = () => ({ f: "finrl", key: null, nm: FNAME, short: "FinRL", color: "--accent", snap: "finrl_acct" });
@@ -1587,6 +1588,12 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       kv(kvb, [["Today", `${susd(day)} (${spct(day / (A.last_equity || A.equity))})`, day > 0 ? "ok" : day < 0 ? "bad" : ""], ["Since start", `${susd(tot)} (${spct(tot / A.start_equity)})`, tot > 0 ? "ok" : tot < 0 ? "bad" : ""],
         ["Open positions", String(A.n_open)], ["Sells", String(A.n_closed)]]);
       c.append(Object.assign(document.createElement("span"), { className: "big", textContent: usd(A.equity, 2) }), kvb); $("cmp-cards").append(c); }
+    if (D.noise_shadow) { const Z = D.noise_shadow, c = document.createElement("div"), kvb = document.createElement("div"), ia = Z.intraday_account;  // Noise band shadows: three simulated tracks, same fills
+      c.className = "cmp-card"; c.style.setProperty("--c", "var(--muted)"); kvb.className = "kv";
+      c.append(Object.assign(document.createElement("h3"), { textContent: "Noise band shadows" }), Object.assign(document.createElement("span"), { className: "sub", textContent: (Z.label || "shadow · simulated, no orders") + " · live_sim = live 14-day sigma, same fills" }));
+      kv(kvb, [...Z.order.filter(k => Z.tracks[k]).map(k => { const T = Z.tracks[k], r = T.equity / T.start_equity - 1, ps = Object.entries(T.position || {}).map(([s, q]) => `${s} ${q > 0 ? "long " + q : q < 0 ? "short " + (-q) : "flat"}`).join(", ");
+          return [k, `${usd(T.equity, 0)} (${spct(r)}) · ${ps}`, r > 0 ? "ok" : r < 0 ? "bad" : ""]; }), ...(ia && ia.equity != null ? [["Real Intraday account", `${usd(ia.equity, 0)} (${spct(ia.equity / (ia.start_equity || 25000) - 1)}), orders placed`]] : [])]);
+      c.append(kvb); $("cmp-cards").append(c); }
     { const N = D.news_shadow, c = document.createElement("div"); c.className = "cmp-card"; c.style.setProperty("--c", "var(--muted)");
       c.append(Object.assign(document.createElement("h3"), { textContent: "News trader (shadow)" }), Object.assign(document.createElement("span"), { className: "sub", textContent: "shadow · hypothetical trades on news shocks, not traded" }));
       if (!N) c.append(Object.assign(document.createElement("p"), { className: "note", textContent: "No data yet." }));
@@ -1896,8 +1903,36 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   liveBadge(); setInterval(liveBadge, 1000);
   (async () => {  // never blocks first paint; no mcp (or no claude runtime) = the snapshot page exactly as before
     try { if (typeof claude !== "undefined" && claude && claude.use) liveMcp = await claude.use("mcp"); } catch (e) { liveMcp = null; }
-    liveBadge(); liveStart();
+    liveBadge(); liveStart(); shadowPoll(); setInterval(shadowPoll, 300000);
   })();
+  // Shadow accounts (FinRL, Noise band shadows) are files in the public repo, written by their workflows; the snapshot only knows the
+  // last nightly build, so fetch them through the allowlisted, read-only private.repo_json and swap them in when newer. Failure = snapshot stays.
+  async function shadowFile(f) {
+    const r = liveRows(await liveMcp.callTool(LIVE_SERVER, LIVE_TOOL, { project_id: LIVE_PROJECT, query: `select private.repo_json('${f}') as d` }, { cache: false }));
+    let d = (r[0] || {}).d; if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { d = null; } }
+    return d && isObj(d.data) ? d.data : null;
+  }
+  async function shadowPoll() {
+    if (!liveMcp || document.hidden) return;
+    try {
+      const f = await shadowFile("finrl_shadow.json"), a = f && f.accounts && f.accounts["finrl-sac"];
+      if (a && (!FA || String(f.asof || "") > String(FA.asof || ""))) {
+        const tr = a.trades || [];
+        const acc = { ...a, generated: a.generated || f.built, trades: [...tr.filter(t => t.status === "open"), ...tr.filter(t => t.status !== "open").slice(0, 150)] };
+        const rp = isObj(f.replay) ? { ...f.replay } : null; if (rp) delete rp.equity;
+        FA = { ...f, accounts: { "finrl-sac": acc }, replay: rp }; D.finrl_shadow = FA; D.finrl_acct = acc; applyViews();
+      }
+    } catch (e) {}
+    try {
+      const z = await shadowFile("noise_shadow.json");
+      if (z && isObj(z.tracks) && (!D.noise_shadow || String(z.asof || "") >= String(D.noise_shadow.asof || ""))) {
+        const keep = ["started", "start_equity", "equity", "return", "position", "last", "day"], tracks = {};
+        Object.entries(z.tracks).forEach(([k, v]) => { if (isObj(v)) { tracks[k] = {}; keep.forEach(x => tracks[k][x] = v[x]); } });
+        D.noise_shadow = { label: z.label, asof: z.asof, rule: z.rule, order: z.tracks_order || Object.keys(tracks), intraday_account: z.intraday_account, tracks };
+        if (lfilter === "compare" && curTab !== "research") renderCompare();
+      }
+    } catch (e) {}
+  }
   const rh = () => { if (!$("view-calendar").hidden) renderHistory(acctData()); if (!$("view-compare").hidden && !$("cmp-a").hidden) renderCompare(); };
   window.addEventListener("resize", () => { clearTimeout(rh.t); rh.t = setTimeout(rh, 150); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", rh);
