@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-05. 225734 trials in total: 222699 scored, 3035 rejected, 7 sent to the held-out test, 0 passed it.
+Updated 2026-12-05. 226031 trials in total: 222994 scored, 3037 rejected, 7 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -38,7 +38,7 @@ Updated 2026-12-05. 225734 trials in total: 222699 scored, 3035 rejected, 7 sent
 
 - too few trades: 2662
 - risk review: 338
-- invalid spec: 24
+- invalid spec: 26
 - coverage 0% < 70%; pre-check, not evaluated: 9
 - coverage 50% < 70%; pre-check, not evaluated: 2
 
@@ -54,7 +54,7 @@ Updated 2026-12-05. 225734 trials in total: 222699 scored, 3035 rejected, 7 sent
 
 ## Last session
 
-1 rounds x 10 ideas with the evolution proposer in 13s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (4 of 5 this month). Strategies passing the held-out test (BH across all 7 shots ever): 0.
+1 rounds x 10 ideas with the evolution proposer in 16s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (4 of 5 this month). Strategies passing the held-out test (BH across all 7 shots ever): 0.
 
 ## Held-out budget
 
