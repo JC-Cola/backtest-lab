@@ -1,10 +1,11 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-07. 253084 trials in total: 249888 scored, 3196 rejected, 7 sent to the held-out test, 0 passed it.
+Updated 2026-12-07. 253374 trials in total: 250178 scored, 3196 rejected, 7 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
 - robustness 3.43 | folds [3.778, 3.547, 2.402] | 2x costs [3.666, 3.428, 2.288] | 378 trades | deflated reward now 0.004 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold 240 min; stop 200 bp, target 3R
+- robustness 3.43 | folds [3.778, 3.547, 2.402] | 2x costs [3.666, 3.428, 2.288] | 378 trades | deflated reward now 0.004 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold to the close; stop 200 bp, target 3R
 - robustness 3.39 | folds [4.0, 3.515, 2.417] | 2x costs [3.883, 3.392, 2.299] | 378 trades | deflated reward now 0.007 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold 240 min; stop 200 bp, target 2R
 - robustness 3.37 | folds [3.896, 3.497, 2.563] | 2x costs [3.772, 3.367, 2.441] | 378 trades | deflated reward now 0.009 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold 240 min; stop 200 bp, target 1.5R
 - robustness 3.37 | folds [3.896, 3.497, 2.563] | 2x costs [3.772, 3.367, 2.441] | 378 trades | deflated reward now 0.009 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold to the close; stop 200 bp, target 1.5R
@@ -13,11 +14,10 @@ Updated 2026-12-07. 253084 trials in total: 249888 scored, 3196 rejected, 7 sent
 - robustness 3.33 | folds [3.776, 3.452, 2.435] | 2x costs [3.666, 3.33, 2.324] | 378 trades | deflated reward now 0.003 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold 240 min; stop 200 bp
 - robustness 3.31 | folds [3.585, 3.43, 2.158] | 2x costs [3.466, 3.31, 2.036] | 421 trades | deflated reward now 0.002 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p90 and range_pos < p95; hold 240 min; stop 200 bp, target 3R
 - robustness 3.30 | folds [3.655, 3.429, 2.382] | 2x costs [3.527, 3.296, 2.258] | 393 trades | deflated reward now 0.004 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80; hold to the close; stop 200 bp, target 1.5R
-- robustness 3.24 | folds [3.61, 3.357, 2.197] | 2x costs [3.496, 3.237, 2.077] | 421 trades | deflated reward now 0.001 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p90 and range_pos < p95; hold 240 min; stop 200 bp, target 4R
 
 ## Features that tend to help (learned weights, 1 = average)
 
-- gap: 2.04
+- gap: 2.03
 - range_5d: 1.41
 - rvol_30: 1.36
 - noise_z: 1.26
