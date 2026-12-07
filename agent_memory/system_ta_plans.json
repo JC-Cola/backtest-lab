@@ -527,7 +527,9 @@
    "date": "2026-12-02",
    "decision_id": "2026-12-02|IQV",
    "exits": [],
-   "log": [],
+   "log": [
+    "2026-12-07: position closed"
+   ],
    "opened": true,
    "placed": null,
    "plan": {
@@ -552,7 +554,7 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
+   "status": "closed",
    "waiting_on": "bd3e4e71-31ac-4b08-8056-f3d61f6a1f34"
   },
   "NBIS": {
@@ -651,7 +653,15 @@
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": null,
+   "placed": {
+    "at": "2026-12-07T14:35:56+00:00",
+    "ids": [
+     "54e9c4c5-1021-4b66-a6af-c44c4ba76fe7"
+    ],
+    "qty": 33,
+    "stop": 115.0,
+    "tp": null
+   },
    "plan": {
     "base": 0.2,
     "exits": [],
@@ -671,8 +681,7 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
-   "waiting_on": "24feb69d-8fc4-46fb-ac5d-193645f1e4c2"
+   "status": "active"
   },
   "PANW": {
    "date": "2026-11-18",
@@ -737,7 +746,9 @@
    "date": "2026-12-04",
    "decision_id": "2026-12-04|QQQ",
    "exits": [],
-   "log": [],
+   "log": [
+    "2026-12-07: position closed"
+   ],
    "opened": true,
    "placed": null,
    "plan": {
@@ -764,7 +775,7 @@
     "tp": null
    },
    "scale": [],
-   "status": "active",
+   "status": "closed",
    "waiting_on": "ddef4951-652d-4773-a76b-4448de227cb6"
   },
   "SNDK": {
@@ -931,7 +942,7 @@
    "decision_id": "2026-12-04|ULTA",
    "exits": [],
    "log": [],
-   "opened": false,
+   "opened": true,
    "placed": null,
    "plan": {
     "base": 0.1,
