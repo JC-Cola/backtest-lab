@@ -52,7 +52,9 @@ def run(rounds=10, per_round=10, markets=None, seed=0, quiet=False, mem_root=Non
             except Exception as ex:
                 if nm in U.CORE:
                     raise
-                log(f"skipping {nm} this run: {type(ex).__name__}")
+                why = ("no frozen session file yet (it appears when study 22's download freezes it)"
+                       if G.is_global(nm) and not G.exists(nm) else type(ex).__name__)
+                log(f"skipping {nm} this run: {why}")
         markets = keep
 
     evo = IEvolutionProposer(mem, seed)

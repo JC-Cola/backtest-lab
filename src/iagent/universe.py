@@ -23,7 +23,9 @@ CORE = ["SPY", "QQQ"]
 # Study-19 global session markets (2026-12-03): frozen files in data/global_sessions/, NOT from the Yahoo liquidity scan, so the
 # monthly refresh must never drop them (they are unioned in at run time, never stored in universe.json) and the nightly 5-minute
 # prefetch never sees them. Search names only: they have no lockbox.
-GLOBAL = ["FTSE", "DAX", "N225", "EURUSD-L", "GBPUSD-L", "USDJPY-T"]
+# 2026-12-07: US500-N / USTECH-N (study 22's US overnight session, 21:00 ET open) joined the list; they have no frozen file until study
+# 22's cloud download freezes them, so run_names only rotates the markets whose file exists (active_global) and the others are skipped.
+GLOBAL = ["FTSE", "DAX", "N225", "EURUSD-L", "GBPUSD-L", "USDJPY-T", "US500-N", "USTECH-N"]
 N_GLOBAL_PER_RUN = 2
 ETFS = ["IWM", "DIA", "XLF", "XLE", "XLK", "XLV", "XLY", "XLP", "XLI", "XLU", "SMH", "TLT", "GLD", "SLV", "HYG", "EEM", "ARKK"]
 N_NAMES, LOCKBOX_FRAC, MIN_PRICE, REFRESH_DAYS, PRE_TOP, SESSIONS = 40, 0.2, 5.0, 30, 100, 250
@@ -131,9 +133,17 @@ def ensure(root: Path, today: date | None = None, candidates=None, fetch=fetch_l
         return cur or default()
 
 
+def active_global() -> list[str]:
+    """The GLOBAL markets whose frozen session file exists (in GLOBAL's order); a missing file means "not active yet", not an error."""
+    from iagent import global_sessions as G
+    return [g for g in GLOBAL if G.exists(g)]
+
+
 def run_names(uni: dict, k: int = 6, seed: int = 0) -> list[str]:
     """SPY/QQQ plus a rotating subset of k other search names (memory and download budget of one 30-minute run), plus
-    N_GLOBAL_PER_RUN rotating global session markets (always from GLOBAL, whatever universe.json says)."""
+    N_GLOBAL_PER_RUN rotating global session markets (always from active_global(), whatever universe.json says; markets without a
+    frozen file are never drawn)."""
     others = [s for s in uni["search"] if s not in CORE and s not in GLOBAL]
     picked = CORE + sorted(random.Random(seed).sample(others, min(k, len(others))))
-    return picked + sorted(random.Random(f"global{seed}").sample(GLOBAL, N_GLOBAL_PER_RUN))
+    act = active_global()
+    return picked + sorted(random.Random(f"global{seed}").sample(act, min(N_GLOBAL_PER_RUN, len(act))))

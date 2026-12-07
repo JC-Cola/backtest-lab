@@ -13,6 +13,7 @@ START = 2021-01-01 (study 19 window), newest day first so an interrupted run sti
 """
 from __future__ import annotations
 
+import json
 import lzma
 import os
 import random
@@ -34,10 +35,17 @@ RAW = DIR / "raw"
 BASE = "https://datafeed.dukascopy.com/datafeed"
 START = date(2021, 1, 1)
 ASK_EVERY = 20
-WORKERS, LOW_WORKERS = int(os.environ.get("STUDY19_WORKERS", 8)), 4   # 8 by owner's instruction; env override for a latency-bound server
+WORKERS, LOW_WORKERS = int(os.environ.get("STUDY22_WORKERS") or os.environ.get("STUDY19_WORKERS", 8)), 4   # 8 by owner's instruction; env override for a latency-bound server
 # instrument -> integer price scale of the bi5 records (checked against known prices: USDJPY 132.343, EURUSD 1.07xxx)
 SCALE = {"DEUIDXEUR": 1000, "GBRIDXGBP": 1000, "JPNIDXJPY": 1000, "EURUSD": 100000, "GBPUSD": 100000, "USDJPY": 1000}
 INSTRUMENTS = list(SCALE)
+# Study 22 (2026-12-07): US index CFDs for the overnight session. Their integer price scale is NOT known in advance, so it is
+# checked on the first downloaded day (detect_scale) and recorded in data/global/scales.json; they are deliberately NOT in SCALE /
+# INSTRUMENTS, so study 19 (which iterates INSTRUMENTS) behaves exactly as before.
+INSTRUMENTS22 = ["USA500IDXUSD", "USATECHIDXUSD"]
+SCALE_CANDIDATES = (1, 10, 100, 1000)
+PLAUSIBLE = {"USA500IDXUSD": (1500.0, 10000.0), "USATECHIDXUSD": (3000.0, 40000.0)}     # SPX / NDX levels
+SCALES_FILE = "scales.json"
 REC = struct.Struct(">IIIIIf")
 REC_DT = np.dtype([("t", ">u4"), ("o", ">u4"), ("c", ">u4"), ("l", ">u4"), ("h", ">u4"), ("v", ">f4")])  # file order: time, open, close, low, high, volume
 
@@ -64,6 +72,51 @@ def raw_path(inst: str, d: date, side: str) -> Path:
 
 def url(inst: str, d: date, side: str) -> str:
     return f"{BASE}/{inst}/{d.year}/{d.month - 1:02d}/{d.day:02d}/{side}_candles_min_1.bi5"
+
+
+class ScaleError(RuntimeError):
+    """No candidate integer scale puts the instrument's mid in its plausible price range (or the check has no data)."""
+
+
+def detect_scale(inst: str, bid_blob: bytes, ask_blob: bytes | None = None, d: date | None = None) -> int:
+    """Pick the scale in SCALE_CANDIDATES that puts the median mid close of one day's file(s) inside PLAUSIBLE[inst].
+    Exactly one fitting scale -> it. Several fit (NDX's range spans more than 10x) -> the one nearest the range's geometric centre.
+    None fits, or the day is empty -> ScaleError (never guesses)."""
+    lo, hi = PLAUSIBLE[inst]
+    closes = []
+    for blob in (bid_blob, ask_blob):
+        if blob:
+            a = np.frombuffer(lzma.decompress(blob), dtype=REC_DT)
+            if len(a):
+                closes.append(np.median(a["c"].astype(float)))
+    if not closes:
+        raise ScaleError(f"{inst}: the scale check day has no data")
+    raw = float(np.mean(closes))
+    fit = [sc for sc in SCALE_CANDIDATES if lo <= raw / sc <= hi]
+    if not fit:
+        raise ScaleError(f"{inst}: median raw close {raw:.0f} / {SCALE_CANDIDATES} = {[round(raw / sc, 2) for sc in SCALE_CANDIDATES]} "
+                         f"never falls in the plausible range {lo:.0f}..{hi:.0f}{f' (day {d})' if d else ''}")
+    centre = (lo * hi) ** 0.5
+    return min(fit, key=lambda sc: abs(np.log(raw / sc / centre)))
+
+
+def scale_of(inst: str) -> int:
+    """Integer scale of an instrument: the fixed table for study 19's, the recorded check result (scales.json) for study 22's."""
+    if inst in SCALE:
+        return SCALE[inst]
+    f = DIR / SCALES_FILE
+    got = json.loads(f.read_text()) if f.exists() else {}
+    if inst not in got:
+        raise ScaleError(f"{inst}: price scale not checked yet (run detect_scale on the first downloaded day)")
+    return int(got[inst])
+
+
+def record_scale(inst: str, scale: int) -> None:
+    f = DIR / SCALES_FILE
+    got = json.loads(f.read_text()) if f.exists() else {}
+    got[inst] = int(scale)
+    DIR.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(got))
 
 
 def parse_bi5(blob: bytes, d: date, scale: int) -> pd.DataFrame:
@@ -122,9 +175,15 @@ def job_list(start: date = START, end: date | None = None, insts=INSTRUMENTS):
     return jobs
 
 
-def missing(start: date, end: date, insts=INSTRUMENTS):
+def job_list22(start: date, end: date, insts=INSTRUMENTS22):
+    """Study 22: BID and ASK for every weekday (the overnight session of day d lies inside UTC day d; the 16:00 ET close of the
+    previous weekday inside its UTC day), no spread sampling."""
+    return [(inst, d, side) for inst in insts for d in weekdays(start, end) for side in ("BID", "ASK")]
+
+
+def missing(start: date, end: date, insts=INSTRUMENTS, jobs=None):
     """Wanted files not in the raw cache yet (a 0-byte file counts as present: the server had no data that day)."""
-    return [j for j in job_list(start, end, insts) if not raw_path(*j).exists()]
+    return [j for j in (jobs if jobs is not None else job_list(start, end, insts)) if not raw_path(*j).exists()]
 
 
 def complete_span(end: date, insts=INSTRUMENTS, floor: date = START):
@@ -137,11 +196,13 @@ def complete_span(end: date, insts=INSTRUMENTS, floor: date = START):
     return None if newest >= end else newest + timedelta(days=1)
 
 
-def download(end: date | None = None, workers=WORKERS, insts=INSTRUMENTS, chunk=48, start: date = START, deadline: float | None = None):
+def download(end: date | None = None, workers=WORKERS, insts=INSTRUMENTS, chunk=48, start: date = START, deadline: float | None = None,
+             jobs_fn=None):
     """Newest-first parallel fetch. Starts with `workers` threads; if more than ~10% of a chunk's files exhaust their retries the
     pool drops to LOW_WORKERS for the rest of the run. Existing files are skipped, so the run is resumable. `deadline` = a
     time.time() value after which no new chunk is started (the caller still has to save its cache)."""
-    todo = sorted(missing(start, end or (date.today() - timedelta(days=1)), insts), key=lambda j: (-j[1].toordinal(), j[0], j[2]))  # newest first
+    end = end or (date.today() - timedelta(days=1))
+    todo = sorted(missing(start, end, insts, jobs=jobs_fn(start, end, insts) if jobs_fn else None), key=lambda j: (-j[1].toordinal(), j[0], j[2]))  # newest first
     print(f"{len(todo)} files to fetch, {workers} workers", flush=True)
     done = failed = 0
     t0 = time.time()
@@ -171,7 +232,7 @@ def build(inst: str, side: str) -> pd.DataFrame:
         if p.stat().st_size == 0:
             continue
         d = date(int(p.parent.parent.name), int(p.parent.name), int(p.name[:2]))
-        parts.append(parse_bi5(p.read_bytes(), d, SCALE[inst]))
+        parts.append(parse_bi5(p.read_bytes(), d, scale_of(inst)))
     df = pd.concat(parts).sort_index() if parts else pd.DataFrame()
     df = df[~df.index.duplicated()]
     df.to_pickle(DIR / f"{inst}_{side.lower()}.pkl")

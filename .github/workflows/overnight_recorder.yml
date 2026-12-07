@@ -1,0 +1,46 @@
+name: overnight_recorder
+# Records SPY/QQQ SIP minute bars and 30-minute-bucket quote spreads of the US overnight session (23/5 trading since 2026-12-06)
+# for the window "previous regular close -> 09:30 ET today" (study 22 compares its costs against these live spreads). Read-only
+# market data, NO orders. Dispatched by Supabase pg_cron; the maintainer adds the schedule '0 15 * * 1-5' UTC there (15:00 UTC is
+# 10:00/11:00 ET, after the 09:30 open plus the free plan's 15-minute SIP delay). workflow_dispatch only: GitHub's own cron drops runs.
+# Idempotent: a date already in agent_memory/overnight_spreads.csv is skipped, so a repeated dispatch is harmless.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: overnight-recorder
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Record the overnight window
+        env:
+          ALPACA_INTRADAY_API_KEY: ${{ secrets.ALPACA_INTRADAY_API_KEY }}
+          ALPACA_INTRADAY_SECRET_KEY: ${{ secrets.ALPACA_INTRADAY_SECRET_KEY }}
+        run: cd src && python overnight_recorder.py --once
+      - name: Commit data and spreads
+        if: always()  # a failed run must still save what it already recorded
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/overnight ] && git add -- data/overnight
+          [ -e agent_memory/overnight_spreads.csv ] && git add -- agent_memory/overnight_spreads.csv
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Overnight recorder $(TZ=America/New_York date '+%Y-%m-%d') New York"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

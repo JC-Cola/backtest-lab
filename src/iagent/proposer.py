@@ -35,7 +35,25 @@ GBP/USD in the London session) and USDJPY-T (USD/JPY in the Tokyo session). On t
 (FTSE and the two London FX pairs 08:00 London, DAX 09:00 Frankfurt, N225 and USDJPY-T 09:00 Tokyo), not 09:30 New York: "time" is
 minutes after that open and only the first 390 minutes of each session exist. Bars are 1-minute price bars (bid-side quotes; the spread is charged
 as cost, i.e. the mid-price convention; volume is quote-tick count, so the volume features are weaker there). Costs per side: 1 bp (N225 1.25 bp); stops and targets use the same basis points. The
-search years are 2021-01 to 2023-07; their held-out years are 2023-08 to 2026-11. Each market's own thresholds apply."""
+search years are 2021-01 to 2023-07; their held-out years are 2023-08 to 2026-11. Each market's own thresholds apply.
+Two more markets, when they are listed above: US500-N (S&P 500 index CFD) and USTECH-N (Nasdaq-100 index CFD) traded in the US OVERNIGHT
+session (US exchanges trade 23/5 since 2026-12-06; research only, here as index-CFD quotes). Minute 0 = 21:00 New York on the evening before
+the date (Sunday evening for Monday), so minute m is 21:00 + m minutes ("time" 60 = 22:00, 300 = 02:00, 360 = 03:00 ET) and only the first
+390 minutes (21:00-03:30 ET) exist; "previous close" there means the previous night's last bar, so gap and ret_prev_close describe the
+last 24 hours, not the regular-session gap. Costs per side: 3 bp or half the search-window median spread, whichever is larger (3x the regular-session
+1 bp, as published overnight spreads suggest); stops and targets use the same basis points."""
+
+OVERNIGHT_TEXT = """Overnight idea hints for US500-N / USTECH-N (from the literature; use only the features below, no new data):
+- European-open window: the equity premium is concentrated around the European open (Boyarchenko, Larsen & Whelan, "The Overnight Drift"; Bondarenko
+  & Muravyev, "Market Return Around the Clock"): a long held through 02:00-03:00 ET (time 300, hold 60) or 23:30-03:30 ET (time 150, a long hold of up
+  to 240 minutes), possibly only when ret_open or ret_30 is not already stretched. A 2026 New York Fed note found the effect flat in 2021-25, so
+  expect it to need a conditioning feature to survive 3 bp costs.
+- Overnight vs intraday reversal (Lou, Polk & Skouras, "A tug of war"): what the regular session just did tends to be partly reversed overnight, and
+  the overnight move partly reversed by the next day. Here the available proxy is the previous night's move (gap, ret_prev_close, prev_day_ret,
+  prev_day_ibs): fade a stretched ret_prev_close or gap with a short or long hold after the first hour.
+- Noise bands anchored at the 21:00 session open: the live Noise rule moved overnight (noise_z above its 90th percentile, or below its 10th, with vwap_dist
+  agreeing, decided on the hour from 22:00 (time 60, 120, ...), exit "close" = 03:30); thin overnight liquidity makes breakouts either cleaner or false, so also try the fade (noise_z extreme with
+  vwap_dist turning back) and vol_ratio / rvol_30 as the confirmation."""
 
 
 class IEvolutionProposer(EvolutionProposer):
@@ -54,6 +72,7 @@ for these markets: {markets} (SPY and QQQ on minute bars; the other names are th
 bars; you may only use the markets listed, the lab keeps other names untouched for confirmation). Each spec trades ONE name and
 makes at most one trade a day; there are no cross-sectional specs.
 {GLOBAL_TEXT}
+{OVERNIGHT_TEXT}
 Idea families (from the day-trader scanner): opening-range breakout (orb5/orb15/orb30 > p90 long, or < p10 short), bull flag /
 consolidation breakout (run_10d high with range_5d or consol_30 small, then hi20_dist or an orb feature turning positive), oversold
 bounce (rsi_14d or z_20d low, then ret_30 / ret_open turning up), gap-and-go (gap high with ret_open high) versus gap fade (gap
@@ -86,5 +105,6 @@ Most recent trials:
 class IWebResearchProposer(WebResearchProposer, IClaudeProposer):
     FOCUS = ("intraday rules on SPY, QQQ, the most-traded liquid US stocks and six global session markets (FTSE 100 / DAX / Nikkei 225 "
              "index CFDs, EUR/USD and GBP/USD in the London session, USD/JPY in the Tokyo session; minute 0 = that market's open, research "
-             "only, not tradable on Alpaca) (at most one trade a day per name, decided at a fixed time after the open): "
+             "only, not tradable on Alpaca) plus, when listed, the US overnight session (S&P 500 and Nasdaq-100 index CFDs from 21:00 ET; "
+             "European-open window, overnight-vs-intraday reversal, noise bands at the 21:00 open) (at most one trade a day per name, decided at a fixed time after the open): "
              "opening-range breakouts, flags, oversold bounces, gap-and-go/fade, relative-volume spikes")

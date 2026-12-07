@@ -78,3 +78,23 @@ the decision close and daily closes before today; tests perturb the future and c
 * **Data caveat**: the ASK side exists only on a 1-in-20 sample of days, so the bars are BID quotes (study 19's own convention) and the
   spread is charged as cost.
 * **K_PER_MONTH 3 -> 5** (owner decision 2026-12-01, raised now that the global markets joined). Pacing lowered from 9 to 6 days (PACE_DAYS) so 5 shots fit in a calendar month.
+
+## Methods note 2026-12-07: two US overnight markets (US500-N, USTECH-N), K_PER_MONTH unchanged
+* **Markets**: `US500-N` (S&P 500 index CFD) and `USTECH-N` (Nasdaq-100 index CFD) in the US **overnight** session (US exchanges trade
+  23/5 since 2026-12-06). Registered in `universe.GLOBAL` / `global_sessions.IDS` like the six study-19 markets: search names only, no
+  lockbox, same windows (search 2021-01-01..2023-07-27, held-out 2023-07-28..2026-11-30), same gate with the market's **own**
+  buy-and-hold Sharpe as the held-out benchmark. Minute 0 of every session is 21:00 New York on the evening before the date (Sunday
+  evening for Monday); the first 390 minutes (21:00-03:30 ET) are mapped onto the 09:30 grid, Dukascopy **BID** minute bars (the study-19
+  convention), sessions with at least 80% of their minutes quoted. "Previous close" on these markets is the previous night's last bar.
+* **Costs**: per side `max(3 bp, half the search-window median spread)` (3x the regular-session 1 bp, as published overnight spreads
+  suggest; the floor is the study-22 floor). Until the freeze measures the spread, `SEARCH_SPREAD_BP` holds a conservative 6 bp
+  placeholder (3 bp per side); the freeze writes `data/global_sessions/<ID>.json` with the measured value and `cost_for` then uses it.
+* **Activation**: the two files do not exist yet. They are produced by study 22's cloud download (`.github/workflows/study22.yml`,
+  `src/study22_cloud.py`: the Dukascopy USA500IDXUSD / USATECHIDXUSD BID+ASK history, resumable over several hourly runs), which freezes them
+  when it finishes. Until then both markets are **skipped with a log line** ("no frozen session file yet"), are never drawn into a run
+  (`universe.active_global`), and are not counted anywhere; after the freeze they join the rotation with no further change. If the
+  instrument or its price scale cannot be verified, study 22 reports "no data" and no file is frozen.
+* **Proposer**: the idea generator is told these sessions exist and gets literature-grounded overnight hints (European-open window
+  02:00-03:00 / 23:30-03:30 ET, overnight-vs-intraday reversal, noise bands anchored at the 21:00 open); no new data sources.
+* **Held-out budget unchanged and shared**: `K_PER_MONTH = 5` for ALL markets together; the overnight markets get no shots of their own, and
+  their shots count in the same BH family.

@@ -1,0 +1,99 @@
+name: study22
+# Study 22 (STUDY22_PLAN.md): the US overnight session (23/5 trading since 2026-12-06) on Dukascopy USA500IDXUSD / USATECHIDXUSD.
+# One job only: Dukascopy throttles per IP, so the download must not be spread over parallel runners. Each hourly run restores
+# data/global (cache), downloads BID+ASK newest-first for up to ~5 h, saves the cache (even on failure/timeout) and exits; the next
+# run resumes. When the download is complete the same run restores the nightly SPY/QQQ minute cache (or downloads it with the
+# INTRADAY Alpaca keys, read-only), runs src/study22.py and freezes data/global_sessions/US500-N.pkl.gz + USTECH-N.pkl.gz (the
+# self-learning search's two overnight markets); the job commits those files + results/study22.{json,md}. After the final results the
+# script exits at once. No orders are placed by this study.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 * * * *"
+
+concurrency:
+  group: study22
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  study22:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Already final?
+        id: gate
+        run: |
+          if python -c "import json,sys; sys.exit(0 if json.load(open('results/study22.json')).get('final') else 1)" 2>/dev/null; then
+            echo "final=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "final=false" >> "$GITHUB_OUTPUT"
+          fi
+      # The key carries the run id so every run saves a fresh cache; restore-keys picks the newest one (like study19.yml).
+      - uses: actions/cache/restore@v4
+        if: steps.gate.outputs.final != 'true'
+        with:
+          path: data/global
+          key: study22-${{ github.run_id }}
+          restore-keys: |
+            study22-
+      - name: Download (16 workers, backoff + jitter, drops to 4 on exhausted retries) + scale check
+        id: dl
+        if: steps.gate.outputs.final != 'true'
+        env:
+          STUDY22_WORKERS: "16"
+          STUDY22_BUDGET_MIN: "300"     # stop downloading after 5 h to leave time to save the cache
+        run: cd src && python study22_cloud.py
+      - name: Restore the nightly cache (SPY/QQQ regular-session minutes), only once the download is complete
+        uses: actions/cache/restore@v4
+        if: steps.dl.outputs.complete == 'true'
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: |
+            data-
+      - name: Keep the committed data files as checked out (the restore may carry older copies)
+        if: steps.dl.outputs.complete == 'true'
+        run: git checkout -- data/global_sessions data/fomc_dates.csv
+      - name: Minute data (only when the cache had none; read-only market data)
+        if: steps.dl.outputs.complete == 'true'
+        env:
+          ALPACA_INTRADAY_API_KEY: ${{ secrets.ALPACA_INTRADAY_API_KEY }}
+          ALPACA_INTRADAY_SECRET_KEY: ${{ secrets.ALPACA_INTRADAY_SECRET_KEY }}
+        run: |
+          if [ ! -f data/intraday/SPY.pkl ] || [ ! -f data/intraday/QQQ.pkl ]; then cd src && python intraday_data.py SPY QQQ; fi
+      - name: Study 22 + freeze the overnight session files
+        id: fin
+        if: steps.dl.outputs.complete == 'true'
+        run: cd src && python study22_cloud.py --finish
+      - name: Drop rebuilt pickles from the cache (they are re-made from the raw files in a minute)
+        if: always() && steps.gate.outputs.final != 'true'
+        run: rm -f data/global/*.pkl
+      - uses: actions/cache/save@v4
+        if: always() && steps.gate.outputs.final != 'true'
+        with:
+          path: data/global
+          key: study22-${{ github.run_id }}
+      - name: Commit results and the frozen overnight files (only once a verdict exists)
+        if: steps.fin.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in results/study22.json results/study22.md data/global_sessions/US500-N.pkl.gz data/global_sessions/USTECH-N.pkl.gz data/global_sessions/US500-N.json data/global_sessions/USTECH-N.json; do
+            [ -e "$f" ] && git add -- "$f"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Study 22: US overnight session results + frozen overnight markets ($(date -u +%F))"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

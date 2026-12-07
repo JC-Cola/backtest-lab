@@ -24,13 +24,15 @@ def long_days(n=1700, seed=5, start="2021-01-04"):
 
 
 def test_constants_agree():
-    assert U.GLOBAL == G.IDS == ["FTSE", "DAX", "N225", "EURUSD-L", "GBPUSD-L", "USDJPY-T"]
+    assert U.GLOBAL == G.IDS == G.IDS19 + G.OVERNIGHT
+    assert G.IDS19 == ["FTSE", "DAX", "N225", "EURUSD-L", "GBPUSD-L", "USDJPY-T"] and G.OVERNIGHT == ["US500-N", "USTECH-N"]
     assert H.K_PER_MONTH == 5
 
 
 def test_cost_per_side_is_max_one_bp_or_half_the_search_spread():
     got = {k: round(G.cost_for(k) * 1e4, 3) for k in G.IDS}
-    assert got == {"FTSE": 1.0, "DAX": 1.0, "N225": 1.245, "EURUSD-L": 1.0, "GBPUSD-L": 1.0, "USDJPY-T": 1.0}
+    assert got == {"FTSE": 1.0, "DAX": 1.0, "N225": 1.245, "EURUSD-L": 1.0, "GBPUSD-L": 1.0, "USDJPY-T": 1.0,
+                   "US500-N": 3.0, "USTECH-N": 3.0}                          # overnight: max(3 bp, 6 bp placeholder spread / 2)
     assert G.cost_for("SPY") == I.COST == G.cost_for("AAPL")
 
 
@@ -121,7 +123,7 @@ def test_run_names_include_two_global_ids_and_rotate():
         g = [x for x in n if x in U.GLOBAL]
         assert n[:2] == ["SPY", "QQQ"] and len(g) == 2 and len(set(n)) == len(n) == 10
         seen |= set(g)
-    assert seen == set(U.GLOBAL)                                             # every global market gets its turn
+    assert seen == set(U.active_global()) and not seen & set(G.OVERNIGHT) - set(U.active_global())   # every ACTIVE global market gets its turn
     assert U.run_names(uni, 6, 3) == U.run_names(uni, 6, 3)                  # seeded
     assert U.run_names(U.default(), 6, 1)[:2] == ["SPY", "QQQ"]              # default universe still works
 
@@ -201,3 +203,69 @@ def test_loop_scores_global_specs_without_touching_held_out(tmp_path, monkeypatc
         assert any(t["spec"]["market"] == "FTSE" and t.get("status") == "scored" for t in mem.trials)
     finally:
         S.register_markets([])
+
+
+# ---------------------------------------------------------------- overnight markets (study 22): skipped until their files are frozen
+def test_overnight_markets_are_registered_with_window_cost_and_no_lockbox():
+    assert G.is_global("US500-N") and G.is_global("USTECH-N") and not G.is_global("SPY")
+    assert G.cost_for("US500-N") == pytest.approx(3e-4) and G.cost_for("USTECH-N") == pytest.approx(3e-4)
+    m = P.Market("USTECH-N", long_days())
+    d = m.D.dates
+    assert d[m.search.stop - 1] <= pd.Timestamp("2023-07-27") < d[m.search.stop] and m.cost == pytest.approx(3e-4)
+    assert d[m.holdout.start] >= pd.Timestamp("2023-07-28")
+    assert P.global_extra(m)["lockbox"]["n_names"] == 0                          # own buy-and-hold benchmark, no lockbox
+    from iagent import shots as H
+    assert H.K_PER_MONTH == 5                                                    # shared budget unchanged
+
+
+def test_measured_spread_sidecar_sets_the_overnight_cost(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "DIR", tmp_path)
+    (tmp_path / "US500-N.json").write_text('{"search_median_spread_bp": 9.0, "sessions": 10}')
+    (tmp_path / "USTECH-N.json").write_text('{"search_median_spread_bp": 2.0, "sessions": 10}')
+    assert G.cost_for("US500-N") == pytest.approx(4.5e-4) and G.cost_for("USTECH-N") == pytest.approx(3e-4)   # floor 3 bp
+    assert G.cost_for("FTSE") == pytest.approx(1e-4)                                                          # untouched
+
+
+def test_missing_frozen_overnight_files_are_skipped_not_counted(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(G, "DIR", tmp_path)                                      # no frozen file anywhere
+    assert G.available_ids() == [] and U.active_global() == []
+    uni = {"search": ["SPY", "QQQ"], "lockbox": [], "ever_lockbox": [], "ranked": []}
+    assert U.run_names(uni, 6, 1) == ["SPY", "QQQ"]                              # nothing to draw: no crash, no global names
+    days = {"SPY": long_days(260, seed=1, start="2022-01-03"), "QQQ": long_days(260, seed=2, start="2022-01-03")}
+    # days=None path with explicit markets: the overnight ones are skipped with a log line and never become trials
+    monkeypatch.setattr(bars5, "load_days", lambda sym, download=False: days[sym] if sym in days else G.load_frame(sym))
+    mem = run(rounds=1, per_round=3, markets=["SPY", "QQQ", "US500-N", "USTECH-N"], mem_root=tmp_path / "mem", universe=uni, spend=False,
+              proposer="evolution")
+    out = capsys.readouterr().out
+    assert "skipping US500-N this run: no frozen session file yet" in out and "skipping USTECH-N this run" in out
+    assert all(t["spec"]["market"] in ("SPY", "QQQ") for t in mem.trials if t.get("spec"))
+    with pytest.raises(FileNotFoundError):
+        bars5.load_days("US500-N")
+
+
+def test_overnight_files_join_the_rotation_once_frozen(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "DIR", tmp_path)
+    for k in ("FTSE", "US500-N"):
+        G.path(k).write_bytes(b"x")
+    assert U.active_global() == ["FTSE", "US500-N"]
+    uni = {"search": ["SPY", "QQQ"], "lockbox": [], "ever_lockbox": [], "ranked": []}
+    assert set(U.run_names(uni, 6, 2)) == {"SPY", "QQQ", "FTSE", "US500-N"}
+
+
+def test_freeze_overnight_file_has_the_format_the_loader_reads(tmp_path):
+    import study22_data as D22
+    from datetime import date
+    from test_study22 import synth_frames, trading, HOL
+    days = trading(date(2022, 11, 1), date(2022, 11, 14))   # inside the agent's search window
+    bid, ask = synth_frames(days, seed=2, spread=0.04)
+    out = tmp_path / "US500-N.pkl.gz"
+    r = G.build_overnight("US500-N", bid, ask, out=out, holidays=HOL)
+    assert r["sessions"] == len(days) and (tmp_path / "US500-N.json").exists()
+    df = pd.read_pickle(out)
+    assert str(df.index.tz) == "America/New_York" and df.dtypes.eq("float32").all() and df.index.is_monotonic_increasing
+    assert (df.index.hour * 60 + df.index.minute).min() == 570 and len(df) == len(days) * 390          # 390 minutes on the 09:30 grid
+    D = I.Days.from_frame(df)
+    assert D.n == len(days) and D.last[0] == 389 and D.P.shape == (len(days), 391)
+    first = D22.build_sessions(bid, ask, days[0], days[-1], HOL)[0]
+    assert D.O[0, 0] == pytest.approx(first.bO[0, 0], rel=1e-6) and D.O[0, 300] == pytest.approx(first.bO[0, 300], rel=1e-6)   # BID bars
+    assert r["search_median_spread_bp"] == pytest.approx(4.0, abs=0.2)                                  # 0.04 / 100 = 4 bp full spread

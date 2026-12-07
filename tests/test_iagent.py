@@ -183,7 +183,7 @@ def test_journal_hashes_still_valid():
     from iagent import universe as U
     uni = U.read(j) or U.default()
     old = set(S.EXTRA_MARKETS)
-    S.register_markets(uni["search"] + uni["lockbox"])      # as research runs do (loop.py); journal holds 42-name records
+    S.register_markets(uni["search"] + uni["lockbox"] + U.GLOBAL)   # as research runs do (loop.py); journal holds 42 names + global markets
     try:
         _check_journal(j, iter_records)
     finally:
