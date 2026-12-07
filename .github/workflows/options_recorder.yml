@@ -1,0 +1,62 @@
+name: options_recorder
+# Records SPY/QQQ option-chain snapshots (quotes, spreads, greeks; 2 nearest expirations, strikes within +-3%) to measure option
+# spreads in Alpaca's new Early Morning options session (07:30-09:25 ET) against regular hours. The free plan's options feed is
+# "indicative" (recorded in every row); the historical API has no quotes, so spreads are captured live. Read-only market data, NO orders.
+# workflow_dispatch only, dispatched by Supabase pg_cron (GitHub's own cron drops runs):
+#   12:35, 13:00, 13:20 UTC with mode=snap  (inside the early session in both EST and EDT)
+#   15:00 UTC with mode=snap                (regular-hours comparison)
+#   15:05 UTC with mode=bars                (separate dispatch: 1-minute option bars 07:30-09:30 ET of today's early-session contracts)
+# Idempotent: repeated snapshots in the same minute and an existing bars file are skipped.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "snap (options snapshot) or bars (early-session option bars of today)"
+        type: choice
+        options: [snap, bars]
+        default: snap
+
+concurrency:
+  group: options-recorder
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Record options data
+        env:
+          ALPACA_INTRADAY_API_KEY: ${{ secrets.ALPACA_INTRADAY_API_KEY }}
+          ALPACA_INTRADAY_SECRET_KEY: ${{ secrets.ALPACA_INTRADAY_SECRET_KEY }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          cd src
+          if [ "${MODE:-snap}" = "bars" ]; then
+            python options_recorder.py --bars "$(TZ=America/New_York date +%F)"
+          else
+            python options_recorder.py --once
+          fi
+      - name: Commit data and spreads
+        if: always()  # a failed run must still save what it already recorded
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/options ] && git add -- data/options
+          [ -e agent_memory/options_spreads.csv ] && git add -- agent_memory/options_spreads.csv
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Options recorder $(TZ=America/New_York date '+%Y-%m-%d %H:%M') New York"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
