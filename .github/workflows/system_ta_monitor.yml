@@ -1,7 +1,11 @@
 name: system_ta_monitor
 # System C plan monitor (PAPER account, no model calls): scale-in triggers, plan exits, expiry, and "every open position has its
 # stop live". Runs in ~10-30 s. Timer: Supabase pg_cron dispatches this every 5 minutes, 14:30-21:00 UTC on weekdays
-# (US market hours in winter/EST; shift one hour earlier in summer/EDT). The script exits at once when the market is closed.
+# (US market hours in winter/EST; shift one hour earlier in summer/EDT). Since the 23/5 exchange hours (2026-12-06) pg_cron ALSO
+# dispatches it every 15 minutes off-hours ('*/15 0-12,22-23 * * 1-5' and '*/15 0,1 * * 6' UTC); the script decides the session
+# itself (pre 04:00-09:30, post 16:00-20:00, overnight 21:00-04:00 ET, from the broker calendar) and exits at once outside one.
+# Off-hours it also does the stop-exit (src/ta_offhours.py): a stop breached outside the regular session gets a limit DAY
+# extended-hours exit order, since resting GTC stops only trigger in the regular session.
 # State: agent_memory/system_ta_plans.json (committed only when it changed). Telegram only when an order is placed/cancelled.
 on:
   workflow_dispatch:   # timer: Supabase pg_cron job bl-system-ta-monitor, every 5 min 13-21 UTC weekdays

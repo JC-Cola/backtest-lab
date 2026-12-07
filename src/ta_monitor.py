@@ -11,6 +11,7 @@ only changes when something happened (so the workflow's commit is empty on quiet
 Per run: scale-ins ("above X" = last completed 5-min close >= X on SUSTAIN=3 consecutive checks, "below" mirrored, "near X"
 = within 0.5% on one check), plan exit triggers (market close, stops cancelled first), expiry (valid_days sessions), and
 "every open position has its stop live" (re-placed if it was cancelled; gapped through the stop -> market exit). Telegram only when an order is placed/cancelled.
+Market closed: ta_offhours.py acts inside the pre/post/overnight sessions (stop breached -> cancel stops, limit DAY extended-hours exit).
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ from pathlib import Path
 
 import ta_broker as TB
 import ta_ledger as L
+import ta_offhours as OH
 import ta_plan as P
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,7 +184,7 @@ def sync_protection(broker, sym, rec, qty, orders, now, sleep=time.sleep):
     live = TB.protective_orders(orders, sym, qty)
     # a pending entry/rebalance/scale/exit order (not a stop/target): leave protection alone until it fills (wash-trade rejects)
     # our own protection is tagged "tap-": one left over on the wrong side (the position flipped) is stale, not pending -> cancelled below
-    mine = lambda o: str(getattr(o, "client_order_id", "") or "").startswith(("tap-stop-", "tap-oco-", "tap-tp-"))   # not tap-sc- (scale-ins)
+    mine = lambda o: str(getattr(o, "client_order_id", "") or "").startswith(("tap-stop-", "tap-oco-", "tap-tp-", "tap-nx-"))   # not tap-sc- (scale-ins)
     stale = [o for o in orders if o.symbol == sym and o not in live and mine(o) and TB._v(o.status) in TB.LIVE]
     pend = [o for o in orders if o.symbol == sym and o not in live and not mine(o) and TB._v(o.status) in TB.LIVE]
     if pend:
@@ -286,7 +288,7 @@ def run_once(broker, state, bars, now=None, sleep=time.sleep):
     events = []
     equity = float(broker.get_account().equity)
     held = TB.held_qty(broker)
-    orders = TB.open_orders(broker)
+    orders = OH.handoff(broker, state, TB.open_orders(broker), now, sleep, events)   # open tap-nx exit orders cancelled first
     for sym, rec in sorted(state["plans"].items()):
         if rec.get("status") != "active":
             continue
@@ -364,6 +366,7 @@ def run_once(broker, state, bars, now=None, sleep=time.sleep):
                 qty += side * fq
             events.append(f"{sym}: scale-in +{s['size_x']:g}x ({s['condition']} ${s['price']:g}) bought {n} sh at market ({st})")
         ev = sync_protection(broker, sym, rec, qty, TB.open_orders(broker, sym) if events else orders, now, sleep)
+        ev = OH.after_sync(sym, rec, ev, now)
         if ev:
             events.append(ev)
     return events
@@ -427,15 +430,14 @@ def nightly(broker, state, night, closes, build, held=None, sleep=time.sleep):
 
 
 # ---------- CLI ----------
-def monitor(broker=None, state_path=PLANS, bars_fn=fetch_5min, send=None, now=None, sleep=time.sleep):
+def monitor(broker=None, state_path=PLANS, bars_fn=fetch_5min, send=None, now=None, sleep=time.sleep, off_bars_fn=None):
     now = now or datetime.now(timezone.utc)
     broker = broker or TB.client_from_env()
     if broker is None:
         print("ta_monitor: no ALPACA_TA keys")
         return 0
     if not broker.get_clock().is_open:
-        print("ta_monitor: market closed")
-        return 0
+        return OH.monitor(broker, state_path, off_bars_fn, send, now, sleep)
     state = load(state_path)
     before = json.dumps(state, sort_keys=True)
     syms = sorted(state["plans"])
