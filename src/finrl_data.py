@@ -3,6 +3,7 @@ CSV (data/finrl16_ohlcv.csv, ignored by git via data/*.csv). FinRL format: date 
 """
 from __future__ import annotations
 
+import time
 from datetime import date
 from pathlib import Path
 
@@ -30,7 +31,15 @@ def download(path: Path = CACHE) -> pd.DataFrame:
     raw = yf.download(syms, start=START, interval="1d", auto_adjust=True, progress=False, group_by="ticker")
     parts = []
     for t in syms:
-        d = raw[t].dropna(subset=["Close"]).copy()
+        d = raw[t].dropna(subset=["Close"]).copy() if t in raw.columns.get_level_values(0) else raw.iloc[:0]
+        for _ in range(3):   # a ticker the batch dropped (e.g. yfinance's "database is locked" cache error): retry it alone
+            if len(d):
+                break
+            time.sleep(2)
+            one = yf.download(t, start=START, interval="1d", auto_adjust=True, progress=False, threads=False, multi_level_index=False)
+            d = one.dropna(subset=["Close"]).copy() if "Close" in one else one.iloc[:0]
+        if not len(d):
+            raise RuntimeError(f"no Yahoo prices for {t} after 3 retries")
         d.columns = [c.lower() for c in d.columns]
         d["tic"] = t
         d["date"] = d.index.strftime("%Y-%m-%d")
