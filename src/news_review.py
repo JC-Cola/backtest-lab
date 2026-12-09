@@ -122,16 +122,17 @@ def parse_review(out):
         return None
 
 
-def review_one(sh, ask, timeout=CALL_TIMEOUT):
-    """One review; never raises. `ask(prompt, schema, timeout)` is claude_cli.ask-compatible."""
+def review_one(sh, ask, timeout=CALL_TIMEOUT, prompt_fn=None):
+    """One review; never raises. `ask(prompt, schema, timeout)` is claude_cli.ask-compatible. `prompt_fn(sh)` replaces build_prompt
+    (the news-memory reviewer adds a block of past outcomes to the same prompt)."""
     try:
-        return parse_review(ask(build_prompt(sh), SCHEMA, timeout=timeout)) or dict(NO_REVIEW)
+        return parse_review(ask((prompt_fn or build_prompt)(sh), SCHEMA, timeout=timeout)) or dict(NO_REVIEW)
     except Exception:
         return dict(NO_REVIEW)
 
 
 def review_all(shocks, ask=None, max_calls=MAX_CALLS, budget_s=BUDGET_S, timeout=CALL_TIMEOUT, workers=WORKERS,
-               clock=time.monotonic):
+               clock=time.monotonic, prompt_fn=None):
     """{shock id: review dict} for the first `max_calls` shocks (callers pass them best-first); every other shock, and
     every one after the time budget ran out or the CLI looks dead, gets {"status": "no review"}."""
     if ask is None:
@@ -143,7 +144,7 @@ def review_all(shocks, ask=None, max_calls=MAX_CALLS, budget_s=BUDGET_S, timeout
     def work(sh):
         if clock() - t0 > budget_s or (state["ok"] == 0 and state["bad"] >= BAIL_AFTER):
             return dict(NO_REVIEW)
-        r = review_one(sh, ask, min(timeout, max(5, int(budget_s - (clock() - t0)))))
+        r = review_one(sh, ask, min(timeout, max(5, int(budget_s - (clock() - t0)))), prompt_fn)
         state["ok" if r.get("status") == "ok" else "bad"] += 1
         return r
 

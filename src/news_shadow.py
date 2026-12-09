@@ -9,7 +9,9 @@ Each shock records day-trader-skill style extras (relative volume, gap, SPY move
 ranked by |abnormal move| x relative volume and only the top CAP per night are kept. Each kept shock gets a
 TradingAgents-style LLM review (news_review.py). Each shock opens hypothetical trades: momentum (follow the move) and
 reversal (fade it), plus an "llm" rule that follows the risk manager (continue = momentum side, reverse = reversal side,
-unclear = no trade), each held 1 and 5 trading days; entry at the next session's open, exit at the open h sessions after
+unclear = no trade), each held 1 and 5 trading days; plus two self-learning rules (news_memory.py): "learned" (trades the
+(catalyst, direction) cells of the news-impact table whose shrunk follow-through clears costs, hold 1 or 5) and "llm_mem" (a second
+LLM review that also sees what past news like this did, 5 days); entry at the next session's open, exit at the open h sessions after
 entry, 0.05% cost per side. State: agent_memory/news_shadow.json. Each night it also fills entries/exits from daily
 bars, so re-running is idempotent. Telegram: one short message per night.
 """
@@ -24,6 +26,7 @@ import time as _time
 from datetime import date, datetime, time, timedelta, timezone
 
 import news_feed
+import news_memory
 import news_scan
 import telegram
 from report import MEM, NY
@@ -38,7 +41,10 @@ MIN_RETURNS = 40
 MULT = 2.0
 HOLDS = (1, 5)
 RULES = ("momentum", "reversal")
-ALL_RULES = RULES + (LLM,)
+LEARNED = "learned"    # follows the news-impact memory table (news_memory.learned_decision); hold chosen per shock
+LLM_MEM = "llm_mem"    # LLM risk manager that also sees what past news like this did (shock["review_mem"]); 5 days
+ALL_RULES = RULES + (LLM, LEARNED, LLM_MEM)
+MEM_HOLD = 5
 COST = 0.0005          # per side
 TAG = "shadow / not traded"
 MINUS = "−"
@@ -107,21 +113,29 @@ def trade_id(sym, day, rule, hold):
     return f"{sym}|{day}|{rule}|{hold}d"
 
 
-def llm_rule(shock):
-    """The side the LLM risk manager would take: 'momentum' (continue), 'reversal' (reverse) or None (unclear / no review)."""
-    r = shock.get("review") or {}
+def llm_rule(shock, key="review"):
+    """The side the LLM risk manager would take: 'momentum' (continue), 'reversal' (reverse) or None (unclear / no review).
+    key='review_mem' reads the second, memory-aware review."""
+    r = shock.get(key) or {}
     return {"continue": "momentum", "reverse": "reversal"}.get(r.get("direction")) if r.get("status") == "ok" else None
 
 
 def new_trades(shock):
-    def mk(rule, h, side):
+    def mk(rule, h, side, **extra):
         return {"id": trade_id(shock["symbol"], shock["date"], rule, h), "symbol": shock["symbol"], "signal_date": shock["date"],
                 "rule": rule, "hold": h, "side": side, "status": "pending",
-                "entry_date": None, "entry_px": None, "exit_date": None, "exit_px": None, "pnl_pct": None}
+                "entry_date": None, "entry_px": None, "exit_date": None, "exit_px": None, "pnl_pct": None, **extra}
     out = [mk(rule, h, side_for(rule, shock["ret"])) for rule in RULES for h in HOLDS]
     follow = llm_rule(shock)
     if follow:
         out += [mk(LLM, h, side_for(follow, shock["ret"])) for h in HOLDS]
+    lr = shock.get("learned")   # decided on the night of the shock from the table as of then; never recomputed
+    if lr:
+        out.append(mk(LEARNED, lr["hold"], side_for(lr["rule"], shock["ret"]),
+                      cell={k: lr.get(k) for k in ("cell", "src", "n", "shrunk", "mean")}))
+    mem = llm_rule(shock, "review_mem")
+    if mem:
+        out.append(mk(LLM_MEM, MEM_HOLD, side_for(mem, shock["ret"])))
     return out
 
 
@@ -207,12 +221,16 @@ def finnhub_context(sym, day, recs=None, surprises=None):
         return {}
 
 
-def run(state, bars, day, news_fn, review_fn=None, symbols=None, cap=CAP, context_fn=None):
+def run(state, bars, day, news_fn, review_fn=None, symbols=None, cap=CAP, context_fn=None, memory=None, mem_review_fn=None):
     """One nightly pass. Records new shocks of `day` (top `cap` by score; shocks already recorded for the day count
     against the cap, so re-runs add nothing), reviews them, opens their hypothetical trades, then settles all trades.
     news_fn(sym, prev_day, day) -> [headline], or None to skip detection (settle only).
-    review_fn(new_records_best_first) -> {id: review dict} (optional). Returns the list of NEW shocks, best first."""
+    review_fn(new_records_best_first) -> {id: review dict} (optional). Returns the list of NEW shocks, best first.
+    memory (news_memory state dict, optional) switches on the self-learning rules: before deciding, its events are synced from the recorded
+    shocks and the table is rebuilt as of `day` (walk-forward), each new shock gets shock["learned"] (a decision or None) and, via
+    mem_review_fn(shocks_with_ok_review, table) -> {id: review}, shock["review_mem"]."""
     new = []
+    table = news_memory.update(memory, state["shocks"], bars, day) if memory is not None else None
     have = {s["id"] for s in state["shocks"]}
     if news_fn is not None:
         symbols = symbols or [s for s in bars if s != MARKET]
@@ -228,7 +246,17 @@ def run(state, bars, day, news_fn, review_fn=None, symbols=None, cap=CAP, contex
             reviews = review_fn(new) or {}
             for r in new:
                 r["review"] = reviews.get(r["id"]) or {"status": "no review"}
+        if table is not None:
+            for r in new:
+                r["learned"] = news_memory.learned_decision(r.get("review"), r["ret"], table)
+            ok = [r for r in new if (r.get("review") or {}).get("status") == "ok"]
+            mreviews = (mem_review_fn(ok, table) or {}) if (ok and mem_review_fn) else {}
+            for r in ok:
+                if mem_review_fn:
+                    r["review_mem"] = mreviews.get(r["id"]) or {"status": "no review"}
         state["shocks"].extend(new)
+        if memory is not None:
+            news_memory.sync_live(memory, new, bars)
         if new:
             state["started"] = state["started"] or day
     ids = {t["id"] for t in state["trades"]}
@@ -401,7 +429,10 @@ def main(argv=None):
                 print(f"news_shadow: market news unavailable ({type(ex).__name__}: {str(ex)[:80]}); no new shocks tonight", file=sys.stderr)
     t2 = _time.monotonic()
     review_fn = None if a.no_llm else (lambda recs: news_review.review_all(recs, max_calls=a.max_reviews))
-    new = run(state, bars, day, news_fn, review_fn, syms, context_fn=finnhub_context) if day else []
+    mem_fn = None if a.no_llm else (lambda recs, table: news_review.review_all(   # llm_mem: its own, equal cap
+        recs, max_calls=a.max_reviews, prompt_fn=lambda sh: news_memory.build_mem_prompt(sh, table)))
+    memory = news_memory.load()
+    new = run(state, bars, day, news_fn, review_fn, syms, context_fn=finnhub_context, memory=memory, mem_review_fn=mem_fn) if day else []
     t3 = _time.monotonic()
     print(f"timing: bars {t1 - t0:.0f}s ({len(bars)} symbols), news {t2 - t1:.0f}s ({nart} articles), detect+review {t3 - t2:.0f}s"
           + ("" if a.no_llm else f"; Claude reported cost ${claude_cli.spent():.2f}"))
@@ -414,12 +445,14 @@ def main(argv=None):
             print(f"     bull: {r['bull']}\n     bear: {r['bear']}\n     risk mgr: {r['direction']} ({r['confidence']}) {r['rationale']}")
         for t in (t for t in state["trades"] if t["id"].startswith(sh["id"] + "|")):
             print(f"   {t['rule']} {t['hold']}d {t['side']}")
+    print(f"news memory: {len(memory['events'])} events, table as of {memory.get('asof')}")
     line = summary_line(state)
     if line:
         print(line)
     if a.dry_run:
         return 0
     save_state(state)
+    news_memory.save(memory)
     if new:  # one message per night, however many shocks
         telegram.send(nightly_message(new, day, len(syms)))
     return 0

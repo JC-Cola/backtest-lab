@@ -372,6 +372,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   <button data-f="compare" aria-pressed="false"><b>Compare</b><small>all accounts side by side</small></button>
 </nav>
 <nav class="mainsw" id="nvar" aria-label="Which News trader variant to show" hidden></nav>
+<p class="note" id="nvar-note" hidden></p>
 <div class="livebar" id="livebar"><span id="live-badge" role="status"></span></div>
 
 <section class="acct" id="acct" hidden>
@@ -499,6 +500,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   <div class="cal-sum" id="news-sum"></div>
   <p class="note" id="news-note"></p>
   <div class="panel bh"><div class="bh-head"><div><span class="cap">Running average return per trade, by rule and holding time</span></div><div class="cmp-key" id="news-key"></div></div><div class="bh-plot" id="news-plot"></div></div>
+  <div class="panel" id="news-impact-panel" hidden><div class="ph"><span class="cap">What news does</span><span class="r" id="news-impact-r"></span></div><div class="tvwrap"><table class="tvtab" id="news-impact"></table></div></div>
   <div class="panel"><div class="ph"><span class="cap">Results by rule and holding time (closed trades)</span></div><div class="tvwrap"><table class="tvtab" id="news-rules"></table></div></div>
   <div class="panel"><div class="ph"><span class="cap">By catalyst and by AI confidence</span></div><div class="tvwrap"><table class="tvtab" id="news-by"></table></div></div>
   <div class="panel"><div class="ph"><span class="cap">Latest shocks</span><span class="r" id="news-shocks-r"></span></div><div class="tvwrap"><table class="tvtab" id="news-shocks"></table></div></div>
@@ -1009,11 +1011,11 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   let lfilter = "intraday";  // "intraday" | "qlib" | "ta" | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows and anything unknown open on Intraday
   try { let f = localStorage.getItem("lab-lfilter"); if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || f === "finrl" || ACCF[f]) lfilter = f; } catch (e) {}
   // The six simulated $25k News trader accounts (news_account.json): registered as offline-only accounts (no live key) so the calendar / balance code is shared.
-  const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-5d", "momentum-1d", "reversal-5d", "reversal-1d", "llm-5d", "llm-1d"];
+  const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-1d", "llm-5d", "learned", "llm_mem-5d"], NNAME = { "momentum-1d": "momentum-1d", "llm-5d": "llm-5d", "learned": "learned", "llm_mem-5d": "LLM + memory" };
   const NLABEL = "shadow · simulated $25k, no orders";
   if (NA) for (const v of Object.keys(NA.accounts)) D["news_acct_" + v] = NA.accounts[v];
-  let newsVar = "momentum-5d"; try { const v = localStorage.getItem("lab-newsvar"); if (NA && NA.accounts[v]) newsVar = v; } catch (e) {}
-  const newsAcc = () => ({ f: "news_shadow", key: null, nm: "News trader " + newsVar + " (" + NLABEL + ")", short: "News " + newsVar, color: "--muted", snap: "news_acct_" + newsVar });
+  let newsVar = "momentum-1d"; try { const v = localStorage.getItem("lab-newsvar"); if (NA && NA.accounts[v]) newsVar = v; } catch (e) {}
+  const newsAcc = () => ({ f: "news_shadow", key: null, nm: "News trader " + NNAME[newsVar] + " (" + NLABEL + ")", short: "News " + NNAME[newsVar], color: "--muted", snap: "news_acct_" + newsVar });
   // The FinRL shadow account (finrl_shadow.json, one account "finrl-sac"): offline-only like the News accounts, shown in its own view (renderFinrl).
   // `let`: refreshed live from the repo through Supabase private.repo_json (shadowPoll below) when newer than the snapshot.
   let FA = D.finrl_shadow && D.finrl_shadow.accounts && D.finrl_shadow.accounts["finrl-sac"] ? D.finrl_shadow : null;
@@ -1446,7 +1448,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     return [[d0, S.start]].concat(S.days.map(c => [c.date, c.equity]));
   }
   // ---- News trader (shadow): hypothetical trades on big news moves (agent_memory/news_shadow.json, embedded slim by build_lab.slim_news). Never traded.
-  const NEWS_COL = { momentum: "--accent", reversal: "--amber", llm: "--agent" };
+  const NEWS_COL = { momentum: "--accent", reversal: "--amber", llm: "--agent", learned: "--pos", llm_mem: "--muted" };
   const npct = v => v == null || !isFinite(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
   function ntable(id, head, rows, rightFrom) {  // head: [text]; rows: [[text|{t,c}]]; columns from rightFrom on are right-aligned numbers
     const th = document.createElement("tr"); head.forEach((h, i) => th.append(Object.assign(document.createElement("th"), { textContent: h, className: i >= rightFrom ? "r" : "" })));
@@ -1470,7 +1472,12 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       Object.assign(document.createElement("span"), { className: "v " + (c || ""), textContent: v }), Object.assign(document.createElement("small"), { textContent: s })); return d; };
     sum.replaceChildren(cell("Closed trades", String(tot), `${N.open.length} open · ${N.n_pending} waiting to enter`), cell("Average per trade", avg == null ? "—" : npct(avg), "after 0.05% a side", avg == null ? "" : cls(avg)),
       cell("Win rate", tot ? pct(wins / tot, 0) : "—", `${wins} of ${tot} closed trades`), cell("Shocks seen", String(N.n_shocks), "since " + (N.started || "—")));
-    $("news-note").textContent = "Shadow test, nothing is traded. A shock is a stock that moves at least 2x its usual daily swing on a day with news. Each shock opens hypothetical trades at the next open: momentum follows the move, reversal fades it, llm follows the AI reviewer (skips when unclear), each held 1 or 5 days, 0.05% cost a side. "
+    const NI = D.news_impact, ip = $("news-impact-panel"); ip.hidden = !NI;
+    if (NI) { $("news-impact-r").textContent = `${NI.n_events} labelled events · as of ${NI.asof}`;
+      ntable("news-impact", ["Catalyst", "Events 1d", "1d follow-through", "1d hit rate", "Events 5d", "5d follow-through", "5d hit rate"],
+        NI.rows.map(r => [r.catalyst.replace(/_/g, " "), r.n1, { t: r.s1 == null ? null : npct(r.s1 * 100), c: r.s1 == null ? "" : cls(r.s1) }, r.hit1 == null ? null : pct(r.hit1, 0),
+          r.n5, { t: r.s5 == null ? null : npct(r.s5 * 100), c: r.s5 == null ? "" : cls(r.s5) }, r.hit5 == null ? null : pct(r.hit5, 0)]), 1); }
+    $("news-note").textContent = "Shadow test, nothing is traded. A shock is a stock that moves at least 2x its usual daily swing on a day with news. Each shock opens hypothetical trades at the next open: momentum follows the move, reversal fades it, llm follows the AI reviewer (skips when unclear), each held 1 or 5 days, 0.05% cost a side. Learned trades only the kinds of news whose past follow-through (shrunk toward the average) clears costs; LLM + memory is the AI reviewer shown that history (5 days). "
       + (NA ? "The bars below are plain percentages per trade (each trade counts the same). For a dollar view, pick a variant above, then the P&L calendar and Balance history tabs: " + NLABEL + "." : "The chart shows the running average return per trade (each trade counts the same).");
     // chart
     const run = newsRunning(N.closed), labs = Object.keys(run).sort(), plot = $("news-plot");
@@ -1508,11 +1515,13 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     ntable("news-open", ["Symbol", "Rule", "Hold", "Side", "Signal", "Entered", "Entry price"], N.open.map(o => [o.symbol, o.rule, o.hold + "d", o.side, o.signal_date, o.entry_date, o.entry_px != null ? usd(o.entry_px, 2) : "—"]), 99);
   }
   function renderNvar() {
-    const bar = $("nvar"); bar.replaceChildren();
+    const bar = $("nvar"), rn = $("nvar-note"); bar.replaceChildren(); rn.hidden = true;
     if (!NA) return;
+    const R = NA.retired && NA.retired.accounts ? Object.entries(NA.retired.accounts) : [];   // one-line note, no switch buttons
+    if (R.length) { rn.hidden = false; rn.textContent = `Retired ${NA.retired.retired}: ` + R.map(([k, a]) => `${k} ${usd(a.equity, 0)} (${susd(a.pnl)})`).join(" · "); }
     for (const v of NVARS.filter(v => NA.accounts[v])) { const a = NA.accounts[v], b = document.createElement("button"), tot = a.equity - a.start_equity;
       b.type = "button"; b.setAttribute("aria-pressed", String(v === newsVar));
-      b.append(Object.assign(document.createElement("b"), { textContent: v }), Object.assign(document.createElement("small"), { textContent: `${usd(a.equity, 2)} · ${susd(tot)}` }));
+      b.append(Object.assign(document.createElement("b"), { textContent: NNAME[v] || v }), Object.assign(document.createElement("small"), { textContent: `${usd(a.equity, 2)} · ${susd(tot)}` }));
       b.addEventListener("click", () => { newsVar = v; try { localStorage.setItem("lab-newsvar", v); } catch (e) {} applyViews(); });
       bar.append(b); }
   }
@@ -1520,13 +1529,13 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const A = NA && NA.accounts[newsVar], tab = $("ntr-tab");
     if (!A) { $("ntr-cap").textContent = "Trades"; $("ntr-r").textContent = ""; $("ntr-note").textContent = ""; tab.replaceChildren(); return; }
     const T = A.trades || [], shown = T.length, wr = A.win_rate == null ? "—" : pct(A.win_rate, 0);
-    $("ntr-cap").textContent = `Trades · ${newsVar} · ${NLABEL}`;
+    $("ntr-cap").textContent = `Trades · ${NNAME[newsVar]} · ${NLABEL}`;
     $("ntr-r").textContent = `${A.n_open} open · ${A.n_closed} closed · win rate ${wr}` + (shown < A.n_trades ? ` · latest ${shown} of ${A.n_trades}` : "");
     const px = v => v == null ? "—" : usd(v, 2);
     ntable("ntr-tab", ["Symbol", "Side", "Status", "News that triggered it", "Entered", "Entry", "Exit / last", "Size", "P&L $", "P&L %"],
       T.map(t => [t.symbol, t.side, t.status, t.headline || "—", t.entry_date, px(t.entry_px), px(t.exit_px != null ? t.exit_px : t.last_px) + (t.status === "open" ? " (last)" : ""),
         usd(t.notional, 0), { t: susd(t.pl), c: cls(t.pl) }, { t: spct(t.pct / 100), c: cls(t.pl) }]), 5);
-    $("ntr-note").textContent = `${NLABEL}. Each variant is a made-up account that starts at $25,000 on ${NA.started}; no order is ever sent. Entry at the next open after the signal, exit at the open ${A.hold} day${A.hold > 1 ? "s" : ""} later, 0.05% a side; each day's entries share ${A.hold === 1 ? "100%" : "20%"} of start-of-day equity, at most 20% per trade, shorts allowed. Open trades are marked at the last close (entry cost counted, exit cost not yet). Closed trades add up to realized ${susd(A.realized)}; open ones ${susd(A.unrealized)}.`;
+    $("ntr-note").textContent = `${NLABEL}. Each variant is a made-up account that starts at $25,000 on ${NA.started}; no order is ever sent. Entry at the next open after the signal, exit at the open ${A.hold == null ? "1 or 5 days (chosen per trade by what past news did)" : A.hold + " day" + (A.hold > 1 ? "s" : "") + " later"}, 0.05% a side; each day's entries share ${A.hold == null ? "100% (1-day trades) or 20% (5-day trades)" : A.hold === 1 ? "100%" : "20%"} of start-of-day equity, at most 20% per trade, shorts allowed. Open trades are marked at the last close (entry cost counted, exit cost not yet). Closed trades add up to realized ${susd(A.realized)}; open ones ${susd(A.unrealized)}.`;
   }
   function renderFinrl() {  // the FinRL shadow account: tiles, model box, open positions and the (clearly separate) walk-forward replay
     const A = D.finrl_acct, R = FA && FA.replay;

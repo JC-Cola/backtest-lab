@@ -304,7 +304,10 @@ def ta_extra(state, plans, day, acct):
     return t + ("\n" + table(["Symbol", "Side", "Stop", "Target", "Pending scale-ins"], live) if live else "")
 
 
-def shadow_row(na, day, key="momentum-5d", name=None):
+NEWS_ACTIVE = ("momentum-1d", "llm-5d", "learned", "llm_mem-5d")   # the retired News variants are not listed
+
+
+def shadow_row(na, day, key="momentum-1d", name=None):
     """The All accounts row for the simulated $25k News trader (shadow, no orders); None without data. Kept out of the Total."""
     a = ((na or {}).get("accounts") or {}).get(key)
     if not a or a.get("equity") is None:
@@ -343,7 +346,7 @@ def all_table(rows, shadow=None):
         e = sum(r[1] for r in have)
         out.append(["**Total**", f"**{usd(e)}**", usd(sum(r[2] or 0 for r in have), True), usd(e - START * len(have), True)])
     if shadow:   # simulated accounts (News trader, FinRL): one row or a list of rows, never in the Total
-        out.extend(r for r in (shadow if isinstance(shadow[0], list) else [shadow]) if r)
+        out.extend(r for r in ([shadow] if isinstance(shadow[0], str) else shadow) if r)
     return table(["Account", "Value now", "Today", "Since start"], out)
 
 
@@ -418,7 +421,7 @@ def build(day, accts, noise_rows, intra_lessons, cands, extras=None):
     prob = problems(day, accts, noise_rows)
     return (pl_header(pls) + f"# Trading report {day} ({day:%A})\n\nAll times are New York time. Paper money only. "
             "Live paper accounts: Intraday (strategy: Noise band), qlib, TradingAgents; the news shadow test and the FinRL shadow account are simulated (no orders). "
-            "The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.\n\n## All accounts\n\n" + all_table(rows, [shadow_row(ex.get("news_account"), day), shadow_row(ex.get("finrl"), day, "finrl-sac", "FinRL (shadow)"), *noise_shadow_rows(ex.get("noise"), day)]) + body + news_section(ex.get("news"), day, len(SYSTEMS) + 1) +
+            "The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.\n\n## All accounts\n\n" + all_table(rows, [*[shadow_row(ex.get("news_account"), day, k) for k in NEWS_ACTIVE], shadow_row(ex.get("finrl"), day, "finrl-sac", "FinRL (shadow)"), *noise_shadow_rows(ex.get("noise"), day)]) + body + news_section(ex.get("news"), day, len(SYSTEMS) + 1) +
             "\n## Problems\n\n" + ("".join(f"- {p}\n" for p in prob) if prob else "None.\n") +
             "\n## Research\n\n" + research(intra_lessons, cands))
 

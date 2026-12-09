@@ -374,8 +374,25 @@ def slim_news(d):
             "closed": [[t["exit_date"], t["rule"], t["hold"], t["pnl_pct"]] for t in closed], "cost_per_side": 0.0005}
 
 
+def slim_news_impact(d, top=12):
+    """The news-impact memory (agent_memory/news_impact.json) cut to the "What news does" table: the `top` catalysts by number of usable events
+    with n, shrunk follow-through and hit rate for 1d and 5d. None when the file is missing or has no table."""
+    t = (d or {}).get("table") if isinstance(d, dict) else None
+    if not isinstance(t, dict) or not t.get("cells"):
+        return None
+    rows = []
+    for k, c in t["cells"].items():
+        if "|" in k:
+            continue
+        one, five = c.get("1") or {}, c.get("5") or {}
+        rows.append({"catalyst": k, "n1": one.get("n", 0), "n5": five.get("n", 0), "s1": one.get("shrunk"), "s5": five.get("shrunk"),
+                     "hit1": one.get("hit"), "hit5": five.get("hit")})
+    rows.sort(key=lambda r: (-max(r["n1"], r["n5"]), r["catalyst"]))
+    return {"asof": t.get("asof"), "k": t.get("k"), "n_events": len(d.get("events") or []), "rows": rows[:top]}
+
+
 def slim_news_account(d, max_closed=150, max_rows=40):
-    """The six simulated $25k News trader accounts (agent_memory/news_account.json) with the trade lists capped (every open trade, the newest
+    """The simulated $25k News trader accounts (agent_memory/news_account.json; active ones plus the small "retired" section) with the trade lists capped (every open trade, the newest
     `max_closed` closed ones, headlines cut) and the balance ledger capped; None when the file does not exist."""
     if not isinstance(d, dict) or not isinstance(d.get("accounts"), dict):
         return None
@@ -465,7 +482,7 @@ def main():
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": _snapshot("system_ta.json"),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "finrl_shadow": slim_finrl(_snapshot("finrl_shadow.json")),
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": slim_finrl(_snapshot("finrl_shadow.json")),
                        "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
                        "adjustments": adjustments.load(), "generated": results_meta["generated"]},
                       separators=(",", ":")).replace("</", "<\\/")

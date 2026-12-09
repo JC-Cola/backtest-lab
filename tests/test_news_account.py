@@ -29,11 +29,11 @@ def acct(trades, b, hold=1, rule="momentum", asof="2026-11-18"):
 
 def test_empty_state():
     r = NA.build({}, {}, "2026-11-18")
-    assert len(r["accounts"]) == 6 and r["asof"] is None
-    a = r["accounts"]["momentum-5d"]
+    assert set(r["accounts"]) == {"momentum-1d", "llm-5d", "learned", "llm_mem-5d"} and r["asof"] is None
+    a = r["accounts"]["momentum-1d"]
     assert a["equity"] == 25000 and a["calendar"] == [] and a["trades"] == [] and a["win_rate"] is None
     r = NA.build({"started": "2026-11-12", "shocks": [], "trades": []}, bars(), "2026-11-18")
-    a = r["accounts"]["llm-1d"]
+    a = r["accounts"]["llm-5d"]
     assert a["equity"] == 25000 and [c["pl"] for c in a["calendar"]] == [0] * 5 and a["n_trades"] == 0
 
 
@@ -123,9 +123,9 @@ def test_win_rate_variants_and_headline():
     st = {"started": "2026-11-12", "shocks": [{"id": "AAA|2026-11-12", "headlines": ["AAA beats estimates", "x"]}],
           "trades": [tr("AAA", ex="2026-11-16", xpx=110.0), tr("BBB", ex="2026-11-16", xpx=90.0), tr("AAA", hold=5, rule="llm", ex="2026-11-16", xpx=110.0)]}
     r = NA.build(st, b, "2026-11-18")["accounts"]
-    assert set(r) == {"momentum-1d", "momentum-5d", "reversal-1d", "reversal-5d", "llm-1d", "llm-5d"}
+    assert set(r) == {"momentum-1d", "llm-5d", "learned", "llm_mem-5d"}     # the four retired variants are not accounts any more
     m = r["momentum-1d"]
-    assert m["win_rate"] == 0.5 and m["n_closed"] == 2 and r["reversal-1d"]["n_trades"] == 0 and r["llm-5d"]["n_trades"] == 1
+    assert m["win_rate"] == 0.5 and m["n_closed"] == 2 and r["learned"]["n_trades"] == 0 and r["llm-5d"]["n_trades"] == 1
     assert {t["symbol"]: t["headline"] for t in m["trades"]} == {"AAA": "AAA beats estimates", "BBB": ""}
 
 
@@ -136,9 +136,71 @@ def test_report_row_and_slim():
     st = {"started": "2026-11-12", "shocks": [], "trades": [tr("AAA", ex="2026-11-16", xpx=110.0)]}
     na = NA.build(st, b, "2026-11-18")
     row = report.shadow_row(na, "2026-11-18")
-    assert row[0] == "News trader (shadow, momentum-5d)" and row[1].startswith("$25,000")
+    assert row[0] == "News trader (shadow, momentum-1d)" and row[1].startswith("$25,")
     assert report.shadow_row(None, "2026-11-18") is None
     assert "News trader (shadow" in report.all_table([("Intraday", 25000.0, 0.0, 25000.0)], row)
     s = build_lab.slim_news_account(na, max_closed=0)
     assert s["accounts"]["momentum-1d"]["trades"] == [] and s["accounts"]["momentum-1d"]["n_closed"] == 1
     assert build_lab.slim_news_account(None) is None
+
+
+def test_mixed_hold_sizing_and_active_list():
+    assert NA.ACTIVE == [("momentum", 1), ("llm", 5), ("learned", None), ("llm_mem", 5)]
+    assert NA.vname("learned", None) == "learned" and NA.vname("llm_mem", 5) == "llm_mem-5d"
+    b = bars(AAA={"2026-11-13": (100, 100), "2026-11-16": (100, 100)}, BBB={"2026-11-13": (100, 100), "2026-11-18": (100, 100)},
+             CCC={"2026-11-13": (100, 100), "2026-11-16": (100, 100)})
+    t1 = tr("AAA", rule="learned", hold=1, ex="2026-11-16", xpx=100.0)
+    t5 = tr("BBB", rule="learned", hold=5, ex=None)
+    t5b = tr("CCC", rule="learned", hold=5, ex=None)
+    a = NA.build_account("learned", None, [t1, t5, t5b, tr("ZZZ", rule="momentum")], b, D, "2026-11-18")
+    n = {t["symbol"]: t["notional"] for t in a["trades"]}
+    assert set(n) == {"AAA", "BBB", "CCC"}                          # only this rule's trades, whatever their hold
+    assert n["AAA"] == 5000                                         # the lone 1d trade: 100% budget, capped at 20%
+    assert n["BBB"] == n["CCC"] == 2500                             # two 5d trades share 20% = 5000
+    assert {t["hold"] for t in a["trades"]} == {1, 5} and a["hold"] is None and a["variant"] == "learned"
+
+
+def test_retired_accounts_are_not_sized_but_their_final_figures_are_kept():
+    b = bars(AAA={"2026-11-13": (100, 100), "2026-11-16": (110, 110)}, BBB={"2026-11-13": (100, 100), "2026-11-16": (90, 90)})
+    st = {"started": "2026-11-12", "shocks": [], "trades": [tr("AAA", ex="2026-11-16", xpx=110.0),
+          tr("BBB", "short", rule="reversal", ex="2026-11-16", xpx=90.0), tr("AAA", rule="llm", hold=1, ex="2026-11-16", xpx=110.0)]}
+    r = NA.build(st, b, "2026-11-18")
+    assert not {"reversal-1d", "llm-1d", "reversal-5d", "momentum-5d"} & set(r["accounts"])
+    ret = r["retired"]
+    assert ret["retired"] == "2026-12-09" and set(ret["accounts"]) == {"momentum-5d", "reversal-1d", "reversal-5d", "llm-1d"}
+    rv = ret["accounts"]["reversal-1d"]
+    assert rv["n_closed"] == 1 and rv["equity"] > 25000 and rv["pnl"] == pytest.approx(rv["equity"] - 25000, abs=0.01) and "trades" not in rv
+    assert ret["accounts"]["llm-1d"]["n_closed"] == 1 and ret["accounts"]["momentum-5d"]["n_closed"] == 0
+    # frozen: later builds (more trades, new bars) keep the stored section; the retired trades no longer move any account
+    st["trades"].append(tr("BBB", rule="reversal", sig="2026-11-13", entry="2026-11-16", epx=90.0, ex="2026-11-17", xpx=45.0))
+    r2 = NA.build(st, b, "2026-11-18", prior=r)
+    assert r2["retired"] == ret and r2["accounts"]["momentum-1d"]["equity"] == r["accounts"]["momentum-1d"]["equity"]
+
+
+def test_new_accounts_start_on_their_first_run_and_keep_it():
+    b = bars(AAA={"2026-11-13": (100, 100)})
+    st = {"started": "2026-11-12", "shocks": [], "trades": []}
+    r = NA.build(st, b, "2026-11-16")
+    assert r["starts"]["momentum-1d"] == "2026-11-12" and r["starts"]["learned"] == r["starts"]["llm_mem-5d"] == "2026-11-16"
+    assert [c["date"] for c in r["accounts"]["learned"]["calendar"]] == ["2026-11-16"]
+    assert len(r["accounts"]["momentum-1d"]["calendar"]) == 3
+    r2 = NA.build(st, b, "2026-11-18", prior=r)
+    assert r2["starts"]["learned"] == "2026-11-16" and [c["date"] for c in r2["accounts"]["learned"]["calendar"]] == ["2026-11-16", "2026-11-17", "2026-11-18"]
+
+
+def test_slim_news_impact_and_retired_pass_through():
+    import build_lab
+    cells = {"earnings": {"1": {"n": 40, "shrunk": 0.002, "hit": 0.55}, "5": {"n": 30, "shrunk": -0.004, "hit": 0.45}}, "earnings|up": {"1": {"n": 20}},
+             "product": {"1": {"n": 90, "shrunk": 0.0, "hit": 0.5}}}
+    s = build_lab.slim_news_impact({"events": [1, 2], "table": {"asof": "2026-12-09", "k": 20, "cells": cells}})
+    assert [r["catalyst"] for r in s["rows"]] == ["product", "earnings"] and s["rows"][1]["n5"] == 30 and s["n_events"] == 2
+    assert build_lab.slim_news_impact(None) is None and build_lab.slim_news_impact({"table": {}}) is None
+    na = NA.build({"started": "2026-11-12", "shocks": [], "trades": []}, bars(), "2026-11-18")
+    assert build_lab.slim_news_account(na)["retired"]["retired"] == "2026-12-09"
+
+
+def test_report_all_accounts_lists_only_active_news_accounts():
+    import report
+    na = NA.build({"started": "2026-11-12", "shocks": [], "trades": []}, bars(), "2026-11-18")
+    t = report.all_table([("Intraday", 25000.0, 0.0, 25000.0)], [*[report.shadow_row(na, "2026-11-18", k) for k in report.NEWS_ACTIVE], None])
+    assert "momentum-1d" in t and "llm_mem-5d" in t and "learned" in t and "reversal" not in t and "momentum-5d" not in t
