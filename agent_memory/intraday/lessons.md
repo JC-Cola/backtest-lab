@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-09. 278459 trials in total: 275126 scored, 3333 rejected, 8 sent to the held-out test, 0 passed it.
+Updated 2026-12-09. 278627 trials in total: 275293 scored, 3334 rejected, 8 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -18,10 +18,10 @@ Updated 2026-12-09. 278459 trials in total: 275126 scored, 3333 rejected, 8 sent
 ## Features that tend to help (learned weights, 1 = average)
 
 - gap: 1.94
-- consol_30: 1.44
+- consol_30: 1.45
 - prev_day_ibs: 1.40
-- range_5d: 1.34
 - rvol_30: 1.34
+- range_5d: 1.34
 - range_pos: 1.33
 - noise_z: 1.22
 - ret_30: 1.22
@@ -36,7 +36,7 @@ Updated 2026-12-09. 278459 trials in total: 275126 scored, 3333 rejected, 8 sent
 
 ## Why ideas were rejected
 
-- too few trades: 2843
+- too few trades: 2844
 - risk review: 445
 - invalid spec: 29
 - coverage 0% < 70%; pre-check, not evaluated: 13
@@ -55,7 +55,7 @@ Updated 2026-12-09. 278459 trials in total: 275126 scored, 3333 rejected, 8 sent
 
 ## Last session
 
-1 rounds x 8 ideas with the web proposer in 502s. Best deflated reward went from 0.002 to 0.002. Held-out shots this session: 0 (5 of 5 this month). Strategies passing the held-out test (BH across all 8 shots ever): 0. Claude CLI cost this session: $1.49.
+1 rounds x 10 ideas with the evolution proposer in 29s. Best deflated reward went from 0.002 to 0.002. Held-out shots this session: 0 (5 of 5 this month). Strategies passing the held-out test (BH across all 8 shots ever): 0.
 
 ## Held-out budget
 
