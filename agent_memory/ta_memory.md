@@ -1071,7 +1071,7 @@ The five-day alpha of plus 2.7 percent validates the near-term directional call,
 
 <!-- ENTRY_END -->
 
-[2026-11-30 | SPY | Hold | pending]
+[2026-11-30 | SPY | Hold | -2.0% | +0.0% | 5d | resolved:2026-12-08]
 
 DECISION:
 **Rating**: Hold
@@ -1084,9 +1084,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The flat zero percent alpha over the five-day window accurately reflects the recommended hold rating, though this five-day timeframe is far too short to judge a multi-month consolidation thesis. This immediate price action supports the core view that the market is trapped between moving average boundaries without clear directional momentum. Future analyses of range-bound indices should incorporate shorter-term volatility triggers to capture minor swings rather than relying solely on macro pivots.
+
 <!-- ENTRY_END -->
 
-[2026-11-30 | QQQ | Overweight | pending]
+[2026-11-30 | QQQ | Overweight | -3.0% | -1.0% | 5d | resolved:2026-12-08]
 
 DECISION:
 **Rating**: Overweight
@@ -1099,9 +1102,12 @@ DECISION:
 
 **Time Horizon**: 1-3 months
 
+REFLECTION:
+The negative five-day alpha of minus one percent shows immediate underperformance for our overweight call, though this window is far too short to fully judge a multi-month thesis. This early drawdown undercuts our reading of near-term institutional accumulation by testing our risk limits almost immediately. Future tactical entries in high-ATR regimes must scale in more gradually to better absorb immediate volatility.
+
 <!-- ENTRY_END -->
 
-[2026-11-30 | NVDA | Overweight | pending]
+[2026-11-30 | NVDA | Overweight | -17.0% | -15.0% | 5d | resolved:2026-12-08]
 
 DECISION:
 **Rating**: Overweight
@@ -1114,9 +1120,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The negative 15.0 percent alpha over the initial five trading days invalidates the immediate directional call, though the multi-month horizon remains too short for a definitive judgment. This sharp pullback directly undercuts the thesis regarding near-term institutional accumulation at the $125 support level and momentum confirmation above the 10 EMA. Future analyses of high-beta assets must incorporate broader market volatility filters to avoid entering positions ahead of steep short-term drawdowns.
+
 <!-- ENTRY_END -->
 
-[2026-11-30 | BE | Overweight | pending]
+[2026-11-30 | BE | Overweight | -16.9% | -14.9% | 5d | resolved:2026-12-08]
 
 DECISION:
 **Rating**: Overweight
@@ -1129,9 +1138,12 @@ DECISION:
 
 **Time Horizon**: 6-12 months
 
+REFLECTION:
+The negative five-day alpha of minus 14.9 percent invalidates the near-term directional call, though the multi-month horizon means this window is simply too short to judge the structural thesis. This sharp drawdown directly undercuts the aggressive momentum argument that reclaiming short-term moving averages signaled an immediate pricing-in of fundamental catalysts. Future analyses must incorporate stricter volatility filters to prevent scaling into high-ATR positions right ahead of technical rejection zones.
+
 <!-- ENTRY_END -->
 
-[2026-11-30 | CRWD | Overweight | pending]
+[2026-11-30 | CRWD | Overweight | +10.4% | +12.4% | 5d | resolved:2026-12-08]
 
 DECISION:
 **Rating**: Overweight
@@ -1143,6 +1155,9 @@ DECISION:
 **Price Target**: 248.93
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of plus 12.4 percent confirms an immediate bullish breakout, though this five-day window is far too short to judge a multi-month thesis driven by structural AI-agent security expansion and cash flow. This rapid price action strongly supports the tactical technical setup regarding momentum recovery above the 10 EMA, even if fundamental valuation risks remain untested. Future analyses of high-valuation growth stocks should explicitly incorporate near-term catalyst velocity to better capture immediate momentum surges before full position scaling.
 
 <!-- ENTRY_END -->
 
@@ -1574,6 +1589,81 @@ DECISION:
 **Executive Summary**: Initiate an Overweight position in FTNT, balancing structural fundamental quality against technical overextension. Deploy 50% of the target allocation immediately at current levels, with limit orders set to accumulate the remaining 50% on pullbacks toward the 50 SMA range ($155-$160). Maintain a strict stop-loss below the $150 level to mitigate downside risk.
 
 **Investment Thesis**: FTNT demonstrates significant fundamental strength, characterized by robust free cash flow and a clear structural catalyst in the form of post-quantum encryption upgrades. While the aggressive analyst correctly identifies the secular tailwinds, the neutral and conservative analysts validly highlight technical overextension, evidenced by an RSI over 70 and prices trading above the Bollinger bands. A balanced 'Overweight' approach is superior to a full 'Buy' or a sidelined 'Hold' because it avoids the pitfalls of chasing a local peak while maintaining necessary exposure to a high-quality asset. The thesis relies on the continued fundamental performance of the company; it would be invalidated if technical support levels fail to hold during a pullback, or if the anticipated regulatory-driven demand fails to materialize in subsequent earnings reports.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-09 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current exposure to SPY without increasing or decreasing position size. The index is trapped between major resistance at the 200-day SMA ($733.06) and volatile downside risks, including the December 11 government shutdown deadline. Avoid new capital deployment until a decisive close above the 200-day SMA confirms a reversal or clear support is established at lower levels.
+
+**Investment Thesis**: The market environment remains a standoff, rendering an aggressive entry or a defensive retreat premature. While the Aggressive Analyst points to a positive MACD (+0.98) and easing selling pressure as signs of a potential bottom, the Conservative and Neutral analysts correctly highlight that the index remains technically damaged, trading below both its 50-day ($751.28) and 200-day ($733.06) SMAs. With an elevated ATR of $12.47, the potential for headline-driven volatility surrounding the upcoming government shutdown makes 'catching the knife' speculative. A shift to an Overweight stance is only justified if SPY reclaims the 200-day SMA with sustained volume, providing concrete evidence of institutional accumulation. Conversely, if price action confirms a breakdown toward the lower Bollinger Band support at $699.43, a transition to Underweight would be necessary to mitigate further downside.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-09 | QQQ | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position sizing with no new capital deployment. Continue to hold existing exposure to avoid locking in losses during high-volatility consolidation, but strictly prohibit additions until QQQ reclaims the 200-day SMA or decisively tests the $608 support level.
+
+**Investment Thesis**: The market remains in a state of structural uncertainty, evidenced by QQQ trading below both the 50-day SMA ($692.87) and 200-day SMA ($685.01) while caught in a 'death cross' configuration. While the aggressive analyst points to a positive MACD histogram (2.42) and RSI stabilization as signs of exhaustion, these indicators are insufficient to outweigh the macroeconomic reality of a 99.45% probability of no rate cuts in 2026, which continues to anchor growth-heavy valuations. The massive Average True Range (ATR) of $17.33 underscores the high risk of 'whipsaw' trades in this range-bound environment ($620–$690). We maintain a Hold stance because neither the structural bull case (AI-driven growth) nor the bear case (macro headwinds and institutional distribution) has gained dominance. A tactical pivot to Overweight will be considered only if the price decisively reclaims the $693 level on high volume; conversely, we will move to Underweight if the $608 support level is breached.
+
+**Price Target**: 693.0
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-09 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a reduced-size position to capture extreme valuation compression while respecting the high beta and bearish technical regime. Avoid lump-sum entry; scale into the position to manage the $10+ ATR volatility, and maintain a firm stop-loss at $114.16 to invalidate the thesis if structural support fails.
+
+**Investment Thesis**: The investment case is predicated on the extreme valuation dislocation identified by the aggressive analyst—specifically the forward P/E below 8 and significant free cash flow—which suggests the market has overreacted to temporary regulatory headwinds. However, past lessons demonstrate that catching falling knives in NVDA based purely on valuation multiples has been suboptimal; therefore, we adopt the neutral analyst's caution regarding position sizing to mitigate the risks of the ongoing technical downtrend and high beta (2.32). While the conservative analyst correctly flags legitimate legal and regulatory overhangs from the 10-Q filings, these are balanced by the robust cash-generating power of the business. The thesis is invalidated if the stock breaches the $114.16 stop-loss, which would signal that macro and legal pressures have structurally overridden the fundamental value floor.
+
+**Price Target**: 150.0
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-09 | SNPS | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an Overweight position in SNPS with a 0.75% portfolio allocation. Mitigate high ATR volatility by scaling into the position over the next three sessions rather than executing a single market order, prioritizing accumulation near the 50 SMA of $453.76 rather than chasing the upper Bollinger Band.
+
+**Investment Thesis**: The investment thesis is anchored in the structural shift in demand for AI-driven custom silicon, evidenced by Synopsys's record $14 billion backlog and fiscal Q4 2026 earnings beat. While the conservative analyst correctly identifies near-term risks—specifically the high $20.67 ATR and the technical resistance at the upper Bollinger Band ($467.68)—the fundamental forward P/E expansion to ~19.5x provides a valuation buffer that validates the bullish outlook. Previous portfolio lessons highlight the danger of entering high-beta assets without volatility filters; therefore, we reject the aggressive analyst's 'all-in' approach in favor of the neutral analyst's recommendation to scale in. This strategy respects the institutional accumulation indicated by the 4.3 million volume spike while protecting against the whipsaw risks inherent in the current macro environment. The position will be reviewed if macro conditions trigger a sustained break below the 200 SMA of $440.21.
+
+**Price Target**: 610.0
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-09 | NTRS | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Maintain the position but reduce exposure by 25-30% to mitigate downside risk in a volatile technical environment. Do not initiate new positions until the stock reclaims its 200-day moving average, signaling a trend reversal. Hold the remaining allocation to avoid liquidating at peak pessimism and to retain exposure to the company's strong fundamental base.
+
+**Investment Thesis**: The decision to move to Underweight is driven by overwhelming evidence of technical distribution, as NTRS has decisively broken below its 10-day, 50-day, and 200-day moving averages alongside a pierce of the lower Bollinger Band. While the aggressive analyst correctly identifies fundamental strengths—such as the 18.4% return on equity, attractive 12.1 forward P/E, and insider buying—these factors do not negate the current momentum crisis. The average true range of 4.71 indicates high volatility that can easily push the price lower before any support is confirmed. The conservative analyst's argument regarding technical damage is more compelling in the short term, as betting on an earnings-driven recovery is speculative rather than risk-managed. However, outright selling at these oversold levels (RSI at 35.4) would likely lock in losses during a washout; therefore, a partial trim provides a balanced approach to risk management while maintaining core exposure to the firm's quality fundamentals.
 
 **Price Target**: not provided
 
