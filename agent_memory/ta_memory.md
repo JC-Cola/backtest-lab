@@ -1161,7 +1161,7 @@ The 5-day alpha of plus 12.4 percent confirms an immediate bullish breakout, tho
 
 <!-- ENTRY_END -->
 
-[2026-12-01 | SPY | Overweight | pending]
+[2026-12-01 | SPY | Overweight | -1.9% | +0.0% | 5d | resolved:2026-12-09]
 
 DECISION:
 **Rating**: Overweight
@@ -1174,9 +1174,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +0.0% on a -1.9% raw return shows flat relative performance during a pullback, though this short window is entirely insufficient to judge a three-to-six-month technical thesis. This initial price action undercuts the timing of the bounce entry, as the asset immediately drifted lower rather than holding the 200-day moving average defense. Future tactical setups should incorporate tighter volatility-based entry triggers to avoid buying stagnant momentum ahead of a broader market-driven dip.
+
 <!-- ENTRY_END -->
 
-[2026-12-01 | QQQ | Hold | pending]
+[2026-12-01 | QQQ | Hold | -1.9% | +0.0% | 5d | resolved:2026-12-09]
 
 DECISION:
 **Rating**: Hold
@@ -1189,9 +1192,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The flat 0.0 percent alpha over the five-day window reflects range-bound action that is far too short to judge the broader three-to-six-month thesis, though it immediately validates the neutral hold rating. This stagnant return supports our assessment that the index was trapped in a technical no-man's-land, successfully preventing whipsaw risk while overhead resistance held firm. Future analyses should incorporate short-term options skew to better gauge directional conviction when an asset stalls between key moving averages.
+
 <!-- ENTRY_END -->
 
-[2026-12-01 | NVDA | Buy | pending]
+[2026-12-01 | NVDA | Buy | -12.5% | -10.5% | 5d | resolved:2026-12-09]
 
 DECISION:
 **Rating**: Buy
@@ -1204,9 +1210,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The five-day alpha of minus 10.5 percent demonstrates immediate downward momentum that invalidates the short-term directional call, though the 3 to 6 month horizon remains too broad to fully judge the fundamental thesis. This sharp drawdown undercuts the claim of institutional support at the 10 EMA, proving that technical breakdown risks were initially under-discounted relative to macro headwinds. Future analyses must incorporate stricter volatility filters before initiating tranches in a confirmed moving-average downtrend, regardless of fundamental valuation extremes.
+
 <!-- ENTRY_END -->
 
-[2026-12-01 | BE | Overweight | pending]
+[2026-12-01 | BE | Overweight | -14.3% | -12.4% | 5d | resolved:2026-12-09]
 
 DECISION:
 **Rating**: Overweight
@@ -1219,9 +1228,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The negative five day alpha of minus 12.4 percent shows severe immediate underperformance, though this five day window is far too short to judge our multi month structural thesis. This sharp drawdown undercuts our volatility management assumption, proving that initiating a position during a parabolic breakout carried excessive near term downside risk despite the planned dollar cost averaging. Future analyses of high multiple infrastructure plays must enforce stricter patience by waiting for confirmed pullbacks to moving averages before committing any capital.
+
 <!-- ENTRY_END -->
 
-[2026-12-01 | CPRT | Overweight | pending]
+[2026-12-01 | CPRT | Overweight | +3.1% | +5.0% | 5d | resolved:2026-12-09]
 
 DECISION:
 **Rating**: Overweight
@@ -1233,6 +1245,9 @@ DECISION:
 **Price Target**: 31.5
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of plus 5.0 percent confirms a strong short-term directional call, though this window is far too brief to judge the multi-month mean-reversion thesis. This rapid bounce supports the aggressive technical observation of oversold exhaustion via the lower Bollinger Band rather than the fundamental revenue beat. Future analyses of fundamentally sound companies facing transient integration noise should incorporate wider initial position sizing when technical oversold signals align so cleanly.
 
 <!-- ENTRY_END -->
 
@@ -1664,6 +1679,81 @@ DECISION:
 **Executive Summary**: Maintain the position but reduce exposure by 25-30% to mitigate downside risk in a volatile technical environment. Do not initiate new positions until the stock reclaims its 200-day moving average, signaling a trend reversal. Hold the remaining allocation to avoid liquidating at peak pessimism and to retain exposure to the company's strong fundamental base.
 
 **Investment Thesis**: The decision to move to Underweight is driven by overwhelming evidence of technical distribution, as NTRS has decisively broken below its 10-day, 50-day, and 200-day moving averages alongside a pierce of the lower Bollinger Band. While the aggressive analyst correctly identifies fundamental strengths—such as the 18.4% return on equity, attractive 12.1 forward P/E, and insider buying—these factors do not negate the current momentum crisis. The average true range of 4.71 indicates high volatility that can easily push the price lower before any support is confirmed. The conservative analyst's argument regarding technical damage is more compelling in the short term, as betting on an earnings-driven recovery is speculative rather than risk-managed. However, outright selling at these oversold levels (RSI at 35.4) would likely lock in losses during a washout; therefore, a partial trim provides a balanced approach to risk management while maintaining core exposure to the firm's quality fundamentals.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-10 | SPY | Sell | pending]
+
+DECISION:
+**Rating**: Sell
+
+**Executive Summary**: Execute a 20% reduction in SPY allocation immediately to protect against structural downside. Maintain this defensive posture and avoid re-entry until the index decisively reclaims the 200-day SMA ($733.13). Tighten risk parameters using the lower Bollinger Band at $697.48 as the primary point of failure for remaining exposure.
+
+**Investment Thesis**: The investment thesis for an immediate reduction in exposure is driven by the structural breakdown of SPY, which has violated both the 50-day and 200-day moving averages. This technical deterioration, combined with an elevated ATR (over 13 points) and persistent macro headwinds—including a hawkish Fed and tech sector weakness—shifts the probability of further near-term drawdown to the downside. While the Neutral Analyst correctly identifies that RSI levels (35.7) suggest oversold conditions, the Aggressive and Conservative analysts' focus on the failure of key moving averages and the danger of catching a falling knife provides a more robust argument for risk mitigation over speculative mean-reversion. This 'Sell' rating is prioritized as a capital preservation measure; the thesis will be invalidated and reconsidered only upon a sustained daily close and stabilization above the 200-day SMA of $733.13.
+
+**Price Target**: 697.48
+
+**Time Horizon**: 1-3 months
+
+<!-- ENTRY_END -->
+
+[2026-12-10 | QQQ | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions.
+
+**Investment Thesis**: The decision to remain Underweight is anchored in the clear violation of the 50-day ($690.73) and 200-day ($685.10) simple moving averages, which confirms a persistent medium-to-long-term bearish regime. While the aggressive argument highlights short-term oscillator improvements, our prior execution history validates that relying on these signals during a structural breakdown leads to premature entries and negative alpha. The macroeconomic reality—specifically the 99.45% probability of zero rate cuts through 2026—creates a punitive environment for the growth-heavy composition of QQQ. We reject the 'neutral' compromise, as it risks holding dead weight in a confirmed downtrend. This stance will be re-evaluated only upon a decisive, volume-backed close above the 200-day SMA.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-10 | NVDA | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain the current Hold position. Given the persistent technical downtrend, the delayed 10-Q filing, and ongoing regulatory headwinds, do not initiate new long positions despite the attractive valuation. Re-evaluate only upon a decisive daily close above the 10 EMA ($139.09).
+
+**Investment Thesis**: The investment thesis is centered on the conflict between deep fundamental value and severe structural/regulatory risk. NVDA trades at a compelling forward P/E of 7.54x and a PEG ratio of 0.16, which the Aggressive Analyst correctly identifies as a valuation extreme. However, the Conservative and Neutral analysts provide superior risk management arguments: the stock is in a confirmed downtrend, trading significantly below key moving averages, and the 'falling knife' risk is amplified by the $10.46 ATR and specific regulatory friction (10-Q filing delay and export control scrutiny). Past reflections confirm that relying on oversold indicators (RSI 31) and valuation metrics alone in a high-beta environment has consistently led to immediate downside alpha. We require technical stabilization above the 10 EMA ($139.09) as a necessary condition to invalidate the bearish structural trend before deploying new capital.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-10 | MET | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a long position in MET at current levels ($91.56) using a 50% standard allocation to capture value amidst oversold conditions. Maintain a strict stop-loss near $87.00 to account for technical volatility, while preparing to scale in the remaining 50% once stabilization is confirmed above the 200 SMA support.
+
+**Investment Thesis**: The investment thesis is built on the convergence of compelling fundamental valuation and technical exhaustion. MET is currently trading with a forward P/E of 8.19 and a robust 19.92% ROE, indicating the stock is significantly mispriced. The technical indicators, specifically the RSI of 29.03 and the breach of the Bollinger Lower Band, signal an oversold state rather than a structural impairment. While the conservative analysis correctly identifies risks regarding debt-to-equity and bearish momentum (MACD histogram at -0.64), the structural benefit of higher reinvestment yields from Fed rate hikes outweighs short-term liquidity-driven selling. We prioritize the aggressive analyst's valuation argument but incorporate the neutral analyst's caution regarding volatility by starting with a 50% allocation and keeping the stop-loss disciplined at $87.00 to respect the current ATR of 2.76. The thesis would be invalidated if the stock fails to find support at $87.00, signaling a breakdown of the structural support baseline.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-10 | PRU | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an exploratory position at 25% of standard allocation to capitalize on the 200 SMA support level. Use a wider stop-loss than originally proposed to account for PRU's $3.13 ATR, preventing premature stops caused by intraday volatility.
+
+**Investment Thesis**: The investment thesis relies on the confluence of deep value—a forward P/E of 7.89 and ~5% dividend yield—and long-term structural support at the 200 SMA ($108.27). While the bear case highlighting technical decay and a bearish MACD crossover warns against aggressive entry, our recent portfolio performance with names like NVDA and BE suggests that initiating full size during sharp downward momentum invites unnecessary risk. By adopting the neutral analyst's recommendation to reduce initial sizing to 25% and widen the stop-loss, we capture the asymmetric upside of an oversold rebound while insulating the portfolio against standard market whipsaw.
 
 **Price Target**: not provided
 

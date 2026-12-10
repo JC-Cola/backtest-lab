@@ -461,15 +461,7 @@
    "log": [],
    "offhours_note": "stale",
    "opened": true,
-   "placed": {
-    "at": "2026-12-09T14:36:09+00:00",
-    "ids": [
-     "fa30a8b8-ce99-4564-a638-6ea147cfd3b0"
-    ],
-    "qty": 12,
-    "stop": 150.0,
-    "tp": null
-   },
+   "placed": null,
    "plan": {
     "base": 0.1,
     "exits": [],
@@ -650,6 +642,39 @@
    "scale": [],
    "status": "active"
   },
+  "MET": {
+   "date": "2026-12-10",
+   "decision_id": "2026-12-10|MET",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 1.0,
+    "max_total_x": 1.0,
+    "not_executed": [
+     "initial size 0.5x unverified: using the default 1x",
+     "size cap 1x unverified: ignored",
+     "scale-in above $200: initial entry already uses the 1x allowed"
+    ],
+    "notes": [
+     "oversold conditions",
+     "technical volatility"
+    ],
+    "rating": "Overweight",
+    "ref_price": 91.59,
+    "scale_in": [],
+    "side": "long",
+    "stop": 87.0,
+    "stop_type": "price",
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
   "NBIS": {
    "date": "2026-11-12",
    "decision_id": "2026-11-12|NBIS",
@@ -772,38 +797,33 @@
    "status": "active"
   },
   "NVDA": {
-   "date": "2026-12-09",
-   "decision_id": "2026-12-09|NVDA",
+   "date": "2026-12-10",
+   "decision_id": "2026-12-10|NVDA",
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": {
-    "at": "2026-12-09T22:38:48+00:00",
-    "ids": [
-     "ddb75549-e7e7-45e5-a175-608ba6c3c551"
-    ],
-    "qty": 17,
-    "stop": 114.16,
-    "tp": null
-   },
+   "placed": null,
    "plan": {
-    "base": 0.1,
+    "base": null,
     "exits": [],
     "horizon": null,
     "initial_x": 1.0,
     "max_total_x": 1.0,
-    "not_executed": [],
-    "notes": [
-     "capture extreme valuation compression",
-     "respecting the high beta and bearish technical regime",
-     "manage the $10+ ATR volatility"
+    "not_executed": [
+     "no stop in the paragraph"
     ],
-    "rating": "Overweight",
-    "ref_price": 132.89,
+    "notes": [
+     "persistent technical downtrend",
+     "delayed 10-Q filing",
+     "ongoing regulatory headwinds",
+     "attractive valuation"
+    ],
+    "rating": "Hold",
+    "ref_price": 125.44,
     "scale_in": [],
     "side": "long",
-    "stop": 114.16,
-    "stop_type": "price",
+    "stop": null,
+    "stop_type": null,
     "tp": null
    },
    "scale": [],
@@ -868,28 +888,62 @@
    "scale": [],
    "status": "closed"
   },
-  "QQQ": {
-   "date": "2026-12-09",
-   "decision_id": "2026-12-09|QQQ",
+  "PRU": {
+   "date": "2026-12-10",
+   "decision_id": "2026-12-10|PRU",
    "exits": [],
    "log": [],
    "opened": false,
    "placed": null,
    "plan": {
-    "base": null,
+    "base": 0.1,
     "exits": [],
     "horizon": null,
     "initial_x": 1.0,
-    "not_executed": [],
-    "notes": [
-     "Maintain current position sizing with no new capital deployment",
-     "Avoid locking in losses during high-volatility consolidation",
-     "Strictly prohibit additions until QQQ reclaims the 200-day SMA or decisively tests the $608 support level"
+    "max_total_x": 1.0,
+    "not_executed": [
+     "initial size 0.25x unverified: using the default 1x",
+     "stop $200 is not worded as a stop in the paragraph: skipped"
     ],
-    "rating": "Hold",
-    "ref_price": 653.61,
+    "notes": [
+     "ATR is 3.13"
+    ],
+    "rating": "Overweight",
+    "ref_price": 109.01,
     "scale_in": [],
-    "side": null,
+    "side": "long",
+    "stop": null,
+    "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
+  "QQQ": {
+   "date": "2026-12-10",
+   "decision_id": "2026-12-10|QQQ",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 1.0,
+    "max_total_x": 1.0,
+    "not_executed": [
+     "initial size 0.2x unverified: using the default 1x",
+     "no stop in the paragraph"
+    ],
+    "notes": [
+     "structural breakdown",
+     "manage volatility using ATR"
+    ],
+    "rating": "Underweight",
+    "ref_price": 632.21,
+    "scale_in": [],
+    "side": "short",
     "stop": null,
     "stop_type": null,
     "tp": null
@@ -983,26 +1037,39 @@
    "status": "active"
   },
   "SPY": {
-   "date": "2026-12-09",
-   "decision_id": "2026-12-09|SPY",
-   "exits": [],
+   "date": "2026-12-10",
+   "decision_id": "2026-12-10|SPY",
+   "exits": [
+    {
+     "condition": "above",
+     "price": 733.13,
+     "state": "pending"
+    }
+   ],
    "log": [],
    "opened": true,
    "placed": null,
    "plan": {
-    "base": null,
-    "exits": [],
+    "base": 0.2,
+    "exits": [
+     {
+      "condition": "above",
+      "price": 733.13
+     }
+    ],
     "horizon": null,
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "no stop in the paragraph"
+     "initial size 0.2x unverified: using the default 1x",
+     "stop $697.48 is not worded as a stop in the paragraph: skipped"
     ],
     "notes": [
-     "December 11 government shutdown deadline"
+     "Protect against structural downside",
+     "Maintain defensive posture"
     ],
-    "rating": "Hold",
-    "ref_price": 724.57,
+    "rating": "Sell",
+    "ref_price": 703.47,
     "scale_in": [],
     "side": "short",
     "stop": null,
@@ -1010,7 +1077,8 @@
     "tp": null
    },
    "scale": [],
-   "status": "active"
+   "status": "active",
+   "waiting_on": "a3d24827-4f04-41a9-b963-3ac3d5283625"
   },
   "STE": {
    "date": "2026-11-13",
