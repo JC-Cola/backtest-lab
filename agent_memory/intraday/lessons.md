@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-11. 297602 trials in total: 294169 scored, 3433 rejected, 8 sent to the held-out test, 0 passed it.
+Updated 2026-12-11. 297659 trials in total: 294223 scored, 3436 rejected, 8 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -37,7 +37,7 @@ Updated 2026-12-11. 297602 trials in total: 294169 scored, 3433 rejected, 8 sent
 ## Why ideas were rejected
 
 - too few trades: 2898
-- risk review: 487
+- risk review: 490
 - invalid spec: 30
 - coverage 0% < 70%; pre-check, not evaluated: 14
 - coverage 50% < 70%; pre-check, not evaluated: 4
@@ -47,7 +47,7 @@ Updated 2026-12-11. 297602 trials in total: 294169 scored, 3433 rejected, 8 sent
 - fail (q=1.00) SPY at 11:00: long when gap > p85 and rv_5d > p25 and vol_ratio < p95; hold 240 min
 - fail (q=1.00) SPY at 11:00: long when gap > p85 and prev_day_ibs < p99 and range_pos > p20; hold 240 min
 - fail (q=1.00) SPY at 11:00: long when gap > p85 and prev_day_ibs < p99 and vol_ratio < p95; hold 240 min
-- fail (q=1.00) QQQ at 10:00: long when prev_day_ibs < p20; hold to the close; stop 100 bp
+- fail (q=0.64) QQQ at 10:00: long when prev_day_ibs < p20; hold to the close; stop 100 bp
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and range_5d > p55 and rvol_30 < p99; hold 120 min; stop 200 bp
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and noise_z < p94 and range_5d > p55; hold 120 min; stop 200 bp, target 3R
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and range_5d > p55 and vol_ratio < p94; hold 120 min; stop 200 bp, target 4R
@@ -55,7 +55,7 @@ Updated 2026-12-11. 297602 trials in total: 294169 scored, 3433 rejected, 8 sent
 
 ## Last session
 
-1 rounds x 10 ideas with the evolution proposer in 16s. Best deflated reward went from 0.001 to 0.001. Held-out shots this session: 0 (5 of 5 this month). Strategies passing the held-out test (BH across all 8 shots ever): 0.
+1 rounds x 10 ideas with the evolution proposer in 17s. Best deflated reward went from 0.001 to 0.001. Held-out shots this session: 0 (5 of 5 this month). Strategies passing the held-out test (BH across all 8 shots ever): 0.
 
 ## Held-out budget
 
