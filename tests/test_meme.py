@@ -81,17 +81,18 @@ def test_candidate_rule():
     assert not strategy.is_candidate(**{**ok, "age_s": 29})
     assert not strategy.is_candidate(**{**ok, "age_s": 121})
     assert strategy.is_candidate(**{**ok, "age_s": 30}) and strategy.is_candidate(**{**ok, "age_s": 120})
-    assert not strategy.is_candidate(**{**ok, "price": p0 * 1.49})
-    assert not strategy.is_candidate(**{**ok, "real_sol": 2.99})
+    assert not strategy.is_candidate(**{**ok, "price": p0 * (S["min_mcap_multiple"] - 0.01)})
+    assert not strategy.is_candidate(**{**ok, "real_sol": S["min_real_sol"] - 0.01})
     assert not strategy.is_candidate(**{**ok, "complete": True})
 
 
 def test_exit_rule():
-    assert strategy.exit_reason(59.9, 10, False, S) is None
-    assert strategy.exit_reason(60.0, 10, False, S) == "take_profit"
-    assert strategy.exit_reason(-30.0, 10, False, S) == "stop_loss"
-    assert strategy.exit_reason(-29.9, 899, False, S) is None
-    assert strategy.exit_reason(5, 900, False, S) == "time_stop"
+    tp, sl, ts = S["take_profit_pct"], S["stop_loss_pct"], S["time_stop_min"] * 60
+    assert strategy.exit_reason(tp - 0.1, 10, False, S) is None
+    assert strategy.exit_reason(tp, 10, False, S) == "take_profit"
+    assert strategy.exit_reason(sl, 10, False, S) == "stop_loss"
+    assert strategy.exit_reason(sl + 0.1, ts - 1, False, S) is None
+    assert strategy.exit_reason(5, ts, False, S) == "time_stop"
     assert strategy.exit_reason(500, 5, True, S) == "graduated"
     assert strategy.pnl_pct(1.6, 1.0) == pytest.approx(60.0)
 
@@ -234,7 +235,7 @@ def test_snapshot_shape_and_limits():
     snap = snapshot.build_snapshot(ls, [], 1110.0)
     st = {s["key"]: s for s in snap["working"]["steps"]}
     assert st["rug"]["state"] == "ok" and [ch["text"] for ch in st["rug"]["chips"]] == ["dev 3%", "top10 12%", "no mint auth", "no freeze auth"]
-    assert st["buy"]["state"] == "ok" and st["exit"]["state"] == "active" and "live" in st["exit"]["detail"] and "+60%" in st["exit"]["detail"]
+    assert st["buy"]["state"] == "ok" and st["exit"]["state"] == "active" and "live" in st["exit"]["detail"] and f"+{S['take_profit_pct']:.0f}%" in st["exit"]["detail"]
     assert len(snap["positions"]) == 1 and set(snap["positions"][0]) == {"symbol", "mint", "pnl_pct", "held_s", "cost_sol", "value_sol"}
     # sell it; 40 rejects and 25 more events push past the limits
     led.positions["M1"].last_price = fill.price * 1.6
@@ -376,3 +377,13 @@ def test_entry_cutoff_rule():
     assert meme_bot.effective_cutoff_min(20, 340) == 20
     assert meme_bot.effective_cutoff_min(20, 4) == 1.0
     assert meme_bot.effective_cutoff_min(5, 60) == 5
+
+
+def test_usd_bankroll_and_position_size(tmp_path, monkeypatch):
+    from meme import bot, live
+    acfg = {"start_bankroll_usd": 500.0, "start_bankroll_sol_fallback": 8.0, "position_pct_of_start": 5.0}
+    monkeypatch.setattr(live, "fetch_sol_usd", lambda: 50.0)
+    assert bot.start_bankroll_sol(acfg, str(tmp_path / "none.json")) == 10.0      # new account: $500 / $50
+    monkeypatch.setattr(live, "fetch_sol_usd", lambda: None)
+    assert bot.start_bankroll_sol(acfg, str(tmp_path / "none.json")) == 8.0       # price unknown: fallback
+    assert bot.position_size_sol(10.0, acfg) == 0.5

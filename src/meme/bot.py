@@ -58,6 +58,23 @@ class Shadow:
     note: str = ""
 
 
+def start_bankroll_sol(acfg: dict, state_path: str) -> float:
+    """A new paper account starts at start_bankroll_usd, converted to SOL once at the live price (fallback if unknown).
+    An existing account (state file present) keeps its own bankroll; this value is then ignored by load_state."""
+    if os.path.exists(state_path):
+        return acfg["start_bankroll_sol_fallback"]
+    from .live import fetch_sol_usd
+    px = fetch_sol_usd()
+    sol = acfg["start_bankroll_usd"] / px if px else acfg["start_bankroll_sol_fallback"]
+    log(f"new paper account: ${acfg['start_bankroll_usd']:.0f} = {sol:.4f} SOL at ${px or 0:.2f}/SOL")
+    return round(sol, 6)
+
+
+def position_size_sol(start_bankroll: float, acfg: dict) -> float:
+    """Each entry is a fixed share of the account's starting bankroll."""
+    return round(start_bankroll * acfg["position_pct_of_start"] / 100.0, 6)
+
+
 class Bot:
     def __init__(self, cfg: dict, paths: dict, minutes: float, cutoff_min: float, stop_after_s: float | None = None):
         self.cfg, self.paths = cfg, paths
@@ -65,7 +82,7 @@ class Bot:
         self.chain = ChainClient(cfg["chain"])
         self.rc = rugcheck.RugCheckClient(cfg["rugcheck"])
         self.broker = PaperBroker(self.fcfg)
-        self.ledger: Ledger = load_state(paths["state"], self.acfg["start_bankroll_sol"])
+        self.ledger: Ledger = load_state(paths["state"], start_bankroll_sol(self.acfg, paths["state"]))
         self.ledger.sessions += 1
         self.tokens: dict[str, Tok] = {}
         self.shadows: dict[str, Shadow] = {}
@@ -250,7 +267,7 @@ class Bot:
             self.live.entry_skipped(mint, sh.tok.symbol if sh else mint[:6], outcome, time.time())
 
     async def try_enter(self, tok: Tok) -> None:
-        size, prio = self.acfg["position_size_sol"], self.fcfg["priority_fee_sol"]
+        size, prio = position_size_sol(self.ledger.start_bankroll, self.acfg), self.fcfg["priority_fee_sol"]
         if time.time() > self.cutoff or self.stop.is_set():
             return self.set_outcome(tok.mint, "entry_cutoff")
         n_open = len(self.ledger.positions) + self.pending_entries
