@@ -1,0 +1,162 @@
+{
+ "account": {
+  "start_bankroll_sol": 2.0,
+  "cash": 1.9297919162129513
+ },
+ "stats": {
+  "equity": 1.929792,
+  "cash": 1.929792,
+  "trades": 3,
+  "wins": 1,
+  "win_rate": 0.3333,
+  "total_pnl_sol": -0.070208,
+  "avg_win_sol": 0.005662,
+  "avg_loss_sol": -0.037935,
+  "max_drawdown_sol": 0.07587,
+  "max_drawdown_pct": 3.783,
+  "equity_peak": 2.005662,
+  "rejects": {
+   "creator_holds_gt_limit": 1,
+   "risk:copycat token": 1,
+   "top10_holders_gt_limit": 1
+  },
+  "skips": {
+   "curve_anomaly": 1,
+   "mayhem_mode": 12
+  },
+  "counters": {
+   "candidates": 6,
+   "entries": 3,
+   "exits": 3,
+   "rug_passed": 3,
+   "tokens_seen": 49
+  }
+ },
+ "internal": {
+  "n_wins": 1,
+  "gross_win": 0.005661784534663053,
+  "gross_loss": 0.07586986832171136,
+  "total_pnl": -0.07020808378704832,
+  "n_trades": 3,
+  "sessions": 1,
+  "best_pnl": 0.005661784534663053,
+  "worst_pnl": -0.04058921716373553,
+  "event_seq": 6
+ },
+ "equity_curve": [
+  [
+   1797032671,
+   2.0
+  ],
+  [
+   1797032731,
+   2.026534
+  ],
+  [
+   1797032748,
+   2.005662
+  ],
+  [
+   1797032791,
+   2.005662
+  ],
+  [
+   1797032851,
+   2.005662
+  ],
+  [
+   1797032911,
+   2.005662
+  ],
+  [
+   1797032971,
+   2.005662
+  ],
+  [
+   1797033031,
+   2.005662
+  ],
+  [
+   1797033074,
+   1.970381
+  ],
+  [
+   1797033091,
+   1.970381
+  ],
+  [
+   1797033151,
+   1.971398
+  ],
+  [
+   1797033190,
+   1.929792
+  ],
+  [
+   1797033211,
+   1.929792
+  ]
+ ],
+ "recent": [
+  {
+   "kind": "trade",
+   "symbol": "FIRECARD",
+   "mint": "8JvnVpq5cemxXAHSsQ9dbpanjT9BneQyKr83ZsDUpump",
+   "pnl_sol": -0.040589,
+   "pnl_pct": -40.51,
+   "reason": "stop_loss",
+   "at": "2026-12-11T23:53:10Z",
+   "note": "bought \u00b7 sold -41%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "fomo",
+   "mint": "3rFCVz1WQFqG4gqUYmT6Axpbuh36gGjkUNqzXxzcpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-11T23:51:33Z",
+   "note": "skipped \u00b7 dev held 27%",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "trade",
+   "symbol": "anonymouschat",
+   "mint": "6FAKx6REDrxLvxEXmwfYEjWDb6CET5oDwfXaNv5qpump",
+   "pnl_sol": -0.035281,
+   "pnl_pct": -35.21,
+   "reason": "stop_loss",
+   "at": "2026-12-11T23:51:14Z",
+   "note": "bought \u00b7 sold -35%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "pippin",
+   "mint": "G4iEh3YQjwXXKNSgV46jmSXMyJccAGGzsTRcvYANpump",
+   "reason": "risk:copycat token",
+   "at": "2026-12-11T23:49:25Z",
+   "note": "skipped \u00b7 copycat token",
+   "after_5m_pct": -57.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "SwarmControl",
+   "mint": "22vV8SmVgeLx3TMThxRgPV1jpSUBDbtgT942Kq7hpump",
+   "reason": "top10_holders_gt_limit",
+   "at": "2026-12-11T23:46:49Z",
+   "note": "skipped \u00b7 top10 held 56%",
+   "after_5m_pct": -70.8
+  },
+  {
+   "kind": "trade",
+   "symbol": "\uc9e4\ucf54\uc778",
+   "mint": "HrrbLi38n53NMJCGJG3Jwfbou2FAYo3qpwjokUH3pump",
+   "pnl_sol": 0.005662,
+   "pnl_pct": 5.65,
+   "reason": "graduated",
+   "at": "2026-12-11T23:45:48Z",
+   "note": "bought \u00b7 sold +6%"
+  }
+ ],
+ "positions": {},
+ "started_at": "2026-12-11T23:44:31Z",
+ "updated_at": "2026-12-11T23:54:31Z"
+}
