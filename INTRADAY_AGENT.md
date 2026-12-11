@@ -98,3 +98,13 @@ the decision close and daily closes before today; tests perturb the future and c
   02:00-03:00 / 23:30-03:30 ET, overnight-vs-intraday reversal, noise bands anchored at the 21:00 open); no new data sources.
 * **Held-out budget unchanged and shared**: `K_PER_MONTH = 5` for ALL markets together; the overnight markets get no shots of their own, and
   their shots count in the same BH family.
+
+## Methods change 2026-12-10: held-out null = random days (known-answer audit, results/audit_known.md)
+The coin-flip null (same days, same hold, only the entry minute moves) was miscalibrated: U-shaped p-values under no edge (~20% < 0.05,
+~33% > 0.95), short hold-to-close rules got p ~ 0 while losing, long ones needed Sharpe ~3-4, and planted day-selection edges up to Sharpe 2
+were never detected. `holdout_test` now gates on the **random-days null** (`src/iagent/nulls.py`, `"null": "random_days_v1"`: same timing,
+side, exit and stop on randomly drawn held-out days, same trade count, 20,000 sims, same seeding): ~5% at p < 0.05 under no edge, 90-100%
+detection of edges with realised 2x Sharpe >= 0.5. The coin-flip p stays in the record as `p_coin_flip` (information only). The 8 shots
+spent earlier were re-scored by `python -m iagent.rescore_heldout` (run from `src/`) into `agent_memory/intraday/heldout_rescore.json`
+(sidecar, journal untouched; `IMemory.holdout_p` reads it). The local minute bars end 2026-11-03 and PLTR has no local 5-minute file, so
+those p-values are flagged `exact: false` (approximate) / missing (verdict fails closed); re-run with the full cache to make them exact.

@@ -93,7 +93,7 @@ def test_us_score_identical_before_and_after_cost_threading():
         legacy_p = I.coin_flip(D, th, I.SEED + __import__("zlib").crc32(b"iagentx") % 100000)["p_value"]   # default cost = I.COST
     finally:
         I.N_SIMS = old_n
-    assert ho["p_value"] == legacy_p
+    assert ho["p_coin_flip"] == legacy_p      # coin-flip p kept for information (p_value is the random-days p)
 
 
 def test_global_2x_cost_sharpe_is_lower_with_higher_cost():

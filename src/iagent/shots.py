@@ -7,6 +7,9 @@ The deflated Sharpe over ~27.6k trials can never reach 0.95 again, so it no long
   * (2026-12-01) a shot may not share family_of() with a CLEARLY failed (BH q >= 0.5) tested shot of the last 180 days (same market/side/time and its primary entry feature anywhere in the candidate's entry conditions);
   * (2026-12-01) at most 1 shot per PACE_DAYS since the latest shot record (K_PER_MONTH stays the hard cap);
   * a pass needs BH significance across ALL shots ever + beating the live noise band at 2x costs (IMemory.holdout_verdicts).
+  * (2026-12-10) the p-value entering BH is the RANDOM-DAYS null (iagent/nulls.py, "random_days_v1"): same timing/structure on randomly
+    drawn held-out days. The old coin-flip null (same days, only the entry minute moves) was miscalibrated by the known-answer audit
+    and survives only as p_coin_flip (information). Shots spent before the change are re-scored in heldout_rescore.json.
 Nothing here touches the held-out years except the injected holdout function, called once per spent shot."""
 from __future__ import annotations
 

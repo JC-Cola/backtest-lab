@@ -10,6 +10,7 @@ import pandas as pd
 
 import intraday as I
 from iagent import features as F
+from iagent import nulls
 from iagent import platform as P
 from iagent import spec as S
 
@@ -143,22 +144,4 @@ def a_for_sharpe(target: float, cal: dict, bars: float = NM - FROM_M) -> tuple[f
     return delta / bars, delta
 
 
-def random_days_p(m: P.Market, s: dict, t: dict, n_sims: int, seed: int) -> float:
-    """Comparison null: same time / hold / stop / side applied to RANDOM held-out days (unfiltered trades), same trade count."""
-    k = len(t["ret"])
-    if k == 0:
-        return 1.0
-    feat = s["entry"][0]["feature"]
-    th2 = dict(m.th)
-    th2[(s["time"], feat)] = np.full(101, -1e18)
-    tu = S.trades(s | {"entry": [{"feature": feat, "op": ">", "q": 50}]}, m.D, m.cube, th2, m.holdout)["ret"]
-    if len(tu) < k:
-        return 1.0
-    strat, rng, hits = float(t["ret"].sum()), np.random.default_rng(seed), 0
-    for a in range(0, n_sims, 500):
-        b = min(n_sims, a + 500) - a
-        idx = rng.random((b, len(tu))).argpartition(k - 1, axis=1)[:, :k]
-        hits += int((tu[idx].sum(axis=1) >= strat - 1e-15).sum())
-    return (1 + hits) / (1 + n_sims)
-
-
+random_days_p = nulls.random_days_p      # moved to src/iagent/nulls.py (production null); kept here for the audit callers

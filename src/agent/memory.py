@@ -178,6 +178,10 @@ class Memory:
                 self.trials[n - 1].update(f)
             self._rewrite({self._loc[n - 1] for n in upd})
 
+    def holdout_p(self, t: dict) -> float:
+        """The p-value that enters BH for one shot (subclasses may swap the null)."""
+        return t["holdout"]["p_value"]
+
     def holdout_verdicts(self) -> list[dict]:
         """Benjamini-Hochberg across EVERY test ever run on the held-out years: the agent's shots
         plus all earlier hunt tests, because those years have already been searched."""
@@ -185,7 +189,7 @@ class Memory:
         if not hs:
             return []
         prior = self.prior_window_pvalues()
-        qs = bh_qvalues([t["holdout"]["p_value"] for t in hs] + prior)[: len(hs)]
+        qs = bh_qvalues([self.holdout_p(t) for t in hs] + prior)[: len(hs)]
         out = []
         for t, q in zip(hs, qs):
             h = t["holdout"]

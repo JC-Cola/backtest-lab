@@ -6,7 +6,6 @@ global_sessions.py) use the search window 2021-01-01..2023-07-27, the held-out w
 from __future__ import annotations
 
 import math
-import zlib
 
 import numpy as np
 import pandas as pd
@@ -15,6 +14,7 @@ import intraday as I
 from iagent import bars5
 from iagent import features as F
 from iagent import global_sessions as G
+from iagent import nulls
 from iagent import spec as S
 from stats import deflated_sharpe
 
@@ -123,22 +123,27 @@ def score(m: Market, s: dict, trial_sharpes: list[float]) -> dict:
 
 
 def holdout_test(m: Market, s: dict, sid: str) -> dict:
-    """One shot on the held-out window: coin flip vs random entry minutes (20,000 sims), Sharpe at 1x
-    and 2x costs. The agent only ever learns pass/fail from this."""
+    """One shot on the held-out window. p_value = RANDOM-DAYS null (nulls.random_days_p, 20,000 sims): the same timing,
+    side, exit and stop applied to randomly drawn held-out days, same trade count; it tests whether the day selection beats
+    chance and is calibrated (results/audit_known.md). The record says "null": "random_days_v1". The old coin-flip p
+    (same days, only the entry minute moves; miscalibrated, U-shaped under no edge) is kept as p_coin_flip for information only
+    and never gates. Also Sharpe at 1x and 2x costs. The agent only ever learns pass/fail from this."""
     D, X = m.D, m.holdout
     t = S.trades(s, D, m.cube, m.th, X)
     r = _daily(D.n, t, t["ret"])[X]
     r2 = _daily(D.n, t, t["ret"] - 2 * m.cost)[X]          # 2x costs: one more round trip per trade
     bh = np.r_[0.0, D.close[1:] / D.close[:-1] - 1][X]
-    p = 1.0
+    seed = nulls.seed_for(sid)
+    p, p_cf = 1.0, 1.0
     if len(t["ret"]):
+        p = nulls.random_days_p(m, s, t, HOLDOUT_SIMS, seed)
         old, I.N_SIMS = I.N_SIMS, HOLDOUT_SIMS
         try:
-            p = I.coin_flip(D, t, I.SEED + zlib.crc32(f"iagent{sid}".encode()) % 100000, cost=m.cost)["p_value"]
+            p_cf = I.coin_flip(D, t, seed, cost=m.cost)["p_value"]
         finally:
             I.N_SIMS = old
-    return {"p_value": p, "n_sims": HOLDOUT_SIMS, "sharpe": I.sharpe(r), "sharpe_2x_cost": I.sharpe(r2),
-            "buy_hold_sharpe": I.sharpe(bh), "trades": int(len(t["ret"])),
+    return {"p_value": p, "null": nulls.NULL_NAME, "p_coin_flip": p_cf, "n_sims": HOLDOUT_SIMS, "sharpe": I.sharpe(r),
+            "sharpe_2x_cost": I.sharpe(r2), "buy_hold_sharpe": I.sharpe(bh), "trades": int(len(t["ret"])),
             "window": [str(D.dates[X.start].date()), str(D.dates[X.stop - 1].date())]}
 
 

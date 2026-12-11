@@ -9,12 +9,14 @@ from pathlib import Path
 import numpy as np
 
 from agent.memory import Memory
+from iagent import nulls
 from iagent import shots as H
 from iagent import spec as S
 from iagent import universe as U
 
 REPO = Path(__file__).resolve().parents[2]
 ROOT = REPO / "agent_memory" / "intraday"
+RESCORE_FILE = "heldout_rescore.json"
 PRIOR = ["intraday.json", "intraday3.json", "intraday4.json"]
 
 
@@ -90,6 +92,31 @@ class IMemory(Memory):
             self.band = candidates.benchmarks(live=[])["intraday"]
         return self.band
 
+    def rescore(self) -> dict:
+        """Sidecar heldout_rescore.json {hash: {"p_random_days", "null"}} for shots spent under the old coin-flip null
+        (written once by iagent.rescore_heldout; the journal files are never rewritten)."""
+        f = self.root / RESCORE_FILE
+        return json.loads(f.read_text()) if f.exists() else {}
+
+    def holdout_p(self, t: dict) -> float:
+        """Random-days p for every shot: the record's own p_value when it was produced by that null, else its p_random_days,
+        else the sidecar; a shot with none of them falls back to its legacy coin-flip p_value (flagged by holdout_null)."""
+        h = t["holdout"]
+        if h.get("null") == nulls.NULL_NAME:
+            return h["p_value"]
+        if h.get("p_random_days") is not None:
+            return h["p_random_days"]
+        sc = self.rescore().get(t.get("hash"))
+        if not sc:
+            return h["p_value"]
+        return 1.0 if sc.get("p_random_days") is None else sc["p_random_days"]    # no local bars -> fail closed
+
+    def holdout_null(self, t: dict) -> str:
+        h = t["holdout"]
+        if h.get("null") == nulls.NULL_NAME or h.get("p_random_days") is not None:
+            return nulls.NULL_NAME
+        return nulls.NULL_NAME if t.get("hash") in self.rescore() else "coin_flip_legacy"
+
     def holdout_verdicts(self) -> list[dict]:
         out = super().holdout_verdicts()
         if not out:
@@ -98,6 +125,7 @@ class IMemory(Memory):
         for v in out:
             t = self.trials[v["n"] - 1]
             h = t["holdout"]
+            v["p"], v["null"] = self.holdout_p(t), self.holdout_null(t)
             v["stat_pass"] = v["pass"]                    # BH q < 0.10, Sharpe > 0 at 1x and 2x costs
             # SPY/QQQ ideas must beat the live noise band; single-stock ideas must beat SPY buy-and-hold (same window); global
             # session ideas must beat their own market's buy-and-hold over its held-out window; all at 2x costs
