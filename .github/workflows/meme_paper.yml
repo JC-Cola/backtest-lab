@@ -1,0 +1,74 @@
+name: meme_paper
+# PAPER-ONLY pump.fun sniper simulation (no keys, no signing, no orders). Manual sessions only: started from the dashboard
+# (workflow_dispatch with `minutes`, 10-340). The bot pushes live state to Supabase (meme_put) and ends early if Stop is pressed.
+# State: agent_memory/meme_paper.json, meme_trades.csv, meme_candidates.csv (committed every 30 min and at the end).
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Session length in minutes (integer, 10-340)"
+        required: false
+        default: "60"
+        type: string
+
+concurrency:
+  group: backtest-lab-meme-paper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  BACKTEST_LIVE_URL: ${{ secrets.BACKTEST_LIVE_URL }}
+  BACKTEST_LIVE_KEY: ${{ secrets.BACKTEST_LIVE_KEY }}
+  BACKTEST_LIVE_TOKEN: ${{ secrets.BACKTEST_LIVE_TOKEN }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Validate minutes
+        env:
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          if ! [[ "$MINUTES" =~ ^[0-9]+$ ]] || [ "$MINUTES" -lt 10 ] || [ "$MINUTES" -gt 340 ]; then
+            echo "minutes must be an integer between 10 and 340 (got '$MINUTES')" >&2
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install websockets
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Background commit every 30 min
+        run: |
+          cat > /tmp/meme_commit.sh <<'SH'
+          #!/usr/bin/env bash
+          cd "$GITHUB_WORKSPACE"
+          for f in agent_memory/meme_paper.json agent_memory/meme_trades.csv agent_memory/meme_candidates.csv; do
+            [ -e "$f" ] && git add -- "$f"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "meme paper $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
+          SH
+          chmod +x /tmp/meme_commit.sh
+          nohup bash -c 'while true; do sleep 1800; /tmp/meme_commit.sh || true; done' > /tmp/meme_commit_loop.log 2>&1 &
+      - name: Run paper bot
+        env:
+          MINUTES: ${{ inputs.minutes }}
+        run: cd src && python -m meme.bot --minutes $MINUTES
+      - name: Final commit of state
+        if: always()
+        run: if [ -x /tmp/meme_commit.sh ]; then /tmp/meme_commit.sh; fi

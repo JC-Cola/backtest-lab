@@ -1,0 +1,83 @@
+"""RugCheck client (<= 1 req/s) and the rug filter. Filter is pure: `evaluate(report, ...)`.
+
+Observed in live reports: topHolders[] has {owner, pct (of total supply), ...} and the pump.fun bonding curve shows up as
+a holder (owner == bondingCurveKey) with ~50-99% -> RugCheck's own "Single holder ownership" / "High holder concentration"
+risks are false positives for us and are NOT fatal; we recompute concentration excluding the curve. Fatal risks seen:
+"Creator history of rugged tokens", "Copycat token". An error never passes a candidate (reason "rugcheck_error").
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import time
+import urllib.error
+import urllib.request
+
+
+class RugCheckClient:
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self._lock = asyncio.Lock()
+        self._next = 0.0
+
+    def _get(self, mint: str):
+        url = f"{self.cfg['base_url']}/{mint}/report"
+        req = urllib.request.Request(url, headers={"User-Agent": "meme-paper/1", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=self.cfg["timeout_s"]) as r:
+            return json.load(r)
+
+    async def report(self, mint: str):
+        """Full report dict, or None on any error (rate limit spacing is shared across callers)."""
+        async with self._lock:
+            wait = self._next - time.monotonic()
+            if wait > 0:
+                await asyncio.sleep(wait)
+            self._next = time.monotonic() + self.cfg["min_interval_s"]
+            try:
+                return await asyncio.to_thread(self._get, mint)
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    self._next = time.monotonic() + 5 * self.cfg["min_interval_s"]
+                return None
+            except Exception:
+                return None
+
+
+def _pct(x) -> float:
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def evaluate(report, creators: set[str], curve_key: str, cfg: dict) -> tuple[bool, str, dict]:
+    """(passed, reason, metrics). reason is 'ok' when passed. Holder maths exclude the bonding curve."""
+    if not isinstance(report, dict) or "topHolders" not in report:
+        return False, "rugcheck_error", {}
+    creators = {c for c in creators if c} | ({report["creator"]} if report.get("creator") else set())
+    holders = [h for h in (report.get("topHolders") or []) if isinstance(h, dict)]
+    holders = [h for h in holders if h.get("owner") != curve_key and h.get("address") != curve_key]
+    supply = _pct((report.get("token") or {}).get("supply"))
+    creator_pct = sum(_pct(h.get("pct")) for h in holders if h.get("owner") in creators)
+    if supply > 0:
+        creator_pct = max(creator_pct, _pct(report.get("creatorBalance")) / supply * 100.0)
+    top10 = sorted((_pct(h.get("pct")) for h in holders), reverse=True)[:10]
+    m = {"creator_pct": round(creator_pct, 3), "top10_pct": round(sum(top10), 3),
+         "rc_score": report.get("score_normalised"), "n_holders": report.get("totalHolders")}
+    if report.get("rugged"):
+        return False, "rugged", m
+    names = [str(r.get("name", "")) for r in (report.get("risks") or []) if isinstance(r, dict)]
+    exact, subs = set(cfg["fatal_risk_names"]), cfg["fatal_risk_substrings"]
+    for n in names:
+        low = n.lower()
+        if low in exact or any(s in low for s in subs):
+            return False, f"risk:{low}", m
+    if report.get("mintAuthority"):
+        return False, "mint_authority", m
+    if report.get("freezeAuthority"):
+        return False, "freeze_authority", m
+    if creator_pct > cfg["max_creator_pct"]:
+        return False, "creator_holds_gt_limit", m
+    if m["top10_pct"] > cfg["max_top10_pct_ex_curve"]:
+        return False, "top10_holders_gt_limit", m
+    return True, "ok", m

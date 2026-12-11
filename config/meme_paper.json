@@ -1,0 +1,74 @@
+{
+  "_note": "PAPER ONLY. Strategy v1 (pre-registered). No keys, no signing, no real orders.",
+  "feed": {
+    "ws_url": "wss://pumpportal.fun/api/data",
+    "reconnect_min_s": 1.0,
+    "reconnect_max_s": 60.0
+  },
+  "chain": {
+    "rpc_url": "https://api.mainnet-beta.solana.com",
+    "commitment": "confirmed",
+    "poll_interval_s": 2.0,
+    "max_keys_per_call": 100,
+    "backoff_min_s": 2.0,
+    "backoff_max_s": 60.0,
+    "request_timeout_s": 15.0,
+    "token_decimals": 6,
+    "sol_decimals": 9,
+    "initial_virtual_sol": 30.0,
+    "initial_virtual_tokens": 1073000000.0,
+    "initial_real_tokens": 793100000.0,
+    "reserve_tolerance_sol": 0.05,
+    "reserve_tolerance_tokens": 1000.0,
+    "skip_mayhem": true
+  },
+  "dexscreener": {
+    "url": "https://api.dexscreener.com/tokens/v1/solana/",
+    "max_mints": 30,
+    "timeout_s": 10.0
+  },
+  "rugcheck": {
+    "base_url": "https://api.rugcheck.xyz/v1/tokens",
+    "min_interval_s": 1.0,
+    "timeout_s": 10.0,
+    "max_queue": 30,
+    "max_creator_pct": 10.0,
+    "max_top10_pct_ex_curve": 30.0,
+    "fatal_risk_names": ["rugged", "copycat", "creator history of rugged tokens", "mint authority still enabled", "freeze authority still enabled"],
+    "fatal_risk_substrings": ["rugged", "copycat"]
+  },
+  "strategy": {
+    "watch_seconds": 120,
+    "watchlist_max": 400,
+    "candidate_min_age_s": 30,
+    "candidate_max_age_s": 120,
+    "min_mcap_multiple": 1.5,
+    "min_real_sol": 3.0,
+    "take_profit_pct": 60.0,
+    "stop_loss_pct": -30.0,
+    "time_stop_min": 15,
+    "exit_poll_s": 2.0,
+    "graduate_haircut_pct": 30.0
+  },
+  "account": {
+    "start_bankroll_sol": 2.0,
+    "position_size_sol": 0.1,
+    "max_open": 5
+  },
+  "fill": {
+    "latency_s": 1.0,
+    "fee_pct": 1.25,
+    "priority_fee_sol": 0.0002,
+    "slippage_pct": 1.0
+  },
+  "session": {
+    "entry_cutoff_min": 20,
+    "save_interval_s": 300,
+    "shadow_offsets_s": [300, 900]
+  },
+  "paths": {
+    "state": "agent_memory/meme_paper.json",
+    "trades": "agent_memory/meme_trades.csv",
+    "candidates": "agent_memory/meme_candidates.csv"
+  }
+}

@@ -1,0 +1,378 @@
+"""Unit tests for the paper-only pump.fun bot (no network)."""
+import json
+import struct
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from meme import broker, chain, feed, rugcheck, strategy  # noqa: E402
+
+CFG = json.loads((Path(__file__).resolve().parent.parent / "config" / "meme_paper.json").read_text())
+S, F, CH, RC = CFG["strategy"], CFG["fill"], CFG["chain"], CFG["rugcheck"]
+
+
+def raw_curve(vt, vs, rt, rs, supply=1_000_000_000, complete=0, mayhem=0):
+    b = bytearray(206)
+    b[:8] = b"\x17\xb7\xf8\x37\x60\xd8\xac\x60"
+    struct.pack_into("<5Q", b, 8, int(vt * 1e6), int(vs * 1e9), int(rt * 1e6), int(rs * 1e9), int(supply * 1e6))
+    b[48], b[81] = complete, mayhem
+    return bytes(b)
+
+
+def fresh(extra_sol=0.0):
+    """A sane curve after `extra_sol` SOL of buys (constant product)."""
+    vs = 30.0 + extra_sol
+    vt = 30.0 * 1073000000.0 / vs
+    return chain.decode_curve(raw_curve(vt, vs, vt - 279900000.0, extra_sol))
+
+
+# ---- curve decoding --------------------------------------------------------------------------------------
+def test_decode_initial_curve():
+    c = chain.decode_curve(raw_curve(1073000000, 30, 793100000, 0))
+    assert c.vtok == pytest.approx(1073000000) and c.vsol == pytest.approx(30) and c.rsol == 0
+    assert c.supply == pytest.approx(1e9) and not c.complete and not c.mayhem
+    assert c.price == pytest.approx(30 / 1073000000)
+    assert c.mcap_sol == pytest.approx(27.959, abs=0.01)   # matches PumpPortal marketCapSol for a fresh token
+
+
+def test_decode_flags_and_short_data():
+    assert chain.decode_curve(raw_curve(1, 1, 1, 1, complete=1)).complete
+    assert chain.decode_curve(raw_curve(1, 1, 1, 1, mayhem=1)).mayhem
+    assert chain.decode_curve(b"") is None and chain.decode_curve(b"\x00" * 40) is None
+
+
+def test_is_sane_normal_vs_mayhem_and_anomalies():
+    assert chain.is_sane(fresh(0), CH) and chain.is_sane(fresh(12.5), CH)
+    assert not chain.is_sane(chain.decode_curve(raw_curve(1459956629, 0.023, 1e9, 0.0067)), CH)   # mayhem-style reserves
+    assert not chain.is_sane(chain.decode_curve(raw_curve(1073000000, 1.12, 793100000, 0)), CH)    # vSol off with vTok untouched
+    done = chain.decode_curve(raw_curve(1, 1, 0, 0, complete=1))
+    assert chain.is_sane(done, CH)
+
+
+def test_parse_dex_price_picks_liquid_sol_pair():
+    pairs = [{"baseToken": {"address": "M"}, "quoteToken": {"symbol": "SOL"}, "priceNative": "0.001", "liquidity": {"usd": 10}},
+             {"baseToken": {"address": "M"}, "quoteToken": {"symbol": "SOL"}, "priceNative": "0.002", "liquidity": {"usd": 500}},
+             {"baseToken": {"address": "M"}, "quoteToken": {"symbol": "USDC"}, "priceNative": "9", "liquidity": {"usd": 9999}},
+             {"baseToken": {"address": "X"}, "quoteToken": {"symbol": "SOL"}, "priceNative": "7", "liquidity": {"usd": 9999}}]
+    assert chain.parse_dex_price(pairs, "M") == 0.002
+    assert chain.parse_dex_price([], "M") is None and chain.parse_dex_price(None, "M") is None
+
+
+# ---- feed ------------------------------------------------------------------------------------------------
+def test_parse_create():
+    msg = {"txType": "create", "mint": "Mpump", "bondingCurveKey": "K", "traderPublicKey": "C", "symbol": "S", "vTokensInBondingCurve": 1070884672.29,
+           "vSolInBondingCurve": 30.059, "is_mayhem_mode": True, "pool": "pump", "solAmount": 0.059}
+    t = feed.parse_create(msg)
+    assert t["mint"] == "Mpump" and t["curve_key"] == "K" and t["mayhem"] and t["creation_price"] == pytest.approx(30.059 / 1070884672.29)
+    assert feed.parse_create({"message": "Successfully subscribed"}) is None
+    assert feed.parse_create({**msg, "txType": "buy"}) is None
+    assert feed.parse_create({**msg, "bondingCurveKey": None}) is None
+    assert feed.parse_create({**msg, "pool": "bonk"}) is None
+    assert feed.parse_create({**msg, "vSolInBondingCurve": 0}) is None
+
+
+# ---- strategy --------------------------------------------------------------------------------------------
+def test_candidate_rule():
+    p0 = 30 / 1073000000
+    ok = dict(age_s=60, price=p0 * 1.6, creation_price=p0, real_sol=3.5, complete=False, cfg=S)
+    assert strategy.is_candidate(**ok)
+    assert not strategy.is_candidate(**{**ok, "age_s": 29})
+    assert not strategy.is_candidate(**{**ok, "age_s": 121})
+    assert strategy.is_candidate(**{**ok, "age_s": 30}) and strategy.is_candidate(**{**ok, "age_s": 120})
+    assert not strategy.is_candidate(**{**ok, "price": p0 * 1.49})
+    assert not strategy.is_candidate(**{**ok, "real_sol": 2.99})
+    assert not strategy.is_candidate(**{**ok, "complete": True})
+
+
+def test_exit_rule():
+    assert strategy.exit_reason(59.9, 10, False, S) is None
+    assert strategy.exit_reason(60.0, 10, False, S) == "take_profit"
+    assert strategy.exit_reason(-30.0, 10, False, S) == "stop_loss"
+    assert strategy.exit_reason(-29.9, 899, False, S) is None
+    assert strategy.exit_reason(5, 900, False, S) == "time_stop"
+    assert strategy.exit_reason(500, 5, True, S) == "graduated"
+    assert strategy.pnl_pct(1.6, 1.0) == pytest.approx(60.0)
+
+
+def test_can_enter():
+    assert strategy.can_enter(2.0, 0, False, 0.1, 0.0002, 5) is None
+    assert strategy.can_enter(2.0, 5, False, 0.1, 0.0002, 5) == "max_open"
+    assert strategy.can_enter(0.1, 1, False, 0.1, 0.0002, 5) == "no_cash"
+    assert strategy.can_enter(2.0, 1, True, 0.1, 0.0002, 5) == "already_open"
+
+
+# ---- fill model ------------------------------------------------------------------------------------------
+def test_buy_fill_math_matches_constant_product():
+    c = fresh(0)
+    f = broker.quote_buy(c, 0.1, F)
+    net = 0.1 * (1 - 0.0125)
+    ideal = c.vtok - c.vsol * c.vtok / (c.vsol + net)
+    assert f.tokens == pytest.approx(ideal * 0.99, rel=1e-9)
+    assert f.fee_sol == pytest.approx(0.00125) and f.priority_sol == 0.0002
+    assert f.price > c.price * 1.0125 * 0.99   # paid more than spot: impact + fee + slippage
+
+
+def test_round_trip_loses_money_without_price_move():
+    c = fresh(0)
+    buy = broker.quote_buy(c, 0.1, F)
+    c2 = chain.decode_curve(raw_curve(c.vtok - buy.tokens, c.vsol + 0.1 * 0.9875, c.rtok - buy.tokens, c.rsol + 0.1 * 0.9875))
+    sell = broker.quote_sell(c2, buy.tokens, F)
+    assert sell.sol - sell.priority_sol < 0.1 - 0.0002 - 0.002   # at least ~2 fees + slippage lost
+
+
+def test_sell_capped_by_real_sol_and_fallback_prices():
+    c = fresh(0)
+    s = broker.quote_sell(c, 5e8, F)
+    assert s.sol < c.rsol + 1e-9
+    g = broker.quote_sell_at_price(1e-7, 1e6, F, "dex")
+    assert g.sol == pytest.approx(1e6 * 1e-7 * (1 - 0.0125) * 0.99) and g.mode == "dex"
+    pb = broker.PaperBroker(F)
+    assert pb.sell(None, 1e6) is None and pb.sell(None, 1e6, 1e-7, "haircut").mode == "haircut"
+    done = chain.decode_curve(raw_curve(1, 1, 0, 0, complete=1))
+    assert pb.sell(done, 1e6, 1e-7).mode == "curve"  # fallback price used, label passed through default
+    assert pb.buy(chain.decode_curve(raw_curve(1e9, 30, 10, 0)), 0.1) is None   # more than real tokens left -> no fill
+
+
+def test_ledger_open_close_stats_and_persistence(tmp_path):
+    led = broker.Ledger(2.0, 2.0)
+    c = fresh(0)
+    fill = broker.quote_buy(c, 0.1, F)
+    led.open("K", "M", "SYM", fill, c.price, 1.6, 1000.0)
+    assert led.cash == pytest.approx(2.0 - 0.1 - 0.0002) and len(led.positions) == 1
+    sell = broker.quote_sell_at_price(fill.price * 1.6, fill.tokens, F, "curve")
+    t = led.close("M", sell, "take_profit", 1100.0)
+    assert t["pnl_sol"] > 0 and led.n_wins == 1 and led.n_trades == 1 and not led.positions
+    assert led.cash == pytest.approx(2.0 + t["pnl_sol"])
+    led.open("K2", "M2", "B", fill, c.price, 1.6, 1200.0)
+    led.close("M2", broker.quote_sell_at_price(fill.price * 0.7, fill.tokens, F, "curve"), "stop_loss", 1300.0)
+    st = led.stats()
+    assert st["trades"] == 2 and st["win_rate"] == 0.5 and st["avg_loss_sol"] < 0 < st["avg_win_sol"]
+    led.bump("rejects", "rugged")
+    p = tmp_path / "s.json"
+    led.open("K3", "M3", "C", fill, c.price, 1.6, 1400.0)
+    broker.save_state(str(p), led)
+    back = broker.load_state(str(p), 2.0)
+    assert back.n_trades == 2 and back.cash == pytest.approx(led.cash) and "M3" in back.positions and back.rejects == {"rugged": 1}
+    assert broker.load_state(str(tmp_path / "none.json"), 2.0).cash == 2.0
+
+
+# ---- rugcheck filter -------------------------------------------------------------------------------------
+def report(**kw):
+    base = {"creator": "CRE", "creatorBalance": 0, "token": {"supply": 10 ** 15}, "mintAuthority": None, "freezeAuthority": None,
+            "rugged": False, "risks": [], "score_normalised": 1, "totalHolders": 20,
+            "topHolders": [{"owner": "CURVE", "pct": 63.0}] + [{"owner": f"h{i}", "pct": 2.0} for i in range(10)]}
+    base.update(kw)
+    return base
+
+
+def ev(rep, creators=("CRE",)):
+    return rugcheck.evaluate(rep, set(creators), "CURVE", RC)
+
+
+def test_rugcheck_curve_holder_is_excluded():
+    ok, reason, m = ev(report())
+    assert ok and reason == "ok" and m["top10_pct"] == pytest.approx(20.0)
+    risky = report(risks=[{"name": "Single holder ownership", "level": "danger"}, {"name": "High holder concentration"}])
+    assert ev(risky)[0]   # RugCheck's own curve false positives are not fatal
+
+
+def test_rugcheck_rejections():
+    assert ev(None)[1] == "rugcheck_error" and ev({})[1] == "rugcheck_error"
+    assert ev(report(rugged=True))[1] == "rugged"
+    assert ev(report(risks=[{"name": "Creator history of rugged tokens"}]))[1].startswith("risk:creator history")
+    assert ev(report(risks=[{"name": "Copycat token"}]))[1] == "risk:copycat token"
+    assert ev(report(mintAuthority="X"))[1] == "mint_authority"
+    assert ev(report(freezeAuthority="X"))[1] == "freeze_authority"
+    heavy = report(topHolders=[{"owner": "CURVE", "pct": 50}, {"owner": "CRE", "pct": 10.5}])
+    assert ev(heavy)[1] == "creator_holds_gt_limit"
+    assert ev(report(creatorBalance=11 * 10 ** 13))[1] == "creator_holds_gt_limit"   # 11% of supply by balance
+    assert ev(report(creatorBalance=9 * 10 ** 13))[0]
+    top = report(topHolders=[{"owner": "CURVE", "pct": 40}] + [{"owner": f"h{i}", "pct": 3.1} for i in range(10)])
+    assert ev(top)[1] == "top10_holders_gt_limit"
+    assert ev(report(creator="OTHER", topHolders=[{"owner": "OTHER", "pct": 12}]), creators=("CRE",))[1] == "creator_holds_gt_limit"
+
+
+def test_sell_adds_back_our_own_buy_to_the_curve():
+    c = fresh(0)                                   # on-chain curve never saw our paper buy
+    buy = broker.quote_buy(c, 0.1, F)
+    net_in = buy.sol - buy.fee_sol
+    flat = broker.quote_sell(c, buy.tokens, F, phantom_sol=net_in)       # nobody else traded: we get our SOL back minus costs
+    assert flat.sol == pytest.approx(net_in * (1 - 0.0125) * 0.99 * 0.99, rel=1e-6)
+    assert broker.quote_sell(c, buy.tokens, F).sol < flat.sol            # without the add-back we'd be shorted (curve has rSol 0)
+    assert broker.PaperBroker(F).sell(c, buy.tokens, phantom_sol=net_in).sol == pytest.approx(flat.sol)
+
+
+# ---- live snapshot / push / stop / cutoff ------------------------------------------------------------------
+import asyncio  # noqa: E402
+import time  # noqa: E402
+
+from meme import bot as meme_bot, live, snapshot  # noqa: E402
+
+SNAP_KEYS = {"v", "at", "paper", "session", "account", "stats", "equity_curve", "ticker", "working", "positions", "recent",
+             "rejects", "counters", "events"}
+
+
+def live_state():
+    led = broker.Ledger(2.0, 2.0)
+    return led, snapshot.LiveState(led, CFG, 60, 1000.0, 4600.0)
+
+
+def test_snapshot_shape_and_limits():
+    led, ls = live_state()
+    c = fresh(0)
+    fill = broker.quote_buy(c, 0.1, F)
+    ls.candidate_found("M1", "AAA", 45, 41.2, 1.62, 4.1)
+    snap = snapshot.build_snapshot(ls, [], 1100.0)
+    assert [s["state"] for s in snap["working"]["steps"]] == ["ok", "pending", "pending", "pending"]
+    ls.rug_active("M1")
+    assert snapshot.build_snapshot(ls, [], 1100.0)["working"]["steps"][1]["state"] == "active"
+    ls.rug_result("M1", "AAA", True, "ok", {"creator_pct": 3.0, "top10_pct": 12.0}, 1101.0)
+    led.open("K1", "M1", "AAA", fill, c.price, 1.6, 1102.0)
+    ls.entered("M1", "AAA", 0.1, 43.0, 1102.0)
+    snap = snapshot.build_snapshot(ls, [], 1110.0)
+    st = {s["key"]: s for s in snap["working"]["steps"]}
+    assert st["rug"]["state"] == "ok" and [ch["text"] for ch in st["rug"]["chips"]] == ["dev 3%", "top10 12%", "no mint auth", "no freeze auth"]
+    assert st["buy"]["state"] == "ok" and st["exit"]["state"] == "active" and "live" in st["exit"]["detail"] and "+60%" in st["exit"]["detail"]
+    assert len(snap["positions"]) == 1 and set(snap["positions"][0]) == {"symbol", "mint", "pnl_pct", "held_s", "cost_sol", "value_sol"}
+    # sell it; 40 rejects and 25 more events push past the limits
+    led.positions["M1"].last_price = fill.price * 1.6
+    trade = led.close("M1", broker.quote_sell_at_price(fill.price * 1.6, fill.tokens, F, "curve"), "take_profit", 1200.0)
+    ls.sold(trade, 1200.0)
+    for i in range(40):
+        ls.rug_result(f"R{i}", f"T{i}", False, "creator_holds_gt_limit", {"creator_pct": 34.0}, 1300.0 + i)
+        led.bump("rejects", "creator_holds_gt_limit")
+    ls.after_5m("R39", -88.04)
+    for i in range(25):
+        ls.entered(f"E{i}", f"E{i}", 0.1, 40.0, 1400.0 + i)
+    for i in range(30):
+        led.add_equity_point(2000 + i * 60, 2.0 + i / 1000)
+    toks = [{"symbol": f"S{i}", "mint": f"m{i}", "mult": 1.0 + i / 10, "created_at": 1000.0 + i} for i in range(20)]
+    snap = snapshot.build_snapshot(ls, toks, 1500.0)
+    assert set(snap) == SNAP_KEYS and snap["v"] == 1 and snap["paper"] is True
+    assert set(snap["session"]) == {"n", "started_at", "ends_at", "minutes", "trades", "pnl_sol"} and snap["session"]["trades"] == 1
+    assert set(snap["account"]) == {"start_sol", "equity_sol", "cash_sol", "pnl_sol", "mult", "sol_usd"} and snap["account"]["sol_usd"] is None
+    assert set(snap["stats"]) == {"trades", "wins", "win_rate", "best_sol", "worst_sol", "max_dd_pct", "open"} and snap["stats"]["wins"] == 1
+    assert set(snap["counters"]) == {"tokens_seen", "candidates", "entries"}
+    assert len(snap["recent"]) == 30 and len(snap["events"]) == 20 and len(snap["ticker"]) == 12
+    assert snap["recent"][0]["kind"] == "reject" and snap["recent"][0]["after_5m_pct"] == -88.0 and snap["recent"][0]["note"] == "skipped · dev held 34%"
+    assert snap["recent"][1]["after_5m_pct"] is None and {r["kind"] for r in snap["recent"]} == {"reject"}   # trade pushed out by 40 rejects
+    assert snap["ticker"][0]["symbol"] == "S19" and set(snap["ticker"][0]) == {"symbol", "mint", "mult", "age_s"}
+    ids = [e["id"] for e in snap["events"]]
+    assert ids == sorted(ids, reverse=True) and len(set(ids)) == 20 and snap["events"][0]["kind"] == "buy"
+    assert set(snap["events"][0]) == {"id", "at", "kind", "symbol", "text", "sub", "pnl_sol"}
+    assert snap["rejects"] == {"creator_holds_gt_limit": 40} and len(snap["equity_curve"]) == 30
+    json.dumps(snap)
+
+
+def test_snapshot_trade_entry_and_sold_working():
+    led, ls = live_state()
+    c = fresh(0)
+    fill = broker.quote_buy(c, 0.1, F)
+    ls.candidate_found("M1", "AAA", 45, 41.2, 1.62, 4.1)
+    led.open("K1", "M1", "AAA", fill, c.price, 1.6, 1000.0)
+    ls.entered("M1", "AAA", 0.1, 43.0, 1000.0)
+    t = led.close("M1", broker.quote_sell_at_price(fill.price * 1.6, fill.tokens, F, "curve"), "take_profit", 1100.0)
+    ls.sold(t, 1100.0)
+    snap = snapshot.build_snapshot(ls, [], 1200.0)
+    r = snap["recent"][0]
+    assert set(r) == {"kind", "symbol", "mint", "pnl_sol", "pnl_pct", "reason", "at", "note"} and r["kind"] == "trade" and r["reason"] == "take_profit"
+    assert snap["working"]["steps"][3]["state"] == "ok" and snap["working"]["steps"][3]["label"] == "Sold"   # kept until a newer candidate
+    assert snap["stats"]["best_sol"] == pytest.approx(t["pnl_sol"]) and snap["events"][0]["kind"] == "sell" and snap["events"][0]["pnl_sol"] > 0
+    ls.candidate_found("M2", "BBB", 50, 40.0, 1.5, 3.2)
+    ls.rug_result("M2", "BBB", False, "mint_authority", {"creator_pct": 1.0, "top10_pct": 5.0}, 1210.0)
+    w = snapshot.build_snapshot(ls, [], 1220.0)["working"]
+    assert w["symbol"] == "BBB" and [s["state"] for s in w["steps"]] == ["ok", "fail", "skip", "skip"] and w["steps"][2]["label"] == "Skipped"
+    assert any(not ch["ok"] for ch in w["steps"][1]["chips"])
+
+
+def test_equity_curve_capping_and_persistence(tmp_path):
+    curve = []
+    for i in range(1000):
+        broker.add_equity_point(curve, 1000 + i * 60, 2.0 + i / 1e4)
+        assert len(curve) <= broker.EQUITY_CAP
+    assert curve[0][0] == 1000 and curve[-1][0] == 1000 + 999 * 60            # spans from the first point to the newest
+    assert [p[0] for p in curve] == sorted(p[0] for p in curve) and len(curve) > broker.EQUITY_CAP // 2
+    one = []
+    broker.add_equity_point(one, 5.2, 2.0)
+    broker.add_equity_point(one, 5.7, 2.5)
+    assert one == [[5, 2.5]]                                                     # same second replaces
+    led = broker.Ledger(2.0, 2.0)
+    led.equity_curve, led.event_seq, led.best_pnl = curve, 7, 0.01
+    p = tmp_path / "s.json"
+    broker.save_state(str(p), led)
+    back = broker.load_state(str(p), 2.0)
+    assert back.equity_curve == curve and back.event_seq == 7 and back.best_pnl == 0.01
+
+
+def test_stop_decision_and_parse():
+    assert live.decide_stop(True, 0, None) and not live.decide_stop(False, 10, None) and not live.decide_stop(None, 10, None)
+    assert live.decide_stop(False, 60, 60) and not live.decide_stop(False, 59.9, 60)       # simulated --stop-after-s
+    assert live.parse_stop(b'{"stop": true}') and not live.parse_stop('{"stop": false}') and live.parse_stop([{"stop": True}])
+    assert not live.parse_stop(b"garbage") and not live.parse_stop(None) and not live.parse_stop('{"stop": "yes"}')
+
+
+def test_publisher_stop_from_push_ends_session(monkeypatch):
+    calls, stopped = [], []
+    monkeypatch.setattr(live, "put", lambda status, snap, a, b, timeout=5: (calls.append(status), (True, status == "running"))[1])
+    monkeypatch.setenv("BACKTEST_LIVE_URL", "http://x")
+    monkeypatch.setenv("BACKTEST_LIVE_KEY", "k")
+    monkeypatch.setenv("BACKTEST_LIVE_TOKEN", "t")
+    led, ls = live_state()
+    state = {"status": "running"}
+
+    def on_stop():
+        stopped.append(1)
+        state["status"] = "stopping"
+
+    async def go():
+        pub = live.Publisher(lambda: snapshot.build_snapshot(ls, [], time.time()), lambda: state["status"], ls, "a", "b", lambda m: None, on_stop)
+        await pub.push_now()
+        await pub.push_now()          # status is now "stopping"; the fake server only answers stop to "running"
+        await pub.close()
+        return pub
+
+    pub = asyncio.run(go())
+    assert stopped == [1] and calls == ["running", "stopping", "stopping", "idle"] and pub.closed and pub.n_fail == 0
+
+
+def test_publisher_simulated_stop_without_network(monkeypatch):
+    for v in live.VARS:
+        monkeypatch.delenv(v, raising=False)
+    stopped = []
+    led, ls = live_state()
+
+    async def go():
+        pub = live.Publisher(lambda: snapshot.build_snapshot(ls, [], time.time()), lambda: "running", ls, "a", "b", lambda m: None,
+                             lambda: stopped.append(1), stop_after_s=0.0)
+        await pub.push_now()
+        await pub.push_now()
+        await pub.close()
+
+    asyncio.run(go())
+    assert stopped == [1]            # fires once even though live is disabled
+
+
+def test_signature_ignores_ticking_fields():
+    led, ls = live_state()
+    toks = [{"symbol": "A", "mint": "m", "mult": 1.2, "created_at": 1000.0}]
+    a, b = snapshot.build_snapshot(ls, toks, 1010.0), snapshot.build_snapshot(ls, toks, 1020.0)
+    assert live.signature(a) == live.signature(b)
+    assert live.signature(a) != live.signature(snapshot.build_snapshot(ls, [{**toks[0], "mult": 1.3}], 1020.0))
+
+
+def test_sol_usd_parsers_and_disabled_put(monkeypatch):
+    assert live.parse_jup({live.SOL_MINT: {"usdPrice": 57.18}}) == 57.18
+    assert live.parse_coingecko({"solana": {"usd": 140}}) == 140.0
+    assert live.parse_coingecko({"solana": {"usd": 0}}) is None
+    for v in live.VARS:
+        monkeypatch.delenv(v, raising=False)
+    assert live.put("running", {}, None, None) == (False, False)
+
+
+def test_entry_cutoff_rule():
+    assert meme_bot.effective_cutoff_min(20, 60) == 15          # 60-min session still trades for 45 min
+    assert meme_bot.effective_cutoff_min(20, 340) == 20
+    assert meme_bot.effective_cutoff_min(20, 4) == 1.0
+    assert meme_bot.effective_cutoff_min(5, 60) == 5
