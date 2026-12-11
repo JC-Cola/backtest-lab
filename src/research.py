@@ -29,7 +29,7 @@ from iagent import loop as iloop
 from iagent import memory as imem
 from iagent import spec as IS
 
-CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 3600      # seconds between Claude / web rounds, per agent (web: 6 h until 2026-12-01, 2 h until 2026-12-10)
+CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 25 * 60   # seconds between Claude / web rounds, per agent (web: 6 h until 2026-12-01, 2 h then 1 h until 2026-12-10; now every 30-min run)
 EVO_MAX_S = 5 * 60    # (2026-12-10, owner) evolution gets at most 5 min of each run: paper-sourced ideas should be about half of what is tested
 LABEL = {"evolution": "Evolution", "claude": "Claude", "web": "Web research"}
 KEEP_S, BEAT_S, BATCH_S, BACKOFF_S = 120, 20, 2, 30
@@ -129,13 +129,14 @@ def agents(base: Path | None, enabled=None):
     return [a for a in every if a["name"] in on]
 
 
-def pick(ag: dict, tried: set, remaining: float) -> str:
-    """evolution unless a Claude / web round is due (and a claude binary exists and there is time for one)."""
+def pick(ag: dict, tried: set, remaining: float, force_web: bool = False) -> str:
+    """evolution unless a Claude / web round is due (and a claude binary exists and there is time for one).
+    force_web: the first web round of this run is due regardless of the last one (owner opened a chat, 2026-12-10)."""
     if claude_cli.binary() is None or remaining < 300:
         return "evolution"
     for kind, every in (("web", WEB_EVERY), ("claude", CLAUDE_EVERY)):
         t = last_ts(ag["root"], kind)
-        if (ag["name"], kind) not in tried and (t is None or time.time() - t > every):
+        if (ag["name"], kind) not in tried and (t is None or time.time() - t > every or (force_web and kind == "web")):
             return kind
     return "evolution"
 
@@ -151,7 +152,7 @@ def hook(feed: Feed, ag: dict, run_id: str, counts: dict):
     return on_event
 
 
-def main(minutes: float = 20, per_round: int = 10, mem_base=None) -> int:
+def main(minutes: float = 20, per_round: int = 10, mem_base=None, force_web: bool = False) -> int:
     t0 = time.time()
     end = t0 + minutes * 60
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -169,7 +170,7 @@ def main(minutes: float = 20, per_round: int = 10, mem_base=None) -> int:
             i += 1
             if ag["name"] in off:
                 continue
-            kind = pick(ag, tried, end - time.time())
+            kind = pick(ag, tried, end - time.time(), force_web)
             if kind == "evolution" and time.time() >= evo_end:
                 break    # evolution's share of this run is used up and no Claude / web round is due
             tried.add((ag["name"], kind))
@@ -219,5 +220,6 @@ if __name__ == "__main__":
     ap.add_argument("--minutes", type=float, default=20)
     ap.add_argument("--per-round", type=int, default=10)
     ap.add_argument("--mem-root", default=None, help="test runs: keep the journals/lessons/candidates here instead of agent_memory/")
+    ap.add_argument("--force-web", action="store_true", help="run a web (paper) research round now even if one ran within WEB_EVERY")
     a = ap.parse_args()
-    sys.exit(main(a.minutes, a.per_round, a.mem_root))
+    sys.exit(main(a.minutes, a.per_round, a.mem_root, a.force_web))

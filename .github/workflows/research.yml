@@ -1,6 +1,6 @@
 name: research
 # Research that never stops: every 30 minutes the self-learning agents (intraday + long-term) test new ideas from the
-# evolution proposer (max 5 min per run), from Claude (lessons files, every 2 h) and from Claude's web research (every 1 h). What is being
+# evolution proposer (max 5 min per run), from Claude (lessons files, every 2 h) and from Claude's web research (every run, i.e. every 30 min). What is being
 # tested right now streams to the Supabase live table (live page). Never trades; separate concurrency group from trading.
 # Timer: Supabase pg_cron (job bl-research) dispatches this workflow; GitHub's own cron dropped runs.
 on:
@@ -9,6 +9,9 @@ on:
       minutes:
         description: "Time budget in minutes"
         default: "20"
+      force_web:
+        description: "Run a web (paper) research round now, even if one ran within the hour (dispatched when the owner opens a chat)"
+        default: "false"
 
 concurrency:
   group: backtest-lab-research
@@ -62,7 +65,7 @@ jobs:
         run: |
           if [ ! -f data/intraday/SPY.pkl ]; then cd src && python intraday_data.py SPY QQQ; fi
       - name: Research
-        run: cd src && python research.py --minutes "$MINUTES"
+        run: cd src && python research.py --minutes "$MINUTES" $([ "${{ inputs.force_web }}" = "true" ] && echo --force-web)
       - name: Commit the agents' memory
         if: always()
         run: |

@@ -114,3 +114,6 @@ Published-research ideas (the `web` proposer, each with a source_url) now get fi
 shots (`shots.PAPER_SHOTS`; was 1), falling back to the best idea of any source when no paper idea qualifies. Web research runs
 every hour (was 2 h) and the evolution proposer is capped at 5 minutes of each research run (`research.EVO_MAX_S`; it used to fill
 the whole run and produced ~98% of all trials).
+Later the same day: web research runs in every 30-minute research run (`WEB_EVERY` 25 min), and `research.yml` takes
+`force_web=true` so a paper round runs at once when the owner opens a Claude chat (a SessionStart hook on the owner's Mac
+dispatches it; the scheduled cloud runs do not need the Mac).
