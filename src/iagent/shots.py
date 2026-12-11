@@ -129,15 +129,17 @@ def shots_this_month(mem, now: datetime) -> int:
     return sum(1 for t in mem.holdout_tests() if str(t["holdout"].get("ts") or t.get("ts", ""))[:7] == k)
 
 
+PAPER_SHOTS = 3   # (2026-12-10, owner) of the K_PER_MONTH shots, up to 3 go to paper-sourced ideas first (1 until then)
 PAPER = "web"   # journal proposer of ideas taken from published research (SSRN / arXiv / quant blogs, with source_url)
 
 
 def paper_shot_due(mem, now: datetime) -> bool:
-    """One of the K monthly shots is reserved for the best paper-sourced idea (since 2026-12-01): due while no paper idea has
-    been tested this calendar month. Evolved ideas fit the search years harder, so on robustness alone they always win."""
+    """Up to PAPER_SHOTS of the K monthly shots go to the best paper-sourced idea first (1 from 2026-12-01, 3 from 2026-12-10):
+    due while fewer than PAPER_SHOTS paper ideas were tested this calendar month. Evolved ideas fit the search years harder, so
+    on robustness alone they always win. With no eligible paper idea the shot falls back to the best idea of any source."""
     k = month_key(now)
-    return not any(t.get("proposer") == PAPER and str(t["holdout"].get("ts") or t.get("ts", ""))[:7] == k
-                   for t in mem.holdout_tests())
+    return sum(1 for t in mem.holdout_tests() if t.get("proposer") == PAPER
+               and str(t["holdout"].get("ts") or t.get("ts", ""))[:7] == k) < PAPER_SHOTS
 
 
 def next_shot(mem, evaluate, exclude=(), now: datetime | None = None, proposer: str | None = None):

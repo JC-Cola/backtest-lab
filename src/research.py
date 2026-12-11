@@ -29,7 +29,8 @@ from iagent import loop as iloop
 from iagent import memory as imem
 from iagent import spec as IS
 
-CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 2 * 3600      # seconds between Claude / web rounds, per agent (web was 6 h until 2026-12-01)
+CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 3600      # seconds between Claude / web rounds, per agent (web: 6 h until 2026-12-01, 2 h until 2026-12-10)
+EVO_MAX_S = 5 * 60    # (2026-12-10, owner) evolution gets at most 5 min of each run: paper-sourced ideas should be about half of what is tested
 LABEL = {"evolution": "Evolution", "claude": "Claude", "web": "Web research"}
 KEEP_S, BEAT_S, BATCH_S, BACKOFF_S = 120, 20, 2, 30
 AGENTS = ["intraday"]   # which self-learning agents run; ["intraday", "long-term"] restores the long-term one
@@ -162,19 +163,22 @@ def main(minutes: float = 20, per_round: int = 10, mem_base=None) -> int:
     feed.start()
     try:
         i = idle = 0
+        evo_end = t0 + EVO_MAX_S
         while time.time() < end and len(off) < len(ags) and idle < max(4, 2 * len(ags)):
             ag = ags[i % len(ags)]
             i += 1
             if ag["name"] in off:
                 continue
             kind = pick(ag, tried, end - time.time())
+            if kind == "evolution" and time.time() >= evo_end:
+                break    # evolution's share of this run is used up and no Claude / web round is due
             tried.add((ag["name"], kind))
             feed.note(f"{ag['name']} agent: {LABEL[kind]} ideas")
             before = counts.get(ag["name"], 0)
             try:
                 ag["run"](rounds=1, per_round=per_round if kind == "evolution" else 8, proposer=kind, seed=i,
                           mem_root=ag["root"] if mem_base else None, on_event=hook(feed, ag, run_id, counts),
-                          cache=ag["cache"], deadline=end)
+                          cache=ag["cache"], deadline=min(end, evo_end) if kind == "evolution" else end)
             except Exception as e:
                 print(f"!! {ag['name']} agent failed: {type(e).__name__}: {e}")
                 off.add(ag["name"])

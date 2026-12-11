@@ -108,3 +108,9 @@ detection of edges with realised 2x Sharpe >= 0.5. The coin-flip p stays in the 
 spent earlier were re-scored by `python -m iagent.rescore_heldout` (run from `src/`) into `agent_memory/intraday/heldout_rescore.json`
 (sidecar, journal untouched; `IMemory.holdout_p` reads it). The local minute bars end 2026-11-03 and PLTR has no local 5-minute file, so
 those p-values are flagged `exact: false` (approximate) / missing (verdict fails closed); re-run with the full cache to make them exact.
+
+## 2026-12-10: paper ideas first (owner request)
+Published-research ideas (the `web` proposer, each with a source_url) now get first call on up to 3 of the 5 monthly held-out
+shots (`shots.PAPER_SHOTS`; was 1), falling back to the best idea of any source when no paper idea qualifies. Web research runs
+every hour (was 2 h) and the evolution proposer is capped at 5 minutes of each research run (`research.EVO_MAX_S`; it used to fill
+the whole run and produced ~98% of all trials).

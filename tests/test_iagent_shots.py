@@ -276,7 +276,7 @@ def test_owner_requested_shot_runs_outside_cap_and_only_for_matching_hash(tmp_pa
     assert len(IMemory(tmp_path).holdout_tests()) == 2                                        # counted like any shot
 
 
-def test_one_monthly_shot_is_reserved_for_the_best_paper_idea(tmp_path):
+def test_paper_ideas_get_first_call_on_up_to_three_monthly_shots(tmp_path):
     strong = rec(spec(time=150), folds=(5, 5, 5), f2=(5, 5, 5))                               # evolved, ranks first
     weak = rec(spec(time=30), folds=(1, 1, 1), f2=(0.8, 0.8, 0.8), proposer="web", source_title="a paper")
     m = mem_with(tmp_path, [strong, weak])
@@ -285,9 +285,21 @@ def test_one_monthly_shot_is_reserved_for_the_best_paper_idea(tmp_path):
     assert H.paper_shot_due(m, NOW)
     assert [t["proposer"] for t in H.plan(m, ev, now=NOW)] == ["web"]                         # the paper idea goes first
     H.spend(m, lambda s: None, ev, _ho(spent_on), now=NOW)
-    assert spent_on == [30] and not H.paper_shot_due(m, NOW)                                   # reserved slot used this month
+    assert spent_on == [30] and H.paper_shot_due(m, NOW)                                       # 1 of PAPER_SHOTS used
     H.spend(m, lambda s: None, ev, _ho(spent_on), now=NOW + timedelta(days=H.PACE_DAYS))
-    assert spent_on == [30, 150]                                                               # then robustness order again
+    assert spent_on == [30, 150]                                                               # no paper idea left: falls back
+
+
+def test_paper_reservation_ends_after_paper_shots(tmp_path):
+    ideas = [rec(spec(time=150), folds=(5, 5, 5), f2=(5, 5, 5))] + [
+        rec(spec(time=t), folds=(1, 1, 1), f2=(0.8, 0.8, 0.8), proposer="web", source_title="p") for t in (30, 60, 90, 120)]
+    m = mem_with(tmp_path, ideas)
+    spent_on = []
+    ev = lambda s: pytest.fail("all records already have 2x folds")
+    for k in range(H.PAPER_SHOTS + 1):
+        H.spend(m, lambda s: None, ev, _ho(spent_on), now=NOW + timedelta(days=k * H.PACE_DAYS))
+    assert [x in (30, 60, 90, 120) for x in spent_on] == [True] * H.PAPER_SHOTS + [False]      # 3 paper shots, then robustness
+    assert not H.paper_shot_due(m, NOW)
 
 
 def test_no_paper_idea_falls_back_to_the_best_overall(tmp_path):
