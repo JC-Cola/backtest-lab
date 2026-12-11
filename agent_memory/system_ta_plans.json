@@ -518,6 +518,39 @@
    "scale": [],
    "status": "active"
   },
+  "HBAN": {
+   "date": "2026-12-11",
+   "decision_id": "2026-12-11|HBAN",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 1.0,
+    "max_total_x": 1.0,
+    "not_executed": [
+     "initial size 0.5x unverified: using the default 1x",
+     "size cap 0.5x unverified: ignored",
+     "no stop in the paragraph"
+    ],
+    "notes": [
+     "cybersecurity incident",
+     "operational liabilities"
+    ],
+    "rating": "Underweight",
+    "ref_price": 12.62,
+    "scale_in": [],
+    "side": "short",
+    "stop": null,
+    "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
   "HPQ": {
    "date": "2026-11-25",
    "decision_id": "2026-11-25|HPQ",
@@ -808,8 +841,8 @@
    "status": "active"
   },
   "NVDA": {
-   "date": "2026-12-10",
-   "decision_id": "2026-12-10|NVDA",
+   "date": "2026-12-11",
+   "decision_id": "2026-12-11|NVDA",
    "exits": [],
    "log": [],
    "opened": true,
@@ -824,10 +857,8 @@
      "no stop in the paragraph"
     ],
     "notes": [
-     "persistent technical downtrend",
-     "delayed 10-Q filing",
-     "ongoing regulatory headwinds",
-     "attractive valuation"
+     "consistent pattern of short-term alpha failure in recent NVDA trades despite attractive valuation metrics",
+     "fundamental value has repeatedly proven insufficient to stem near-term downside volatility"
     ],
     "rating": "Hold",
     "ref_price": 125.44,
@@ -931,8 +962,8 @@
    "status": "active"
   },
   "QQQ": {
-   "date": "2026-12-10",
-   "decision_id": "2026-12-10|QQQ",
+   "date": "2026-12-11",
+   "decision_id": "2026-12-11|QQQ",
    "exits": [],
    "log": [],
    "opened": true,
@@ -944,12 +975,12 @@
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "initial size 0.2x unverified: using the default 1x",
-     "no stop in the paragraph"
+     "initial size 0.25x unverified: using the default 1x",
+     "stop $619.85 is on the wrong side of $640.19 for a short: skipped"
     ],
     "notes": [
-     "structural breakdown",
-     "manage volatility using ATR"
+     "volatile market conditions",
+     "dominant bearish structural trend"
     ],
     "rating": "Underweight",
     "ref_price": 632.21,
@@ -957,6 +988,34 @@
     "side": "short",
     "stop": null,
     "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
+  "SHOP": {
+   "date": "2026-12-11",
+   "decision_id": "2026-12-11|SHOP",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 0.5,
+    "max_total_x": 1.0,
+    "not_executed": [],
+    "notes": [
+     "recent $2 trillion GMV milestone"
+    ],
+    "rating": "Overweight",
+    "ref_price": 161.23,
+    "scale_in": [],
+    "side": "long",
+    "stop": 141.8,
+    "stop_type": "price",
     "tp": null
    },
    "scale": [],
@@ -1048,39 +1107,28 @@
    "status": "active"
   },
   "SPY": {
-   "date": "2026-12-10",
-   "decision_id": "2026-12-10|SPY",
-   "exits": [
-    {
-     "condition": "above",
-     "price": 733.13,
-     "state": "pending"
-    }
-   ],
+   "date": "2026-12-11",
+   "decision_id": "2026-12-11|SPY",
+   "exits": [],
    "log": [],
    "opened": true,
    "placed": null,
    "plan": {
-    "base": 0.2,
-    "exits": [
-     {
-      "condition": "above",
-      "price": 733.13
-     }
-    ],
+    "base": 0.1,
+    "exits": [],
     "horizon": null,
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "initial size 0.2x unverified: using the default 1x",
-     "stop $697.48 is not worded as a stop in the paragraph: skipped"
+     "initial size 0.25x unverified: using the default 1x",
+     "no stop in the paragraph"
     ],
     "notes": [
-     "Protect against structural downside",
-     "Maintain defensive posture"
+     "confirmed technical breakdown below major moving averages",
+     "elevated $12.96 ATR volatility"
     ],
-    "rating": "Sell",
-    "ref_price": 703.47,
+    "rating": "Underweight",
+    "ref_price": 705.35,
     "scale_in": [],
     "side": "short",
     "stop": null,
