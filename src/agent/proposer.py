@@ -67,6 +67,7 @@ class ClaudeProposer:
     invalid ones are recorded as rejected with the reason, so Claude sees its own mistakes next round."""
     S = S  # spec module; subclasses swap in another grammar
     name = "claude"
+    RISK_GATE = True   # a "skip" risk review rejects the idea untested (web research: advisory only since 2026-12-10)
 
     def __init__(self, memory: Memory):
         self.mem = memory
@@ -123,7 +124,7 @@ Most recent trials:
                 continue
             hashes.add(h)
             rr = src.get("risk_review")
-            if isinstance(rr, dict) and rr.get("verdict") == "skip":
+            if self.RISK_GATE and isinstance(rr, dict) and rr.get("verdict") == "skip":
                 why = "risk review: " + "; ".join(str(x) for x in rr.get("reasons") or ["skip"])
                 self.mem.add({"status": "rejected", "reason": why, "hash": h, "spec": s, "proposer": self.name} | src)
                 self.skipped.append((s, why, src))
@@ -155,6 +156,8 @@ WEB_SCHEMA = {
 class WebResearchProposer(ClaudeProposer):
     """Claude searches the web (WebSearch/WebFetch only) for recent trading ideas and turns each into a spec."""
     name = "web"
+    RISK_GATE = False  # (2026-12-10, owner) the risk review is recorded but every valid idea is backtested: the fair held-out test judges
+    USED_SOURCES = 40  # list this many most-used source titles in the prompt so new papers are found instead of re-wording old ones
     FOCUS = ("daily long-only rules on SPY, QQQ, IWM, DIA, GLD, TLT and BTC-USD (decide at the close, trade the next open)")
 
     def _prompt(self, k, markets):
@@ -169,10 +172,18 @@ Each returned item is an object: "spec" (the spec as a JSON string), "source_url
 Before returning, review each idea twice in the same answer. "bull_case": why it could work, with the source's evidence.
 "bear_case": why it could fail (crowding or decay since publication, costs, data-snooping in the source, look-ahead risk,
 overlap with ideas in the lessons). Then act as a risk manager: "risk_review" = {{verdict "test" or "skip", reasons,
-cost_sensitivity low/medium/high, lookahead_risk low/medium/high}}. Only "test" ideas are backtested; "skip" ones are
-recorded as rejected, so skip what you doubt.
+cost_sensitivity low/medium/high, lookahead_risk low/medium/high}}. The review is recorded as advice only: every valid idea
+is backtested and judged by the lab's own tests, so do not hold back ideas you doubt; say why in the review instead.
+
+Sources already used by the lab (do NOT use these again; find different papers, authors and ideas):
+{self._used_sources()}
 
 {super()._prompt(k, markets)}"""
+
+    def _used_sources(self) -> str:
+        from collections import Counter
+        c = Counter(t.get("source_title") for t in self.mem.trials if t.get("proposer") == self.name and t.get("source_title"))
+        return "\n".join(f"- {title} ({n} ideas)" for title, n in c.most_common(self.USED_SOURCES)) or "(none yet)"
 
     def _ask(self, k, markets):
         return claude_cli.ask(self._prompt(k, markets), WEB_SCHEMA, allow_web=True)

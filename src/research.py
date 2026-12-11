@@ -30,6 +30,7 @@ from iagent import memory as imem
 from iagent import spec as IS
 
 CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 25 * 60   # seconds between Claude / web rounds, per agent (web: 6 h until 2026-12-01, 2 h then 1 h until 2026-12-10; now every 30-min run)
+WEB_IDEAS = 20   # ideas per web (paper) round (8 until 2026-12-10)
 EVO_MAX_S = 5 * 60    # (2026-12-10, owner) evolution gets at most 5 min of each run: paper-sourced ideas should be about half of what is tested
 LABEL = {"evolution": "Evolution", "claude": "Claude", "web": "Web research"}
 KEEP_S, BEAT_S, BATCH_S, BACKOFF_S = 120, 20, 2, 30
@@ -177,7 +178,7 @@ def main(minutes: float = 20, per_round: int = 10, mem_base=None, force_web: boo
             feed.note(f"{ag['name']} agent: {LABEL[kind]} ideas")
             before = counts.get(ag["name"], 0)
             try:
-                ag["run"](rounds=1, per_round=per_round if kind == "evolution" else 8, proposer=kind, seed=i,
+                ag["run"](rounds=1, per_round=per_round if kind == "evolution" else WEB_IDEAS if kind == "web" else 8, proposer=kind, seed=i,
                           mem_root=ag["root"] if mem_base else None, on_event=hook(feed, ag, run_id, counts),
                           cache=ag["cache"], deadline=min(end, evo_end) if kind == "evolution" else end)
             except Exception as e:

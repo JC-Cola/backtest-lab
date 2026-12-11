@@ -117,3 +117,6 @@ the whole run and produced ~98% of all trials).
 Later the same day: web research runs in every 30-minute research run (`WEB_EVERY` 25 min), and `research.yml` takes
 `force_web=true` so a paper round runs at once when the owner opens a Claude chat (a SessionStart hook on the owner's Mac
 dispatches it; the scheduled cloud runs do not need the Mac).
+Also 2026-12-10: the web proposer's risk review is advisory (`WebResearchProposer.RISK_GATE = False`): a "skip" verdict is stored
+with the idea but no longer rejects it untested (it had blocked 487 of 1,278 paper ideas). Web rounds ask for 20 ideas (was 8) and
+the prompt lists the 40 most-used source titles so the agent finds new papers instead of re-wording old ones.

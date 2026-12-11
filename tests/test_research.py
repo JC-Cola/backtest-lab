@@ -81,12 +81,20 @@ def test_web_proposer_risk_review(tmp_path, monkeypatch):
     mem = Memory(tmp_path)
     prop = WebResearchProposer(mem)
     out = prop.propose(5, ["SPY", "QQQ"])
-    assert calls[0] == (WEB_SCHEMA, True) and out == [DS.canonical(D1)]
+    assert calls[0] == (WEB_SCHEMA, True) and out == [DS.canonical(D1), DS.canonical(D2)]   # advisory review: both are tested
     h = DS.spec_hash(DS.canonical(D1))
     assert prop.meta[h]["source_url"] == "https://ssrn.com/1" and prop.meta[h]["risk_review"]["verdict"] == "test"
-    rej = [t for t in mem.trials if t["status"] == "rejected"]
-    assert len(rej) == 1 and rej[0]["reason"] == "risk review: crowded" and rej[0]["bear_case"] == "decayed" and rej[0]["spec"]
-    assert prop.skipped[0][1] == "risk review: crowded" and DS.spec_hash(DS.canonical(D2)) in mem.seen
+    h2 = DS.spec_hash(DS.canonical(D2))
+    assert prop.meta[h2]["risk_review"]["verdict"] == "skip" and prop.meta[h2]["bear_case"] == "decayed"     # advice is kept
+    assert not [t for t in mem.trials if t["status"] == "rejected"] and prop.skipped == []
+
+
+def test_web_prompt_lists_used_sources(tmp_path):
+    mem = Memory(tmp_path)
+    for i in range(3):
+        mem.add({"status": "rejected", "reason": "x", "spec": None, "proposer": "web", "source_title": "Old Paper", "raw": str(i)})
+    p = WebResearchProposer(mem)._prompt(5, ["SPY"])
+    assert "Old Paper (3 ideas)" in p and "do NOT use these again" in p and "advice only" in p
 
 
 def test_on_event_sequence_with_web_review(tmp_path, monkeypatch):
@@ -98,10 +106,12 @@ def test_on_event_sequence_with_web_review(tmp_path, monkeypatch):
     irun(rounds=1, per_round=2, markets=["QQQ"], quiet=True, mem_root=tmp_path, days={"QQQ": I.Days.from_arrays(*synth(60))}, proposer="web",
          on_event=lambda s, st, status, why, d: ev.append((IS.spec_hash(s), st, status, why, d)))
     h1, h2 = IS.spec_hash(IS.canonical(I1)), IS.spec_hash(IS.canonical(I2))
-    assert (h2, 0, "dead") == ev[0][:3] and ev[0][3].startswith("risk review") and ev[0][4]["bull_case"] == "works"
+    assert not any(str(why).startswith("risk review") for *_, why, _d in ev)                  # a "skip" review no longer blocks
+    assert any(h == h2 and st == 0 and status == "busy" for h, st, status, *_ in ev)
     mine = [(st, status) for h, st, status, *_ in ev if h == h1]
     assert mine[:2] == [(0, "busy"), (1, "busy")] and mine[2][0] == 1 and mine[2][1] in ("ok", "dead")
-    assert ev[1][4]["source"] == "web" and ev[1][4]["source_url"] == "https://ssrn.com/1"
+    first = next(d for h, st, status, why, d in ev if h == h1)
+    assert first["source"] == "web" and first["source_url"] == "https://ssrn.com/1"
     assert json.loads((tmp_path / "journal.jsonl").read_text().splitlines()[-1])["proposer"] == "web"
 
 
