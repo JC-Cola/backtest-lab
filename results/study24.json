@@ -1,0 +1,207 @@
+{
+ "generated": "2026-12-11 00:47 UTC",
+ "plan": "STUDY24_PLAN.md",
+ "windows": {
+  "search": [
+   "2016-01-04",
+   "2020-12-31"
+  ],
+  "held_out": [
+   "2021-01-04",
+   "2026-11-30"
+  ]
+ },
+ "sessions": {
+  "SPY": 2744,
+  "QQQ": 2744,
+  "GLD": 2751,
+  "SLV": 2751,
+  "USO": 2751
+ },
+ "first_last": {
+  "SPY": [
+   "2016-01-04",
+   "2026-12-01"
+  ],
+  "QQQ": [
+   "2016-01-04",
+   "2026-12-01"
+  ],
+  "GLD": [
+   "2016-01-04",
+   "2026-12-10"
+  ],
+  "SLV": [
+   "2016-01-04",
+   "2026-12-10"
+  ],
+  "USO": [
+   "2016-01-04",
+   "2026-12-10"
+  ]
+ },
+ "tests": {
+  "R1_GLD": {
+   "held_sharpe_1x": -0.07296068952132469,
+   "held_sharpe_2x": -0.663888531110072,
+   "held_trades": 929,
+   "p": 0.9563,
+   "held_mean_daily_2x_bp": -1.4058240138372782,
+   "search_sharpe_1x": -0.6173105620770667,
+   "search_sharpe_2x": -1.3554603825886427,
+   "search_trades": 785,
+   "held_days": 1484,
+   "q": 1.0,
+   "pass": false,
+   "corr_with_noise_held": 0.024936465237493644
+  },
+  "R1_SLV": {
+   "held_sharpe_1x": -0.49972471884258746,
+   "held_sharpe_2x": -0.7870958129535439,
+   "held_trades": 913,
+   "p": 0.9813,
+   "held_mean_daily_2x_bp": -3.358262502433261,
+   "search_sharpe_1x": -0.027308653289316205,
+   "search_sharpe_2x": -0.39498251482736757,
+   "search_trades": 752,
+   "held_days": 1484,
+   "q": 1.0,
+   "pass": false,
+   "corr_with_noise_held": 0.09794561968551632
+  },
+  "R1_USO": {
+   "held_sharpe_1x": -0.7799492655785271,
+   "held_sharpe_2x": -1.0865722645101663,
+   "held_trades": 1007,
+   "p": 0.9962,
+   "held_mean_daily_2x_bp": -4.773270909093984,
+   "search_sharpe_1x": 0.4419589392319949,
+   "search_sharpe_2x": 0.2296540607080893,
+   "search_trades": 807,
+   "held_days": 1484,
+   "q": 1.0,
+   "pass": false,
+   "corr_with_noise_held": 0.03979510777225843
+  },
+  "R2_GLD": {
+   "held_sharpe_1x": -0.5727009878423069,
+   "held_sharpe_2x": -2.976763509770403,
+   "held_trades": 1476,
+   "p": 1.0,
+   "held_mean_daily_2x_bp": -2.463040350379839,
+   "search_sharpe_1x": -2.251401144489254,
+   "search_sharpe_2x": -4.834265690988665,
+   "search_trades": 1247,
+   "held_days": 1484,
+   "q": 1.0,
+   "pass": false,
+   "corr_with_noise_held": 0.009555074680160142
+  },
+  "R2_SLV": {
+   "held_sharpe_1x": -1.593671138327766,
+   "held_sharpe_2x": -2.8155950597140604,
+   "held_trades": 1472,
+   "p": 1.0,
+   "held_mean_daily_2x_bp": -4.570677019978471,
+   "search_sharpe_1x": -1.4588618937171152,
+   "search_sharpe_2x": -3.158492512863412,
+   "search_trades": 1236,
+   "held_days": 1484,
+   "q": 1.0,
+   "pass": false,
+   "corr_with_noise_held": 0.05198934928018972
+  },
+  "R2_USO": {
+   "held_sharpe_1x": -1.5373026812567108,
+   "held_sharpe_2x": -2.929897416497261,
+   "held_trades": 1471,
+   "p": 1.0,
+   "held_mean_daily_2x_bp": -4.170461311426773,
+   "search_sharpe_1x": -0.8878268143449175,
+   "search_sharpe_2x": -1.9960771983224466,
+   "search_trades": 1239,
+   "held_days": 1484,
+   "q": 1.0,
+   "pass": false,
+   "corr_with_noise_held": 0.004311413726426158
+  }
+ },
+ "passed_members": [],
+ "noise_held_sharpe_1x": 1.2090467378834318,
+ "noise_search_daily_vol": 0.00402443573807148,
+ "book_scales": {
+  "noise": 1.0
+ },
+ "ftmo": {
+  "noise_only": {
+   "best_size": 6,
+   "search_P60_by_size": {
+    "1": 0.0,
+    "2": 0.016963528413910092,
+    "3": 0.04749787955894826,
+    "4": 0.04410517387616624,
+    "6": 0.07124681933842239
+   },
+   "held_by_size": {
+    "1": {
+     "attempts": 1424,
+     "P60": 0.0,
+     "P250": 0.15379213483146068,
+     "median_days": 274.0,
+     "fail_daily": 0.0,
+     "fail_max": 0.0,
+     "unfinished": 0.8462078651685393
+    },
+    "2": {
+     "attempts": 1424,
+     "P60": 0.011938202247191011,
+     "P250": 0.3082865168539326,
+     "median_days": 143.0,
+     "fail_daily": 0.19030898876404495,
+     "fail_max": 0.25280898876404495,
+     "unfinished": 0.24859550561797752
+    },
+    "3": {
+     "attempts": 1424,
+     "P60": 0.03581460674157303,
+     "P250": 0.22682584269662923,
+     "median_days": 95.0,
+     "fail_daily": 0.336376404494382,
+     "fail_max": 0.35674157303370785,
+     "unfinished": 0.0800561797752809
+    },
+    "4": {
+     "attempts": 1424,
+     "P60": 0.06671348314606741,
+     "P250": 0.19241573033707865,
+     "median_days": 69.0,
+     "fail_daily": 0.45575842696629215,
+     "fail_max": 0.324438202247191,
+     "unfinished": 0.027387640449438203
+    },
+    "6": {
+     "attempts": 1424,
+     "P60": 0.09901685393258428,
+     "P250": 0.12148876404494383,
+     "median_days": 40.0,
+     "fail_daily": 0.6853932584269663,
+     "fail_max": 0.1931179775280899,
+     "unfinished": 0.0
+    }
+   },
+   "held": {
+    "attempts": 1424,
+    "P60": 0.09901685393258428,
+    "P250": 0.12148876404494383,
+    "median_days": 40.0,
+    "fail_daily": 0.6853932584269663,
+    "fail_max": 0.1931179775280899,
+    "unfinished": 0.0
+   }
+  }
+ },
+ "verdict": {
+  "members_passed": 0,
+  "book_gate_pass": false
+ }
+}
