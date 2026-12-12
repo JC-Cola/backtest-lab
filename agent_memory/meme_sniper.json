@@ -1,43 +1,43 @@
 {
  "account": {
   "start_bankroll_sol": 8.653954,
-  "cash": 8.144020716485596
+  "cash": 8.217367675119174
  },
  "stats": {
-  "equity": 8.212978,
-  "spot_equity": 8.21456,
-  "cash": 8.144021,
-  "trades": 184,
-  "wins": 23,
-  "win_rate": 0.125,
-  "total_pnl_sol": -0.399793,
-  "avg_win_sol": 0.032703,
-  "avg_loss_sol": -0.007155,
+  "equity": 8.217368,
+  "spot_equity": 8.217368,
+  "cash": 8.217368,
+  "trades": 201,
+  "wins": 26,
+  "win_rate": 0.1294,
+  "total_pnl_sol": -0.410786,
+  "avg_win_sol": 0.032861,
+  "avg_loss_sol": -0.00723,
   "max_drawdown_sol": 0.518745,
   "max_drawdown_pct": 5.994,
   "equity_peak": 8.653954,
   "rejects": {},
   "skips": {
-   "cancel_curve": 10,
-   "dev_buy_too_big": 63,
-   "lost_race_slippage": 78,
+   "cancel_curve": 11,
+   "dev_buy_too_big": 73,
+   "lost_race_slippage": 86,
    "max_open": 4,
-   "serial_creator": 210,
-   "tx_failed": 39
+   "serial_creator": 245,
+   "tx_failed": 43
   },
   "counters": {
-   "detect_ms_sum": 114460,
-   "detect_n": 185,
-   "entries": 185,
-   "orders": 302
+   "detect_ms_sum": 124402,
+   "detect_n": 201,
+   "entries": 201,
+   "orders": 330
   }
  },
  "internal": {
-  "n_wins": 23,
-  "gross_win": 0.752159287789249,
-  "gross_loss": 1.1519525713036278,
-  "total_pnl": -0.3997932835143775,
-  "n_trades": 184,
+  "n_wins": 26,
+  "gross_win": 0.854397891342379,
+  "gross_loss": 1.265184216223176,
+  "total_pnl": -0.41078632488079536,
+  "n_trades": 201,
   "sessions": 2,
   "best_pnl": 0.13495073386914153,
   "worst_pnl": -0.024660782212797293,
@@ -754,9 +754,298 @@
   [
    1797061821,
    8.212978
+  ],
+  [
+   1797061833,
+   8.212978
+  ],
+  [
+   1797062032,
+   8.197012
+  ],
+  [
+   1797062082,
+   8.192783
+  ],
+  [
+   1797062170,
+   8.188556
+  ],
+  [
+   1797062196,
+   8.188556
+  ],
+  [
+   1797062306,
+   8.176021
+  ],
+  [
+   1797062330,
+   8.176021
+  ],
+  [
+   1797062358,
+   8.233967
+  ],
+  [
+   1797062774,
+   8.229873
+  ],
+  [
+   1797062870,
+   8.225688
+  ],
+  [
+   1797062898,
+   8.225688
+  ],
+  [
+   1797062944,
+   8.265404
+  ],
+  [
+   1797063026,
+   8.265404
+  ],
+  [
+   1797063264,
+   8.237423
+  ],
+  [
+   1797063310,
+   8.237223
+  ],
+  [
+   1797063506,
+   8.217368
+  ],
+  [
+   1797063508,
+   8.217368
   ]
  ],
  "recent": [
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -7.9% \u00b7 held 93s",
+   "symbol": "NOTHING ",
+   "mint": "FYaFw24HvbauA4nupRGLLJe3esaUgmuRgzqmHJixpump",
+   "pnl_sol": -0.00689,
+   "pnl_pct": -7.94,
+   "reason": "time_stop",
+   "at": "2026-12-12T08:18:28Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.1
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -14.3% \u00b7 held 92s",
+   "symbol": "$NXL",
+   "mint": "CJaZMeK25Jnmjm4vdL5GkrRigUU1xxs3fy52U1SGpump",
+   "pnl_sol": -0.012366,
+   "pnl_pct": -14.26,
+   "reason": "time_stop",
+   "at": "2026-12-12T08:18:26Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.5
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.9% \u00b7 held 93s",
+   "symbol": "DPPUCH",
+   "mint": "AsM27Uavf3KavMr4DbjbGAnoKsSXFLZjtRRtqpVQpump",
+   "pnl_sol": -0.004229,
+   "pnl_pct": -4.88,
+   "reason": "time_stop",
+   "at": "2026-12-12T08:15:10Z",
+   "verified": true,
+   "entry_age_s": 1.1,
+   "detect_s": 0.7
+  },
+  {
+   "kind": "trade",
+   "note": "stop loss \u00b7 -26.9% \u00b7 held 38s",
+   "symbol": "BEAT",
+   "mint": "6Gtp8PtXpyogWmfYBrnhX6UVdjhG5u7G9DF9Y7irDfeV",
+   "pnl_sol": -0.023351,
+   "pnl_pct": -26.92,
+   "reason": "stop_loss",
+   "at": "2026-12-12T08:14:24Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.6
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.9% \u00b7 held 92s",
+   "symbol": "MM",
+   "mint": "AeK7gVM5U6abwrzopX16nPmReSWAmmbNom3jj27AZwEF",
+   "pnl_sol": -0.004229,
+   "pnl_pct": -4.88,
+   "reason": "time_stop",
+   "at": "2026-12-12T08:10:26Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.8
+  },
+  {
+   "kind": "trade",
+   "note": "take profit \u00b7 +50.9% \u00b7 held 15s",
+   "symbol": "BAGSI",
+   "mint": "4dkCWqfyPAWqwtXNtDmwpgPV9uQxUVfsCupTXZUDpump",
+   "pnl_sol": 0.044145,
+   "pnl_pct": 50.89,
+   "reason": "take_profit",
+   "at": "2026-12-12T08:09:04Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.2
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 +0.2% \u00b7 held 92s",
+   "symbol": "COUCHA",
+   "mint": "FeSLqJXDi8HWcdwSUPwigfGYFJviiiHQEx8Utkpxpump",
+   "pnl_sol": 0.000147,
+   "pnl_pct": 0.17,
+   "reason": "time_stop",
+   "at": "2026-12-12T08:08:18Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.3
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.8% \u00b7 held 91s",
+   "symbol": "SA",
+   "mint": "fNh5up1X4DN6ZdB8dNQaVfdxd9QJi9knPZZXf4Kpump",
+   "pnl_sol": -0.004132,
+   "pnl_pct": -4.76,
+   "reason": "time_stop",
+   "at": "2026-12-12T08:07:50Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.1
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.3% \u00b7 held 92s",
+   "symbol": "2026",
+   "mint": "CT5mfRr8t1ZkFEUg3UBeSzWwn4jmGXFgyXQUeg59pump",
+   "pnl_sol": -0.003694,
+   "pnl_pct": -4.26,
+   "reason": "time_stop",
+   "at": "2026-12-12T08:06:14Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.0
+  },
+  {
+   "kind": "trade",
+   "note": "take profit \u00b7 +66.8% \u00b7 held 10s",
+   "symbol": "BEATCOIN",
+   "mint": "91QX7efsmiSMM7N18TGzvQf6dJPr9GP8Jeeam8ehhXmz",
+   "pnl_sol": 0.057947,
+   "pnl_pct": 66.81,
+   "reason": "take_profit",
+   "at": "2026-12-12T07:59:18Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.6
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.7% \u00b7 held 91s",
+   "symbol": "BEATINU",
+   "mint": "CHwJWynMq9VidGQPX3XcnajL67PT1UKAndEoLaKbpump",
+   "pnl_sol": -0.004097,
+   "pnl_pct": -4.72,
+   "reason": "time_stop",
+   "at": "2026-12-12T07:58:50Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.1
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -9.7% \u00b7 held 92s",
+   "symbol": "XMASTRUMP",
+   "mint": "c8n4YLhEc5TTy3TVv3TXGehdyTYgeaVgy1c1QG6pump",
+   "pnl_sol": -0.008438,
+   "pnl_pct": -9.73,
+   "reason": "time_stop",
+   "at": "2026-12-12T07:58:26Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.7
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.9% \u00b7 held 92s",
+   "symbol": "TRC",
+   "mint": "3vMoigFhWub6Pju5ZgXW3wBay4RVmXsPrBP4Wcrdpump",
+   "pnl_sol": -0.004229,
+   "pnl_pct": -4.88,
+   "reason": "time_stop",
+   "at": "2026-12-12T07:56:36Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.9
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.9% \u00b7 held 91s",
+   "symbol": "BAPE",
+   "mint": "JCUDeXTi32BkjJv6TkWHnVFRz7mkEhsUNuzPbasbpump",
+   "pnl_sol": -0.004227,
+   "pnl_pct": -4.87,
+   "reason": "time_stop",
+   "at": "2026-12-12T07:56:10Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.8
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.9% \u00b7 held 92s",
+   "symbol": "TRT",
+   "mint": "ESYmbYAEWaVGKb98hhRTXuJ8t5GdW6UsWHTG7K5546tr",
+   "pnl_sol": -0.004229,
+   "pnl_pct": -4.88,
+   "reason": "time_stop",
+   "at": "2026-12-12T07:54:42Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.6
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -13.1% \u00b7 held 91s",
+   "symbol": "HI",
+   "mint": "DcfmSBQKrLPjbKjrRJHr5jnGCdMZo4i3Aufe5NDmK1Nh",
+   "pnl_sol": -0.011336,
+   "pnl_pct": -13.07,
+   "reason": "time_stop",
+   "at": "2026-12-12T07:53:52Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.0
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -20.5% \u00b7 held 92s",
+   "symbol": "BEAT",
+   "mint": "FfPrRVajqWLTqsxdbe3CruiUpVxGrpsiNcDNLAnVHNs5",
+   "pnl_sol": -0.017783,
+   "pnl_pct": -20.5,
+   "reason": "time_stop",
+   "at": "2026-12-12T07:50:33Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.7
+  },
   {
    "kind": "trade",
    "note": "time limit \u00b7 -25.1% \u00b7 held 91s",
@@ -925,247 +1214,10 @@
    "verified": true,
    "entry_age_s": 1.0,
    "detect_s": 0.7
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -4.9% \u00b7 held 93s",
-   "symbol": "MM",
-   "mint": "BUXjhBSNuwsBQYf1BqEhE1uaveEfPe9b1gVQja5Rpump",
-   "pnl_sol": -0.004229,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:35:07Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.9
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -4.9% \u00b7 held 93s",
-   "symbol": "SNOWBALL",
-   "mint": "HjvD53L8xtJ76Ahq24hUBp5K6kKCYowWGgkFQk5epump",
-   "pnl_sol": -0.004235,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:34:57Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.7
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 +6.7% \u00b7 held 92s",
-   "symbol": "MM",
-   "mint": "5GJNWZq1RH9JEs5XypLActqEMC4X2dXkMcTArywFp7Lt",
-   "pnl_sol": 0.005816,
-   "pnl_pct": 6.71,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:33:55Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.4
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -7.0% \u00b7 held 92s",
-   "symbol": "VITALS",
-   "mint": "E2hUhaZX2fZJdCz22NKp2RZWww8HdfApwGqPTGUHeMFE",
-   "pnl_sol": -0.006085,
-   "pnl_pct": -7.02,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:33:15Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.9
-  },
-  {
-   "kind": "trade",
-   "note": "take profit \u00b7 +71.7% \u00b7 held 36s",
-   "symbol": "BOT",
-   "mint": "BKHpgxwLFwx5RGu4vtBq1b7xEMojM1TKaJSdTbQNDr7a",
-   "pnl_sol": 0.062211,
-   "pnl_pct": 71.72,
-   "reason": "take_profit",
-   "at": "2026-12-12T07:33:07Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.8
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 +26.1% \u00b7 held 91s",
-   "symbol": "EZRA",
-   "mint": "Fg6UzMhC9FQkPZijnBScDHLQMNgM4vPoDJkvpem32SNa",
-   "pnl_sol": 0.022635,
-   "pnl_pct": 26.1,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:31:57Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.3
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 +0.1% \u00b7 held 93s",
-   "symbol": "WACOB",
-   "mint": "AkkuXfiBH8DjEszmMFvc7PVKQGQJ7K9HLgdnpjMApump",
-   "pnl_sol": 9.7e-05,
-   "pnl_pct": 0.11,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:31:57Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.7
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -5.1% \u00b7 held 93s",
-   "symbol": "JACKIE",
-   "mint": "En8Y5HN72vXBhfWyyo3tNCFnSrJAbEvkEC9sLkk9pump",
-   "pnl_sol": -0.004392,
-   "pnl_pct": -5.06,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:31:47Z",
-   "verified": true,
-   "entry_age_s": 1.1,
-   "detect_s": 0.4
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -4.9% \u00b7 held 91s",
-   "symbol": "BURN",
-   "mint": "9Q9KYG5D2DMcgraRiBeqLUT44mxTuU83EnaqQwrCSfap",
-   "pnl_sol": -0.004229,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:29:17Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 1.1
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -26.5% \u00b7 held 92s",
-   "symbol": "BLOOD",
-   "mint": "EdjjjXHXJNX4p4CEa1PG1Eh9JSBKbuCsTiZgTxVPpump",
-   "pnl_sol": -0.022995,
-   "pnl_pct": -26.51,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:29:15Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.4
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -21.4% \u00b7 held 92s",
-   "symbol": "TAEB",
-   "mint": "4HesncUynowNraQJKryS4ZWDEMy2GxDcP7jy1M98QSm8",
-   "pnl_sol": -0.018523,
-   "pnl_pct": -21.35,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:27:15Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.6
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -4.3% \u00b7 held 92s",
-   "symbol": "BUN",
-   "mint": "BjFQSmjjxv74mR7fLo3rMmbNw3HtJU9rkXGqHubdpump",
-   "pnl_sol": -0.003752,
-   "pnl_pct": -4.33,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:25:33Z",
-   "verified": true,
-   "entry_age_s": 1.1,
-   "detect_s": 0.6
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -8.5% \u00b7 held 92s",
-   "symbol": "Vedamore",
-   "mint": "B8GTZBWgt2dEwwfXtL2ef34mJyV7mypYQxGMmsMPpump",
-   "pnl_sol": -0.007398,
-   "pnl_pct": -8.53,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:25:09Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.7
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -5.9% \u00b7 held 92s",
-   "symbol": "NT",
-   "mint": "8Nmy6Smsi3XaYPoPa51qnx5igtEhsSF5NzaQiNf2pump",
-   "pnl_sol": -0.005146,
-   "pnl_pct": -5.93,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:24:25Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.7
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 +3.0% \u00b7 held 93s",
-   "symbol": "GPT63",
-   "mint": "2GBKYnkTMR2xTVihZrs3hkh7P7r54CyVTbX7esFqpump",
-   "pnl_sol": 0.002646,
-   "pnl_pct": 3.05,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:23:39Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.5
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -4.9% \u00b7 held 92s",
-   "symbol": "QUANTUM",
-   "mint": "FUBYyGXt9WBJL4eJUUCmF1zpz6xofJsqzX63BCLh9MT4",
-   "pnl_sol": -0.004229,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:23:13Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.5
-  },
-  {
-   "kind": "trade",
-   "note": "time limit \u00b7 -4.8% \u00b7 held 92s",
-   "symbol": "MMAGA",
-   "mint": "FcXRkanUsMZcKsCgQFNmNhhUu3oCU7wYZRH3NB4spump",
-   "pnl_sol": -0.004138,
-   "pnl_pct": -4.77,
-   "reason": "time_stop",
-   "at": "2026-12-12T07:23:07Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.9
   }
  ],
  "xbuzz_daily": {},
- "positions": {
-  "FfPrRVajqWLTqsxdbe3CruiUpVxGrpsiNcDNLAnVHNs5": {
-   "mint": "FfPrRVajqWLTqsxdbe3CruiUpVxGrpsiNcDNLAnVHNs5",
-   "symbol": "BEAT",
-   "curve_key": "cK4VCscFMJTzk1NTFCMktSW7rd9hVrH4xp7QsY22v4R",
-   "tokens": 2519931.7558794804,
-   "entry_price": 3.43421998623914e-08,
-   "cost_sol": 0.08674000000000001,
-   "opened_at": 1797061741.7479339,
-   "entry_mcap_mult": 1.0040622300414093,
-   "last_price": 2.7992347797954477e-08,
-   "closing": false,
-   "net_in": 0.08545825,
-   "last_seen": 1797061820.9557657,
-   "liq_value": 0.06895682473615176
-  }
- },
+ "positions": {},
  "started_at": "2026-12-12T04:15:46Z",
- "updated_at": "2026-12-12T07:50:21Z"
+ "updated_at": "2026-12-12T08:18:28Z"
 }
