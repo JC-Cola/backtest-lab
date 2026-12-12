@@ -10,6 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from meme import broker, chain, feed, rugcheck, strategy  # noqa: E402
 
 CFG = json.loads((Path(__file__).resolve().parent.parent / "config" / "meme_paper.json").read_text())
+# Tests check the logic against fixed reference thresholds, independent of the live (tunable) config values.
+CFG["strategy"].update({"min_mcap_multiple": 1.3, "min_real_sol": 2.0, "take_profit_pct": 30.0, "stop_loss_pct": -15.0,
+                        "time_stop_min": 5})
 S, F, CH, RC = CFG["strategy"], CFG["fill"], CFG["chain"], CFG["rugcheck"]
 
 
