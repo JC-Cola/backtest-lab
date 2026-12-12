@@ -1,44 +1,44 @@
 {
  "account": {
   "start_bankroll_sol": 8.653954,
-  "cash": 8.52029142968611
+  "cash": 8.29671788560514
  },
  "stats": {
-  "equity": 8.520291,
-  "spot_equity": 8.520291,
-  "cash": 8.520291,
-  "trades": 23,
-  "wins": 1,
-  "win_rate": 0.0435,
-  "total_pnl_sol": -0.131263,
-  "avg_win_sol": 0.017876,
-  "avg_loss_sol": -0.006779,
-  "max_drawdown_sol": 0.133663,
-  "max_drawdown_pct": 1.545,
+  "equity": 8.376863,
+  "spot_equity": 8.381081,
+  "cash": 8.296718,
+  "trades": 47,
+  "wins": 3,
+  "win_rate": 0.0638,
+  "total_pnl_sol": -0.262496,
+  "avg_win_sol": 0.020853,
+  "avg_loss_sol": -0.007388,
+  "max_drawdown_sol": 0.29232,
+  "max_drawdown_pct": 3.378,
   "equity_peak": 8.653954,
   "rejects": {},
   "skips": {
-   "cancel_curve": 5,
-   "dev_buy_too_big": 7,
-   "lost_race_slippage": 7,
-   "serial_creator": 34,
-   "tx_failed": 5
+   "cancel_curve": 9,
+   "dev_buy_too_big": 18,
+   "lost_race_slippage": 25,
+   "serial_creator": 52,
+   "tx_failed": 15
   },
   "counters": {
-   "detect_ms_sum": 18354,
-   "detect_n": 23,
-   "entries": 23,
-   "orders": 35
+   "detect_ms_sum": 33029,
+   "detect_n": 47,
+   "entries": 48,
+   "orders": 88
   }
  },
  "internal": {
-  "n_wins": 1,
-  "gross_win": 0.017876144068098135,
-  "gross_loss": 0.14913871438198503,
-  "total_pnl": -0.13126257031388688,
-  "n_trades": 23,
-  "sessions": 1,
-  "best_pnl": 0.017876144068098135,
+  "n_wins": 3,
+  "gross_win": 0.06255954205965057,
+  "gross_loss": 0.3250556564545046,
+  "total_pnl": -0.262496114394854,
+  "n_trades": 47,
+  "sessions": 2,
+  "best_pnl": 0.04460061216306507,
   "worst_pnl": -0.019759202633420014,
   "event_seq": 0,
   "n_unverified": 0,
@@ -133,9 +133,417 @@
   [
    1797050369,
    8.520291
+  ],
+  [
+   1797051118,
+   8.496189
+  ],
+  [
+   1797051140,
+   8.496189
+  ],
+  [
+   1797051306,
+   8.483731
+  ],
+  [
+   1797051372,
+   8.483503
+  ],
+  [
+   1797051386,
+   8.483303
+  ],
+  [
+   1797051625,
+   8.467228
+  ],
+  [
+   1797051671,
+   8.467028
+  ],
+  [
+   1797051829,
+   8.437554
+  ],
+  [
+   1797051853,
+   8.419301
+  ],
+  [
+   1797051883,
+   8.41528
+  ],
+  [
+   1797051925,
+   8.410342
+  ],
+  [
+   1797051929,
+   8.410342
+  ],
+  [
+   1797051993,
+   8.410518
+  ],
+  [
+   1797052115,
+   8.393442
+  ],
+  [
+   1797052157,
+   8.389055
+  ],
+  [
+   1797052183,
+   8.388921
+  ],
+  [
+   1797052223,
+   8.388321
+  ],
+  [
+   1797052465,
+   8.378548
+  ],
+  [
+   1797052503,
+   8.378348
+  ],
+  [
+   1797052647,
+   8.379958
+  ],
+  [
+   1797052657,
+   8.385072
+  ],
+  [
+   1797052709,
+   8.379346
+  ],
+  [
+   1797052719,
+   8.383658
+  ],
+  [
+   1797052751,
+   8.383658
   ]
  ],
  "recent": [
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 +0.1% \u00b7 held 91s",
+   "symbol": "ded",
+   "mint": "6tRKKi9vqqjofpzh7fsUiA49BWT6m6RKKCFkzBdcpump",
+   "pnl_sol": 8.3e-05,
+   "pnl_pct": 0.1,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:19:11Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.3
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -14.6% \u00b7 held 92s",
+   "symbol": "SHADOW",
+   "mint": "DfYnZzUdjiEFWBS6cU1tzk5CjmyPS7ey7FivLoxQpump",
+   "pnl_sol": -0.012629,
+   "pnl_pct": -14.56,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:18:39Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.4
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -9.4% \u00b7 held 92s",
+   "symbol": "STRATEGY",
+   "mint": "2at434DBfGWbQcokhb5yUm16wwSr37o5QGWeMgYepump",
+   "pnl_sol": -0.008141,
+   "pnl_pct": -9.39,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:18:29Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.6
+  },
+  {
+   "kind": "trade",
+   "note": "take profit \u00b7 +51.4% \u00b7 held 86s",
+   "symbol": "NLZ",
+   "mint": "2bFPiciphiVWowfUbNVeBFb1dXQw1v67dVHBySYUpump",
+   "pnl_sol": 0.044601,
+   "pnl_pct": 51.42,
+   "reason": "take_profit",
+   "at": "2026-12-12T05:17:37Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.9
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -20.8% \u00b7 held 93s",
+   "symbol": "Insurance",
+   "mint": "4DEu6Bk8QoGBjmVN6haNC5UwmsdepVhR8a9rjhhypump",
+   "pnl_sol": -0.018003,
+   "pnl_pct": -20.76,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:17:27Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.7
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -5.5% \u00b7 held 93s",
+   "symbol": "QUDA",
+   "mint": "n8338SxoRHJnPEtLWGVgXuHPWU4DKCk9aWYvVK9pump",
+   "pnl_sol": -0.004743,
+   "pnl_pct": -5.47,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:15:03Z",
+   "verified": true,
+   "entry_age_s": 1.1,
+   "detect_s": 0.4
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.9% \u00b7 held 91s",
+   "symbol": "STACHE",
+   "mint": "BPsveQjCLA8HJuNSb8h9ty92cedEeDnrBTeRBr4EwyBJ",
+   "pnl_sol": -0.004229,
+   "pnl_pct": -4.88,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:14:25Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.0
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.6% \u00b7 held 91s",
+   "symbol": "DISNEY",
+   "mint": "Ahfx4NRywtvsonMJZdbtdqGLwS95CANHicHiCGqvAXGP",
+   "pnl_sol": -0.003964,
+   "pnl_pct": -4.57,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:10:23Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.2
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.8% \u00b7 held 92s",
+   "symbol": "KNG",
+   "mint": "DMYAkQ8QBK83t9F6u51xy6vWrVvaVCZocwFBUzhKpump",
+   "pnl_sol": -0.004187,
+   "pnl_pct": -4.83,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:09:43Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.7
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -10.5% \u00b7 held 91s",
+   "symbol": "Cyber",
+   "mint": "AR7NB6m6GxeNDHD25X7dmt26mScjyXPHYjPBNsYVpump",
+   "pnl_sol": -0.009109,
+   "pnl_pct": -10.5,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:09:17Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.0
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -3.9% \u00b7 held 92s",
+   "symbol": "HOLDERBACK",
+   "mint": "C1qEeHyTC8hY2kya79s1Rk29yKhy3RWz3VcH1LT4N2Nk",
+   "pnl_sol": -0.003338,
+   "pnl_pct": -3.85,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:08:35Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.1
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.4% \u00b7 held 92s",
+   "symbol": "BLTN",
+   "mint": "FmUxWAxKn3XJ4BEDQFyKbECXT6E9AGRbU3oNQFekpump",
+   "pnl_sol": -0.003853,
+   "pnl_pct": -4.44,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:06:33Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.6
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -16.2% \u00b7 held 93s",
+   "symbol": "SI01",
+   "mint": "Hvo6Tot3rXvgS7XtXXuvAP2ifHgwWvoL3mAudRJ8r44g",
+   "pnl_sol": -0.014024,
+   "pnl_pct": -16.17,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:05:29Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.3
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.8% \u00b7 held 91s",
+   "symbol": "SHAMROCK",
+   "mint": "9VLtQxVtw1j2XkUUX348qofNmrQtuNgekVXU2dMspump",
+   "pnl_sol": -0.004207,
+   "pnl_pct": -4.85,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:05:25Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.1
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -16.6% \u00b7 held 92s",
+   "symbol": "Cyber",
+   "mint": "HQDmRou12mJCFJUjuYMjTSFa9HThqVPwdS1JuHmwpump",
+   "pnl_sol": -0.014428,
+   "pnl_pct": -16.63,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:04:43Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.7
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -18.1% \u00b7 held 92s",
+   "symbol": "BUSTED",
+   "mint": "BmWLcdxfWgpNe5skv3TTxdNgq4Sw5VVU2Kway1Z6pump",
+   "pnl_sol": -0.01566,
+   "pnl_pct": -18.05,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:04:13Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.2
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.1% \u00b7 held 92s",
+   "symbol": "BKC",
+   "mint": "8URQQoPzAnvH2zkQmqjgNDJtwHGfvJ4BMLfkCnGSpump",
+   "pnl_sol": -0.003538,
+   "pnl_pct": -4.08,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:03:49Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.8
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -5.1% \u00b7 held 93s",
+   "symbol": "SAM",
+   "mint": "HA1AbsSE86sB9vCvJ84gVheuw7GKNwNtKUNreUgVpump",
+   "pnl_sol": -0.004392,
+   "pnl_pct": -5.06,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:01:11Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.4
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -13.0% \u00b7 held 92s",
+   "symbol": "EXPLOSIVE",
+   "mint": "4Bh6CV45H6B1VqwsFAZGdVT6aLkQUoWnKGohdmh6pump",
+   "pnl_sol": -0.011283,
+   "pnl_pct": -13.01,
+   "reason": "time_stop",
+   "at": "2026-12-12T05:00:25Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.1
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.9% \u00b7 held 92s",
+   "symbol": "GUFI",
+   "mint": "75xqq2EQqxmvmr3FtPQFtqPqr6suBCSfAYBuzFj4pump",
+   "pnl_sol": -0.004229,
+   "pnl_pct": -4.88,
+   "reason": "time_stop",
+   "at": "2026-12-12T04:56:26Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.3
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.4% \u00b7 held 92s",
+   "symbol": "Teens",
+   "mint": "7XJ2vaK1WP5BH7XbqAWLi72QLZuxyUshWfHg8K8kpump",
+   "pnl_sol": -0.003813,
+   "pnl_pct": -4.4,
+   "reason": "time_stop",
+   "at": "2026-12-12T04:56:12Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.9
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -4.7% \u00b7 held 93s",
+   "symbol": "LILGOBL",
+   "mint": "5WPJ351PMN1QtjY2EvLo8AD4iMtTerXFfW7AWMxXpump",
+   "pnl_sol": -0.004044,
+   "pnl_pct": -4.66,
+   "reason": "time_stop",
+   "at": "2026-12-12T04:55:06Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.3
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -13.4% \u00b7 held 91s",
+   "symbol": "Washington",
+   "mint": "XLrzSCiuZgeju2THhMC1Yj4wTVFmyU7AeYkNPvrpump",
+   "pnl_sol": -0.011654,
+   "pnl_pct": -13.44,
+   "reason": "time_stop",
+   "at": "2026-12-12T04:52:20Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 0.6
+  },
+  {
+   "kind": "trade",
+   "note": "time limit \u00b7 -14.3% \u00b7 held 92s",
+   "symbol": "FUGGLER",
+   "mint": "5z62XWPv4ZzXHQJKZJjcSDGLQGnzBoLLgvdGvV2Mpump",
+   "pnl_sol": -0.012449,
+   "pnl_pct": -14.35,
+   "reason": "time_stop",
+   "at": "2026-12-12T04:51:58Z",
+   "verified": true,
+   "entry_age_s": 1.0,
+   "detect_s": 1.1
+  },
   {
    "symbol": "CuTF",
    "mint": "6Lu7VZ1euGiMqufz7SycoypvJYCWroMjkmpn35Dhpump",
@@ -201,76 +609,26 @@
    "verified": true,
    "entry_age_s": 1.1,
    "detect_s": 0.4
-  },
-  {
-   "symbol": "ASTRA",
-   "mint": "9GksSbUki1dSDNzo5hRghncb1ZdNb9zPBN3mjsvppump",
-   "pnl_sol": -0.004229,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T04:26:45Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 0.9
-  },
-  {
-   "symbol": "ASCII",
-   "mint": "bN35knzco771L5BGeNn1yuQVbwV4bC85TcKNyT6pump",
-   "pnl_sol": -0.019759,
-   "pnl_pct": -22.78,
-   "reason": "time_stop",
-   "at": "2026-12-12T04:26:37Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 1.1
-  },
-  {
-   "symbol": "www",
-   "mint": "64ibny4umD7Hz1ht4Q6M444yxd6gJ9n4R2aUQpkYvK4i",
-   "pnl_sol": -0.004229,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T04:24:17Z",
-   "verified": true,
-   "entry_age_s": 1.3,
-   "detect_s": 1.5
-  },
-  {
-   "symbol": "www",
-   "mint": "5Zs6jMb3PdR4eESJzRX41v5zudDmYViPfXWBMMDfjMA1",
-   "pnl_sol": -0.004229,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T04:24:15Z",
-   "verified": true,
-   "entry_age_s": 1.1,
-   "detect_s": 1.3
-  },
-  {
-   "symbol": "www",
-   "mint": "AgTGY1ugZKCG78xpLUhmPaHmG259iqFymZxBx41ibuf4",
-   "pnl_sol": -0.004229,
-   "pnl_pct": -4.88,
-   "reason": "time_stop",
-   "at": "2026-12-12T04:24:15Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 1.1
-  },
-  {
-   "symbol": "FEG",
-   "mint": "3o39gdVdVhu35JPtQ5ttp3CtGC6t2seZBZH6YMwdpump",
-   "pnl_sol": -0.011798,
-   "pnl_pct": -13.6,
-   "reason": "time_stop",
-   "at": "2026-12-12T04:23:43Z",
-   "verified": true,
-   "entry_age_s": 1.0,
-   "detect_s": 1.1
   }
  ],
  "xbuzz_daily": {},
- "positions": {},
+ "positions": {
+  "EBhQJEjd7FLtehmFDhDDmBb6Rd34Y2PsZ8NYFfDspump": {
+   "mint": "EBhQJEjd7FLtehmFDhDDmBb6Rd34Y2PsZ8NYFfDspump",
+   "symbol": "twkr",
+   "curve_key": "8jQ8uff9SWQJuD6x4bsZQramEcBX9wbnCXKJpV9jwTwL",
+   "tokens": 3017197.411395639,
+   "entry_price": 2.868224653552581e-08,
+   "cost_sol": 0.08674000000000001,
+   "opened_at": 1797052814.98796,
+   "entry_mcap_mult": 1.0000000000000004,
+   "last_price": 2.7960834425456915e-08,
+   "closing": false,
+   "net_in": 0.08545825,
+   "last_seen": 1797052814.9879732,
+   "liq_value": 0.0
+  }
+ },
  "started_at": "2026-12-12T04:15:46Z",
- "updated_at": "2026-12-12T04:45:47Z"
+ "updated_at": "2026-12-12T05:20:14Z"
 }
