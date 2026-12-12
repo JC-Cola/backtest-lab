@@ -574,3 +574,49 @@ def test_live_scan_tracks_peak_and_fires_trailing_stop():
     assert fired == [] and pos.peak_price == pytest.approx(at(3.2).price)
     b.scan_position(pos, at(2.3), 8)                    # 28% below the 3.2x peak, still above entry
     assert fired == ["trailing_stop"]
+
+
+# ---- watch-only entry checks (meme/watch.py) ------------------------------------------------------------------------
+def _watch_track(mint="m", created=1000.0, creator="dev", symbol="AAA", rsol=30.0, px=(1.0, 1.0, 1.1), top10=20.0):
+    from meme import replay
+    s = [[10.0 * (i + 1), 30.0 * x, 30.0, rsol, 0] for i, x in enumerate(px)]
+    return replay.PTrack({"mint": mint, "symbol": symbol, "creator": creator, "created_at": created, "creation_price": 0.5,
+                          "samples": s, "cand": {"top10_pct": top10}}, {})
+
+
+def test_watch_checks_pass_fail_and_missing():
+    from meme import watch
+    p = _watch_track()
+    assert watch.evaluate(p, 30.0, watch.History([p])) == dict.fromkeys(watch.CHECKS, True)
+    bad = _watch_track(rsol=5.0, px=(1.0, 1.0, 1.5), top10=29.0)
+    old = _watch_track("o", created=500.0, symbol=" aaa ")
+    later = _watch_track("z", created=2000.0)
+    assert watch.evaluate(bad, 30.0, watch.History([bad, old, later])) == dict.fromkeys(watch.CHECKS, False)
+    assert watch.evaluate(p, 30.0, watch.History([p, later]))["creator"] is True          # a later launch is not history
+    far = _watch_track("f", created=1000.0 - watch.SAME_NAME_S - 1, creator="x")
+    assert watch.evaluate(p, 30.0, watch.History([p, far]))["name"] is True
+    unk = watch.evaluate(_watch_track(top10=None), 30.0, watch.History([p]))
+    assert unk["top10"] is None and unk["all"] is None
+    early = watch.evaluate(bad, 25.0, watch.History([bad]))                               # the spike at 30 s is in the future
+    assert early["run"] is True
+
+
+def test_watch_score_splits_only_new_trades():
+    from meme import watch
+    from meme.broker import iso
+    t0 = watch.epoch(watch.SINCE) + 100
+    a, b = _watch_track("a", created=t0, creator="c1", symbol="A"), _watch_track("b", created=t0, creator="c2", symbol="B", rsol=5.0)
+    row = lambda m, t, pnl: {"mint": m, "opened_at": iso(t), "pnl_pct": str(pnl)}
+    d = watch.score([row("a", t0 + 31, 50), row("b", t0 + 31, -40), row("gone", t0 + 31, 1), row("a", t0 - 500, 99)], [a, b], 1.0)
+    assert d["trades"] == 2 and d["no_track"] == 1
+    r = {x["key"]: x for x in d["rows"]}
+    assert r["sol"]["keep"] == {"n": 1, "win": 100, "avg": 50.0} and r["sol"]["skip"] == {"n": 1, "win": 0, "avg": -40.0}
+    assert r["top10"]["keep"]["n"] == 2 and r["top10"]["skip"] == {"n": 0, "win": None, "avg": None}
+
+
+def test_watch_checks_never_reach_the_bot():
+    import os
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "meme")
+    for f in os.listdir(root):
+        if f.endswith(".py") and f != "watch.py":
+            assert "import watch" not in open(os.path.join(root, f)).read()

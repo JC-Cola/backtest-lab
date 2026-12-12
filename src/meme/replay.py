@@ -26,7 +26,7 @@ SESSION_END_TOL_S = 15.0        # a track that ends within this of the session e
 class PTrack:
     """A track prepared for fast replay (columns instead of sample rows)."""
     __slots__ = ("mint", "symbol", "created", "cp", "ts", "px", "vs", "vt", "rs", "cmp", "cand", "cutoff", "end", "maxmult",
-                 "rug_delay", "has_metrics", "verdict_t", "truncated")
+                 "rug_delay", "has_metrics", "verdict_t", "truncated", "creator")
 
     def __init__(self, t: dict, session: dict):
         s = t["samples"]
@@ -46,6 +46,7 @@ class PTrack:
         vt, t0 = c.get("verdict_t"), c.get("t")
         self.verdict_t = float(vt) if vt is not None else None
         self.truncated = bool(t.get("truncated"))
+        self.creator = t.get("creator") or ""
         self.rug_delay = max(vt - t0, 0.0) if vt is not None and t0 is not None else DEFAULT_RUG_DELAY_S
 
 

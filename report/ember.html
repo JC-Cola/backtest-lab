@@ -73,6 +73,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .labl .lv { font: 600 14px/1.35 var(--sans); text-align: right; white-space: nowrap; }
 .labl .lv.up { color: var(--up); } .labl .lv.dn { color: var(--dn); }
 .labl .ls { grid-column: 1 / -1; font: 400 12px/1.4 var(--sans); color: var(--mut); }
+.labl .lv.few { color: var(--mut); font-weight: 500; }
 .labl li.now .ln::after { content: "Live now"; margin-left: 8px; padding: 2px 7px; border-radius: 999px; background: rgba(107,75,255,.28); font: 500 11px/1.3 var(--sans); white-space: nowrap; }
 /* layout */
 .cols { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
@@ -258,6 +259,7 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
       <div id="posWrap"><div class="h2"><b>Open positions</b><span id="posCnt"></span></div><ul class="list" id="pos"></ul></div>
       <div class="card" id="rejWrap"><div class="lbl" style="margin-bottom:12px">Why tokens were skipped</div><div class="bars" id="rej"></div></div>
       <div class="card lab" id="lab" hidden><div class="lbl" style="margin-bottom:8px">Strategy backtests</div><p id="labS"></p><ul class="labl" id="labL"></ul></div>
+      <div class="card lab" id="chk" hidden><div class="lbl" style="margin-bottom:8px">Checks being watched</div><p id="chkS"></p><ul class="labl" id="chkL"></ul></div>
     </section>
 
     <section class="col">
@@ -515,7 +517,11 @@ function sampleView() {
     lab: { at: iso(now - 240e3), launches: 1825, candidates: 217, tested: 558, profitable_both: 2,
       current: { name: "buy at 2-4x | TP +100 · SL -40 · max 60s", n: 108, win: 39, exp_pct: -3.3 },
       top: [{ name: "buy at 2-4x, dev holds nothing | TP +100 · SL -40 · max 60s · trail 25%", n: 81, win: 43, exp_pct: 1.04 },
-            { name: "buy at 2-3x, dev holds nothing | TP +100 · SL -40 · max 60s", n: 73, win: 42, exp_pct: 0.85 }] },
+            { name: "buy at 2-3x, dev holds nothing | TP +100 · SL -40 · max 60s", n: 73, win: 42, exp_pct: 0.85 }],
+      checks: { since: iso(now - 864e5), trades: 41, no_track: 0, rows: [
+        { key: "sol", label: "At least 22 SOL already in the coin", keep: { n: 22, win: 50, avg: 6.1 }, skip: { n: 19, win: 37, avg: -5.2 } },
+        { key: "name", label: "No same-ticker launch in the past hour", keep: { n: 27, win: 44, avg: 1.9 }, skip: { n: 14, win: 43, avg: -1.1 } },
+        { key: "all", label: "All five checks pass", keep: { n: 6, win: 50, avg: 9.4 }, skip: { n: 35, win: 43, avg: -0.6 } }] } },
     counters: { tokens_seen: 412, candidates: 21, entries: 9 }, events: []
   };
   return { status: "running", minutes: 60, started_at: iso(now - 19 * 60e3), ends_at: iso(now + 41 * 60e3), stop_requested: false, heartbeat_at: iso(now), now: iso(now), online: true, snapshot: snap };
@@ -809,6 +815,25 @@ function renderLab(l) {
   row(l.current, true);
   (Array.isArray(l.top) ? l.top : []).filter(r => r && !(l.current && r.name === l.current.name)).slice(0, 4).forEach(r => row(r, false));
 }
+function renderChecks(c) {
+  const box = $("chk"); c = c && typeof c === "object" && Array.isArray(c.rows) ? c : null;
+  box.hidden = !(c && isNum(c.trades));
+  if (box.hidden || !sig(box, JSON.stringify(c))) return;
+  const p = $("chkS"), ul = $("chkL"), since = new Date(c.since); p.textContent = ""; ul.textContent = "";
+  p.append("Extra checks Ember scores but ", el("b", "", "does not trade on"), ". Each line shows how real paper trades ended, split by what the check would have done. ",
+    el("b", "", c.trades + (c.trades === 1 ? " trade" : " trades") + " scored"), (isNaN(since) ? "" : " since " + since.toLocaleDateString([], { month: "short", day: "numeric" })) + ". Wait for 30 on each side before reading much into a gap.");
+  const pct = (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%";
+  const side = (s) => s && isNum(s.n) && s.n > 0 && isNum(s.avg) ? s : null;
+  c.rows.slice(0, 8).forEach(r => {
+    if (!r) return;
+    if (!side(r.keep) && !side(r.skip)) { const w = el("li", ""); w.append(el("span", "ln", str(r.label, 80)), el("span", "lv few", "waiting for trades")); ul.append(w); return; }
+    const k = side(r.keep), s = side(r.skip), li = el("li", ""), few = !k || !s || k.n < 30 || s.n < 30;
+    li.append(el("span", "ln", str(r.label, 80)),
+      el("span", "lv " + (!k || few ? "few" : k.avg < 0 ? "dn" : "up"), k ? pct(k.avg) + " kept" : "no trades kept"),
+      el("span", "ls", (k ? "Would keep " + k.n + ", " + k.win + "% won. " : "") + (s ? "Would skip " + s.n + ", averaging " + pct(s.avg) + "." : "Would skip none.")));
+    ul.append(li);
+  });
+}
 function renderLearning(l) {
   l = l && typeof l === "object" ? l : {};
   const v = isNum(l.version) ? l.version : 0;
@@ -822,7 +847,7 @@ function renderAll() {
   USD_LIVE = isNum(acc.sol_usd) && acc.sol_usd > 0 ? acc.sol_usd : null; USD = rateOf(acc);
   renderTicker(sn.ticker); renderEquity(acc); renderStats(sn.stats, sn.counters); renderLearning(sn.learning);
   renderChart(sn.equity_curve, acc.equity_sol, acc.start_sol);
-  renderWorking(sn.working, sn.counters); renderRejects(sn.rejects); renderLab(sn.lab);
+  renderWorking(sn.working, sn.counters); renderRejects(sn.rejects); renderLab(sn.lab); renderChecks(sn.lab && sn.lab.checks);
   renderPositions(sn.positions); renderDone(sn.recent);
   renderAction();
 }
