@@ -20,7 +20,7 @@ from .common import log
 
 DEFAULTS = {"enabled": True, "position_pct_of_start": 1.0, "max_open": 8, "max_dev_buy_sol": 3.0,
             "take_profit_pct": 50.0, "stop_loss_pct": -25.0, "time_stop_s": 90.0, "graduate_haircut_pct": 15.0,
-            "max_recent": 12, "close_retry_s": 2.0, "max_entry_slippage_pct": 25.0, "tx_fail_rate": 0.10,
+            "max_recent": 30, "close_retry_s": 2.0, "max_entry_slippage_pct": 25.0, "tx_fail_rate": 0.10,
             "serial_creator_max": 3, "serial_creator_window_s": 3600.0}
 
 
@@ -165,7 +165,9 @@ class Sniper:
         self.ledger.add_equity_point(time.time(), self.ledger.liq_equity())
         self.session_trades += 1
         self.session_pnl += trade["pnl_sol"]
-        self.ledger.recent.insert(0, {"symbol": trade["symbol"], "mint": mint, "pnl_sol": trade["pnl_sol"],
+        why = {"take_profit": "take profit", "stop_loss": "stop loss", "time_stop": "time limit", "graduated": "graduated"}.get(reason, reason.replace("_", " "))
+        self.ledger.recent.insert(0, {"kind": "trade", "note": f"{why} · {trade['pnl_pct']:+.1f}% · held {trade['hold_s']:.0f}s",
+                                      "symbol": trade["symbol"], "mint": mint, "pnl_sol": trade["pnl_sol"],
                                       "pnl_pct": trade["pnl_pct"], "reason": reason, "at": iso(time.time()),
                                       "verified": fill.mode in VERIFIED_MODES, **self.lags.pop(mint, {})})
         del self.ledger.recent[self.cfg["max_recent"]:]
@@ -223,6 +225,7 @@ class Sniper:
                           "avg_detect_s": round(c["detect_ms_sum"] / c["detect_n"] / 1000, 2) if c.get("detect_n") else None},
                 "session": {"trades": self.session_trades, "pnl_sol": round(self.session_pnl, 6)},
                 "positions": [{"symbol": p.symbol, "pnl_pct": round((p.last_price / p.entry_price - 1) * 100, 1) if p.entry_price else 0.0,
-                               "held_s": int(now - p.opened_at)} for p in L.positions.values()][:8],
+                               "held_s": int(now - p.opened_at), "value_sol": round(p.liq_value, 6) if p.liq_value else None}
+                              for p in L.positions.values()][:8],
                 "recent": [dict(r) for r in L.recent[:self.cfg["max_recent"]]],
                 "equity_curve": [list(p) for p in L.equity_curve]}

@@ -69,6 +69,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .vsc { background: var(--glass); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid var(--edge); border-radius: 18px; padding: 12px 12px 10px; display: grid; gap: 4px; position: relative; overflow: hidden; }
 .vsc.em { border-color: rgba(255,79,163,.32); } .vsc.bz { border-color: rgba(255,211,107,.3); }
+.vsc { cursor: pointer; transition: border-color .2s, background .2s; }
+.vsc:not(.sel) { opacity: .72; } .vsc:hover { opacity: 1; }
+.vsc.em.sel { border-color: var(--dust); box-shadow: 0 0 0 1px var(--dust) inset; }
+.vsc.bz.sel { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.vsc:focus-visible { outline: 2px solid var(--ink, #fff); outline-offset: 2px; }
+.vsc .tap { font: 400 11px/1.3 var(--sans); color: var(--mut); }
 .vsc .nm { display: flex; align-items: baseline; gap: 8px; font: 600 14px/1.2 var(--disp); }
 .vsc .nm i { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
 .vsc.em .nm i { background: var(--dust); box-shadow: 0 0 10px var(--dust); } .vsc.bz .nm i { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
@@ -240,10 +246,10 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
     <div class="err" id="err" hidden></div>
   </div>
 
-  <section class="vs" id="vs" aria-label="Ember versus Blitz">
-    <div class="vsc em" id="vsE"></div>
+  <section class="vs" id="vs" role="tablist" aria-label="Ember versus Blitz: pick an account to see its equity and trades">
+    <div class="vsc em" id="vsE" role="tab" tabindex="0" aria-selected="true" data-bot="ember"></div>
     <div class="vsx" aria-hidden="true">vs</div>
-    <div class="vsc bz" id="vsB"></div>
+    <div class="vsc bz" id="vsB" role="tab" tabindex="-1" aria-selected="false" data-bot="blitz"></div>
   </section>
 
   <main class="cols">
@@ -266,7 +272,7 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         <div class="tile"><div class="lbl">Trades</div><div class="v" id="sBought">0</div></div>
       </div>
       <p class="learn" id="learn"><b id="learnV">Learning</b> <span id="learnS">collecting data</span></p>
-      <div class="card chartc"><div class="lbl">Equity curve</div><div id="chart"></div></div>
+      <div class="card chartc"><div class="lbl" id="chartLbl">Ember equity</div><div id="chart"></div></div>
     </section>
 
     <section class="col">
@@ -280,7 +286,7 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         <button class="big" id="act" type="button" disabled>Start session</button>
         <div class="pm">Paper money — no real funds</div>
       </div></div>
-      <div class="donewrap"><div class="h2"><b>Done</b><span id="doneCnt"></span></div><ul class="list" id="done"></ul></div>
+      <div class="donewrap"><div class="h2"><b id="doneT">Ember trades</b><span id="doneCnt"></span></div><ul class="list" id="done"></ul></div>
     </section>
   </main>
 </div>
@@ -527,7 +533,11 @@ function sampleView() {
     sniper: { name: "Blitz", rule: "buys every launch ~2s after creation · TP +50% · SL -25% · 90s max hold",
       account: { start_sol: 2.0, equity_sol: 1.912, cash_sol: 1.83, pnl_sol: -0.088 },
       stats: { trades: 41, wins: 13, win_rate: 0.317, best_sol: 0.024, worst_sol: -0.02, max_dd_pct: 6.1, open: 4, orders: 58, filled: 45, avg_detect_s: 1.1 },
-      session: { trades: 41, pnl_sol: -0.088 }, positions: [], recent: [],
+      session: { trades: 41, pnl_sol: -0.088 },
+      positions: [{ symbol: "frog", pnl_pct: -8.2, held_s: 34, value_sol: 0.0187 }, { symbol: "MOONCAT", pnl_pct: 22.5, held_s: 12, value_sol: 0.0244 }],
+      recent: [{ kind: "trade", note: "stop loss · -27.4% · held 18s", symbol: "BONKER", mint: "Bk1", pnl_sol: -0.0055, at: iso(now - 60e3) },
+               { kind: "trade", note: "take profit · +52.0% · held 41s", symbol: "PEPE2", mint: "Pp2", pnl_sol: 0.0104, at: iso(now - 140e3) },
+               { kind: "trade", note: "time limit · -6.1% · held 90s", symbol: "cat", mint: "Ct3", pnl_sol: -0.0012, at: iso(now - 260e3) }],
       equity_curve: curve.map((p, i) => [p[0], +(2.0 - 0.002 * i + (i % 5 === 0 ? 0.012 : 0)).toFixed(4)]) },
     counters: { tokens_seen: 412, candidates: 21, entries: 9 }, events: []
   };
@@ -837,11 +847,14 @@ function vsCard(box, name, rule, acc, st, curve, lead) {
     path.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(path); box.append(svg);
   }
   if (lead) box.append(el("span", "vlead", "ahead"));
+  const on = box.dataset.bot === BOT;
+  box.append(el("div", "tap", on ? "Showing below" : "Tap to see its equity and trades"));
 }
 function renderVersus(sn) {
   const bz = sn.sniper && typeof sn.sniper === "object" ? sn.sniper : null;
   const ePnl = sn.account && isNum(sn.account.pnl_sol) ? sn.account.pnl_sol : 0, bPnl = bz && bz.account && isNum(bz.account.pnl_sol) ? bz.account.pnl_sol : null;
-  const key = JSON.stringify([sn.account, sn.stats, (sn.equity_curve || []).length, bz && bz.account, bz && bz.stats, bz && (bz.equity_curve || []).length, USD]);
+  const key = JSON.stringify([BOT, sn.account, sn.stats, (sn.equity_curve || []).length, bz && bz.account, bz && bz.stats, bz && (bz.equity_curve || []).length, USD]);
+  ["vsE", "vsB"].forEach(id => { const b = $(id), on = b.dataset.bot === BOT; cls(b, "sel", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
   if (!sig($("vs"), key)) return;
   vsCard($("vsE"), "Ember", "waits for momentum + rug check", sn.account, sn.stats, sn.equity_curve, bPnl != null && ePnl > bPnl);
   vsCard($("vsB"), "Blitz", bz ? str(bz.rule, 120) : "buys every launch in the first seconds", bz && bz.account, bz && bz.stats, bz && bz.equity_curve,
@@ -854,15 +867,35 @@ function renderLearning(l) {
   const parts = [str(l.changes, 80), str(l.status, 120)].filter(Boolean);
   $("learnS").textContent = parts.join(". ") || "collecting data";
 }
+let BOT = "ember";   // which account the main panel shows: each bot has its own equity, positions and trade log
+function pickBot(b) {
+  if (b === BOT) return;
+  BOT = b; doneRows.forEach(r => r.remove()); doneRows.clear(); doneFirst = true; renderAll();
+}
 function renderAll() {
-  const v = S.view, sn = v.snapshot && typeof v.snapshot === "object" ? v.snapshot : {}, acc = sn.account || {};
+  const v = S.view, sn = v.snapshot && typeof v.snapshot === "object" ? v.snapshot : {}, emAcc = sn.account || {};
+  const bz = sn.sniper && typeof sn.sniper === "object" ? sn.sniper : null, blitz = BOT === "blitz";
   renderHeader(); renderFresh(); renderErr(); renderSess();
-  USD = isNum(acc.sol_usd) && acc.sol_usd > 0 ? acc.sol_usd : null;
-  renderTicker(sn.ticker); renderEquity(acc); renderStats(sn.stats, sn.counters); renderLearning(sn.learning); renderVersus(sn);
-  renderChart(sn.equity_curve, acc.equity_sol, acc.start_sol);
-  renderWorking(sn.working, sn.counters); renderPositions(sn.positions); renderRejects(sn.rejects); renderDone(sn.recent);
+  USD = isNum(emAcc.sol_usd) && emAcc.sol_usd > 0 ? emAcc.sol_usd : null;
+  renderTicker(sn.ticker); renderVersus(sn);
+  const src = blitz ? (bz || {}) : sn, acc = blitz ? (bz && bz.account ? bz.account : { start_sol: emAcc.start_sol, equity_sol: emAcc.start_sol, pnl_sol: 0 }) : emAcc;
+  const name = blitz ? "Blitz" : "Ember";
+  $("chartLbl").textContent = name + " equity"; $("doneT").textContent = name + " trades";
+  renderEquity(acc); renderStats(src.stats, blitz ? {} : sn.counters); renderLearning(sn.learning);
+  renderChart(src.equity_curve, acc.equity_sol, acc.start_sol);
+  $("learn").hidden = blitz; $("working").hidden = blitz; $("rejWrap").hidden = blitz;
+  if (!blitz) { renderWorking(sn.working, sn.counters); renderRejects(sn.rejects); }
+  renderPositions(src.positions); renderDone(src.recent);
   renderAction();
 }
+["vsE", "vsB"].forEach(id => {
+  const b = $(id);
+  b.addEventListener("click", () => pickBot(b.dataset.bot));
+  b.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickBot(b.dataset.bot); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); const o = $(id === "vsE" ? "vsB" : "vsE"); pickBot(o.dataset.bot); o.focus(); }
+  });
+});
 
 /* ───────── toasts / end card ───────── */
 function toast(ev) {
