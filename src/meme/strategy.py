@@ -23,14 +23,24 @@ def pnl_pct(mark_price: float, entry_price: float) -> float:
     return (mark_price / entry_price - 1.0) * 100.0 if entry_price > 0 else 0.0
 
 
-def exit_reason(pnl: float, held_s: float, complete: bool, cfg: dict) -> str | None:
-    """First matching exit reason or None. Graduation wins, then stop loss, take profit, time stop."""
+TRAIL_ARM_PCT = 5.0      # the trailing stop only counts once the position has been at least this far up
+
+
+def trail_hit(pnl: float, peak_pnl: float, trail_pct: float) -> bool:
+    """Price has fallen trail_pct % from its best level since entry (0 = trailing stop off)."""
+    return trail_pct > 0 and peak_pnl > TRAIL_ARM_PCT and (100.0 + pnl) <= (100.0 + peak_pnl) * (1.0 - trail_pct / 100.0)
+
+
+def exit_reason(pnl: float, held_s: float, complete: bool, cfg: dict, peak_pnl: float = 0.0) -> str | None:
+    """First matching exit reason or None. Graduation wins, then stop loss, take profit, trailing stop, time stop."""
     if complete:
         return "graduated"
     if pnl <= cfg["stop_loss_pct"]:
         return "stop_loss"
     if pnl >= cfg["take_profit_pct"]:
         return "take_profit"
+    if trail_hit(pnl, peak_pnl, cfg.get("trailing_stop_pct", 0.0)):
+        return "trailing_stop"
     if held_s >= cfg["time_stop_min"] * 60:
         return "time_stop"
     return None

@@ -24,14 +24,20 @@ def reason_text(reason: str) -> str:
 
 def sell_sub(reason: str, pnl_pct: float) -> str:
     p = f"{pnl_pct:+.0f}%"
-    return {"take_profit": f"took profit at {p}", "stop_loss": f"stopped out at {p}", "time_stop": f"time stop at {p}",
+    return {"take_profit": f"took profit at {p}", "stop_loss": f"stopped out at {p}", "trailing_stop": f"fell back from its peak, sold at {p}", "time_stop": f"time stop at {p}",
             "graduated": f"graduated, sold at {p}", "stopped": f"session stopped at {p}", "session_end": f"session ended at {p}",
             "account_gone": f"account gone, sold at {p}"}.get(reason, f"{reason} at {p}")
 
 
+def dev_pct(v) -> str:
+    """'12%', '0.4%', '0%': a tiny holding must not read as zero when it is the reason for a skip."""
+    v = float(v)
+    return f"{v:.0f}%" if v == 0 or v >= 1 else "<0.1%" if v < 0.1 else f"{v:.1f}%"
+
+
 def reject_note(reason: str, m: dict) -> str:
     if reason == "creator_holds_gt_limit" and "creator_pct" in m:
-        return f"skipped · dev held {float(m['creator_pct']):.0f}%"
+        return f"skipped · dev held {dev_pct(m['creator_pct'])}"
     if reason == "top10_holders_gt_limit" and "top10_pct" in m:
         return f"skipped · top10 held {float(m['top10_pct']):.0f}%"
     return f"skipped · {reason_text(reason)}"
@@ -40,7 +46,7 @@ def reject_note(reason: str, m: dict) -> str:
 def rug_chips(ok: bool, reason: str, m: dict, rc: dict) -> list[dict]:
     chips = []
     if "creator_pct" in m:
-        chips.append({"text": f"dev {float(m['creator_pct']):.0f}%", "ok": float(m["creator_pct"]) <= rc["max_creator_pct"]})
+        chips.append({"text": f"dev {dev_pct(m['creator_pct'])}", "ok": float(m["creator_pct"]) <= rc["max_creator_pct"]})
     if "top10_pct" in m:
         chips.append({"text": f"top10 {float(m['top10_pct']):.0f}%", "ok": float(m["top10_pct"]) <= rc["max_top10_pct_ex_curve"]})
     if ok:

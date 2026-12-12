@@ -324,8 +324,9 @@ class Bot(HealthMixin):
         self.missing[pos.mint] = 0
         if not c.complete:
             pos.last_price = c.price
+        pos.peak_price = max(pos.peak_price, pos.entry_price, pos.last_price)
         pnl = strategy.pnl_pct(pos.last_price, pos.entry_price)
-        why = strategy.exit_reason(pnl, held, c.complete, self.scfg)
+        why = strategy.exit_reason(pnl, held, c.complete, self.scfg, strategy.pnl_pct(pos.peak_price, pos.entry_price))
         if why:
             self.spawn(self.close_position(pos.mint, why))
 

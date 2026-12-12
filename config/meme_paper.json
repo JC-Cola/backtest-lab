@@ -1,5 +1,5 @@
 {
-  "_note": "PAPER ONLY. No keys, no signing, no real orders. Strategy v4 (2026-12-12): buy at 2-4x, TP +100, SL -40, 60s max hold.",
+  "_note": "PAPER ONLY. No keys, no signing, no real orders. Strategy v5 (2026-12-12): buy at 2-4x only if the dev holds nothing; TP +100, SL -40, 25% trailing stop, 60s max hold.",
   "feed": {
     "ws_url": "wss://pumpportal.fun/api/data",
     "reconnect_min_s": 1.0,
@@ -32,7 +32,7 @@
     "min_interval_s": 1.0,
     "timeout_s": 10.0,
     "max_queue": 30,
-    "max_creator_pct": 10.0,
+    "max_creator_pct": 0.01,
     "max_top10_pct_ex_curve": 30.0,
     "fatal_risk_names": ["rugged", "copycat", "creator history of rugged tokens", "mint authority still enabled", "freeze authority still enabled"],
     "fatal_risk_substrings": ["rugged", "copycat"]
@@ -47,6 +47,7 @@
     "min_real_sol": 2.0,
     "take_profit_pct": 100.0,
     "stop_loss_pct": -40.0,
+    "trailing_stop_pct": 25.0,
     "time_stop_min": 1,
     "exit_poll_s": 2.0,
     "graduate_haircut_pct": 30.0

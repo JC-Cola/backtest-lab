@@ -122,10 +122,13 @@ def label(ex):
 
 # ---- Ember: rug-checked candidates -------------------------------------------------------------------------------
 S = CFG["strategy"]
-CUR_ENTRY = f"buy at {S['min_mcap_multiple']:g}-{S['max_mcap_multiple']:g}x"
-CUR_EXIT = {"tp": round(S["take_profit_pct"]), "sl": round(S["stop_loss_pct"]), "hold": round(S["time_stop_min"] * 60), "trail": None}
+dev_rule = lambda pct: "dev holds nothing" if pct <= 0.01 else f"dev up to {pct:g}%"
+CUR_ENTRY = f"buy at {S['min_mcap_multiple']:g}-{S['max_mcap_multiple']:g}x, {dev_rule(RC['max_creator_pct'])}"
+CUR_EXIT = {"tp": round(S["take_profit_pct"]), "sl": round(S["stop_loss_pct"]), "hold": round(S["time_stop_min"] * 60), "trail": round(S.get("trailing_stop_pct", 0)) or None}
+MAX_DEV = 10.0              # dev limit for entry rules that do not set their own
 EMBER_ENTRIES = {
-    CUR_ENTRY: {"mult": S["min_mcap_multiple"], "max_mult": S["max_mcap_multiple"]},
+    CUR_ENTRY: {"mult": S["min_mcap_multiple"], "max_mult": S["max_mcap_multiple"], "max_creator": RC["max_creator_pct"]},
+    "buy at 2-4x, dev up to 10%": {"mult": 2.0, "max_mult": 4.0},
     "buy at 1.3x+": {"mult": 1.3},
     "buy at 2x+": {"mult": 2.0},
     "buy at 2-4x, dev holds nothing": {"mult": 2.0, "max_mult": 4.0, "max_creator": 0.01},
@@ -138,9 +141,7 @@ EMBER_ENTRIES = {
 
 
 def ember_entry(p, rule):
-    if "max_creator" in rule and (p.cand.get("creator_pct") is None or p.cand["creator_pct"] > rule["max_creator"]):
-        return None
-    if not replay.rug_ok(p.cand, {"max_creator_pct": RC["max_creator_pct"], "max_top10_pct_ex_curve": RC["max_top10_pct_ex_curve"]}):
+    if not replay.rug_ok(p.cand, {"max_creator_pct": rule.get("max_creator", MAX_DEV), "max_top10_pct_ex_curve": RC["max_top10_pct_ex_curve"]}):
         return None
     ts, px, rs = p.ts, p.px, p.rs
     lo, hi = CFG["strategy"]["candidate_min_age_s"], CFG["strategy"]["candidate_max_age_s"]

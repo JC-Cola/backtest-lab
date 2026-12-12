@@ -117,6 +117,7 @@ class Position:
     entry_mcap_mult: float
     last_price: float
     closing: bool = False
+    peak_price: float = 0.0  # best price seen since entry (for the trailing stop)
     net_in: float = 0.0      # SOL our buy put into the curve (after fee)
     last_seen: float = 0.0   # last time its curve was read; gaps = unobserved exposure (stops cannot fire)
     liq_value: float = 0.0   # SOL a full sell would net right now (curve impact, fees, slippage, priority); 0 = unknown

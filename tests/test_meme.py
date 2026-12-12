@@ -12,7 +12,9 @@ from meme import broker, chain, feed, rugcheck, strategy  # noqa: E402
 CFG = json.loads((Path(__file__).resolve().parent.parent / "config" / "meme_paper.json").read_text())
 # Tests check the logic against fixed reference thresholds, independent of the live (tunable) config values.
 CFG["strategy"].update({"min_mcap_multiple": 1.3, "max_mcap_multiple": 20.0, "min_real_sol": 2.0, "take_profit_pct": 30.0, "stop_loss_pct": -15.0,
-                        "time_stop_min": 5, "watch_seconds": 120, "candidate_min_age_s": 30, "candidate_max_age_s": 120})
+                        "time_stop_min": 5, "watch_seconds": 120, "candidate_min_age_s": 30, "candidate_max_age_s": 120,
+                        "trailing_stop_pct": 0.0})
+CFG["rugcheck"]["max_creator_pct"] = 10.0
 S, F, CH, RC = CFG["strategy"], CFG["fill"], CFG["chain"], CFG["rugcheck"]
 
 
@@ -523,3 +525,52 @@ def test_strategy_lab_summary_and_reader(tmp_path):
     assert read_lab(str(p)) is None and read_lab(None) is None and read_lab(str(tmp_path / "no.json")) is None
     cand = type("P", (), {"cand": {"creator_pct": 2.0}})()
     assert lab.ember_entry(cand, {"mult": 2.0, "max_creator": 0.01}) is None    # dev still holds: skipped
+
+
+def test_trailing_stop_rule_and_dev_text():
+    cfg = {"stop_loss_pct": -40.0, "take_profit_pct": 100.0, "time_stop_min": 1, "trailing_stop_pct": 25.0}
+    ex = lambda pnl, peak, c=cfg, t=10: strategy.exit_reason(pnl, t, False, c, peak)
+    assert ex(20.0, 60.0) == "trailing_stop" and ex(21.0, 60.0) is None        # 1.60 x 0.75 = 1.20
+    assert ex(-30.0, 4.0) is None and ex(-22.0, 6.0) == "trailing_stop"         # armed only after +5%
+    assert ex(-45.0, 60.0) == "stop_loss" and ex(105.0, 105.0) == "take_profit"
+    assert ex(20.0, 60.0, {**cfg, "trailing_stop_pct": 0.0}) is None
+    from meme.snapshot import dev_pct, sell_sub
+    assert [dev_pct(v) for v in (0, 0.05, 0.4, 12.3)] == ["0%", "<0.1%", "0.4%", "12%"]
+    assert "peak" in sell_sub("trailing_stop", 20.0)
+
+
+def test_live_and_replay_agree_on_trailing_stop():
+    from meme import replay
+    raw = json.loads((Path(__file__).resolve().parent.parent / "config" / "meme_paper.json").read_text())
+    raw["strategy"]["trailing_stop_pct"] = 25.0
+    samples = []
+    for k in range(60):                           # 2.2x at 30 s, up to ~3.2x, then fades back
+        t = k * 2.0
+        m = 1 + 1.2 * min(t, 30) / 30 + (max(0, min(t - 34, 12)) / 12) - max(0, t - 48) * 0.06
+        vs = 30.0 * max(m, 0.2) ** 0.5
+        samples.append([t, vs, 30.0 * 1073000000.0 / vs, vs - 30.0, 0])
+    cand = {"t": 30.0, "verdict_t": 31.0, "creator_pct": 0.0, "top10_pct": 12.0, "fatal_risks": []}
+    tr = {"mint": "M", "created_at": 1e6, "creation_price": 30.0 / 1073000000.0, "samples": samples, "cand": cand}
+    from meme import learned
+    params = {**learned.current_params(raw), "min_mcap_multiple": 2.0, "max_mcap_multiple": 4.0, "time_stop_min": 5}
+    r = replay.simulate(replay.prepare([tr], {}), params, raw, 8.0)
+    assert r["n_trades"] == 1 and r["trades"][0]["reason"] == "trailing_stop"
+    cand["creator_pct"] = 0.5
+    assert replay.simulate(replay.prepare([tr], {}), {**params, "max_creator_pct": 0.01}, raw, 8.0)["n_trades"] == 0
+
+
+def test_live_scan_tracks_peak_and_fires_trailing_stop():
+    from meme import bot as meme_bot
+    b = meme_bot.Bot.__new__(meme_bot.Bot)
+    b.scfg = {"stop_loss_pct": -40.0, "take_profit_pct": 100.0, "time_stop_min": 1, "trailing_stop_pct": 25.0}
+    b.broker, b.missing, fired = broker.PaperBroker(F), {}, []
+    b.close_position = lambda mint, why: why
+    b.spawn = fired.append
+    at = lambda m: chain.Curve(30.0 * 1073000000.0 / (30.0 * m ** 0.5), 30.0 * m ** 0.5, 5e8, 30.0 * m ** 0.5 - 30.0, 1e9, False, False)
+    p0 = at(2.0).price
+    pos = broker.Position("M", "M", "C", 1000.0, p0, 0.4, 0.0, 2.0, p0)
+    for t, m in ((2, 2.4), (4, 3.2), (6, 2.6)):
+        b.scan_position(pos, at(m), t)
+    assert fired == [] and pos.peak_price == pytest.approx(at(3.2).price)
+    b.scan_position(pos, at(2.3), 8)                    # 28% below the 3.2x peak, still above entry
+    assert fired == ["trailing_stop"]

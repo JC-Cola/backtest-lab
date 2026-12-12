@@ -21,7 +21,7 @@ BOUNDS: dict[str, tuple[str, float, float]] = {
     "min_real_sol": ("strategy", 0.5, 10.0),
     "candidate_min_age_s": ("strategy", 10.0, 300.0),
     "candidate_max_age_s": ("strategy", 10.0, 300.0),
-    "max_creator_pct": ("rugcheck", 2.0, 30.0),
+    "max_creator_pct": ("rugcheck", 0.0, 30.0),
     "max_top10_pct_ex_curve": ("rugcheck", 10.0, 60.0),
     "take_profit_pct": ("strategy", 10.0, 200.0),
     "stop_loss_pct": ("strategy", -50.0, -5.0),      # never off: always a negative stop between -5 and -50

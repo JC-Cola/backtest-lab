@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from bisect import bisect_left
 
+from . import strategy
 from .broker import PaperBroker, quote_sell_at_price
 from .chain import Curve
 from .common import position_size_sol
@@ -81,24 +82,28 @@ def find_candidate(p: PTrack, params: dict) -> int | None:
 
 
 def _exit(p: PTrack, k: int, entry_price: float, tokens: float, net_in: float, params: dict, fill_cfg: dict, broker: PaperBroker,
-          ccfg: dict, haircut: float) -> tuple[int, str, object]:
+          ccfg: dict, haircut: float, trail: float = 0.0) -> tuple[int, str, object]:
     """Walk samples after entry sample k. Returns (sell sample index, reason, Fill)."""
     ts, px, cmp = p.ts, p.px, p.cmp
     n, last, t_in = len(ts), px[k], ts[k]
     sl, tp, hold = params["stop_loss_pct"], params["take_profit_pct"], params["time_stop_min"] * 60.0
     lat = fill_cfg["latency_s"]
-    why, j = "data_end", n - 1
+    why, j, peak = "data_end", n - 1, 0.0
     for j in range(k + 1, n):
         if cmp[j]:
             why = "graduated"
             break
         last = px[j]
         pnl = (last / entry_price - 1.0) * 100.0
+        peak = max(peak, pnl)
         if pnl <= sl:
             why = "stop_loss"
             break
         if pnl >= tp:
             why = "take_profit"
+            break
+        if strategy.trail_hit(pnl, peak, trail):
+            why = "trailing_stop"
             break
         if ts[j] - t_in >= hold:
             why = "time_stop"
@@ -164,7 +169,8 @@ def simulate(ptracks: list[PTrack], params: dict, cfg: dict, bankroll_sol: float
             skips["cancel_nofill"] = skips.get("cancel_nofill", 0) + 1
             continue
         cost = buy.sol + buy.priority_sol
-        s, why, sell = _exit(p, e, buy.price, buy.tokens, buy.sol - buy.fee_sol, params, fcfg, broker, ccfg, haircut)
+        s, why, sell = _exit(p, e, buy.price, buy.tokens, buy.sol - buy.fee_sol, params, fcfg, broker, ccfg, haircut,
+                             scfg.get("trailing_stop_pct", 0.0))
         if why == "data_end":
             if p.truncated or p.created + p.ts[-1] < p.end - SESSION_END_TOL_S:
                 skips["censored"] = skips.get("censored", 0) + 1     # recording stopped mid-trade: outcome unknown
