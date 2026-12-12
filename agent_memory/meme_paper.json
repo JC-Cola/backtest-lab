@@ -1,0 +1,315 @@
+{
+ "account": {
+  "start_bankroll_sol": 8.703706,
+  "cash": 9.479560100729396
+ },
+ "stats": {
+  "equity": 9.47956,
+  "spot_equity": 9.47956,
+  "cash": 9.47956,
+  "trades": 4,
+  "wins": 3,
+  "win_rate": 0.75,
+  "total_pnl_sol": 0.775854,
+  "avg_win_sol": 0.370821,
+  "avg_loss_sol": -0.33661,
+  "max_drawdown_sol": 0.371713,
+  "max_drawdown_pct": 4.271,
+  "equity_peak": 9.47956,
+  "rejects": {
+   "creator_holds_gt_limit": 5,
+   "overextended": 5,
+   "top10_holders_gt_limit": 1
+  },
+  "skips": {
+   "curve_anomaly": 16,
+   "mayhem_mode": 62
+  },
+  "counters": {
+   "candidates": 15,
+   "entries": 4,
+   "exits": 4,
+   "rug_passed": 4,
+   "tokens_seen": 195
+  }
+ },
+ "internal": {
+  "n_wins": 3,
+  "gross_win": 1.1124641389497552,
+  "gross_loss": 0.3366100382203593,
+  "total_pnl": 0.775854100729396,
+  "n_trades": 4,
+  "sessions": 1,
+  "best_pnl": 1.0551120178372089,
+  "worst_pnl": -0.3366100382203593,
+  "event_seq": 8,
+  "n_unverified": 0,
+  "unverified_pnl": 0.0,
+  "max_unobserved_s": 0.0
+ },
+ "equity_curve": [
+  [
+   1797102461,
+   8.703706
+  ],
+  [
+   1797102521,
+   8.703706
+  ],
+  [
+   1797102581,
+   8.703706
+  ],
+  [
+   1797102641,
+   8.703706
+  ],
+  [
+   1797102701,
+   8.703706
+  ],
+  [
+   1797102761,
+   8.703706
+  ],
+  [
+   1797102821,
+   8.703706
+  ],
+  [
+   1797102882,
+   8.703706
+  ],
+  [
+   1797102942,
+   8.703706
+  ],
+  [
+   1797103002,
+   8.703706
+  ],
+  [
+   1797103062,
+   8.703706
+  ],
+  [
+   1797103122,
+   8.703706
+  ],
+  [
+   1797103182,
+   8.703706
+  ],
+  [
+   1797103242,
+   8.703706
+  ],
+  [
+   1797103302,
+   8.703706
+  ],
+  [
+   1797103362,
+   8.378167
+  ],
+  [
+   1797103363,
+   8.367096
+  ],
+  [
+   1797103422,
+   8.367096
+  ],
+  [
+   1797103431,
+   9.422208
+  ],
+  [
+   1797103482,
+   9.43082
+  ],
+  [
+   1797103521,
+   9.45984
+  ],
+  [
+   1797103542,
+   9.45984
+  ],
+  [
+   1797103602,
+   9.45984
+  ],
+  [
+   1797103662,
+   9.45984
+  ],
+  [
+   1797103722,
+   9.487857
+  ],
+  [
+   1797103753,
+   9.47956
+  ],
+  [
+   1797103782,
+   9.47956
+  ],
+  [
+   1797103842,
+   9.47956
+  ],
+  [
+   1797103902,
+   9.47956
+  ]
+ ],
+ "recent": [
+  {
+   "kind": "reject",
+   "symbol": "TRUMP",
+   "mint": "Aif7VbceDM9v2sz7Wwyg2rfPBcKTy7hw1N1W6dsFpump",
+   "reason": "overextended",
+   "at": "2026-12-12T19:31:28Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "PACKBUCK",
+   "mint": "5DafwzSjxgu5888xZAndw5G5gscHLRViM9PQ1AC1pump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-12T19:30:53Z",
+   "note": "skipped \u00b7 dev held 18%",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "APCY",
+   "mint": "8wUpXbthW6siLYFGSf9kcARMP2HokNJJepZb3tK5pump",
+   "reason": "overextended",
+   "at": "2026-12-12T19:30:06Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "trade",
+   "symbol": "TRUMP",
+   "mint": "9miEdV1f27dhcRCecohx1y8q5ppj3VnkT4Vgi26bpump",
+   "pnl_sol": 0.01972,
+   "pnl_pct": 4.53,
+   "reason": "time_stop",
+   "at": "2026-12-12T19:29:13Z",
+   "note": "bought \u00b7 sold +5%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "MM",
+   "mint": "3Sr21P292BmEFQn7iKK1QZ4ebPXutra98XToVLPFpump",
+   "reason": "top10_holders_gt_limit",
+   "at": "2026-12-12T19:27:33Z",
+   "note": "skipped \u00b7 top10 held 45%",
+   "after_5m_pct": -74.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "NITZ",
+   "mint": "2Mkuya9KH2R954dW17br1PvauhQC2uy2utMByteJpump",
+   "reason": "overextended",
+   "at": "2026-12-12T19:27:24Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 93.9
+  },
+  {
+   "kind": "trade",
+   "symbol": "ROTRUN",
+   "mint": "5n28bxLcLobctRPccYU9ucz2A3eE8pqRE8CfKk8i7gfp",
+   "pnl_sol": 0.037632,
+   "pnl_pct": 8.64,
+   "reason": "time_stop",
+   "at": "2026-12-12T19:25:21Z",
+   "note": "bought \u00b7 sold +9%"
+  },
+  {
+   "kind": "trade",
+   "symbol": "XQC",
+   "mint": "E1PdrPvhs8hYemLSp87RyEAF9utubTH2NZzWss3RZSAu",
+   "pnl_sol": 1.055112,
+   "pnl_pct": 242.34,
+   "reason": "take_profit",
+   "at": "2026-12-12T19:23:51Z",
+   "note": "bought \u00b7 sold +242%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "Ultimate",
+   "mint": "B7jCRMMpsoMkLPTFMCMEKsx1stfxP9QueFuszFP1pump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-12T19:22:58Z",
+   "note": "skipped \u00b7 dev held 2%",
+   "after_5m_pct": 41.2
+  },
+  {
+   "kind": "trade",
+   "symbol": "Crawlrr",
+   "mint": "3gZP4us1cPZ8RvLnxP8NbZjnkG1yNR1EduWjw8xFpump",
+   "pnl_sol": -0.33661,
+   "pnl_pct": -77.31,
+   "reason": "stop_loss",
+   "at": "2026-12-12T19:22:43Z",
+   "note": "bought \u00b7 sold -77%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "Reservoir",
+   "mint": "HexQqfeNGvLX4KmUmHY7u5RarzBvkPWxBqKj8ZAPpump",
+   "reason": "overextended",
+   "at": "2026-12-12T19:21:48Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 106.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "nullp0int",
+   "mint": "8kCyww9m88zApE1gae8ydJLptrGjk2THw89coJu3pump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-12T19:19:20Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -39.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "Elypay",
+   "mint": "7ApJ6GhyV34AeWbz97tyz4n2tia9F2EXMgpFr4PKpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-12T19:16:16Z",
+   "note": "skipped \u00b7 dev held 1%",
+   "after_5m_pct": 153.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "OTTER",
+   "mint": "Bxzg2h1nwK1yTnJs6NuK2tSqSeEgrWib4fRXKbiopump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-12T19:14:20Z",
+   "note": "skipped \u00b7 dev held 13%",
+   "after_5m_pct": 61.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "MOONCAT",
+   "mint": "8uwyUYwfVNvUXka5HkHnyW4Ms4biisdocqLerKt13JYp",
+   "reason": "overextended",
+   "at": "2026-12-12T19:11:03Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -3.3
+  }
+ ],
+ "xbuzz_daily": {
+  "2026-12-12": 3
+ },
+ "positions": {},
+ "started_at": "2026-12-12T19:07:41Z",
+ "updated_at": "2026-12-12T19:32:43Z"
+}
