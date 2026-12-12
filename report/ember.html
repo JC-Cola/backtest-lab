@@ -36,6 +36,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hdr svg.ic { width: 38px; height: 38px; flex: none; }
 .hdr .t { flex: 1; }
 .hdr h1 { margin: 0; font: 600 18px/1.1 var(--sans); }
+.wdone .wtok, .wdone .steps { opacity: .55; }
+.scan { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 12px; border-radius: 12px;
+  background: rgba(107,75,255,.12); border: 1px solid rgba(160,140,255,.22); font: 500 13px/1.3 var(--sans); color: var(--star); }
+.scandot { width: 8px; height: 8px; border-radius: 50%; background: #6B4BFF; box-shadow: 0 0 10px #6B4BFF; flex: none; animation: scanp 1.4s ease-in-out infinite; }
+@keyframes scanp { 50% { opacity: .25; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .scandot { animation: none; } }
 .learn { margin: 10px 2px 0; font: 400 12px/1.45 var(--sans); color: var(--mut); }
 .learn b { font-weight: 600; color: var(--star); margin-right: 4px; }
 .hdr .sub { font: 400 12px/1.3 var(--sans); color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -653,7 +659,10 @@ function renderWorking(w, cn) {
   const box = $("working");
   if (!sig(box, JSON.stringify([w, cn && cn.candidates, cn && cn.tokens_seen]))) return;
   box.textContent = "";
-  const head = el("div", "whead"); head.append(el("span", "lbl", "Working on"));
+  const steps = w && typeof w === "object" && Array.isArray(w.steps) ? w.steps : [];
+  const busy = steps.some(s => s && (s.state === "active" || (s.state === "pending" && !steps.some(t => t && (t.state === "fail" || t.state === "skip")))));
+  const done = !!(w && typeof w === "object") && !busy;   // finished with this token: the bot is scanning for the next one
+  const head = el("div", "whead"); head.append(el("span", "lbl", done ? "Last checked" : "Working on"));
   if (cn && isNum(cn.candidates)) head.append(el("span", "cnt", "case " + cn.candidates + (isNum(cn.tokens_seen) ? " of " + cn.tokens_seen + " seen" : "")));
   box.append(head);
   if (!w || typeof w !== "object") { box.append(el("div", "empty", "Waiting for the next launch…")); return; }
@@ -669,7 +678,12 @@ function renderWorking(w, cn) {
     if (Array.isArray(s.chips) && s.chips.length) { const cs = el("div", "chips"); s.chips.slice(0, 8).forEach(c => c && cs.append(el("span", "chip " + (c.ok ? "ok" : "fail"), str(c.text, 24) + (c.ok ? " ✓" : " ✗")))); body.append(cs); }
     li.append(stepIcon(st), body); ul.append(li);
   });
-  box.append(ul);
+  box.append(ul); cls(box, "wdone", done);
+  if (done) {
+    const sc = el("div", "scan"); sc.append(el("span", "scandot"),
+      el("span", "", "Scanning new launches" + (cn && isNum(cn.tokens_seen) ? " · " + cn.tokens_seen + " seen this session" : "")));
+    box.append(sc);
+  }
 }
 
 const REASONS = { creator_holds_gt_limit: "Dev held too much", top10_holders_gt_limit: "Top 10 wallets too big", top10_gt_limit: "Top 10 wallets too big",
