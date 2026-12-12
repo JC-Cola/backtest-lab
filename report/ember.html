@@ -329,7 +329,10 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
 const isNum = (x) => typeof x === "number" && isFinite(x);
 const str = (x, max) => (x == null ? "" : String(x)).slice(0, max || 80);
 /* money: shown in USD when the live SOL price is known, else in SOL. USD is set from the snapshot before each render. */
-let USD = null;
+let USD = null, USD_LIVE = null;
+/* Each account is valued at a fixed rate: its starting SOL = $500, so only trades move the dollar figure (not SOL's price). */
+const START_USD = 500;
+const rateOf = acc => USD_LIVE && acc && isNum(acc.start_sol) && acc.start_sol > 0 ? START_USD / acc.start_sol : USD_LIVE;
 const usdStr = (v) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const solRaw = (n, d) => "◎" + n.toFixed(d == null ? 4 : d);
 const ssolRaw = (n, d) => (n < 0 ? "−" : "+") + "◎" + Math.abs(n).toFixed(d == null ? 3 : d);
@@ -633,7 +636,7 @@ function renderEquity(acc) {
   const p = $("pnl"); setNum(p, pnl, v => ssol(v, 4)); cls(p, "up", up); cls(p, "dn", !up);
   const pct = pnl / start * 100, c = $("chg");
   setNum(c, pct, v => (v >= 0 ? "▲ +" : "▼ −") + Math.abs(v).toFixed(1) + "%"); cls(c, "up", up); cls(c, "dn", !up);
-  $("usd").textContent = USD ? solRaw(eqv, 3) + " · " + ssolRaw(pnl, 4) + " SOL · ◎1 = " + usdStr(USD) : "";
+  $("usd").textContent = USD ? solRaw(eqv, 3) + " · " + ssolRaw(pnl, 4) + " SOL · fixed ◎1 = " + usdStr(USD) : "";
   setNum($("gm"), mult, v => v.toFixed(2) + "×"); renderGauge(mult);
   $("gauge").setAttribute("aria-label", "Multiplier " + mult.toFixed(2) + " times, scale 1 to 20");
 }
@@ -821,6 +824,10 @@ function sparkPath(curve, start) {
            base: isNum(start) ? Y(start).toFixed(1) : null };
 }
 function vsCard(box, name, rule, acc, st, curve, lead) {
+  const keepUsd = USD; USD = rateOf(acc);
+  try { vsCardBody(box, name, rule, acc, st, curve, lead); } finally { USD = keepUsd; }
+}
+function vsCardBody(box, name, rule, acc, st, curve, lead) {
   box.textContent = "";
   const nm = el("div", "nm"); nm.append(el("i"), el("span", "", name)); box.append(nm);
   if (rule) box.append(el("div", "rule", rule));
@@ -876,10 +883,11 @@ function renderAll() {
   const v = S.view, sn = v.snapshot && typeof v.snapshot === "object" ? v.snapshot : {}, emAcc = sn.account || {};
   const bz = sn.sniper && typeof sn.sniper === "object" ? sn.sniper : null, blitz = BOT === "blitz";
   renderHeader(); renderFresh(); renderErr(); renderSess();
-  USD = isNum(emAcc.sol_usd) && emAcc.sol_usd > 0 ? emAcc.sol_usd : null;
+  USD_LIVE = isNum(emAcc.sol_usd) && emAcc.sol_usd > 0 ? emAcc.sol_usd : null; USD = USD_LIVE;
   renderTicker(sn.ticker); renderVersus(sn);
   const src = blitz ? (bz || {}) : sn, acc = blitz ? (bz && bz.account ? bz.account : { start_sol: emAcc.start_sol, equity_sol: emAcc.start_sol, pnl_sol: 0 }) : emAcc;
   const name = blitz ? "Blitz" : "Ember";
+  USD = rateOf(acc);
   $("chartLbl").textContent = name + " equity"; $("doneT").textContent = name + " trades";
   renderEquity(acc); renderStats(src.stats, blitz ? {} : sn.counters); renderLearning(sn.learning);
   renderChart(src.equity_curve, acc.equity_sol, acc.start_sol);
