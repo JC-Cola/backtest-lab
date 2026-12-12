@@ -502,16 +502,19 @@ function renderHeader() {
   const v = S.view, p = $("pill"); let txt, c;
   if (!S.live) { txt = "Sample"; c = "warn"; }
   else if (S.err && S.err.retry) { txt = "Reconnecting…"; c = "warn"; }
-  else if (!v.online) { txt = "Offline"; c = "off"; }
-  else if (v.status === "running") { txt = "Live"; c = "live"; }
   else if (v.status === "starting") { txt = "Starting"; c = "warn"; }
-  else if (v.status === "stopping") { txt = "Stopping"; c = "warn"; }
-  else { txt = "Idle"; c = "idle"; }
+  else if (v.status === "running" || v.status === "stopping") {
+    if (!v.online) { txt = "Offline"; c = "off"; }                 // a session that stopped answering
+    else if (v.status === "running") { txt = "Live"; c = "live"; }
+    else { txt = "Stopping"; c = "warn"; }
+  }
+  else { txt = "Ready"; c = "idle"; }                             // idle: no session running, Start is available
   p.textContent = txt; p.className = "pill " + c;
   $("sample").hidden = S.live;
 }
 function renderFresh() {
   const v = S.view; if (!v || !S.live) { $("fresh").textContent = ""; return; }
+  if (v.status === "idle") { $("fresh").textContent = "no session running · press Start"; return; }
   const hb = Date.parse(v.heartbeat_at), nw = Date.parse(v.now);
   if (isNaN(hb) || isNaN(nw)) { $("fresh").textContent = ""; return; }
   const age = (nw - hb) / 1000 + (Date.now() - S.recvAt) / 1000;
@@ -727,12 +730,20 @@ function renderDone(list) {
 }
 
 /* ───────── render: action button ───────── */
+function endsLabel(v) {  // "ends 7:43 PM · 29m left" — remaining time from the server clock, not the device clock
+  const e = Date.parse(v.ends_at), nw = Date.parse(v.now);
+  const at = isNaN(e) ? "" : new Date(e).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (isNaN(e) || isNaN(nw)) return "ends " + at;
+  const left = Math.max(0, (e - nw) / 1000 - (Date.now() - S.recvAt) / 1000);
+  return "ends " + at + " · " + (left >= 60 ? Math.ceil(left / 60) + "m" : Math.round(left) + "s") + " left";
+}
 function renderAction() {
   const b = $("act"), v = S.view; let t = "Start session", dis = false, arm = false, stop = false;
   if (!S.live) dis = true;
   else if (v.status === "starting") { t = "Starting…"; dis = true; }
+  else if ((v.status === "running" || v.status === "stopping") && !v.online) { t = "Start session"; dis = !!S.sheetBusy; }  // stale session: allow a new start
   else if (v.status === "stopping" || v.stop_requested) { t = "Stopping…"; dis = true; }
-  else if (v.status === "running") { arm = S.armed; stop = !S.armed; t = S.armed ? "Tap again to stop" : "Stop session · ends " + hhmm(v.ends_at); }
+  else if (v.status === "running") { arm = S.armed; stop = !S.armed; t = S.armed ? "Tap again to stop" : "Stop session · " + endsLabel(v); }
   else if (S.sheetBusy) dis = true;
   b.textContent = t; b.disabled = dis; cls(b, "arm", arm); cls(b, "stop", stop);
   if (S.live && v.status !== "running") S.armed = false;
@@ -877,7 +888,7 @@ document.addEventListener("keydown", (e) => {
 });
 $("act").addEventListener("click", () => {
   if (!S.live) return; const st = S.view.status;
-  if (st === "idle") { openSheet(); return; }
+  if (st === "idle" || ((st === "running" || st === "stopping") && !S.view.online)) { openSheet(); return; }
   if (st === "running") {
     if (!S.armed) { S.armed = true; clearTimeout(S.armTimer); S.armTimer = setTimeout(() => { S.armed = false; renderAction(); }, 4000); renderAction(); }
     else { S.armed = false; clearTimeout(S.armTimer); renderAction(); doStop(); }
