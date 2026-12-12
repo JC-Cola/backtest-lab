@@ -36,6 +36,7 @@ class Bot:
         self.ledger: Ledger = load_state(paths["state"], start_bankroll_sol(self.acfg, paths["state"]))
         self.ledger.sessions += 1
         self.tokens: dict[str, Tok] = {}
+        self.seen: dict[str, None] = {}      # every mint seen this session (insertion-ordered, capped): the feed can repeat a create
         self.shadows: dict[str, Shadow] = {}
         self.missing: dict[str, int] = {}
         self.rug_q: asyncio.Queue = asyncio.Queue()
@@ -69,6 +70,12 @@ class Bot:
 
     # ---- feed -----------------------------------------------------------------------------------------------
     def on_create(self, t: dict) -> None:
+        if t["mint"] in self.seen:           # duplicate create message: never re-watch, re-check or re-buy a token
+            self.ledger.bump("skips", "duplicate_create")
+            return
+        self.seen[t["mint"]] = None
+        if len(self.seen) > 50000:
+            self.seen.pop(next(iter(self.seen)))
         self.ledger.bump("counters", "tokens_seen")
         if t["mayhem"] and self.cfg["chain"]["skip_mayhem"]:
             self.ledger.bump("skips", "mayhem_mode")

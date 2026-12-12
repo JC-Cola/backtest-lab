@@ -387,3 +387,27 @@ def test_usd_bankroll_and_position_size(tmp_path, monkeypatch):
     monkeypatch.setattr(live, "fetch_sol_usd", lambda: None)
     assert bot.start_bankroll_sol(acfg, str(tmp_path / "none.json")) == 8.0       # price unknown: fallback
     assert bot.position_size_sol(10.0, acfg) == 0.5
+
+
+def test_duplicate_create_is_ignored():
+    from meme import bot as meme_bot
+    b = meme_bot.Bot.__new__(meme_bot.Bot)
+    b.seen, b.tokens = {}, {}
+    b.cfg, b.scfg = {"chain": {"skip_mayhem": True}}, {"watchlist_max": 400}
+
+    class L:
+        counters, skips = {}, {}
+        def bump(self, bucket, key, n=1):
+            d = getattr(self, bucket); d[key] = d.get(key, 0) + n
+    b.ledger = L()
+
+    class R:
+        n = 0
+        def start(self, *a): R.n += 1
+    b.rec = R()
+    t = {"mint": "M1pump", "symbol": "M1", "curve_key": "C1", "creator": "X", "creation_price": 1e-8, "created_at": 1.0, "mayhem": False}
+    b.on_create(t)
+    first = b.tokens["M1pump"]
+    b.on_create({**t, "created_at": 99.0})
+    assert b.tokens["M1pump"] is first and first.created_at == 1.0     # age not reset, token not re-added
+    assert b.ledger.counters["tokens_seen"] == 1 and b.ledger.skips["duplicate_create"] == 1 and R.n == 1
