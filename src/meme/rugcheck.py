@@ -62,16 +62,17 @@ def evaluate(report, creators: set[str], curve_key: str, cfg: dict) -> tuple[boo
     if supply > 0:
         creator_pct = max(creator_pct, _pct(report.get("creatorBalance")) / supply * 100.0)
     top10 = sorted((_pct(h.get("pct")) for h in holders), reverse=True)[:10]
-    m = {"creator_pct": round(creator_pct, 3), "top10_pct": round(sum(top10), 3),
-         "rc_score": report.get("score_normalised"), "n_holders": report.get("totalHolders")}
-    if report.get("rugged"):
-        return False, "rugged", m
     names = [str(r.get("name", "")) for r in (report.get("risks") or []) if isinstance(r, dict)]
     exact, subs = set(cfg["fatal_risk_names"]), cfg["fatal_risk_substrings"]
-    for n in names:
-        low = n.lower()
-        if low in exact or any(s in low for s in subs):
-            return False, f"risk:{low}", m
+    fatal = [n.lower() for n in names if n.lower() in exact or any(s in n.lower() for s in subs)]
+    m = {"creator_pct": round(creator_pct, 3), "top10_pct": round(sum(top10), 3),
+         "rc_score": report.get("score_normalised"), "n_holders": report.get("totalHolders"),
+         "mint_auth": bool(report.get("mintAuthority")), "freeze_auth": bool(report.get("freezeAuthority")),
+         "rugged": bool(report.get("rugged")), "fatal_risks": fatal}      # raw facts, so replay can re-judge them
+    if report.get("rugged"):
+        return False, "rugged", m
+    if fatal:
+        return False, f"risk:{fatal[0]}", m
     if report.get("mintAuthority"):
         return False, "mint_authority", m
     if report.get("freezeAuthority"):

@@ -1,7 +1,8 @@
 name: meme_paper
 # PAPER-ONLY pump.fun sniper simulation (no keys, no signing, no orders). Manual sessions only: started from the dashboard
 # (workflow_dispatch with `minutes`, 10-340). The bot pushes live state to Supabase (meme_put) and ends early if Stop is pressed.
-# State: agent_memory/meme_paper.json, meme_trades.csv, meme_candidates.csv (committed every 30 min and at the end).
+# State: agent_memory/meme_paper.json, meme_trades.csv, meme_candidates.csv, data/meme/tracks/*.jsonl.gz (price tracks for
+# replay) and config/meme_learned.json (written by the tuner after the bot step) are committed every 30 min and at the end.
 on:
   workflow_dispatch:
     inputs:
@@ -52,7 +53,7 @@ jobs:
           cat > /tmp/meme_commit.sh <<'SH'
           #!/usr/bin/env bash
           cd "$GITHUB_WORKSPACE"
-          for f in agent_memory/meme_paper.json agent_memory/meme_trades.csv agent_memory/meme_candidates.csv; do
+          for f in agent_memory/meme_paper.json agent_memory/meme_trades.csv agent_memory/meme_candidates.csv data/meme/tracks config/meme_learned.json; do
             [ -e "$f" ] && git add -- "$f"
           done
           git diff --cached --quiet && exit 0
@@ -69,6 +70,10 @@ jobs:
         env:
           MINUTES: ${{ inputs.minutes }}
         run: cd src && python -m meme.bot --minutes $MINUTES
+      - name: Self-learning tuner (offline replay of recorded tracks; only edits config/meme_learned.json)
+        if: always()
+        continue-on-error: true
+        run: cd src && python -m meme.tuner
       - name: Final commit of state
         if: always()
         run: if [ -x /tmp/meme_commit.sh ]; then /tmp/meme_commit.sh; fi

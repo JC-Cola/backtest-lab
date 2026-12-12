@@ -212,7 +212,7 @@ import time  # noqa: E402
 from meme import bot as meme_bot, live, snapshot  # noqa: E402
 
 SNAP_KEYS = {"v", "at", "paper", "session", "account", "stats", "equity_curve", "ticker", "working", "positions", "recent",
-             "rejects", "counters", "events"}
+             "rejects", "counters", "events", "learning"}
 
 
 def live_state():

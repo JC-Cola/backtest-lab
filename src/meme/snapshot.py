@@ -65,6 +65,7 @@ class LiveState:
         self.events: list[dict] = []
         self.working: dict | None = None
         self.after5: dict[str, float] = {}
+        self.learning: dict = {"version": 0, "status": "baseline (no learned params yet)", "updated_at": None, "changes": ""}
 
     # ---- helpers --------------------------------------------------------------------------------------------
     def _w(self, mint: str) -> dict | None:
@@ -191,4 +192,5 @@ def build_snapshot(ls: LiveState, tokens: list[dict], now: float) -> dict:
         "rejects": rejects,
         "counters": {"tokens_seen": c.get("tokens_seen", 0), "candidates": c.get("candidates", 0), "entries": c.get("entries", 0)},
         "events": [dict(e) for e in ls.events[:MAX_EVENTS]],
+        "learning": dict(ls.learning),
     }

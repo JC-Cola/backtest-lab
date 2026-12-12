@@ -62,6 +62,11 @@
     "priority_fee_sol": 0.0002,
     "slippage_pct": 1.0
   },
+  "recorder": {
+    "max_tracked": 300,
+    "track_seconds": 600,
+    "partial_flush_s": 600
+  },
   "session": {
     "entry_cutoff_min": 20,
     "save_interval_s": 300,
@@ -70,6 +75,7 @@
   "paths": {
     "state": "agent_memory/meme_paper.json",
     "trades": "agent_memory/meme_trades.csv",
-    "candidates": "agent_memory/meme_candidates.csv"
+    "candidates": "agent_memory/meme_candidates.csv",
+    "tracks": "data/meme/tracks"
   }
 }

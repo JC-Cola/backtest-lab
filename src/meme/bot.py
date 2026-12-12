@@ -7,76 +7,27 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import os
 import signal
 import sys
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import live, rugcheck, strategy
+from . import learned, live, rugcheck, strategy
 from .broker import PaperBroker, Ledger, TRADE_COLS, append_csv, iso, load_state, save_state
 from .chain import ChainClient, Curve, RpcError, dex_price, is_sane
+from .common import (ROOT, Shadow, Tok, effective_cutoff_min, log, position_size_sol, resolve_paths,  # noqa: F401 (re-exported)
+                     start_bankroll_sol)
 from .feed import run_feed
+from .recorder import Recorder
 from .snapshot import LiveState, build_snapshot
 
-ROOT = Path(__file__).resolve().parents[2]
 MISSING_EXIT_CYCLES = 3
 AFTER_S = 300      # shadow price offset shown on rejected candidates (after_5m_pct)
 
 
-def effective_cutoff_min(cfg_min: float, minutes: float) -> float:
-    """Entries stop this many minutes before the end: the config value, but never more than 25% of the session."""
-    return min(cfg_min, 0.25 * minutes)
-
-
-def log(msg: str) -> None:
-    print(f"[{time.strftime('%H:%M:%S', time.gmtime())}] {msg}", flush=True)
-
-
-@dataclass
-class Tok:
-    mint: str
-    symbol: str
-    curve_key: str
-    creator: str
-    creation_price: float
-    created_at: float
-    candidate: bool = False
-    last_curve: Curve | None = None
-
-
-@dataclass
-class Shadow:
-    tok: Tok
-    t0: float
-    price0: float
-    row: dict
-    prices: dict = field(default_factory=dict)
-    last_price: float = 0.0
-    verdict_set: bool = False
-    note: str = ""
-
-
-def start_bankroll_sol(acfg: dict, state_path: str) -> float:
-    """A new paper account starts at start_bankroll_usd, converted to SOL once at the live price (fallback if unknown).
-    An existing account (state file present) keeps its own bankroll; this value is then ignored by load_state."""
-    if os.path.exists(state_path):
-        return acfg["start_bankroll_sol_fallback"]
-    from .live import fetch_sol_usd
-    px = fetch_sol_usd()
-    sol = acfg["start_bankroll_usd"] / px if px else acfg["start_bankroll_sol_fallback"]
-    log(f"new paper account: ${acfg['start_bankroll_usd']:.0f} = {sol:.4f} SOL at ${px or 0:.2f}/SOL")
-    return round(sol, 6)
-
-
-def position_size_sol(start_bankroll: float, acfg: dict) -> float:
-    """Each entry is a fixed share of the account's starting bankroll."""
-    return round(start_bankroll * acfg["position_pct_of_start"] / 100.0, 6)
-
-
 class Bot:
-    def __init__(self, cfg: dict, paths: dict, minutes: float, cutoff_min: float, stop_after_s: float | None = None):
+    def __init__(self, cfg: dict, paths: dict, minutes: float, cutoff_min: float, stop_after_s: float | None = None,
+                 learned_file: dict | None = None):
         self.cfg, self.paths = cfg, paths
         self.scfg, self.fcfg, self.acfg = cfg["strategy"], cfg["fill"], cfg["account"]
         self.chain = ChainClient(cfg["chain"])
@@ -99,6 +50,10 @@ class Bot:
         self.last_rpc_err = 0.0
         self.stopped = False             # Stop pressed on the dashboard (or simulated by --stop-after-s)
         self.live = LiveState(self.ledger, cfg, minutes, self.start, self.end)
+        self.live.learning = learned.snapshot_info(learned_file)
+        self.rec = Recorder(cfg.get("recorder", {}), self.scfg, paths.get("tracks") or str(ROOT / "data" / "meme" / "tracks"),
+                            self.start, self.end, self.cutoff,
+                            {"learned_version": self.live.learning["version"], "params": learned.current_params(cfg)}, log)
         self.pub = live.Publisher(self.snapshot, lambda: "stopping" if self.stopped else "running", self.live, iso(self.start),
                                   iso(self.end), log, self.on_stop_request, stop_after_s,
                                   str(Path(paths["state"]).with_name("last_snapshot.json")))
@@ -121,6 +76,7 @@ class Bot:
         if len(self.tokens) >= self.scfg["watchlist_max"]:
             self.tokens.pop(next(iter(self.tokens)))
         self.tokens[t["mint"]] = Tok(t["mint"], t["symbol"], t["curve_key"], t["creator"], t["creation_price"], t["created_at"])
+        self.rec.start(t["mint"], t["symbol"], t["creator"], t["created_at"], t["creation_price"], t["curve_key"])
 
     # ---- polling --------------------------------------------------------------------------------------------
     async def poll_loop(self) -> None:
@@ -142,6 +98,7 @@ class Bot:
         keys = {t.curve_key for t in self.tokens.values()}
         keys |= {p.curve_key for p in self.ledger.positions.values()}
         keys |= {s.tok.curve_key for s in self.shadows.values()}
+        keys |= self.rec.keys(now)         # candidates stay tracked for track_seconds so exits can be replayed
         if not keys:
             return
         try:
@@ -158,6 +115,7 @@ class Bot:
             self.scan_position(pos, curves.get(pos.curve_key), now)
         for sh in list(self.shadows.values()):
             self.scan_shadow(sh, curves.get(sh.tok.curve_key), now)
+        self.rec.sample_all(curves, now)
 
     def scan_token(self, tok: Tok, c: Curve | None, now: float) -> None:
         if c is None:
@@ -170,6 +128,7 @@ class Bot:
         if not c.complete and not is_sane(c, self.cfg["chain"]):
             self.ledger.bump("skips", "curve_anomaly")
             self.tokens.pop(tok.mint, None)
+            self.rec.drop(tok.mint)
             return
         if now > self.cutoff or self.stop.is_set():
             return
@@ -181,6 +140,7 @@ class Bot:
                    "mcap_mult": round(mult, 3), "real_sol": round(c.rsol, 3)}
             self.shadows[tok.mint] = Shadow(tok, now, c.price, row, last_price=c.price)
             self.ledger.bump("counters", "candidates")
+            self.rec.candidate(tok, now, age, mult, c.rsol)
             self.live.candidate_found(tok.mint, tok.symbol, age, c.mcap_sol, mult, c.rsol)
             if self.rug_q.qsize() >= self.cfg["rugcheck"]["max_queue"]:
                 self.finish_verdict(tok.mint, False, "rugcheck_queue_full", {})
@@ -232,6 +192,7 @@ class Bot:
         sh.row.update({"verdict": "pass" if ok else "reject", "reason": reason, "creator_pct": metrics.get("creator_pct", ""),
                        "top10_pct": metrics.get("top10_pct", ""), "rc_score": metrics.get("rc_score", "")})
         sh.verdict_set = True
+        self.rec.verdict(mint, time.time(), ok, reason, metrics)
         self.live.rug_result(mint, sh.tok.symbol, ok, reason, metrics, time.time())
         if not ok:
             self.ledger.bump("rejects", reason)
@@ -262,6 +223,7 @@ class Bot:
         sh = self.shadows.get(mint)
         if sh:
             sh.row["entry_outcome"] = outcome
+        self.rec.outcome(mint, outcome)
         if outcome != "entered":
             self.ledger.bump("skips", outcome)
             self.live.entry_skipped(mint, sh.tok.symbol if sh else mint[:6], outcome, time.time())
@@ -357,6 +319,11 @@ class Bot:
             if now - last_save >= self.cfg["session"]["save_interval_s"]:
                 self.save()
                 last_save = now
+            if self.rec.due(now):
+                try:
+                    await asyncio.to_thread(self.rec.write, self.rec.prepare())     # partial file: a cancelled run keeps its tracks
+                except OSError as e:
+                    log(f"recorder: partial write failed ({type(e).__name__})")
             if now - last_hb >= 60:
                 c = self.ledger.counters
                 self.ledger.add_equity_point(now, self.ledger.equity())
@@ -392,6 +359,7 @@ class Bot:
             self.stop.set()
             if self.interrupted:        # cancelled run: save and tell the dashboard first, the kill may follow within seconds
                 self.save()
+                self.rec.flush()
                 await self.final_push()
                 for t in list(self.tasks):
                     t.cancel()
@@ -413,6 +381,10 @@ class Bot:
                     sh.row.update({"verdict": "unchecked", "reason": "session_end_before_rugcheck"})
                 self.flush_shadow(sh, force=True)
             self.save()
+            try:
+                log(f"recorder: wrote {self.rec.flush(final=True)} ({self.rec.stats()})")
+            except OSError as e:
+                log(f"recorder: write failed ({type(e).__name__}: {e})")
             log("done: " + json.dumps(self.ledger.stats()))
             await self.final_push()
             pub_t.cancel()
@@ -436,25 +408,22 @@ class Bot:
         self.interrupted = True
 
 
-def resolve_paths(cfg: dict, state_dir: str | None) -> dict:
-    out = {}
-    for k, rel in cfg["paths"].items():
-        out[k] = str(Path(state_dir) / Path(rel).name) if state_dir else str(ROOT / rel)
-    return out
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="PAPER-ONLY pump.fun sniper simulation")
     ap.add_argument("--minutes", type=float, required=True)
     ap.add_argument("--config", default=str(ROOT / "config" / "meme_paper.json"))
-    ap.add_argument("--state-dir", default=None, help="write state/CSVs here instead of agent_memory/ (for tests)")
+    ap.add_argument("--state-dir", default=None, help="write state/CSVs/tracks here instead of agent_memory/ + data/ (for tests)")
+    ap.add_argument("--learned", default=None, help="learned-params file (default config/meme_learned.json)")
     ap.add_argument("--entry-cutoff-min", type=float, default=None, help="override session.entry_cutoff_min")
     ap.add_argument("--stop-after-s", type=float, default=None, help=argparse.SUPPRESS)   # simulates the dashboard Stop button
     a = ap.parse_args(argv)
     with open(a.config) as f:
         cfg = json.load(f)
+    cfg, lr = learned.load_and_apply(cfg, a.learned)
+    li = learned.snapshot_info(lr)
+    log(f"learned params: v{li['version']} ({li['status']})" + (f" {li['changes']}" if li["changes"] else ""))
     cutoff = effective_cutoff_min(cfg["session"]["entry_cutoff_min"], a.minutes) if a.entry_cutoff_min is None else a.entry_cutoff_min
-    bot = Bot(cfg, resolve_paths(cfg, a.state_dir), a.minutes, cutoff, a.stop_after_s)
+    bot = Bot(cfg, resolve_paths(cfg, a.state_dir), a.minutes, cutoff, a.stop_after_s, lr)
     try:
         asyncio.run(bot.run())
     except KeyboardInterrupt:
