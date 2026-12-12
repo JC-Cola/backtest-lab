@@ -26,7 +26,8 @@ def parse_create(msg) -> dict | None:
     return {"mint": mint, "curve_key": curve, "creator": msg.get("traderPublicKey") or "",
             "symbol": str(msg.get("symbol") or "")[:20], "name": str(msg.get("name") or "")[:40],
             "creation_price": vsol / vtok, "creation_vsol": vsol, "mayhem": bool(msg.get("is_mayhem_mode")),
-            "initial_sol": float(msg.get("solAmount") or 0.0), "created_at": time.time()}
+            "initial_sol": float(msg.get("solAmount") or 0.0), "signature": str(msg.get("signature") or ""),
+            "created_at": time.time()}       # receipt time; the chain block time is checked for candidates (feed lag)
 
 
 async def run_feed(cfg: dict, on_create: Callable[[dict], Awaitable[None] | None], stop: asyncio.Event, log=print) -> None:

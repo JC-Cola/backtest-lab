@@ -25,6 +25,7 @@ env:
   BACKTEST_LIVE_URL: ${{ secrets.BACKTEST_LIVE_URL }}
   BACKTEST_LIVE_KEY: ${{ secrets.BACKTEST_LIVE_KEY }}
   BACKTEST_LIVE_TOKEN: ${{ secrets.BACKTEST_LIVE_TOKEN }}
+  XFLUX_API_KEY: ${{ secrets.XFLUX_API_KEY }}
 
 jobs:
   run:
@@ -53,7 +54,7 @@ jobs:
           cat > /tmp/meme_commit.sh <<'SH'
           #!/usr/bin/env bash
           cd "$GITHUB_WORKSPACE"
-          for f in agent_memory/meme_paper.json agent_memory/meme_trades.csv agent_memory/meme_candidates.csv data/meme/tracks config/meme_learned.json; do
+          for f in agent_memory/meme_paper.json agent_memory/meme_trades.csv agent_memory/meme_candidates.csv agent_memory/meme_sniper.json agent_memory/meme_sniper_trades.csv data/meme/tracks config/meme_learned.json; do
             [ -e "$f" ] && git add -- "$f"
           done
           git diff --cached --quiet && exit 0

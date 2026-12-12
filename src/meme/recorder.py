@@ -128,7 +128,14 @@ class Recorder:
         tr.cand.update({"verdict_t": round(now - tr.created_at, 1), "verdict": "pass" if ok else "reject", "reason": reason,
                         "creator_pct": m.get("creator_pct"), "top10_pct": m.get("top10_pct"), "rc_score": m.get("rc_score"),
                         "mint_auth": m.get("mint_auth"), "freeze_auth": m.get("freeze_auth"), "rugged": m.get("rugged"),
-                        "fatal_risks": list(m.get("fatal_risks") or [])})
+                        "fatal_risks": list(m.get("fatal_risks") or []),
+                        "feed_lag_s": m.get("feed_lag_s")})
+
+    def xbuzz(self, mint: str, res: dict) -> None:
+        """X buzz shadow result for a bought token: stored as a candidate feature for later tuning (not used to filter)."""
+        tr = self.active.get(mint)
+        if tr is not None and tr.cand is not None:
+            tr.cand["x"] = {k: res.get(k) for k in ("status", "posts", "authors", "posts_10m", "newest_age_s")}
 
     def outcome(self, mint: str, outcome: str) -> None:
         tr = self.active.get(mint)

@@ -64,6 +64,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notes .smp { color: var(--gold); }
 .err { flex-basis: 100%; color: var(--gold); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .err button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--nebula); background: rgba(107,75,255,.18); color: var(--star); font: 600 13px var(--sans); }
+/* versus strip: the two paper accounts side by side */
+.vs { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: stretch; margin-bottom: 14px; }
+.vsc { background: var(--glass); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--edge); border-radius: 18px; padding: 12px 12px 10px; display: grid; gap: 4px; position: relative; overflow: hidden; }
+.vsc.em { border-color: rgba(255,79,163,.32); } .vsc.bz { border-color: rgba(255,211,107,.3); }
+.vsc .nm { display: flex; align-items: baseline; gap: 8px; font: 600 14px/1.2 var(--disp); }
+.vsc .nm i { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
+.vsc.em .nm i { background: var(--dust); box-shadow: 0 0 10px var(--dust); } .vsc.bz .nm i { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.vsc .rule { font: 400 11.5px/1.35 var(--sans); color: var(--mut); }
+.vsc .vbig { font: 600 clamp(20px, 5.4vw, 30px)/1.1 var(--sans); letter-spacing: -.01em; }
+.vsc .vbig.up { color: var(--up); } .vsc .vbig.dn { color: var(--dn); }
+.vsc .meta { font: 400 12px/1.4 var(--sans); color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 10px; }
+.vsc .meta b { color: var(--star); font-weight: 500; }
+.vsc svg { width: 100%; height: 34px; display: block; margin-top: 2px; }
+.vsc .vlead { position: absolute; top: 10px; right: 10px; font: 600 10.5px/1 var(--sans); padding: 4px 7px; border-radius: 999px;
+  background: var(--up-bg); color: var(--up); }
+.vsc .wait { font: 400 12.5px/1.4 var(--sans); color: var(--mut); }
+.vsx { align-self: center; font: 700 11px/1 var(--disp); color: var(--mut); padding: 6px 2px; }
+@media (max-width: 420px) { .vsc { padding: 10px 10px 8px; border-radius: 16px; } .vsc .rule { display: none; } .vsx { display: none; }
+  .vs { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
 /* layout */
 .cols { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
 .col { display: contents; }
@@ -219,6 +239,12 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
     <span class="smp" id="sample" hidden>Sample data — live data appears when opened in Claude with Supabase connected</span>
     <div class="err" id="err" hidden></div>
   </div>
+
+  <section class="vs" id="vs" aria-label="Ember versus Blitz">
+    <div class="vsc em" id="vsE"></div>
+    <div class="vsx" aria-hidden="true">vs</div>
+    <div class="vsc bz" id="vsB"></div>
+  </section>
 
   <main class="cols">
     <section class="col">
@@ -498,6 +524,11 @@ function sampleView() {
       { kind: "trade", symbol: "GRUMPY", mint: "t3", pnl_sol: -0.034, pnl_pct: -34.0, reason: "stop_loss", at: iso(now - 1100e3), note: "bought · cut early" }],
     rejects: { creator_holds_gt_limit: 7, top10_gt_limit: 3, bundled_launch: 2 },
     learning: { version: 2, status: "kept v2: best candidate failed held-out (+0.01 vs +0.04)", changes: "TP 30→25%, SL −15→−12%" },
+    sniper: { name: "Blitz", rule: "buys every launch ~2s after creation · TP +50% · SL -25% · 90s max hold",
+      account: { start_sol: 2.0, equity_sol: 1.912, cash_sol: 1.83, pnl_sol: -0.088 },
+      stats: { trades: 41, wins: 13, win_rate: 0.317, best_sol: 0.024, worst_sol: -0.02, max_dd_pct: 6.1, open: 4, orders: 58, filled: 45, avg_detect_s: 1.1 },
+      session: { trades: 41, pnl_sol: -0.088 }, positions: [], recent: [],
+      equity_curve: curve.map((p, i) => [p[0], +(2.0 - 0.002 * i + (i % 5 === 0 ? 0.012 : 0)).toFixed(4)]) },
     counters: { tokens_seen: 412, candidates: 21, entries: 9 }, events: []
   };
   return { status: "running", minutes: 60, started_at: iso(now - 19 * 60e3), ends_at: iso(now + 41 * 60e3), stop_requested: false, heartbeat_at: iso(now), now: iso(now), online: true, snapshot: snap };
@@ -687,7 +718,7 @@ function renderWorking(w, cn) {
 }
 
 const REASONS = { creator_holds_gt_limit: "Dev held too much", top10_holders_gt_limit: "Top 10 wallets too big", top10_gt_limit: "Top 10 wallets too big",
-  mint_authority: "Can still mint tokens", freeze_authority: "Can freeze wallets", rugged: "Already rugged", rugcheck_error: "Rug check failed",
+  mint_authority: "Can still mint tokens", freeze_authority: "Can freeze wallets", rugged: "Already rugged", rugcheck_error: "Rug check failed", rugcheck_incomplete: "Rug check data incomplete", stale_feed: "Older than it looked", rpc_down: "Price feed down",
   rugcheck_queue_full: "Too busy to check", bundled_launch: "Bundled launch" };
 function reasonLabel(k) { k = str(k, 60); if (REASONS[k]) return REASONS[k]; if (k.indexOf("risk:") === 0) return "Flag: " + k.slice(5); return k.replace(/_/g, " "); }
 /* ───────── render: positions / rejects ───────── */
@@ -717,8 +748,8 @@ function renderRejects(rj) {
 /* ───────── render: done list (stable, prepend-only) ───────── */
 const doneRows = new Map(); let doneFirst = true;
 function fillRow(r, it) {
-  const s = JSON.stringify([it.pnl_sol, it.note, it.after_5m_pct, it.symbol]); if (r._sig === s) return; r._sig = s; r.textContent = "";
-  const mid = el("div"), sy = el("div", "sy", "$" + str(it.symbol, 12).toUpperCase()), nt = el("div", "nt", str(it.note, 80));
+  const s = JSON.stringify([it.pnl_sol, it.note, it.after_5m_pct, it.symbol, it.x_posts]); if (r._sig === s) return; r._sig = s; r.textContent = "";
+  const mid = el("div"), sy = el("div", "sy", "$" + str(it.symbol, 12).toUpperCase()), nt = el("div", "nt", str(it.note, 80) + (isNum(it.x_posts) ? " · X " + it.x_posts + " post" + (it.x_posts === 1 ? "" : "s") : ""));
   let rt;
   if (it.kind === "trade") { const p = isNum(it.pnl_sol) ? it.pnl_sol : 0; rt = el("div", "rt " + (p >= 0 ? "up" : "dn"), ssol(p, 3)); }
   else if (isNum(it.after_5m_pct) && it.after_5m_pct <= -50) { rt = el("div", "rt dn", "rugged"); const ok = el("i", "", " · dodged ✓"); nt.append(ok); }
@@ -770,6 +801,52 @@ function renderSess() {
 }
 
 /* ───────── render: everything ───────── */
+function sparkPath(curve, start) {
+  const pts = (Array.isArray(curve) ? curve : []).filter(p => Array.isArray(p) && isNum(p[0]) && isNum(p[1]));
+  if (pts.length < 2) return null;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]).concat(isNum(start) ? [start] : []);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const X = x => 2 + (x1 > x0 ? (x - x0) / (x1 - x0) : 1) * 196, Y = y => 32 - (y1 > y0 ? (y - y0) / (y1 - y0) : .5) * 28;
+  return { d: pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(""),
+           base: isNum(start) ? Y(start).toFixed(1) : null };
+}
+function vsCard(box, name, rule, acc, st, curve, lead) {
+  box.textContent = "";
+  const nm = el("div", "nm"); nm.append(el("i"), el("span", "", name)); box.append(nm);
+  if (rule) box.append(el("div", "rule", rule));
+  if (!acc) { box.append(el("div", "wait", "Starts with your next session")); return; }
+  const pnl = isNum(acc.pnl_sol) ? acc.pnl_sol : 0, eqv = isNum(acc.equity_sol) ? acc.equity_sol : 0;
+  box.append(el("div", "vbig " + (pnl < 0 ? "dn" : "up"), ssol(pnl, 2)));
+  const m = el("div", "meta");
+  const kv = (k, v) => { const sp = el("span", "", k + " "); sp.append(el("b", "", v)); return sp; };
+  st = st || {};
+  m.append(kv("equity", sol(eqv, 2)), kv("trades", String(isNum(st.trades) ? st.trades : 0)),
+           kv("win", st.trades ? Math.round((st.win_rate || 0) * 100) + "%" : "—"), kv("open", String(isNum(st.open) ? st.open : 0)));
+  if (isNum(st.unverified_exits) && st.unverified_exits > 0) m.append(kv("estimated exits", String(st.unverified_exits)));
+  if (isNum(st.orders) && st.orders > 0) m.append(kv("filled", (isNum(st.filled) ? st.filled : 0) + "/" + st.orders));
+  if (isNum(st.avg_detect_s)) m.append(kv("sees launches after", st.avg_detect_s.toFixed(1) + "s"));
+  box.append(m);
+  const sp = sparkPath(curve, acc.start_sol);
+  if (sp) {
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 200 34"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+    if (sp.base) { const b = document.createElementNS(NS, "line"); b.setAttribute("x1", "0"); b.setAttribute("x2", "200");
+      b.setAttribute("y1", sp.base); b.setAttribute("y2", sp.base); b.setAttribute("stroke", "rgba(241,238,255,.18)"); b.setAttribute("stroke-dasharray", "3 4"); svg.append(b); }
+    const path = document.createElementNS(NS, "path"); path.setAttribute("d", sp.d); path.setAttribute("fill", "none");
+    path.setAttribute("stroke", pnl < 0 ? "var(--dn)" : "var(--up)"); path.setAttribute("stroke-width", "1.6");
+    path.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(path); box.append(svg);
+  }
+  if (lead) box.append(el("span", "vlead", "ahead"));
+}
+function renderVersus(sn) {
+  const bz = sn.sniper && typeof sn.sniper === "object" ? sn.sniper : null;
+  const ePnl = sn.account && isNum(sn.account.pnl_sol) ? sn.account.pnl_sol : 0, bPnl = bz && bz.account && isNum(bz.account.pnl_sol) ? bz.account.pnl_sol : null;
+  const key = JSON.stringify([sn.account, sn.stats, (sn.equity_curve || []).length, bz && bz.account, bz && bz.stats, bz && (bz.equity_curve || []).length, USD]);
+  if (!sig($("vs"), key)) return;
+  vsCard($("vsE"), "Ember", "waits for momentum + rug check", sn.account, sn.stats, sn.equity_curve, bPnl != null && ePnl > bPnl);
+  vsCard($("vsB"), "Blitz", bz ? str(bz.rule, 120) : "buys every launch in the first seconds", bz && bz.account, bz && bz.stats, bz && bz.equity_curve,
+         bPnl != null && bPnl > ePnl);
+}
 function renderLearning(l) {
   l = l && typeof l === "object" ? l : {};
   const v = isNum(l.version) ? l.version : 0;
@@ -781,7 +858,7 @@ function renderAll() {
   const v = S.view, sn = v.snapshot && typeof v.snapshot === "object" ? v.snapshot : {}, acc = sn.account || {};
   renderHeader(); renderFresh(); renderErr(); renderSess();
   USD = isNum(acc.sol_usd) && acc.sol_usd > 0 ? acc.sol_usd : null;
-  renderTicker(sn.ticker); renderEquity(acc); renderStats(sn.stats, sn.counters); renderLearning(sn.learning);
+  renderTicker(sn.ticker); renderEquity(acc); renderStats(sn.stats, sn.counters); renderLearning(sn.learning); renderVersus(sn);
   renderChart(sn.equity_curve, acc.equity_sol, acc.start_sol);
   renderWorking(sn.working, sn.counters); renderPositions(sn.positions); renderRejects(sn.rejects); renderDone(sn.recent);
   renderAction();

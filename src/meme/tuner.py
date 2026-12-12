@@ -29,6 +29,7 @@ MIN_MARGIN_SOL = 0.02
 MARGIN_FRAC = 0.01          # of bankroll
 STEP_FRAC = 0.25            # max move per tune, as a share of the hard range
 MIN_AGE_GAP_S = 10.0
+MIN_PROSPECTIVE_TRADES = 20  # a proposal is judged only on sessions recorded AFTER it was made (never seen by selection)
 
 
 def clamp_step(cur: float, new: float, lo: float, hi: float, frac: float = STEP_FRAC) -> float:
@@ -174,6 +175,33 @@ def tune(cfg: dict, tracks_dir: str, out_path: str, bankroll: float, max_combos:
 
     if len(pts) < min_candidates:
         return finish(f"collecting data ({len(pts)}/{min_candidates})")
+    auto = bool((cfg.get("learning") or {}).get("auto_promote", False))
+    prop = lr.get("proposal") if isinstance(lr.get("proposal"), dict) else None
+    if prop:
+        # Prospective test: only tokens created after the proposal was made. Selection never saw them, so this is the
+        # clean out-of-sample check the in-sample held-out split cannot be once it has been reused.
+        fut = [p for p in pts if p.created > float(prop.get("proposed_at") or 0)]
+        cur_f, new_f = replay.simulate(fut, cur, base_cfg, bankroll), replay.simulate(fut, prop["params"], base_cfg, bankroll)
+        n = min(cur_f["n_trades"], new_f["n_trades"]) if cur_f["n_trades"] else new_f["n_trades"]
+        res.update({"proposal": prop.get("changes"), "prospective_trades": new_f["n_trades"],
+                    "prospective_cur": cur_f["pnl_sol"], "prospective_new": new_f["pnl_sol"]})
+        if new_f["n_trades"] < MIN_PROSPECTIVE_TRADES:
+            return finish(f"testing proposal ({prop.get('changes')}) on new sessions: {new_f['n_trades']}/{MIN_PROSPECTIVE_TRADES} trades")
+        margin = max(MIN_MARGIN_SOL, MARGIN_FRAC * bankroll)
+        if new_f["pnl_sol"] < cur_f["pnl_sol"] + margin - 1e-9:
+            lr.pop("proposal", None)
+            lr["history"].append({"version": version, "at": now, "rejected_proposal": prop, "prospective_cur": cur_f["pnl_sol"],
+                                  "prospective_new": new_f["pnl_sol"]})
+            return finish(f"dropped proposal ({prop.get('changes')}): {new_f['pnl_sol']:+.2f} vs {cur_f['pnl_sol']:+.2f} SOL on new sessions")
+        why = f"{new_f['pnl_sol']:+.2f} vs {cur_f['pnl_sol']:+.2f} SOL over {new_f['n_trades']} trades on new sessions"
+        if not auto:
+            return finish(f"proposal ready for approval ({prop.get('changes')}): {why}")
+        lr.pop("proposal", None)
+        lr["params"] = prop["params"]
+        res.update({"accepted": True, "version": version + 1, "changes": prop.get("changes")})
+        lr["history"].append({"version": version + 1, "at": now, "params": prop["params"], "changes": prop.get("changes"),
+                              "prospective_cur": cur_f["pnl_sol"], "prospective_new": new_f["pnl_sol"], "selected": prop})
+        return finish(f"updated to v{version + 1}: {prop.get('changes')} ({why})")
     train, hold = split(pts)
     cur_tr, cur_ho = replay.simulate(train, cur, base_cfg, bankroll), replay.simulate(hold, cur, base_cfg, bankroll)
     cands = combos(cur, info, max_combos, seed if seed is not None else version + 1)
@@ -196,12 +224,11 @@ def tune(cfg: dict, tracks_dir: str, out_path: str, bankroll: float, max_combos:
     if not ok:
         return finish(f"kept {tag}: {why}")
     changes = learned.describe_changes(cur, best)
-    res.update({"accepted": True, "version": version + 1, "changes": changes})
-    lr["params"] = best
-    lr["history"].append({"version": version + 1, "at": now, "params": best, "train_pnl": best_tr["pnl_sol"],
-                          "holdout_pnl": best_ho["pnl_sol"], "holdout_trades": best_ho["n_trades"],
-                          "prev_holdout_pnl": cur_ho["pnl_sol"], "changes": changes})
-    return finish(f"updated to v{version + 1}: {changes} ({why})")
+    res.update({"proposed": True, "changes": changes})
+    lr["proposal"] = {"params": best, "proposed_at": time.time(), "proposed_at_iso": now, "changes": changes,
+                      "train_pnl": best_tr["pnl_sol"], "holdout_pnl": best_ho["pnl_sol"], "holdout_trades": best_ho["n_trades"],
+                      "prev_holdout_pnl": cur_ho["pnl_sol"]}
+    return finish(f"proposed {changes} ({why}); not applied, now testing on new sessions")
 
 
 def main(argv=None) -> int:

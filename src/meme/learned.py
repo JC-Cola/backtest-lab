@@ -108,5 +108,8 @@ def snapshot_info(learned: dict | None) -> dict:
     changes = ""
     if hist and isinstance(hist[-1], dict) and hist[-1].get("version") == learned.get("version"):
         changes = str(hist[-1].get("changes") or "")
+    prop = learned.get("proposal")
+    if not changes and isinstance(prop, dict):
+        changes = "proposed: " + str(prop.get("changes") or "")
     return {"version": int(learned.get("version") or 0), "status": str(learned.get("status") or ""),
             "updated_at": learned.get("updated_at"), "changes": changes}

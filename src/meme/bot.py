@@ -13,11 +13,15 @@ import time
 from pathlib import Path
 
 from . import learned, live, rugcheck, strategy
-from .broker import PaperBroker, Ledger, TRADE_COLS, append_csv, iso, load_state, save_state
-from .chain import ChainClient, Curve, RpcError, dex_price, is_sane
+from .broker import (PaperBroker, Ledger, TRADE_COLS, append_csv, iso, load_state, quote_sell_pool, reconcile_trades,
+                     save_state)
+from .chain import ChainClient, Curve, RpcError, dex_pool, is_sane
 from .common import (ROOT, Shadow, Tok, effective_cutoff_min, log, position_size_sol, resolve_paths,  # noqa: F401 (re-exported)
                      start_bankroll_sol)
 from .feed import run_feed
+from .health import HealthMixin
+from .sniper import Sniper
+from .xbuzz import XBuzz, trade_fields
 from .recorder import Recorder
 from .snapshot import LiveState, build_snapshot
 
@@ -25,7 +29,7 @@ MISSING_EXIT_CYCLES = 3
 AFTER_S = 300      # shadow price offset shown on rejected candidates (after_5m_pct)
 
 
-class Bot:
+class Bot(HealthMixin):
     def __init__(self, cfg: dict, paths: dict, minutes: float, cutoff_min: float, stop_after_s: float | None = None,
                  learned_file: dict | None = None):
         self.cfg, self.paths = cfg, paths
@@ -35,6 +39,7 @@ class Bot:
         self.broker = PaperBroker(self.fcfg)
         self.ledger: Ledger = load_state(paths["state"], start_bankroll_sol(self.acfg, paths["state"]))
         self.ledger.sessions += 1
+        reconcile_trades(paths["trades"], self.ledger, log)
         self.tokens: dict[str, Tok] = {}
         self.seen: dict[str, None] = {}      # every mint seen this session (insertion-ordered, capped): the feed can repeat a create
         self.shadows: dict[str, Shadow] = {}
@@ -49,6 +54,8 @@ class Bot:
         self.cutoff = self.end - cutoff_min * 60.0
         self.offsets = sorted(cfg["session"]["shadow_offsets_s"])
         self.last_rpc_err = 0.0
+        self.last_ok_read = time.time()  # circuit breaker: no new entries while curve reads are failing
+        self.blind_since: float | None = None
         self.stopped = False             # Stop pressed on the dashboard (or simulated by --stop-after-s)
         self.live = LiveState(self.ledger, cfg, minutes, self.start, self.end)
         self.live.learning = learned.snapshot_info(learned_file)
@@ -58,6 +65,13 @@ class Bot:
         self.pub = live.Publisher(self.snapshot, lambda: "stopping" if self.stopped else "running", self.live, iso(self.start),
                                   iso(self.end), log, self.on_stop_request, stop_after_s,
                                   str(Path(paths["state"]).with_name("last_snapshot.json")))
+        self.sniper = Sniper(cfg, paths, self.chain, start_bankroll_sol(self.acfg, paths.get("sniper_state") or ""))
+        self.xb = XBuzz(cfg.get("xbuzz", {}), self.ledger.xbuzz_daily, self.on_xbuzz, log)    # shadow only
+
+    def on_xbuzz(self, mint: str, res: dict) -> None:
+        self.live.x_result(mint, res)
+        if res.get("status") != "pending":
+            self.rec.xbuzz(mint, res)
 
     def on_stop_request(self) -> None:
         self.stopped = True
@@ -66,7 +80,9 @@ class Bot:
         toks = [{"symbol": t.symbol, "mint": t.mint, "created_at": t.created_at,
                  "mult": strategy.mcap_multiple(t.last_curve.price, t.creation_price) if t.last_curve else 1.0}
                 for t in self.tokens.values()]
-        return build_snapshot(self.live, toks, time.time())
+        snap = build_snapshot(self.live, toks, time.time())
+        snap["sniper"] = self.sniper.snapshot(time.time())
+        return snap
 
     # ---- feed -----------------------------------------------------------------------------------------------
     def on_create(self, t: dict) -> None:
@@ -82,8 +98,10 @@ class Bot:
             return
         if len(self.tokens) >= self.scfg["watchlist_max"]:
             self.tokens.pop(next(iter(self.tokens)))
-        self.tokens[t["mint"]] = Tok(t["mint"], t["symbol"], t["curve_key"], t["creator"], t["creation_price"], t["created_at"])
+        self.tokens[t["mint"]] = Tok(t["mint"], t["symbol"], t["curve_key"], t["creator"], t["creation_price"], t["created_at"],
+                                     signature=t.get("signature", ""))
         self.rec.start(t["mint"], t["symbol"], t["creator"], t["created_at"], t["creation_price"], t["curve_key"])
+        self.sniper.on_create(t, time.time() < self.cutoff and not self.stop.is_set() and not self.rpc_blind())
 
     # ---- polling --------------------------------------------------------------------------------------------
     async def poll_loop(self) -> None:
@@ -106,6 +124,7 @@ class Bot:
         keys |= {p.curve_key for p in self.ledger.positions.values()}
         keys |= {s.tok.curve_key for s in self.shadows.values()}
         keys |= self.rec.keys(now)         # candidates stay tracked for track_seconds so exits can be replayed
+        keys |= self.sniper.keys()
         if not keys:
             return
         try:
@@ -114,12 +133,28 @@ class Bot:
             if time.time() - self.last_rpc_err > 30:
                 log(f"rpc error: {e}")
                 self.last_rpc_err = time.time()
+            pkeys = sorted({p.curve_key for p in self.ledger.positions.values()} | self.sniper.keys())
+            curves = None
+            if pkeys:                       # positions first: retry a small positions-only read so stops still fire
+                try:
+                    curves = await self.chain.get_curves(pkeys)
+                except RpcError:
+                    pass
+            if curves is None:
+                self.note_blind(time.time())
+                return
+            self.read_ok(time.time())
+            for pos in list(self.ledger.positions.values()):
+                self.scan_position(pos, curves.get(pos.curve_key), time.time())
+            self.sniper.scan(curves, time.time())
             return
+        self.read_ok(time.time())
         now = time.time()
         for tok in list(self.tokens.values()):
             self.scan_token(tok, curves.get(tok.curve_key), now)
         for pos in list(self.ledger.positions.values()):
             self.scan_position(pos, curves.get(pos.curve_key), now)
+        self.sniper.scan(curves, now)
         for sh in list(self.shadows.values()):
             self.scan_shadow(sh, curves.get(sh.tok.curve_key), now)
         self.rec.sample_all(curves, now)
@@ -215,8 +250,13 @@ class Bot:
             if tok is None:
                 continue
             self.live.rug_active(mint)
+            lag = await self.feed_lag(tok)
+            if lag is not None and time.time() - (tok.created_at - lag) > self.scfg["candidate_max_age_s"] + 5:
+                self.finish_verdict(mint, False, "stale_feed", {"feed_lag_s": round(lag, 1)})   # older than it looked
+                continue
             report = await self.rc.report(mint)
             ok, reason, metrics = rugcheck.evaluate(report, {tok.creator}, tok.curve_key, self.cfg["rugcheck"])
+            metrics["feed_lag_s"] = round(lag, 1) if lag is not None else None
             self.finish_verdict(mint, ok, reason, metrics)
             if ok:
                 self.spawn(self.try_enter(tok))
@@ -242,11 +282,15 @@ class Bot:
         n_open = len(self.ledger.positions) + self.pending_entries
         cash = self.ledger.cash - self.pending_entries * (size + prio)
         why = strategy.can_enter(cash, n_open, tok.mint in self.ledger.positions, size, prio, self.acfg["max_open"])
+        if not why and self.rpc_blind():
+            why = "rpc_down"
         if why:
             return self.set_outcome(tok.mint, f"skip_{why}")
         self.pending_entries += 1
         try:
             await asyncio.sleep(self.fcfg["latency_s"])
+            if self.stop.is_set() or time.time() > self.cutoff or self.rpc_blind():
+                return self.set_outcome(tok.mint, "entry_cutoff" if not self.rpc_blind() else "skip_rpc_down")
             c = (await self.chain.get_curves([tok.curve_key])).get(tok.curve_key)
             if c is None or c.complete or not is_sane(c, self.cfg["chain"]):
                 return self.set_outcome(tok.mint, "cancel_" + ("gone" if c is None else "complete" if c.complete else "anomaly"))
@@ -255,9 +299,11 @@ class Bot:
                 return self.set_outcome(tok.mint, "cancel_nofill")
             mult = strategy.mcap_multiple(c.price, tok.creation_price)
             self.ledger.open(tok.curve_key, tok.mint, tok.symbol, fill, c.price, mult, time.time())
+            self.save()
             self.set_outcome(tok.mint, "entered")
             self.ledger.bump("counters", "entries")
             self.live.entered(tok.mint, tok.symbol, size, c.mcap_sol, time.time())
+            self.xb.submit(tok.mint, tok.symbol)
             log(f"BUY  {tok.symbol} {tok.mint[:6]} {size} SOL -> {fill.tokens:,.0f} tok @ {fill.price:.3e} (spot {c.price:.3e}, mult {mult:.2f}) cash={self.ledger.cash:.4f}")
         except RpcError:
             self.set_outcome(tok.mint, "cancel_rpc")
@@ -266,6 +312,11 @@ class Bot:
 
     # ---- positions / exits ----------------------------------------------------------------------------------
     def scan_position(self, pos, c: Curve | None, now: float) -> None:
+        if c is not None:
+            pos.last_seen = now
+            if not c.complete:
+                q = self.broker.sell(c, pos.tokens, phantom_sol=pos.net_in)
+                pos.liq_value = (q.sol - q.priority_sol) if q else 0.0
         if pos.closing:
             return
         held = now - pos.opened_at
@@ -282,7 +333,7 @@ class Bot:
         if why:
             self.spawn(self.close_position(pos.mint, why))
 
-    async def close_position(self, mint: str, reason: str, latency: bool = True) -> None:
+    async def close_position(self, mint: str, reason: str, latency: bool = True, force_mark: bool = False) -> None:
         pos = self.ledger.positions.get(mint)
         if pos is None or pos.closing:
             return
@@ -296,20 +347,26 @@ class Bot:
                 break
             except RpcError:
                 await asyncio.sleep(1.0)
+        if c is None and reason != "account_gone" and not force_mark:
+            # could not observe the curve: the exit is delayed, not filled at an invented price; retried next cycle
+            pos.closing = False
+            self.ledger.bump("skips", "exit_delayed_rpc")
+            return
         if c is not None and not c.complete:
             fill = self.broker.sell(c, pos.tokens, phantom_sol=pos.net_in)
-        if fill is None:
-            ref, mode = None, "haircut"
-            if c is not None and c.complete:
-                ref = await dex_price(self.cfg["dexscreener"], mint)
-                mode = "dex" if ref else "haircut"
-            if not ref:
-                ref = pos.last_price * (1.0 - self.scfg["graduate_haircut_pct"] / 100.0)
-            fill = self.broker.sell(None, pos.tokens, ref, mode)
+        if fill is None and c is not None and c.complete:
+            pool = await dex_pool(self.cfg["dexscreener"], mint)
+            if pool:
+                fill = quote_sell_pool(pool[0], pool[1], pos.tokens, self.fcfg)
+        if fill is None:      # unverified mark: account gone / graduated with no pool data / forced at shutdown
+            ref = pos.last_price * (1.0 - self.scfg["graduate_haircut_pct"] / 100.0)
+            fill = self.broker.sell(None, pos.tokens, ref, "haircut")
         trade = self.ledger.close(mint, fill, reason, time.time())
+        trade.update(trade_fields(self.xb.results.get(mint)))
+        self.save()
         append_csv(self.paths["trades"], TRADE_COLS, trade)
         self.live.sold(trade, time.time())
-        self.ledger.add_equity_point(time.time(), self.ledger.equity())
+        self.ledger.add_equity_point(time.time(), self.ledger.liq_equity())
         self.ledger.bump("counters", "exits")
         log(f"SELL {trade['symbol']} {mint[:6]} {reason} [{fill.mode}] pnl={trade['pnl_sol']:+.4f} SOL ({trade['pnl_pct']:+.1f}%) held={trade['hold_s']:.0f}s cash={self.ledger.cash:.4f}")
 
@@ -317,6 +374,7 @@ class Bot:
     def save(self) -> None:
         self.ledger.update_drawdown()
         save_state(self.paths["state"], self.ledger)
+        self.sniper.save()
 
     async def housekeeping(self) -> None:
         last_save = last_hb = time.time()
@@ -333,17 +391,10 @@ class Bot:
                     log(f"recorder: partial write failed ({type(e).__name__})")
             if now - last_hb >= 60:
                 c = self.ledger.counters
-                self.ledger.add_equity_point(now, self.ledger.equity())
+                self.ledger.add_equity_point(now, self.ledger.liq_equity())
                 log(f"hb seen={c.get('tokens_seen', 0)} watch={len(self.tokens)} cand={c.get('candidates', 0)} open={len(self.ledger.positions)} "
-                    f"closed={self.ledger.n_trades} equity={self.ledger.equity():.4f} rpc_err={self.chain.errors}")
+                    f"closed={self.ledger.n_trades} equity={self.ledger.liq_equity():.4f} rpc_err={self.chain.errors}")
                 last_hb = now
-
-    def summary(self) -> str:
-        s = self.ledger.stats()
-        return (f"<b>meme paper</b> session done{' (stopped from dashboard)' if self.stopped else ''}\nequity {s['equity']:.4f} SOL (start {self.ledger.start_bankroll:.2f}) | "
-                f"trades {s['trades']} win {s['win_rate']} | pnl {s['total_pnl_sol']:+.4f} SOL | maxDD {s['max_drawdown_pct']}%\n"
-                f"tokens seen {s['counters'].get('tokens_seen', 0)}, candidates {s['counters'].get('candidates', 0)}, open {len(self.ledger.positions)}\n"
-                f"rejects: {json.dumps(s['rejects'])}")
 
     async def run(self) -> None:
         loop = asyncio.get_running_loop()
@@ -355,10 +406,12 @@ class Bot:
         log(f"start: paper bankroll {self.ledger.cash:.4f} SOL, {len(self.ledger.positions)} carried positions, "
             f"{(self.end - self.start) / 60:.1f} min, entry cutoff in {(self.cutoff - self.start) / 60:.1f} min")
         feed_t = asyncio.create_task(run_feed(self.cfg["feed"], self.on_create, self.stop, log))
-        bg = [asyncio.create_task(c) for c in (self.poll_loop(), self.rug_worker(), self.housekeeping())]
+        bg = [asyncio.create_task(c) for c in (self.poll_loop(), self.rug_worker(), self.housekeeping(), self.xb.run())]
+        log("xbuzz: " + (f"on ({self.xb.used_today(time.time())}/{self.xb.cfg['max_per_day']} searches used today)"
+                         if self.xb.enabled else "off (no XFLUX_API_KEY)"))
         self.pub.t0 = time.monotonic()
         pub_t = asyncio.create_task(self.pub.run())
-        self.ledger.add_equity_point(time.time(), self.ledger.equity())
+        self.ledger.add_equity_point(time.time(), self.ledger.liq_equity())
         try:
             while time.time() < self.end and not self.interrupted and not self.stopped:
                 await asyncio.sleep(0.5)
@@ -373,13 +426,22 @@ class Bot:
             if self.stopped:
                 await self.pub.push_now()           # status "stopping" before the force-close
             await asyncio.gather(feed_t, return_exceptions=True)
-            if self.tasks:
-                await asyncio.wait(list(self.tasks), timeout=15)
+            await self.settle_tasks(15)          # pending entries see stop and bail out; anything stuck is cancelled
             if not self.interrupted:
-                for m in list(self.ledger.positions):
-                    self.spawn(self.close_position(m, "stopped" if self.stopped else "session_end"))
-                if self.tasks:
-                    await asyncio.wait(list(self.tasks), timeout=30)
+                why = "stopped" if self.stopped else "session_end"
+                for attempt in range(3):         # observed exits first; an RPC-failed exit stays open and is retried
+                    for m in list(self.ledger.positions):
+                        self.spawn(self.close_position(m, why))
+                    await self.settle_tasks(30)
+                    if not self.ledger.positions:
+                        break
+                    await asyncio.sleep(2.0)
+                for m in list(self.ledger.positions):   # still unobservable: close at a mark, counted as unverified
+                    log(f"unresolved position {m[:6]}: closing at an unverified mark")
+                    self.spawn(self.close_position(m, why + "_unverified", latency=False, force_mark=True))
+                await self.settle_tasks(10)
+                await self.sniper.settle(10)
+                await self.sniper.close_all(why)
             for t in bg:
                 t.cancel()
             await asyncio.gather(*bg, return_exceptions=True)
@@ -402,13 +464,6 @@ class Bot:
                     telegram.send(self.summary())
                 except Exception as e:
                     log(f"telegram skipped: {type(e).__name__}")
-
-    async def final_push(self) -> None:
-        """Dashboard status -> idle with the final snapshot (best effort, 5 s socket timeout)."""
-        try:
-            await asyncio.wait_for(self.pub.close(), timeout=8)
-        except Exception as e:
-            log(f"live: final push skipped ({type(e).__name__})")
 
     def on_signal(self) -> None:
         log("signal received: saving state and exiting (open positions are kept)")

@@ -58,8 +58,8 @@ def session(start=1_000_000.0, cutoff=1e12, end=2e12, **kw):
     return {"kind": "session", "start": start, "end": end, "cutoff": cutoff, "watch_seconds": 120.0, "track_seconds": 600.0, **kw}
 
 
-def sim(tracks, params=None, **kw):
-    pts = replay.prepare(tracks, session())
+def sim(tracks, params=None, sess=None, **kw):
+    pts = replay.prepare(tracks, sess or session())
     return replay.simulate(pts, {**PARAMS, **(params or {})}, CFG, BANK, **kw)
 
 
@@ -153,8 +153,22 @@ def test_replay_exit_rules():
     assert sim([mk_track(UP, 400)], {"time_stop_min": 2})["trades"][0]["hold_s"] < 125
     gone = sim([mk_track([(0, 1), (30, 1), (34, 1.5), (400, 1.5)], 400, complete_from=80.0)])["trades"][0]
     assert gone["reason"] == "graduated" and gone["exit_mode"] == "haircut"
-    short = sim([mk_track(UP, 60)])["trades"][0]
-    assert short["reason"] == "data_end"                                         # track ended (session over) while holding
+    cut = sim([mk_track(UP, 60)])                                                 # recording stopped mid-trade, session not over
+    assert cut["n_trades"] == 0 and cut["skips"].get("censored") == 1            # censored: excluded, never a fake exit
+    ended = sim([mk_track(UP, 60)], sess=session(end=1_000_000.0 + 62))["trades"][0]
+    assert ended["reason"] == "session_end"                                       # session over: liquidated like the live bot
+    trunc = mk_track(UP, 400); trunc["truncated"] = True
+    assert sim([trunc], {"time_stop_min": 60})["skips"].get("censored") == 1
+
+
+def test_replay_rejects_lookahead_rug_reports():
+    knots = [(0, 1), (8, 1.5), (30, 1.5), (400, 1.5)]                       # already 1.5x from 8 s
+    base = sim([mk_track(knots, 400, verdict_t=36.0)])                      # recorded candidate at 34 s, report at 36 s
+    assert base["n_trades"] == 1
+    early = sim([mk_track(knots, 400, verdict_t=36.0)], {"candidate_min_age_s": 10})   # counterfactual entry at ~12 s:
+    assert early["n_trades"] == 0 and early["skips"]["no_contemporaneous_report"] == 1  # the 36 s report did not exist yet
+    stale = sim([mk_track(knots, 400, verdict_t=36.0)], {"candidate_min_age_s": 110, "candidate_max_age_s": 120})
+    assert stale["n_trades"] == 0 and stale["skips"]["no_contemporaneous_report"] == 1  # report ~76 s old: too stale
 
 
 def test_replay_unknown_rug_metrics_are_skipped_never_assumed_to_pass():
@@ -257,24 +271,51 @@ def test_tuner_refuses_with_fewer_than_300_candidates(tmp_path):
     assert tuner.tune(CFG, str(tmp_path / "empty"), str(out), BANK)["status"] == "collecting data (0/300)"
 
 
-def test_tuner_accepts_when_train_and_heldout_both_improve(tmp_path):
+def test_tuner_proposes_then_promotes_only_after_new_sessions(tmp_path):
     d = tmp_path / "tracks"
     d.mkdir()
     write_session(d / "a.jsonl.gz", fleet(330, 1.62), 1_000_000.0)          # every token peaks at +16%: lower TP wins everywhere
     out = tmp_path / "learned.json"
     res = tuner.tune(CFG, str(d), str(out), BANK, max_combos=60)
-    assert res["accepted"] is True and res["version"] == 1 and res["holdout_trades"] >= 20
     saved = json.loads(out.read_text())
-    assert saved["version"] == 1 and len(saved["history"]) == 1 and saved["status"].startswith("updated to v1")
-    h = saved["history"][0]
-    assert h["holdout_pnl"] >= h["prev_holdout_pnl"] + 0.08 and h["holdout_trades"] >= 20 and h["train_pnl"] > res["cur_train"]
-    assert saved["params"]["take_profit_pct"] < 30 and saved["params"] == h["params"] and h["changes"]
+    assert res["accepted"] is False and res.get("proposed") is True               # proposal only: nothing applied yet
+    assert saved["version"] == 0 and saved["params"] == {} and "not applied" in saved["status"]
+    prop = saved["proposal"]
+    assert prop["params"]["take_profit_pct"] < 30 and prop["holdout_pnl"] >= prop["prev_holdout_pnl"] + 0.08
     for k, (_, blo, bhi) in learned.BOUNDS.items():                           # step limit per tune
-        assert abs(saved["params"][k] - PARAMS[k]) <= 0.25 * (bhi - blo) + 1e-9
-    assert learned.apply(CFG, saved)["strategy"]["take_profit_pct"] == saved["params"]["take_profit_pct"]
-    assert learned.snapshot_info(saved)["changes"] == h["changes"]
-    again = tuner.tune(CFG, str(d), str(out), BANK, max_combos=60)             # next pass starts from v1 and keeps the history
-    assert json.loads(out.read_text())["version"] in (1, 2) and len(json.loads(out.read_text())["history"]) >= 1 and again["files"] == 1
+        assert abs(prop["params"][k] - PARAMS[k]) <= 0.25 * (bhi - blo) + 1e-9
+    assert learned.snapshot_info(saved)["changes"].startswith("proposed: ")
+
+    # a re-run on the same data never promotes: the proposal waits for sessions recorded after it
+    res2 = tuner.tune(CFG, str(d), str(out), BANK, max_combos=60)
+    assert res2["accepted"] is False and "testing proposal" in res2["status"] and res2["prospective_trades"] == 0
+
+    later = prop["proposed_at"] + 100.0
+    write_session(d / "b.jsonl.gz", fleet(30, 1.62, start=later), later)     # new sessions, same behaviour
+    res3 = tuner.tune(CFG, str(d), str(out), BANK, max_combos=60)               # auto_promote is off in the config
+    assert res3["accepted"] is False and res3["status"].startswith("proposal ready for approval")
+    assert json.loads(out.read_text())["params"] == {}
+
+    auto = {**CFG, "learning": {"auto_promote": True}}
+    res4 = tuner.tune(auto, str(d), str(out), BANK, max_combos=60)
+    saved = json.loads(out.read_text())
+    assert res4["accepted"] is True and saved["version"] == 1 and saved["params"] == prop["params"] and "proposal" not in saved
+    assert learned.apply(CFG, saved)["strategy"]["take_profit_pct"] == prop["params"]["take_profit_pct"]
+
+
+def test_tuner_drops_proposal_that_fails_on_new_sessions(tmp_path):
+    d = tmp_path / "tracks"
+    d.mkdir()
+    write_session(d / "a.jsonl.gz", fleet(330, 1.62), 1_000_000.0)
+    out = tmp_path / "learned.json"
+    tuner.tune(CFG, str(d), str(out), BANK, max_combos=60)
+    prop = json.loads(out.read_text())["proposal"]
+    later = prop["proposed_at"] + 100.0
+    write_session(d / "b.jsonl.gz", fleet(30, 2.4, start=later), later)      # regime change: big runs, the old TP wins
+    res = tuner.tune({**CFG, "learning": {"auto_promote": True}}, str(d), str(out), BANK, max_combos=60)
+    saved = json.loads(out.read_text())
+    assert res["accepted"] is False and res["status"].startswith("dropped proposal") and "proposal" not in saved
+    assert saved["params"] == {}
 
 
 def test_tuner_rejects_when_heldout_does_not_improve(tmp_path):

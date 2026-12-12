@@ -76,6 +76,33 @@
     "state": "agent_memory/meme_paper.json",
     "trades": "agent_memory/meme_trades.csv",
     "candidates": "agent_memory/meme_candidates.csv",
-    "tracks": "data/meme/tracks"
+    "tracks": "data/meme/tracks",
+    "sniper_state": "agent_memory/meme_sniper.json",
+    "sniper_trades": "agent_memory/meme_sniper_trades.csv"
+  },
+  "sniper": {
+    "_doc": "Blitz: separate paper account that buys every launch as soon as the feed reports it (no rug check, no momentum filter), for side-by-side comparison with Ember.",
+    "enabled": true,
+    "position_pct_of_start": 1.0,
+    "max_open": 8,
+    "max_dev_buy_sol": 3.0,
+    "take_profit_pct": 50.0,
+    "stop_loss_pct": -25.0,
+    "time_stop_s": 90.0,
+    "graduate_haircut_pct": 15.0,
+    "max_recent": 12
+  },
+  "learning": {
+    "_doc": "Tuner proposals are applied only after beating current settings on sessions recorded after the proposal. auto_promote=false: even then it waits for approval (set true to apply automatically).",
+    "auto_promote": false
+  },
+  "xbuzz": {
+    "_doc": "X buzz SHADOW check via X Flux search (env XFLUX_API_KEY). Bought tokens only; never blocks a trade. Free plan: 30 searches/day, 1/min.",
+    "enabled": true,
+    "base_url": "https://www.xfluxapi.com/api/v1",
+    "limit": 20,
+    "min_interval_s": 65,
+    "max_per_day": 28,
+    "max_queue": 5
   }
 }

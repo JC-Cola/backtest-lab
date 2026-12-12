@@ -195,6 +195,23 @@ def test_rugcheck_rejections():
     assert ev(report(creator="OTHER", topHolders=[{"owner": "OTHER", "pct": 12}]), creators=("CRE",))[1] == "creator_holds_gt_limit"
 
 
+def test_rugcheck_incomplete_reports_never_pass():
+    inc = "rugcheck_incomplete"
+    for k in ("mintAuthority", "freezeAuthority", "creatorBalance", "token"):
+        rep = report(); del rep[k]
+        assert ev(rep)[1] == inc, k
+    assert ev(report(topHolders=[]))[1] == inc                                   # nothing listed yet
+    assert ev(report(topHolders=[{"owner": "CURVE", "pct": 90}]))[1] == inc     # only the curve
+    assert ev(report(topHolders=[{"owner": "CURVE", "pct": 60}, {"owner": "h1", "pct": "n/a"}]))[1] == inc
+    assert ev(report(topHolders=[{"owner": "CURVE", "pct": 60}, {"owner": "h1"}]))[1] == inc
+    assert ev(report(topHolders=[{"owner": "CURVE", "pct": 60}, {"owner": "h1", "pct": 140}]))[1] == inc
+    assert ev(report(topHolders=[{"owner": "CURVE", "pct": 60}, "junk"]))[1] == inc
+    assert ev(report(topHolders={"owner": "h1"}))[1] == inc
+    assert ev(report(creatorBalance=None))[1] == inc
+    assert ev(report(token={"supply": 0}))[1] == inc
+    assert ev(report(token={"supply": "nan"}))[1] == inc
+
+
 def test_sell_adds_back_our_own_buy_to_the_curve():
     c = fresh(0)                                   # on-chain curve never saw our paper buy
     buy = broker.quote_buy(c, 0.1, F)
@@ -236,7 +253,7 @@ def test_snapshot_shape_and_limits():
     st = {s["key"]: s for s in snap["working"]["steps"]}
     assert st["rug"]["state"] == "ok" and [ch["text"] for ch in st["rug"]["chips"]] == ["dev 3%", "top10 12%", "no mint auth", "no freeze auth"]
     assert st["buy"]["state"] == "ok" and st["exit"]["state"] == "active" and "live" in st["exit"]["detail"] and f"+{S['take_profit_pct']:.0f}%" in st["exit"]["detail"]
-    assert len(snap["positions"]) == 1 and set(snap["positions"][0]) == {"symbol", "mint", "pnl_pct", "held_s", "cost_sol", "value_sol"}
+    assert len(snap["positions"]) == 1 and set(snap["positions"][0]) == {"symbol", "mint", "pnl_pct", "held_s", "cost_sol", "value_sol", "unobserved_s"}
     # sell it; 40 rejects and 25 more events push past the limits
     led.positions["M1"].last_price = fill.price * 1.6
     trade = led.close("M1", broker.quote_sell_at_price(fill.price * 1.6, fill.tokens, F, "curve"), "take_profit", 1200.0)
@@ -253,8 +270,8 @@ def test_snapshot_shape_and_limits():
     snap = snapshot.build_snapshot(ls, toks, 1500.0)
     assert set(snap) == SNAP_KEYS and snap["v"] == 1 and snap["paper"] is True
     assert set(snap["session"]) == {"n", "started_at", "ends_at", "minutes", "trades", "pnl_sol"} and snap["session"]["trades"] == 1
-    assert set(snap["account"]) == {"start_sol", "equity_sol", "cash_sol", "pnl_sol", "mult", "sol_usd"} and snap["account"]["sol_usd"] is None
-    assert set(snap["stats"]) == {"trades", "wins", "win_rate", "best_sol", "worst_sol", "max_dd_pct", "open"} and snap["stats"]["wins"] == 1
+    assert set(snap["account"]) == {"start_sol", "equity_sol", "cash_sol", "pnl_sol", "mult", "sol_usd", "spot_equity_sol"} and snap["account"]["sol_usd"] is None
+    assert set(snap["stats"]) == {"trades", "wins", "win_rate", "best_sol", "worst_sol", "max_dd_pct", "open", "unverified_exits", "unverified_pnl_sol", "max_unobserved_s"} and snap["stats"]["wins"] == 1
     assert set(snap["counters"]) == {"tokens_seen", "candidates", "entries"}
     assert len(snap["recent"]) == 30 and len(snap["events"]) == 20 and len(snap["ticker"]) == 12
     assert snap["recent"][0]["kind"] == "reject" and snap["recent"][0]["after_5m_pct"] == -88.0 and snap["recent"][0]["note"] == "skipped · dev held 34%"
@@ -394,6 +411,8 @@ def test_duplicate_create_is_ignored():
     b = meme_bot.Bot.__new__(meme_bot.Bot)
     b.seen, b.tokens = {}, {}
     b.cfg, b.scfg = {"chain": {"skip_mayhem": True}}, {"watchlist_max": 400}
+    b.sniper = type("NoSniper", (), {"on_create": lambda self, t, ok: None})()
+    b.cutoff, b.stop, b.last_ok_read = 1e18, asyncio.Event(), 1e18
 
     class L:
         counters, skips = {}, {}
@@ -411,3 +430,71 @@ def test_duplicate_create_is_ignored():
     b.on_create({**t, "created_at": 99.0})
     assert b.tokens["M1pump"] is first and first.created_at == 1.0     # age not reset, token not re-added
     assert b.ledger.counters["tokens_seen"] == 1 and b.ledger.skips["duplicate_create"] == 1 and R.n == 1
+
+
+# ---- review fixes: fills, persistence, outages ------------------------------------------------------------
+def test_pool_sell_has_impact_and_unverified_marks_are_counted():
+    small = broker.quote_sell_pool(1e9, 100.0, 1e6, F)            # 0.1% of the pool: close to spot
+    big = broker.quote_sell_pool(1e9, 100.0, 1e8, F)              # 10% of the pool: real impact
+    assert small.mode == "dex_pool" and small.price > big.price * 1.08
+    led = broker.Ledger(8.0, 8.0)
+    fill = broker.Fill("buy", 1e6, 0.4, 0.005, 0.0002, 0.4 / 1e6, "curve")
+    for mint, mode in (("A", "haircut"), ("B", "dex_pool")):
+        led.open("K" + mint, mint, mint, fill, 0.4 / 1e6, 1.4, 0.0)
+        t = led.close(mint, broker.Fill("sell", 1e6, 0.3, 0.004, 0.0002, 0.3 / 1e6, mode), "stop_loss", 10.0)
+        assert t["fill_verified"] is (mode == "dex_pool")
+    assert led.n_unverified == 1 and led.unverified_pnl < 0
+    again = broker.Ledger.from_json(led.to_json(), 8.0)
+    assert again.n_unverified == 1 and again.unverified_pnl == pytest.approx(led.unverified_pnl)
+
+
+def test_liquidation_equity_is_below_spot_and_drives_drawdown():
+    led = broker.Ledger(8.0, 7.6)
+    fill = broker.Fill("buy", 1e6, 0.4, 0.005, 0.0002, 0.4 / 1e6, "curve")
+    p = led.open("K", "M", "M", fill, 0.4 / 1e6, 1.4, 0.0)
+    p.last_price, p.liq_value = 0.4 / 1e6, 0.37
+    assert led.liq_equity() < led.equity()
+    led.update_drawdown()
+    assert led.equity_peak >= led.liq_equity() and led.max_dd_sol == pytest.approx(led.equity_peak - led.liq_equity())
+
+
+def test_corrupt_state_is_kept_and_refused(tmp_path):
+    p = tmp_path / "state.json"
+    assert broker.load_state(str(p), 8.0).cash == 8.0                # missing file: new account
+    p.write_text("{not json")
+    with pytest.raises(broker.CorruptState):
+        broker.load_state(str(p), 8.0)
+    assert list(tmp_path.glob("state.json.corrupt-*"))               # original kept aside, never silently reset
+
+
+def test_reconcile_trims_trade_rows_the_ledger_never_booked(tmp_path):
+    path = str(tmp_path / "trades.csv")
+    for i in range(3):
+        broker.append_csv(path, ["symbol", "pnl_sol"], {"symbol": f"T{i}", "pnl_sol": i})
+    led = broker.Ledger(8.0, 8.0)
+    led.n_trades = 2
+    msgs = []
+    broker.reconcile_trades(path, led, msgs.append)
+    import csv as _csv
+    assert [r["symbol"] for r in _csv.DictReader(open(path))] == ["T0", "T1"] and "T2" in msgs[0]
+    broker.reconcile_trades(path, led, msgs.append)
+    assert len(msgs) == 1                                             # consistent: no-op
+
+
+def test_feed_lag_uses_chain_block_time():
+    from meme import health
+    from meme.common import Tok
+
+    class Chain:
+        def __init__(self, bt): self.bt = bt
+        async def block_time_of(self, sig): return self.bt
+
+    class B(health.HealthMixin):
+        def __init__(self, bt):
+            self.chain, self.ledger = Chain(bt), broker.Ledger(8.0, 8.0)
+    tok = Tok("M", "M", "K", "C", 1e-8, 1000.0, signature="SIG")
+    assert asyncio.run(B(999.0).feed_lag(tok)) == 1.0
+    late = B(960.0)
+    assert asyncio.run(late.feed_lag(tok)) == 40.0 and late.ledger.counters["feed_late"] == 1
+    none = B(None)
+    assert asyncio.run(none.feed_lag(tok)) is None and none.ledger.counters["age_unverified"] == 1

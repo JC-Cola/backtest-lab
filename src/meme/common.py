@@ -30,6 +30,7 @@ class Tok:
     created_at: float
     candidate: bool = False
     last_curve: Curve | None = None
+    signature: str = ""                 # create tx signature (for the chain block time)
 
 
 @dataclass

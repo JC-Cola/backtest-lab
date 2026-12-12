@@ -3,6 +3,7 @@ object pushed to Supabase `meme_put`. Pure (no I/O). PAPER ONLY. All money is SO
 from __future__ import annotations
 
 from .broker import Ledger, iso
+from .xbuzz import chip as xchip
 
 V = 1
 MAX_RECENT, MAX_EVENTS, MAX_TICKER, MAX_REJECT_KEYS = 30, 20, 12, 40
@@ -10,7 +11,7 @@ MAX_RECENT, MAX_EVENTS, MAX_TICKER, MAX_REJECT_KEYS = 30, 20, 12, 40
 REASONS = {
     "creator_holds_gt_limit": "dev holds too much", "top10_holders_gt_limit": "top holders too concentrated",
     "mint_authority": "mint authority enabled", "freeze_authority": "freeze authority enabled", "rugged": "flagged as rugged",
-    "rugcheck_error": "RugCheck unavailable", "rugcheck_queue_full": "RugCheck queue full", "entry_cutoff": "entry window closed",
+    "rugcheck_error": "RugCheck unavailable", "rugcheck_incomplete": "RugCheck data incomplete", "stale_feed": "launch older than the feed showed", "rugcheck_queue_full": "RugCheck queue full", "entry_cutoff": "entry window closed",
     "skip_max_open": "max positions open", "skip_no_cash": "not enough cash", "skip_already_open": "already holding",
     "cancel_gone": "curve gone", "cancel_complete": "already graduated", "cancel_anomaly": "curve anomaly",
     "cancel_nofill": "no fill", "cancel_rpc": "RPC error",
@@ -65,6 +66,7 @@ class LiveState:
         self.events: list[dict] = []
         self.working: dict | None = None
         self.after5: dict[str, float] = {}
+        self.xbuzz: dict[str, dict] = {}         # X buzz shadow results by mint
         self.learning: dict = {"version": 0, "status": "baseline (no learned params yet)", "updated_at": None, "changes": ""}
 
     # ---- helpers --------------------------------------------------------------------------------------------
@@ -132,6 +134,16 @@ class LiveState:
                       "at": iso(now), "note": f"bought · sold {pct:+.0f}%"})
         self._event("sell", sym, f"{sym} sold · {pnl:+.3f} SOL", sell_sub(reason, pct), pnl, now)
 
+    def x_result(self, mint: str, res: dict) -> None:
+        self.xbuzz[mint] = res
+        if len(self.xbuzz) > 200:
+            self.xbuzz.pop(next(iter(self.xbuzz)))
+        if res.get("status") == "ok":
+            for r in self.recent:
+                if r["kind"] == "trade" and r["mint"] == mint:
+                    r["x_posts"] = res.get("posts", 0)
+                    break
+
     def after_5m(self, mint: str, pct: float) -> None:
         """Shadow price of a candidate 5 min after it was found (relative to the price at detection)."""
         for r in self.recent:
@@ -158,6 +170,9 @@ def _working(ls: LiveState, now: float) -> dict | None:
         {"key": "exit", "label": "Holding" if ex["state"] == "active" else "Sold" if ex.get("sold") else "Exit",
          "state": ex["state"], "detail": ex["detail"]},
     ]
+    xc = xchip(ls.xbuzz.get(w["mint"]))
+    if xc and buy["state"] == "ok":
+        steps[2]["chips"] = [xc]
     return {"symbol": w["symbol"], "mint": w["mint"], "age_s": w["age_s"], "mcap_sol": w["mcap_sol"], "mcap_mult": w["mcap_mult"],
             "real_sol": w["real_sol"], "steps": steps}
 
@@ -165,10 +180,11 @@ def _working(ls: LiveState, now: float) -> dict | None:
 def build_snapshot(ls: LiveState, tokens: list[dict], now: float) -> dict:
     """tokens: watched tokens as {symbol, mint, mult, created_at}. Returns the v1 snapshot."""
     L = ls.ledger
-    eq = L.equity()
+    eq = L.liq_equity()          # what the account would hold after selling everything now (dashboard headline)
     positions = [{"symbol": p.symbol, "mint": p.mint,
                   "pnl_pct": round((p.last_price / p.entry_price - 1.0) * 100.0 if p.entry_price > 0 else 0.0, 2),
-                  "held_s": int(now - p.opened_at), "cost_sol": round(p.cost_sol, 6), "value_sol": round(p.tokens * p.last_price, 6)}
+                  "held_s": int(now - p.opened_at), "cost_sol": round(p.cost_sol, 6), "value_sol": round(p.liq_value if p.liq_value > 0 else p.tokens * p.last_price, 6),
+                  "unobserved_s": int(now - p.last_seen) if p.last_seen else None}
                  for p in L.positions.values()]
     ticker = [{"symbol": t["symbol"], "mint": t["mint"], "mult": round(t["mult"], 3), "age_s": int(now - t["created_at"])}
               for t in sorted(tokens, key=lambda t: t["created_at"], reverse=True)[:MAX_TICKER]]
@@ -180,8 +196,10 @@ def build_snapshot(ls: LiveState, tokens: list[dict], now: float) -> dict:
                     "trades": ls.session_trades, "pnl_sol": round(ls.session_pnl, 6)},
         "account": {"start_sol": L.start_bankroll, "equity_sol": round(eq, 6), "cash_sol": round(L.cash, 6),
                     "pnl_sol": round(eq - L.start_bankroll, 6), "mult": round(eq / L.start_bankroll, 4) if L.start_bankroll else 1.0,
-                    "sol_usd": ls.sol_usd},
+                    "sol_usd": ls.sol_usd, "spot_equity_sol": round(L.equity(), 6)},
         "stats": {"trades": L.n_trades, "wins": L.n_wins, "win_rate": round(L.n_wins / L.n_trades, 4) if L.n_trades else 0.0,
+                  "unverified_exits": L.n_unverified, "unverified_pnl_sol": round(L.unverified_pnl, 6),
+                  "max_unobserved_s": L.max_unobserved_s,
                   "best_sol": round(L.best_pnl or 0.0, 6), "worst_sol": round(L.worst_pnl or 0.0, 6),
                   "max_dd_pct": round(L.max_dd_pct, 2), "open": len(L.positions)},
         "equity_curve": [list(p) for p in L.equity_curve],

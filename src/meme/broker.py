@@ -14,7 +14,8 @@ from dataclasses import asdict, dataclass, field
 from .chain import Curve
 
 TRADE_COLS = ["mint", "symbol", "opened_at", "closed_at", "hold_s", "tokens", "entry_price", "exit_price", "cost_sol",
-              "proceeds_sol", "pnl_sol", "pnl_pct", "reason", "exit_mode", "entry_mcap_mult"]
+              "proceeds_sol", "pnl_sol", "pnl_pct", "reason", "exit_mode", "entry_mcap_mult",
+              "x_posts", "x_authors", "x_posts_10m", "x_status", "fill_verified"]   # X buzz shadow columns (see xbuzz.py)
 
 
 @dataclass
@@ -63,6 +64,17 @@ def quote_sell_at_price(price: float, tokens: float, fill: dict, mode: str) -> F
     return Fill("sell", tokens, net, fee, fill["priority_fee_sol"], net / tokens if tokens else 0.0, mode)
 
 
+def quote_sell_pool(base: float, quote: float, tokens: float, fill: dict) -> Fill:
+    """Graduated token: constant-product sell into the DEX pool's reserves (price impact included), fee + slippage."""
+    gross = quote * tokens / (base + tokens)
+    fee = gross * fill["fee_pct"] / 100.0
+    net = (gross - fee) * (1.0 - fill["slippage_pct"] / 100.0)
+    return Fill("sell", tokens, net, fee, fill["priority_fee_sol"], net / tokens if tokens else 0.0, "dex_pool")
+
+
+VERIFIED_MODES = {"curve", "dex_pool"}     # fills computed from observed reserves; others are estimates ("marks")
+
+
 class Broker(ABC):
     """Execution interface. Only PaperBroker exists; a live broker would be a separate, deliberately-added class."""
 
@@ -90,6 +102,9 @@ class PaperBroker(Broker):
         return None
 
 
+LIQ_FALLBACK = 0.95     # liquidation estimate when no curve read is available yet (~fees + slippage + impact)
+
+
 @dataclass
 class Position:
     mint: str
@@ -103,6 +118,8 @@ class Position:
     last_price: float
     closing: bool = False
     net_in: float = 0.0      # SOL our buy put into the curve (after fee)
+    last_seen: float = 0.0   # last time its curve was read; gaps = unobserved exposure (stops cannot fire)
+    liq_value: float = 0.0   # SOL a full sell would net right now (curve impact, fees, slippage, priority); 0 = unknown
 
 
 @dataclass
@@ -112,6 +129,9 @@ class Ledger:
     cash: float
     positions: dict = field(default_factory=dict)
     n_trades: int = 0
+    max_unobserved_s: float = 0.0                      # longest time any open position went unread (RPC outage)
+    n_unverified: int = 0                              # exits priced by estimate (haircut), not observed reserves
+    unverified_pnl: float = 0.0
     n_wins: int = 0
     gross_win: float = 0.0
     gross_loss: float = 0.0
@@ -129,19 +149,26 @@ class Ledger:
     event_seq: int = 0
     equity_curve: list = field(default_factory=list)   # [[epoch_s, equity_sol], ...] spans sessions, <= EQUITY_CAP points
     recent: list = field(default_factory=list)         # dashboard "Done" list (newest first, <= 30), spans sessions
+    xbuzz_daily: dict = field(default_factory=dict)    # X Flux searches used per UTC day {"YYYY-MM-DD": n}
 
     def bump(self, bucket: str, key: str, n: int = 1) -> None:
         d = getattr(self, bucket)
         d[key] = d.get(key, 0) + n
 
     def equity(self) -> float:
+        """Spot mark: holdings x last curve price (no exit costs). Optimistic; see liq_equity."""
         return self.cash + sum(p.tokens * p.last_price for p in self.positions.values())
+
+    def liq_equity(self) -> float:
+        """Estimated liquidation value: what selling every position now would net. Used for drawdown and the dashboard."""
+        return self.cash + sum(p.liq_value if p.liq_value > 0 else p.tokens * p.last_price * LIQ_FALLBACK
+                               for p in self.positions.values())
 
     def add_equity_point(self, ts: float, eq: float) -> None:
         add_equity_point(self.equity_curve, ts, eq)
 
     def update_drawdown(self) -> None:
-        eq = self.equity()
+        eq = self.liq_equity()
         self.equity_peak = max(self.equity_peak, eq)
         dd = self.equity_peak - eq
         if dd > self.max_dd_sol:
@@ -174,7 +201,10 @@ class Ledger:
         else:
             self.gross_loss += -pnl
         self.update_drawdown()
-        return {"mint": mint, "symbol": pos.symbol, "opened_at": iso(pos.opened_at), "closed_at": iso(now),
+        if fill.mode not in VERIFIED_MODES:
+            self.n_unverified += 1
+            self.unverified_pnl += pnl
+        return {"fill_verified": fill.mode in VERIFIED_MODES, "mint": mint, "symbol": pos.symbol, "opened_at": iso(pos.opened_at), "closed_at": iso(now),
                 "hold_s": round(now - pos.opened_at, 1), "tokens": round(pos.tokens, 2),
                 "entry_price": f"{pos.entry_price:.12g}", "exit_price": f"{fill.price:.12g}",
                 "cost_sol": round(pos.cost_sol, 6), "proceeds_sol": round(proceeds, 6), "pnl_sol": round(pnl, 6),
@@ -183,7 +213,7 @@ class Ledger:
 
     def stats(self) -> dict:
         n_loss = self.n_trades - self.n_wins
-        return {"equity": round(self.equity(), 6), "cash": round(self.cash, 6), "trades": self.n_trades, "wins": self.n_wins,
+        return {"equity": round(self.liq_equity(), 6), "spot_equity": round(self.equity(), 6), "cash": round(self.cash, 6), "trades": self.n_trades, "wins": self.n_wins,
                 "win_rate": round(self.n_wins / self.n_trades, 4) if self.n_trades else None,
                 "total_pnl_sol": round(self.total_pnl, 6),
                 "avg_win_sol": round(self.gross_win / self.n_wins, 6) if self.n_wins else None,
@@ -196,9 +226,12 @@ class Ledger:
         return {"account": {"start_bankroll_sol": self.start_bankroll, "cash": self.cash}, "stats": self.stats(),
                 "internal": {"n_wins": self.n_wins, "gross_win": self.gross_win, "gross_loss": self.gross_loss,
                              "total_pnl": self.total_pnl, "n_trades": self.n_trades, "sessions": self.sessions,
-                             "best_pnl": self.best_pnl, "worst_pnl": self.worst_pnl, "event_seq": self.event_seq},
+                             "best_pnl": self.best_pnl, "worst_pnl": self.worst_pnl, "event_seq": self.event_seq,
+                             "n_unverified": self.n_unverified, "unverified_pnl": self.unverified_pnl,
+                             "max_unobserved_s": self.max_unobserved_s},
                 "equity_curve": self.equity_curve,
                 "recent": self.recent[:30],
+                "xbuzz_daily": self.xbuzz_daily,
                 "positions": {m: asdict(p) for m, p in self.positions.items()},
                 "started_at": self.started_at, "updated_at": iso(time.time())}
 
@@ -209,12 +242,16 @@ class Ledger:
         led.n_trades, led.n_wins = it.get("n_trades", 0), it.get("n_wins", 0)
         led.gross_win, led.gross_loss, led.total_pnl = it.get("gross_win", 0.0), it.get("gross_loss", 0.0), it.get("total_pnl", 0.0)
         led.sessions = it.get("sessions", 0)
+        led.n_unverified, led.unverified_pnl = it.get("n_unverified", 0), it.get("unverified_pnl", 0.0)
+        led.max_unobserved_s = it.get("max_unobserved_s", 0.0)
         led.best_pnl, led.worst_pnl, led.event_seq = it.get("best_pnl"), it.get("worst_pnl"), it.get("event_seq", 0)
         led.equity_curve = [[int(p[0]), float(p[1])] for p in (d.get("equity_curve") or []) if isinstance(p, (list, tuple)) and len(p) == 2]
         led.equity_peak, led.max_dd_sol, led.max_dd_pct = st.get("equity_peak", 0.0), st.get("max_drawdown_sol", 0.0), st.get("max_drawdown_pct", 0.0)
         led.rejects, led.skips, led.counters = st.get("rejects", {}), st.get("skips", {}), st.get("counters", {})
         led.started_at = d.get("started_at", "")
         led.recent = [r for r in (d.get("recent") or []) if isinstance(r, dict)][:30]
+        xd = d.get("xbuzz_daily")
+        led.xbuzz_daily = {str(k): int(v) for k, v in xd.items() if isinstance(v, (int, float))} if isinstance(xd, dict) else {}
         for m, p in (d.get("positions") or {}).items():
             led.positions[m] = Position(**{k: v for k, v in p.items() if k in Position.__dataclass_fields__})
             led.positions[m].closing = False
@@ -248,22 +285,67 @@ def save_state(path: str, ledger: Ledger) -> None:
     os.replace(tmp, path)
 
 
+class CorruptState(Exception):
+    pass
+
+
 def load_state(path: str, start_bankroll: float) -> Ledger:
-    try:
-        with open(path) as f:
-            led = Ledger.from_json(json.load(f), start_bankroll)
-    except (OSError, ValueError, TypeError, KeyError):
+    """Missing file -> new account. An unreadable/corrupt file is NOT silently replaced by a fresh account: it is
+    copied aside (<path>.corrupt-<epoch>) and CorruptState is raised so the run stops and a person can look."""
+    if not os.path.exists(path):
         led = Ledger(start_bankroll, start_bankroll)
+    else:
+        try:
+            with open(path) as f:
+                led = Ledger.from_json(json.load(f), start_bankroll)
+        except (OSError, ValueError, TypeError, KeyError) as e:
+            bak = f"{path}.corrupt-{int(time.time())}"
+            try:
+                import shutil
+                shutil.copy2(path, bak)
+            except OSError:
+                bak = "(copy failed)"
+            raise CorruptState(f"state file {path} unreadable ({type(e).__name__}); copy kept at {bak}") from None
     if not led.started_at:
         led.started_at = iso(time.time())
     if not led.equity_peak:
-        led.equity_peak = led.equity()
+        led.equity_peak = led.liq_equity()
     return led
+
+
+def reconcile_trades(path: str, ledger: Ledger, log) -> None:
+    """The ledger is the source of truth. A trade row written just before a crash (ledger not yet saved) would make
+    the CSV show a trade the account never booked: trim such extra rows on start and say so."""
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        return
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    if len(rows) <= ledger.n_trades:
+        return
+    with open(path, newline="") as f:
+        cols = next(csv.reader(f), [])
+    extra = rows[ledger.n_trades:]
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows[:ledger.n_trades])
+    log(f"reconcile: dropped {len(extra)} trade row(s) the saved ledger never booked: "
+        + ", ".join(r.get("symbol", "?") for r in extra))
 
 
 def append_csv(path: str, cols: list[str], row: dict) -> None:
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     new = not os.path.exists(path) or os.path.getsize(path) == 0
+    if not new:
+        with open(path, newline="") as f:
+            old_cols = next(csv.reader(f), [])
+        if old_cols != cols:                     # columns changed (e.g. new fields appended): rewrite under the new header
+            with open(path, newline="") as f:
+                rows = list(csv.DictReader(f))
+            with open(path, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+                w.writeheader()
+                w.writerows(rows)
     with open(path, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         if new:

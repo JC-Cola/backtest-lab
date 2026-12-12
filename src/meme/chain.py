@@ -98,6 +98,35 @@ class ChainClient:
             raise (RpcRateLimited if code == 429 else RpcError)(f"rpc error {code}")
         return data["result"]["value"]
 
+    def _call(self, method: str, params: list):
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+        req = urllib.request.Request(self.url, body, {"Content-Type": "application/json", "User-Agent": "meme-paper/1"})
+        with urllib.request.urlopen(req, timeout=self.cfg["request_timeout_s"]) as r:
+            data = json.load(r)
+        if "error" in data:
+            raise RpcError(f"{method} error")
+        return data.get("result")
+
+    async def block_time_of(self, signature: str) -> float | None:
+        """Unix time of the block that holds `signature` (the create tx), or None if unknown/unavailable."""
+        if not signature:
+            return None
+        async with self._lock:
+            wait = max(self._blocked_until - time.monotonic(), 0.15 - (time.monotonic() - self._last))
+            if wait > 0:
+                await asyncio.sleep(wait)
+            self._last = time.monotonic()
+            try:
+                st = await asyncio.to_thread(self._call, "getSignatureStatuses", [[signature], {"searchTransactionHistory": True}])
+                v = (st or {}).get("value") or [None]
+                slot = v[0].get("slot") if isinstance(v[0], dict) else None
+                if slot is None:
+                    return None
+                bt = await asyncio.to_thread(self._call, "getBlockTime", [slot])
+                return float(bt) if isinstance(bt, (int, float)) else None
+            except Exception:
+                return None
+
     async def get_curves(self, keys: list[str]) -> dict[str, Curve | None]:
         """Curve per key (None = account missing/undecodable). Raises RpcError on failure (after backoff bookkeeping)."""
         out: dict[str, Curve | None] = {}
@@ -142,6 +171,30 @@ def parse_dex_price(pairs, mint: str) -> float | None:
         if price > 0 and liq > best_liq:
             best, best_liq = price, liq
     return best
+
+
+def parse_dex_pool(pairs, mint: str) -> tuple[float, float] | None:
+    """(base_tokens, quote_sol) reserves of the deepest SOL-quoted pool for `mint`, else None."""
+    best, best_q = None, -1.0
+    for p in pairs or []:
+        try:
+            if p.get("baseToken", {}).get("address") != mint or p.get("quoteToken", {}).get("symbol") not in ("SOL", "WSOL"):
+                continue
+            liq = p.get("liquidity") or {}
+            b, q = float(liq["base"]), float(liq["quote"])
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+        if b > 0 and q > 0 and q > best_q:
+            best, best_q = (b, q), q
+    return best
+
+
+async def dex_pool(cfg: dict, mint: str) -> tuple[float, float] | None:
+    try:
+        data = await asyncio.to_thread(_dex_get, cfg["url"] + mint, cfg["timeout_s"])
+    except Exception:
+        return None
+    return parse_dex_pool(data, mint)
 
 
 def _dex_get(url: str, timeout: float):

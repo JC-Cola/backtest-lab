@@ -43,25 +43,41 @@ class RugCheckClient:
                 return None
 
 
-def _pct(x) -> float:
+def _num(x) -> float | None:
+    """A finite number, else None (never silently 0: missing data must not look safe)."""
     try:
-        return float(x)
+        v = float(x)
     except (TypeError, ValueError):
-        return 0.0
+        return None
+    return v if v == v and v not in (float("inf"), float("-inf")) else None
+
+
+REQUIRED_KEYS = ("topHolders", "mintAuthority", "freezeAuthority", "creatorBalance", "token")
 
 
 def evaluate(report, creators: set[str], curve_key: str, cfg: dict) -> tuple[bool, str, dict]:
-    """(passed, reason, metrics). reason is 'ok' when passed. Holder maths exclude the bonding curve."""
+    """(passed, reason, metrics). reason is 'ok' when passed. Holder maths exclude the bonding curve.
+
+    Incomplete or malformed reports are rejected as 'rugcheck_incomplete' (unknown is never treated as safe): the
+    authority keys must be present (null = revoked), every holder pct must be a number in [0, 100], at least one
+    non-curve holder must be listed, and creatorBalance/supply must be numbers."""
     if not isinstance(report, dict) or "topHolders" not in report:
         return False, "rugcheck_error", {}
-    creators = {c for c in creators if c} | ({report["creator"]} if report.get("creator") else set())
-    holders = [h for h in (report.get("topHolders") or []) if isinstance(h, dict)]
+    missing = [k for k in REQUIRED_KEYS if k not in report]
+    raw = report.get("topHolders")
+    holders = [h for h in raw if isinstance(h, dict)] if isinstance(raw, list) else []
     holders = [h for h in holders if h.get("owner") != curve_key and h.get("address") != curve_key]
-    supply = _pct((report.get("token") or {}).get("supply"))
-    creator_pct = sum(_pct(h.get("pct")) for h in holders if h.get("owner") in creators)
-    if supply > 0:
-        creator_pct = max(creator_pct, _pct(report.get("creatorBalance")) / supply * 100.0)
-    top10 = sorted((_pct(h.get("pct")) for h in holders), reverse=True)[:10]
+    pcts = [_num(h.get("pct")) for h in holders]
+    supply = _num((report.get("token") or {}).get("supply")) if isinstance(report.get("token"), dict) else None
+    cbal = _num(report.get("creatorBalance"))
+    bad = (missing or not isinstance(raw, list) or any(not isinstance(h, dict) for h in raw) or not holders or any(p is None or not 0.0 <= p <= 100.0 for p in pcts) or not supply or supply <= 0 or cbal is None
+           or cbal < 0)
+    if bad:
+        return False, "rugcheck_incomplete", {"missing": missing}
+    creators = {c for c in creators if c} | ({report["creator"]} if report.get("creator") else set())
+    creator_pct = sum(p for h, p in zip(holders, pcts) if h.get("owner") in creators)
+    creator_pct = max(creator_pct, cbal / supply * 100.0)
+    top10 = sorted(pcts, reverse=True)[:10]
     names = [str(r.get("name", "")) for r in (report.get("risks") or []) if isinstance(r, dict)]
     exact, subs = set(cfg["fatal_risk_names"]), cfg["fatal_risk_substrings"]
     fatal = [n.lower() for n in names if n.lower() in exact or any(s in n.lower() for s in subs)]

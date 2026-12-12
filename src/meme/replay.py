@@ -17,12 +17,15 @@ from .chain import Curve
 from .common import position_size_sol
 
 DEFAULT_RUG_DELAY_S = 2.0       # used when a recorded verdict time is missing
+REPORT_MAX_AGE_S = 60.0         # a recorded RugCheck report may be at most this much older than a replayed decision...
+REPORT_FUTURE_TOL_S = 5.0       # ...and never meaningfully newer: holders/authorities change, so a later report is look-ahead
+SESSION_END_TOL_S = 15.0        # a track that ends within this of the session end was liquidated at session end
 
 
 class PTrack:
     """A track prepared for fast replay (columns instead of sample rows)."""
     __slots__ = ("mint", "symbol", "created", "cp", "ts", "px", "vs", "vt", "rs", "cmp", "cand", "cutoff", "end", "maxmult",
-                 "rug_delay", "has_metrics")
+                 "rug_delay", "has_metrics", "verdict_t", "truncated")
 
     def __init__(self, t: dict, session: dict):
         s = t["samples"]
@@ -40,6 +43,8 @@ class PTrack:
         c = self.cand or {}
         self.has_metrics = c.get("creator_pct") is not None and c.get("top10_pct") is not None
         vt, t0 = c.get("verdict_t"), c.get("t")
+        self.verdict_t = float(vt) if vt is not None else None
+        self.truncated = bool(t.get("truncated"))
         self.rug_delay = max(vt - t0, 0.0) if vt is not None and t0 is not None else DEFAULT_RUG_DELAY_S
 
 
@@ -116,7 +121,7 @@ def simulate(ptracks: list[PTrack], params: dict, cfg: dict, bankroll_sol: float
     broker = PaperBroker(fcfg)
     size, prio = position_size_sol(bankroll_sol, acfg), fcfg["priority_fee_sol"]
     lat, haircut = fcfg["latency_s"], scfg["graduate_haircut_pct"]
-    plans, unknown = [], 0
+    plans, unknown, skips = [], 0, {}
     for p in ptracks:
         if not p.has_metrics:
             if count_unknown and find_candidate(p, params) is not None:
@@ -130,12 +135,15 @@ def simulate(ptracks: list[PTrack], params: dict, cfg: dict, bankroll_sol: float
         d_rel = p.ts[i] + p.rug_delay                       # decision time (relative to creation)
         if p.created + d_rel > p.cutoff:
             continue                                        # entry_cutoff
+        if p.verdict_t is None or not (d_rel - REPORT_MAX_AGE_S <= p.verdict_t <= d_rel + REPORT_FUTURE_TOL_S):
+            skips["no_contemporaneous_report"] = skips.get("no_contemporaneous_report", 0) + 1
+            continue                                        # the only report we have was taken at another time
         plans.append((p.created + d_rel, d_rel, i, p))
     plans.sort(key=lambda x: x[0])
 
     trades: list = []
     open_: list = []                                      # (exit_abs, pnl)
-    cash, n_cand, skips = bankroll_sol, len(plans), {}
+    cash, n_cand = bankroll_sol, len(plans)
     for d_abs, d_rel, i, p in plans:
         for ex in [o for o in open_ if o[0] <= d_abs]:
             open_.remove(ex)
@@ -157,6 +165,11 @@ def simulate(ptracks: list[PTrack], params: dict, cfg: dict, bankroll_sol: float
             continue
         cost = buy.sol + buy.priority_sol
         s, why, sell = _exit(p, e, buy.price, buy.tokens, buy.sol - buy.fee_sol, params, fcfg, broker, ccfg, haircut)
+        if why == "data_end":
+            if p.truncated or p.created + p.ts[-1] < p.end - SESSION_END_TOL_S:
+                skips["censored"] = skips.get("censored", 0) + 1     # recording stopped mid-trade: outcome unknown
+                continue
+            why = "session_end"                             # the live bot liquidates at session end too
         proceeds = sell.sol - sell.priority_sol
         pnl = proceeds - cost
         exit_abs = p.created + p.ts[s]
