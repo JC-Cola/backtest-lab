@@ -718,7 +718,7 @@ function renderWorking(w, cn) {
 }
 
 const REASONS = { creator_holds_gt_limit: "Dev held too much", top10_holders_gt_limit: "Top 10 wallets too big", top10_gt_limit: "Top 10 wallets too big",
-  mint_authority: "Can still mint tokens", freeze_authority: "Can freeze wallets", rugged: "Already rugged", rugcheck_error: "Rug check failed", rugcheck_incomplete: "Rug check data incomplete", stale_feed: "Older than it looked", rpc_down: "Price feed down",
+  mint_authority: "Can still mint tokens", freeze_authority: "Can freeze wallets", rugged: "Already rugged", rugcheck_error: "Rug check failed", rugcheck_incomplete: "Rug check data incomplete", stale_feed: "Older than it looked", overextended: "Already ran too far", rpc_down: "Price feed down",
   rugcheck_queue_full: "Too busy to check", bundled_launch: "Bundled launch" };
 function reasonLabel(k) { k = str(k, 60); if (REASONS[k]) return REASONS[k]; if (k.indexOf("risk:") === 0) return "Flag: " + k.slice(5); return k.replace(/_/g, " "); }
 /* ───────── render: positions / rejects ───────── */

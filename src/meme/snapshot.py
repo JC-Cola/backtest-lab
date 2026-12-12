@@ -11,7 +11,7 @@ MAX_RECENT, MAX_EVENTS, MAX_TICKER, MAX_REJECT_KEYS = 30, 20, 12, 40
 REASONS = {
     "creator_holds_gt_limit": "dev holds too much", "top10_holders_gt_limit": "top holders too concentrated",
     "mint_authority": "mint authority enabled", "freeze_authority": "freeze authority enabled", "rugged": "flagged as rugged",
-    "rugcheck_error": "RugCheck unavailable", "rugcheck_incomplete": "RugCheck data incomplete", "stale_feed": "launch older than the feed showed", "rugcheck_queue_full": "RugCheck queue full", "entry_cutoff": "entry window closed",
+    "rugcheck_error": "RugCheck unavailable", "rugcheck_incomplete": "RugCheck data incomplete", "stale_feed": "launch older than the feed showed", "overextended": "already past the max multiple", "rugcheck_queue_full": "RugCheck queue full", "entry_cutoff": "entry window closed",
     "skip_max_open": "max positions open", "skip_no_cash": "not enough cash", "skip_already_open": "already holding",
     "cancel_gone": "curve gone", "cancel_complete": "already graduated", "cancel_anomaly": "curve anomaly",
     "cancel_nofill": "no fill", "cancel_rpc": "RPC error",

@@ -17,6 +17,7 @@ HISTORY_MAX = 20
 # name -> (config section, hard lo, hard hi)
 BOUNDS: dict[str, tuple[str, float, float]] = {
     "min_mcap_multiple": ("strategy", 1.1, 3.0),
+    "max_mcap_multiple": ("strategy", 3.0, 20.0),     # skip tokens that already ran past this (top of the spike)
     "min_real_sol": ("strategy", 0.5, 10.0),
     "candidate_min_age_s": ("strategy", 10.0, 300.0),
     "candidate_max_age_s": ("strategy", 10.0, 300.0),
@@ -27,11 +28,11 @@ BOUNDS: dict[str, tuple[str, float, float]] = {
     "time_stop_min": ("strategy", 1.0, 30.0),
 }
 KEYS = tuple(BOUNDS)
-LABELS = {"min_mcap_multiple": "mult", "min_real_sol": "realSOL", "candidate_min_age_s": "minAge", "candidate_max_age_s": "maxAge",
+LABELS = {"min_mcap_multiple": "mult", "max_mcap_multiple": "maxMult", "min_real_sol": "realSOL", "candidate_min_age_s": "minAge", "candidate_max_age_s": "maxAge",
           "max_creator_pct": "dev", "max_top10_pct_ex_curve": "top10", "take_profit_pct": "TP", "stop_loss_pct": "SL",
           "time_stop_min": "time"}
 UNITS = {"candidate_min_age_s": "s", "candidate_max_age_s": "s", "max_creator_pct": "%", "max_top10_pct_ex_curve": "%",
-         "take_profit_pct": "%", "stop_loss_pct": "%", "time_stop_min": "m", "min_mcap_multiple": "x"}
+         "take_profit_pct": "%", "stop_loss_pct": "%", "time_stop_min": "m", "min_mcap_multiple": "x", "max_mcap_multiple": "x"}
 
 
 def clamp(name: str, v: float) -> float:
@@ -40,7 +41,7 @@ def clamp(name: str, v: float) -> float:
 
 
 def current_params(cfg: dict) -> dict:
-    """The nine tunable values as the given config (baseline or already overridden) has them."""
+    """The tunable values as the given config (baseline or already overridden) has them."""
     return {k: cfg[sec][k] for k, (sec, _, _) in BOUNDS.items()}
 
 

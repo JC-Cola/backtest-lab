@@ -46,12 +46,12 @@ def tx_fails(mint: str, rate: float) -> bool:
     return int(hashlib.sha256(("blitz:" + mint).encode()).hexdigest()[:8], 16) % 10000 < rate * 10000
 
 
-def trade(p, k: int, size: float, ex: dict):
-    """Order sent at sample k, fills at the first sample >= k + latency; then walk exits.
+def trade(p, t_dec: float, size: float, ex: dict):
+    """Order sent at track time t_dec (seconds since launch), fills at the first sample >= t_dec + latency; then walk exits.
     Returns (pnl_pct, reason) or None if it could not fill or the recording stopped mid-trade."""
     ts, px, cmp = p.ts, p.px, p.cmp
     n = len(ts)
-    e = bisect_left(ts, ts[k] + LAT)
+    e = bisect_left(ts, t_dec + LAT)
     if e >= n or cmp[e]:
         return None
     buy = BROKER.buy(replay.curve_at(p, e, CH), size)
@@ -158,7 +158,7 @@ def run_blitz(alltr):
         for p in alltr:
             i = blitz_entry(p, rule)
             if i is not None:
-                res.append((p.created, trade(p, i, SIZE["blitz"], ex)))
+                res.append((p.created, trade(p, p.ts[i], SIZE["blitz"], ex)))
         out.append(summarize(f"{en} | {label(ex)}", en, res, SIZE["blitz"], half_t))
     return out
 
@@ -206,8 +206,7 @@ def ember_entry(p, rule):
     vt = p.verdict_t                                  # rug report must be from that moment (no look-ahead)
     if vt is None or not (d - replay.REPORT_MAX_AGE_S <= vt <= d + replay.REPORT_FUTURE_TOL_S):
         return None
-    k = bisect_left(ts, d)
-    return k if k < len(ts) else None
+    return d if d < ts[-1] else None                  # the decision time itself (not rounded up to the next sample)
 
 
 def run_ember(cands):
@@ -222,7 +221,7 @@ def run_ember(cands):
         for p in cands:
             i = ember_entry(p, rule)
             if i is not None:
-                res.append((p.created, trade(p, i, SIZE["ember"], ex)))
+                res.append((p.created, trade(p, i, SIZE["ember"], ex)))   # i = decision time
         out.append(summarize(f"{en} | {label(ex)}", en, res, SIZE["ember"], half_t))
     return out
 

@@ -105,7 +105,7 @@ def effective_hi(cur: dict, info: dict) -> dict:
 
 
 def _round(k: str, v: float) -> float:
-    return {"min_mcap_multiple": round(v, 3), "time_stop_min": round(v * 2) / 2}.get(k, round(v, 1 if "age" in k else 2))
+    return {"min_mcap_multiple": round(v, 3), "max_mcap_multiple": round(v, 2), "time_stop_min": round(v * 2) / 2}.get(k, round(v, 1 if "age" in k else 2))
 
 
 def grids(cur: dict, hi_eff: dict) -> dict:

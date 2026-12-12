@@ -184,7 +184,9 @@ class Bot(HealthMixin):
             self.ledger.bump("counters", "candidates")
             self.rec.candidate(tok, now, age, mult, c.rsol)
             self.live.candidate_found(tok.mint, tok.symbol, age, c.mcap_sol, mult, c.rsol)
-            if self.rug_q.qsize() >= self.cfg["rugcheck"]["max_queue"]:
+            if mult > self.scfg.get("max_mcap_multiple", 1e9):     # already ran too far: buying the top of the spike
+                self.finish_verdict(tok.mint, False, "overextended", {})
+            elif self.rug_q.qsize() >= self.cfg["rugcheck"]["max_queue"]:
                 self.finish_verdict(tok.mint, False, "rugcheck_queue_full", {})
             else:
                 self.rug_q.put_nowait(tok.mint)

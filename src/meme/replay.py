@@ -76,7 +76,7 @@ def find_candidate(p: PTrack, params: dict) -> int | None:
         if t > hi or p.created + t > p.cutoff:
             return None
         if not cmp[i] and px[i] / cp >= mult and rs[i] >= rsol:
-            return i
+            return i if px[i] / cp <= params.get("max_mcap_multiple", 1e9) else None
     return None
 
 
