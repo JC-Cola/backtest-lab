@@ -1,20 +1,22 @@
-"""Ember / Blitz strategy lab: replay recorded pump.fun price tracks (data/meme/tracks) under many entry/exit rules.
+"""Ember strategy lab: replay recorded pump.fun price tracks (data/meme/tracks) under many entry/exit rules.
 
 Same paper fill model as the bots (curve impact, fees, slippage, priority fee, latency). Results are per trade (no
 portfolio limits), so strategies compare on expectancy per trade. Both time halves are reported: a rule is only
 interesting if it holds in both. Everything here is in-sample on a small dataset: treat winners as hypotheses.
 
-  python scripts/meme_strategy_lab.py [--tracks data/meme/tracks] [--json out.json]
+  python scripts/meme_strategy_lab.py [--tracks data/meme/tracks] [--json out.json] [--summary agent_memory/meme_lab.json]
+
+The session workflow runs this every 10 min next to the live bot; the bot only displays the summary, it never trades on it.
 """
 from __future__ import annotations
 
 import argparse
 import glob
-import hashlib
 import itertools
 import json
 import os
 import sys
+import time
 from bisect import bisect_left
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -29,7 +31,8 @@ F, CH, RC = CFG["fill"], CFG["chain"], CFG["rugcheck"]
 BROKER = PaperBroker(F)
 LAT = F["latency_s"]
 USD = 57.8
-SIZE = {"ember": 500 / USD * 0.05, "blitz": 500 / USD * 0.01}     # SOL per trade
+SIZE = 500 / USD * 0.05     # SOL per trade
+MIN_N = 30                  # fewer trades than this is never shown as a leading strategy
 
 
 def load(tracks_dir: str):
@@ -40,10 +43,6 @@ def load(tracks_dir: str):
             alltr += replay.prepare(tracks, head)
     alltr.sort(key=lambda p: p.created)
     return alltr, [p for p in alltr if p.cand and p.has_metrics]
-
-
-def tx_fails(mint: str, rate: float) -> bool:
-    return int(hashlib.sha256(("blitz:" + mint).encode()).hexdigest()[:8], 16) % 10000 < rate * 10000
 
 
 def trade(p, t_dec: float, size: float, ex: dict):
@@ -121,61 +120,26 @@ def label(ex):
     return f"TP +{ex['tp']} · SL {ex['sl']} · max {ex['hold']}s" + (f" · trail {ex['trail']}%" if ex.get("trail") else "")
 
 
-# ---- Blitz: every launch -----------------------------------------------------------------------------------------
-BLITZ_ENTRIES = {
-    "instant (~2s)": {"at_s": 1.0},
-    "instant, skip if already >1.5x": {"at_s": 1.0, "max_mult": 1.5},
-    "wait 10s, need >=1.2x & 1 SOL in": {"at_s": 10.0, "confirm": (1.2, 1.0)},
-    "wait 20s, need >=1.3x & 2 SOL in": {"at_s": 20.0, "confirm": (1.3, 2.0)},
-    "wait 20s, need 1.5-3x & 3 SOL in": {"at_s": 20.0, "confirm": (1.5, 3.0), "max_mult": 3.0},
-}
-
-
-def blitz_entry(p, rule):
-    ts, px, rs = p.ts, p.px, p.rs
-    i = bisect_left(ts, rule["at_s"])
-    if i >= len(ts) or p.cmp[i] or tx_fails(p.mint, 0.10):
-        return None
-    if rule.get("confirm") and (px[i] / p.cp < rule["confirm"][0] or rs[i] < rule["confirm"][1]):
-        return None
-    if rule.get("max_mult") and px[i] / p.cp > rule["max_mult"]:
-        return None
-    e = bisect_left(ts, ts[i] + LAT)
-    if e < len(ts) and px[e] > px[i] * 1.25:
-        return None                                   # lost the race: price ran past the 25% slippage limit
-    return i
-
-
-def run_blitz(alltr):
-    half_t = alltr[len(alltr) // 2].created
-    exits = [{"tp": tp, "sl": sl, "hold": h, "trail": tr} for tp, sl, h, tr in
-             itertools.product([25, 50, 100, 200], [-15, -25, -40, -60], [30, 60, 90], [None, 25])]
-    exits += [{"tp": 1e9, "sl": sl, "hold": h, "partial": (g, 0.5), "trail": 25}
-              for sl, h, g in itertools.product([-25, -40], [60, 90], [30, 50])]
-    out = []
-    for (en, rule), ex in itertools.product(BLITZ_ENTRIES.items(), exits):
-        res = []
-        for p in alltr:
-            i = blitz_entry(p, rule)
-            if i is not None:
-                res.append((p.created, trade(p, p.ts[i], SIZE["blitz"], ex)))
-        out.append(summarize(f"{en} | {label(ex)}", en, res, SIZE["blitz"], half_t))
-    return out
-
-
 # ---- Ember: rug-checked candidates -------------------------------------------------------------------------------
+S = CFG["strategy"]
+CUR_ENTRY = f"buy at {S['min_mcap_multiple']:g}-{S['max_mcap_multiple']:g}x"
+CUR_EXIT = {"tp": round(S["take_profit_pct"]), "sl": round(S["stop_loss_pct"]), "hold": round(S["time_stop_min"] * 60), "trail": None}
 EMBER_ENTRIES = {
-    "v2: 1.3x": {"mult": 1.3},
-    "v3: 2.0x": {"mult": 2.0},
-    "2.0x but skip above 4x": {"mult": 2.0, "max_mult": 4.0},
-    "1.3x, then wait for a 10s pause (±8%)": {"mult": 1.3, "pause": (10, 8)},
-    "2.0x, then wait for a 10s pause (±8%)": {"mult": 2.0, "pause": (10, 8)},
-    "1.3x + still +0.5 SOL buying in last 10s": {"mult": 1.3, "net_buy": 0.5},
-    "2.0x + still +0.5 SOL buying in last 10s": {"mult": 2.0, "net_buy": 0.5},
+    CUR_ENTRY: {"mult": S["min_mcap_multiple"], "max_mult": S["max_mcap_multiple"]},
+    "buy at 1.3x+": {"mult": 1.3},
+    "buy at 2x+": {"mult": 2.0},
+    "buy at 2-4x, dev holds nothing": {"mult": 2.0, "max_mult": 4.0, "max_creator": 0.01},
+    "buy at 2-3x, dev holds nothing": {"mult": 2.0, "max_mult": 3.0, "max_creator": 0.01},
+    "buy at 2-4x after a 10s pause": {"mult": 2.0, "max_mult": 4.0, "pause": (10, 8)},
+    "buy at 2-4x after a 10s pause, dev holds nothing": {"mult": 2.0, "max_mult": 4.0, "pause": (10, 8), "max_creator": 0.01},
+    "buy at 2-4x while still being bought": {"mult": 2.0, "max_mult": 4.0, "net_buy": 0.5},
+    "buy at 1.3x+ after a 10s pause": {"mult": 1.3, "pause": (10, 8)},
 }
 
 
 def ember_entry(p, rule):
+    if "max_creator" in rule and (p.cand.get("creator_pct") is None or p.cand["creator_pct"] > rule["max_creator"]):
+        return None
     if not replay.rug_ok(p.cand, {"max_creator_pct": RC["max_creator_pct"], "max_top10_pct_ex_curve": RC["max_top10_pct_ex_curve"]}):
         return None
     ts, px, rs = p.ts, p.px, p.rs
@@ -215,14 +179,16 @@ def run_ember(cands):
              itertools.product([30, 50, 100], [-15, -25, -40], [60, 120, 300], [None, 25])]
     exits += [{"tp": 1e9, "sl": sl, "hold": h, "partial": (g, 0.5), "trail": 25}
               for sl, h, g in itertools.product([-25, -40], [120, 300], [30, 50])]
+    if CUR_EXIT not in exits:
+        exits.append(CUR_EXIT)
     out = []
     for (en, rule), ex in itertools.product(EMBER_ENTRIES.items(), exits):
         res = []
         for p in cands:
             i = ember_entry(p, rule)
             if i is not None:
-                res.append((p.created, trade(p, i, SIZE["ember"], ex)))   # i = decision time
-        out.append(summarize(f"{en} | {label(ex)}", en, res, SIZE["ember"], half_t))
+                res.append((p.created, trade(p, i, SIZE, ex)))   # i = decision time
+        out.append(summarize(f"{en} | {label(ex)}", en, res, SIZE, half_t))
     return out
 
 
@@ -251,18 +217,43 @@ def show(title, rows, current, k=8):
         print(f"   {e:44} median {x[len(x) // 2]:+6.2f}%   best {x[-1]:+6.2f}%   trades {max(r['n'] for r in v)}")
 
 
+def summary(alltr, cands, rows) -> dict:
+    """Small JSON for the dashboard: how the live rules replay, and the leaders. In-sample: leaders are ideas to test."""
+    keep = ("name", "n", "win", "exp_pct", "h1_usd", "h2_usd")
+    pick = lambda r: {k: r[k] for k in keep}
+    ok = [r for r in rows if r.get("n", 0) >= MIN_N]
+    cur = next((r for r in rows if r["name"] == CURRENT and r.get("n")), None)
+    best = {}                                            # one line per entry rule, else the list is five near-copies
+    for r in sorted(ok, key=lambda r: -r["exp_pct"]):
+        best.setdefault(r["entry"], r)
+    return {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "launches": len(alltr), "candidates": len(cands),
+            "tested": len(ok), "profitable_both": sum(r["h1_usd"] > 0 and r["h2_usd"] > 0 for r in ok),
+            "current": pick(cur) if cur else None, "top": [pick(r) for r in list(best.values())[:5]]}
+
+
+CURRENT = f"{CUR_ENTRY} | {label(CUR_EXIT)}"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tracks", default=os.path.join(ROOT, "data", "meme", "tracks"))
     ap.add_argument("--json")
+    ap.add_argument("--summary", help="write the small dashboard summary here")
     a = ap.parse_args(argv)
     alltr, cands = load(a.tracks)
     print(f"{len(alltr)} launches recorded, {len(cands)} rug-checked candidates")
-    b, e = run_blitz(alltr), run_ember(cands)
-    show("BLITZ (every launch, $5 per trade)", b, "instant (~2s) | TP +50 · SL -25 · max 90s")
-    show("EMBER (rug-checked candidates, $25 per trade)", e, "v3: 2.0x | TP +50 · SL -25 · max 120s")
+    if not cands:
+        return
+    e = run_ember(cands)
+    show("EMBER (rug-checked candidates, $25 per trade)", e, CURRENT)
     if a.json:
-        json.dump({"blitz": b, "ember": e}, open(a.json, "w"), indent=1)
+        json.dump({"ember": e}, open(a.json, "w"), indent=1)
+
+    if a.summary:
+        tmp = a.summary + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(summary(alltr, cands, e), f, indent=1)
+        os.replace(tmp, a.summary)                       # atomic: the bot reads this file while we write
 
 
 if __name__ == "__main__":

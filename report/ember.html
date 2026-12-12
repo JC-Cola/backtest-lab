@@ -64,32 +64,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notes .smp { color: var(--gold); }
 .err { flex-basis: 100%; color: var(--gold); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .err button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--nebula); background: rgba(107,75,255,.18); color: var(--star); font: 600 13px var(--sans); }
-/* versus strip: the two paper accounts side by side */
-.vs { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: stretch; margin-bottom: 14px; }
-.vsc { background: var(--glass); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid var(--edge); border-radius: 18px; padding: 12px 12px 10px; display: grid; gap: 4px; position: relative; overflow: hidden; }
-.vsc.em { border-color: rgba(255,79,163,.32); } .vsc.bz { border-color: rgba(255,211,107,.3); }
-.vsc { cursor: pointer; transition: border-color .2s, background .2s; }
-.vsc:not(.sel) { opacity: .72; } .vsc:hover { opacity: 1; }
-.vsc.em.sel { border-color: var(--dust); box-shadow: 0 0 0 1px var(--dust) inset; }
-.vsc.bz.sel { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
-.vsc:focus-visible { outline: 2px solid var(--ink, #fff); outline-offset: 2px; }
-.vsc .tap { font: 400 11px/1.3 var(--sans); color: var(--mut); }
-.vsc .nm { display: flex; align-items: baseline; gap: 8px; font: 600 14px/1.2 var(--disp); }
-.vsc .nm i { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
-.vsc.em .nm i { background: var(--dust); box-shadow: 0 0 10px var(--dust); } .vsc.bz .nm i { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
-.vsc .rule { font: 400 11.5px/1.35 var(--sans); color: var(--mut); }
-.vsc .vbig { font: 600 clamp(20px, 5.4vw, 30px)/1.1 var(--sans); letter-spacing: -.01em; }
-.vsc .vbig.up { color: var(--up); } .vsc .vbig.dn { color: var(--dn); }
-.vsc .meta { font: 400 12px/1.4 var(--sans); color: var(--mut); display: flex; flex-wrap: wrap; gap: 0 10px; }
-.vsc .meta b { color: var(--star); font-weight: 500; }
-.vsc svg { width: 100%; height: 34px; display: block; margin-top: 2px; }
-.vsc .vlead { position: absolute; top: 10px; right: 10px; font: 600 10.5px/1 var(--sans); padding: 4px 7px; border-radius: 999px;
-  background: var(--up-bg); color: var(--up); }
-.vsc .wait { font: 400 12.5px/1.4 var(--sans); color: var(--mut); }
-.vsx { align-self: center; font: 700 11px/1 var(--disp); color: var(--mut); padding: 6px 2px; }
-@media (max-width: 420px) { .vsc { padding: 10px 10px 8px; border-radius: 16px; } .vsc .rule { display: none; } .vsx { display: none; }
-  .vs { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+/* strategy backtests */
+.lab p { margin: 0 0 12px; font: 400 13px/1.5 var(--sans); color: var(--mut); }
+.lab p b { color: var(--star); font-weight: 600; }
+.labl { list-style: none; margin: 0; padding: 0; }
+.labl li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--edge); }
+.labl .ln { font: 500 13px/1.35 var(--sans); color: var(--star); }
+.labl .lv { font: 600 14px/1.35 var(--sans); text-align: right; white-space: nowrap; }
+.labl .lv.up { color: var(--up); } .labl .lv.dn { color: var(--dn); }
+.labl .ls { grid-column: 1 / -1; font: 400 12px/1.4 var(--sans); color: var(--mut); }
+.labl li.now .ln::after { content: "Live now"; margin-left: 8px; padding: 2px 7px; border-radius: 999px; background: rgba(107,75,255,.28); font: 500 11px/1.3 var(--sans); white-space: nowrap; }
 /* layout */
 .cols { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
 .col { display: contents; }
@@ -246,12 +230,6 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
     <div class="err" id="err" hidden></div>
   </div>
 
-  <section class="vs" id="vs" role="tablist" aria-label="Ember versus Blitz: pick an account to see its equity and trades">
-    <div class="vsc em" id="vsE" role="tab" tabindex="0" aria-selected="true" data-bot="ember"></div>
-    <div class="vsx" aria-hidden="true">vs</div>
-    <div class="vsc bz" id="vsB" role="tab" tabindex="-1" aria-selected="false" data-bot="blitz"></div>
-  </section>
-
   <main class="cols">
     <section class="col">
       <div class="card hero">
@@ -272,13 +250,14 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         <div class="tile"><div class="lbl">Trades</div><div class="v" id="sBought">0</div></div>
       </div>
       <p class="learn" id="learn"><b id="learnV">Learning</b> <span id="learnS">collecting data</span></p>
-      <div class="card chartc"><div class="lbl" id="chartLbl">Ember equity</div><div id="chart"></div></div>
+      <div class="card chartc"><div class="lbl" id="chartLbl">Equity over time</div><div id="chart"></div></div>
     </section>
 
     <section class="col">
       <div class="card" id="working"></div>
       <div id="posWrap"><div class="h2"><b>Open positions</b><span id="posCnt"></span></div><ul class="list" id="pos"></ul></div>
       <div class="card" id="rejWrap"><div class="lbl" style="margin-bottom:12px">Why tokens were skipped</div><div class="bars" id="rej"></div></div>
+      <div class="card lab" id="lab" hidden><div class="lbl" style="margin-bottom:8px">Strategy backtests</div><p id="labS"></p><ul class="labl" id="labL"></ul></div>
     </section>
 
     <section class="col">
@@ -286,7 +265,7 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         <button class="big" id="act" type="button" disabled>Start session</button>
         <div class="pm">Paper money — no real funds</div>
       </div></div>
-      <div class="donewrap"><div class="h2"><b id="doneT">Ember trades</b><span id="doneCnt"></span></div><ul class="list" id="done"></ul></div>
+      <div class="donewrap"><div class="h2"><b id="doneT">Trades</b><span id="doneCnt"></span></div><ul class="list" id="done"></ul></div>
     </section>
   </main>
 </div>
@@ -533,15 +512,10 @@ function sampleView() {
       { kind: "trade", symbol: "GRUMPY", mint: "t3", pnl_sol: -0.034, pnl_pct: -34.0, reason: "stop_loss", at: iso(now - 1100e3), note: "bought · cut early" }],
     rejects: { creator_holds_gt_limit: 7, top10_gt_limit: 3, bundled_launch: 2 },
     learning: { version: 2, status: "kept v2: best candidate failed held-out (+0.01 vs +0.04)", changes: "TP 30→25%, SL −15→−12%" },
-    sniper: { name: "Blitz", rule: "buys every launch ~2s after creation · TP +50% · SL -25% · 90s max hold",
-      account: { start_sol: 2.0, equity_sol: 1.912, cash_sol: 1.83, pnl_sol: -0.088 },
-      stats: { trades: 41, wins: 13, win_rate: 0.317, best_sol: 0.024, worst_sol: -0.02, max_dd_pct: 6.1, open: 4, orders: 58, filled: 45, avg_detect_s: 1.1 },
-      session: { trades: 41, pnl_sol: -0.088 },
-      positions: [{ symbol: "frog", pnl_pct: -8.2, held_s: 34, value_sol: 0.0187 }, { symbol: "MOONCAT", pnl_pct: 22.5, held_s: 12, value_sol: 0.0244 }],
-      recent: [{ kind: "trade", note: "stop loss · -27.4% · held 18s", symbol: "BONKER", mint: "Bk1", pnl_sol: -0.0055, at: iso(now - 60e3) },
-               { kind: "trade", note: "take profit · +52.0% · held 41s", symbol: "PEPE2", mint: "Pp2", pnl_sol: 0.0104, at: iso(now - 140e3) },
-               { kind: "trade", note: "time limit · -6.1% · held 90s", symbol: "cat", mint: "Ct3", pnl_sol: -0.0012, at: iso(now - 260e3) }],
-      equity_curve: curve.map((p, i) => [p[0], +(2.0 - 0.002 * i + (i % 5 === 0 ? 0.012 : 0)).toFixed(4)]) },
+    lab: { at: iso(now - 240e3), launches: 1825, candidates: 217, tested: 558, profitable_both: 2,
+      current: { name: "buy at 2-4x | TP +100 · SL -40 · max 60s", n: 108, win: 39, exp_pct: -3.3 },
+      top: [{ name: "buy at 2-4x, dev holds nothing | TP +100 · SL -40 · max 60s · trail 25%", n: 81, win: 43, exp_pct: 1.04 },
+            { name: "buy at 2-3x, dev holds nothing | TP +100 · SL -40 · max 60s", n: 73, win: 42, exp_pct: 0.85 }] },
     counters: { tokens_seen: 412, candidates: 21, entries: 9 }, events: []
   };
   return { status: "running", minutes: 60, started_at: iso(now - 19 * 60e3), ends_at: iso(now + 41 * 60e3), stop_requested: false, heartbeat_at: iso(now), now: iso(now), online: true, snapshot: snap };
@@ -814,58 +788,26 @@ function renderSess() {
 }
 
 /* ───────── render: everything ───────── */
-function sparkPath(curve, start) {
-  const pts = (Array.isArray(curve) ? curve : []).filter(p => Array.isArray(p) && isNum(p[0]) && isNum(p[1]));
-  if (pts.length < 2) return null;
-  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]).concat(isNum(start) ? [start] : []);
-  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const X = x => 2 + (x1 > x0 ? (x - x0) / (x1 - x0) : 1) * 196, Y = y => 32 - (y1 > y0 ? (y - y0) / (y1 - y0) : .5) * 28;
-  return { d: pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(""),
-           base: isNum(start) ? Y(start).toFixed(1) : null };
-}
-function vsCard(box, name, rule, acc, st, curve, lead) {
-  const keepUsd = USD; USD = rateOf(acc);
-  try { vsCardBody(box, name, rule, acc, st, curve, lead); } finally { USD = keepUsd; }
-}
-function vsCardBody(box, name, rule, acc, st, curve, lead) {
-  box.textContent = "";
-  const nm = el("div", "nm"); nm.append(el("i"), el("span", "", name)); box.append(nm);
-  if (rule) box.append(el("div", "rule", rule));
-  if (!acc) { box.append(el("div", "wait", "Starts with your next session")); return; }
-  const pnl = isNum(acc.pnl_sol) ? acc.pnl_sol : 0, eqv = isNum(acc.equity_sol) ? acc.equity_sol : 0;
-  box.append(el("div", "vbig " + (pnl < 0 ? "dn" : "up"), ssol(pnl, 2)));
-  const m = el("div", "meta");
-  const kv = (k, v) => { const sp = el("span", "", k + " "); sp.append(el("b", "", v)); return sp; };
-  st = st || {};
-  m.append(kv("equity", sol(eqv, 2)), kv("trades", String(isNum(st.trades) ? st.trades : 0)),
-           kv("win", st.trades ? Math.round((st.win_rate || 0) * 100) + "%" : "—"), kv("open", String(isNum(st.open) ? st.open : 0)));
-  if (isNum(st.unverified_exits) && st.unverified_exits > 0) m.append(kv("estimated exits", String(st.unverified_exits)));
-  if (isNum(st.orders) && st.orders > 0) m.append(kv("filled", (isNum(st.filled) ? st.filled : 0) + "/" + st.orders));
-  if (isNum(st.avg_detect_s)) m.append(kv("sees launches after", st.avg_detect_s.toFixed(1) + "s"));
-  box.append(m);
-  const sp = sparkPath(curve, acc.start_sol);
-  if (sp) {
-    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 200 34"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
-    if (sp.base) { const b = document.createElementNS(NS, "line"); b.setAttribute("x1", "0"); b.setAttribute("x2", "200");
-      b.setAttribute("y1", sp.base); b.setAttribute("y2", sp.base); b.setAttribute("stroke", "rgba(241,238,255,.18)"); b.setAttribute("stroke-dasharray", "3 4"); svg.append(b); }
-    const path = document.createElementNS(NS, "path"); path.setAttribute("d", sp.d); path.setAttribute("fill", "none");
-    path.setAttribute("stroke", pnl < 0 ? "var(--dn)" : "var(--up)"); path.setAttribute("stroke-width", "1.6");
-    path.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(path); box.append(svg);
-  }
-  if (lead) box.append(el("span", "vlead", "ahead"));
-  const on = box.dataset.bot === BOT;
-  box.append(el("div", "tap", on ? "Showing below" : "Tap to see its equity and trades"));
-}
-function renderVersus(sn) {
-  const bz = sn.sniper && typeof sn.sniper === "object" ? sn.sniper : null;
-  const ePnl = sn.account && isNum(sn.account.pnl_sol) ? sn.account.pnl_sol : 0, bPnl = bz && bz.account && isNum(bz.account.pnl_sol) ? bz.account.pnl_sol : null;
-  const key = JSON.stringify([BOT, sn.account, sn.stats, (sn.equity_curve || []).length, bz && bz.account, bz && bz.stats, bz && (bz.equity_curve || []).length, USD]);
-  ["vsE", "vsB"].forEach(id => { const b = $(id), on = b.dataset.bot === BOT; cls(b, "sel", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
-  if (!sig($("vs"), key)) return;
-  vsCard($("vsE"), "Ember", "waits for momentum + rug check", sn.account, sn.stats, sn.equity_curve, bPnl != null && ePnl > bPnl);
-  vsCard($("vsB"), "Blitz", bz ? str(bz.rule, 120) : "buys every launch in the first seconds", bz && bz.account, bz && bz.stats, bz && bz.equity_curve,
-         bPnl != null && bPnl > ePnl);
+function renderLab(l) {
+  const box = $("lab"); l = l && typeof l === "object" ? l : null;
+  box.hidden = !(l && isNum(l.launches) && isNum(l.tested));
+  if (box.hidden || !sig(box, JSON.stringify(l))) return;
+  const p = $("labS"), both = isNum(l.profitable_both) ? l.profitable_both : 0, at = new Date(l.at);
+  p.textContent = "";
+  p.append(el("b", "", l.tested.toLocaleString() + " rule sets"), " replayed on " + l.launches.toLocaleString() + " recorded launches. ",
+    el("b", "", both ? both + " made money" : "None made money"), " in both halves of the data. With this many tries some will look good by luck, so a leader is only an idea to test."
+    + (isNaN(at) ? "" : " Last run " + at.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + "."));
+  const ul = $("labL"); ul.textContent = "";
+  const row = (r, now) => {
+    if (!r || !isNum(r.exp_pct)) return;
+    const [a, b] = str(r.name, 160).split(" | "), li = el("li", now ? "now" : "");
+    li.append(el("span", "ln", a.charAt(0).toUpperCase() + a.slice(1)),
+      el("span", "lv " + (r.exp_pct < 0 ? "dn" : "up"), (r.exp_pct < 0 ? "−" : "+") + Math.abs(r.exp_pct).toFixed(1) + "% per trade"),
+      el("span", "ls", (b ? b + ". " : "") + r.n + " trades, " + r.win + "% won"));
+    ul.append(li);
+  };
+  row(l.current, true);
+  (Array.isArray(l.top) ? l.top : []).filter(r => r && !(l.current && r.name === l.current.name)).slice(0, 4).forEach(r => row(r, false));
 }
 function renderLearning(l) {
   l = l && typeof l === "object" ? l : {};
@@ -874,36 +816,16 @@ function renderLearning(l) {
   const parts = [str(l.changes, 80), str(l.status, 120)].filter(Boolean);
   $("learnS").textContent = parts.join(". ") || "collecting data";
 }
-let BOT = "ember";   // which account the main panel shows: each bot has its own equity, positions and trade log
-function pickBot(b) {
-  if (b === BOT) return;
-  BOT = b; doneRows.forEach(r => r.remove()); doneRows.clear(); doneFirst = true; renderAll();
-}
 function renderAll() {
-  const v = S.view, sn = v.snapshot && typeof v.snapshot === "object" ? v.snapshot : {}, emAcc = sn.account || {};
-  const bz = sn.sniper && typeof sn.sniper === "object" ? sn.sniper : null, blitz = BOT === "blitz";
+  const v = S.view, sn = v.snapshot && typeof v.snapshot === "object" ? v.snapshot : {}, acc = sn.account || {};
   renderHeader(); renderFresh(); renderErr(); renderSess();
-  USD_LIVE = isNum(emAcc.sol_usd) && emAcc.sol_usd > 0 ? emAcc.sol_usd : null; USD = USD_LIVE;
-  renderTicker(sn.ticker); renderVersus(sn);
-  const src = blitz ? (bz || {}) : sn, acc = blitz ? (bz && bz.account ? bz.account : { start_sol: emAcc.start_sol, equity_sol: emAcc.start_sol, pnl_sol: 0 }) : emAcc;
-  const name = blitz ? "Blitz" : "Ember";
-  USD = rateOf(acc);
-  $("chartLbl").textContent = name + " equity"; $("doneT").textContent = name + " trades";
-  renderEquity(acc); renderStats(src.stats, blitz ? {} : sn.counters); renderLearning(sn.learning);
-  renderChart(src.equity_curve, acc.equity_sol, acc.start_sol);
-  $("learn").hidden = blitz; $("working").hidden = blitz; $("rejWrap").hidden = blitz;
-  if (!blitz) { renderWorking(sn.working, sn.counters); renderRejects(sn.rejects); }
-  renderPositions(src.positions); renderDone(src.recent);
+  USD_LIVE = isNum(acc.sol_usd) && acc.sol_usd > 0 ? acc.sol_usd : null; USD = rateOf(acc);
+  renderTicker(sn.ticker); renderEquity(acc); renderStats(sn.stats, sn.counters); renderLearning(sn.learning);
+  renderChart(sn.equity_curve, acc.equity_sol, acc.start_sol);
+  renderWorking(sn.working, sn.counters); renderRejects(sn.rejects); renderLab(sn.lab);
+  renderPositions(sn.positions); renderDone(sn.recent);
   renderAction();
 }
-["vsE", "vsB"].forEach(id => {
-  const b = $(id);
-  b.addEventListener("click", () => pickBot(b.dataset.bot));
-  b.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickBot(b.dataset.bot); }
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); const o = $(id === "vsE" ? "vsB" : "vsE"); pickBot(o.dataset.bot); o.focus(); }
-  });
-});
 
 /* ───────── toasts / end card ───────── */
 function toast(ev) {

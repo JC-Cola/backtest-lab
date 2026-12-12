@@ -16,11 +16,10 @@ from . import learned, live, rugcheck, strategy
 from .broker import (PaperBroker, Ledger, TRADE_COLS, append_csv, iso, load_state, quote_sell_pool, reconcile_trades,
                      save_state)
 from .chain import ChainClient, Curve, RpcError, dex_pool, is_sane
-from .common import (ROOT, Shadow, Tok, effective_cutoff_min, log, position_size_sol, resolve_paths,  # noqa: F401 (re-exported)
+from .common import (ROOT, Shadow, Tok, effective_cutoff_min, log, position_size_sol, read_lab, resolve_paths,  # noqa: F401 (re-exported)
                      start_bankroll_sol)
 from .feed import run_feed
 from .health import HealthMixin
-from .sniper import Sniper
 from .xbuzz import XBuzz, trade_fields
 from .recorder import Recorder
 from .snapshot import LiveState, build_snapshot
@@ -65,7 +64,6 @@ class Bot(HealthMixin):
         self.pub = live.Publisher(self.snapshot, lambda: "stopping" if self.stopped else "running", self.live, iso(self.start),
                                   iso(self.end), log, self.on_stop_request, stop_after_s,
                                   str(Path(paths["state"]).with_name("last_snapshot.json")))
-        self.sniper = Sniper(cfg, paths, self.chain, start_bankroll_sol(self.acfg, paths.get("sniper_state") or ""))
         self.xb = XBuzz(cfg.get("xbuzz", {}), self.ledger.xbuzz_daily, self.on_xbuzz, log)    # shadow only
 
     def on_xbuzz(self, mint: str, res: dict) -> None:
@@ -81,7 +79,7 @@ class Bot(HealthMixin):
                  "mult": strategy.mcap_multiple(t.last_curve.price, t.creation_price) if t.last_curve else 1.0}
                 for t in self.tokens.values()]
         snap = build_snapshot(self.live, toks, time.time())
-        snap["sniper"] = self.sniper.snapshot(time.time())
+        snap["lab"] = read_lab(self.paths.get("lab"))     # strategy replays running next to the bot (display only)
         return snap
 
     # ---- feed -----------------------------------------------------------------------------------------------
@@ -101,7 +99,6 @@ class Bot(HealthMixin):
         self.tokens[t["mint"]] = Tok(t["mint"], t["symbol"], t["curve_key"], t["creator"], t["creation_price"], t["created_at"],
                                      signature=t.get("signature", ""))
         self.rec.start(t["mint"], t["symbol"], t["creator"], t["created_at"], t["creation_price"], t["curve_key"])
-        self.sniper.on_create(t, time.time() < self.cutoff and not self.stop.is_set() and not self.rpc_blind())
 
     # ---- polling --------------------------------------------------------------------------------------------
     async def poll_loop(self) -> None:
@@ -124,7 +121,6 @@ class Bot(HealthMixin):
         keys |= {p.curve_key for p in self.ledger.positions.values()}
         keys |= {s.tok.curve_key for s in self.shadows.values()}
         keys |= self.rec.keys(now)         # candidates stay tracked for track_seconds so exits can be replayed
-        keys |= self.sniper.keys()
         if not keys:
             return
         try:
@@ -133,7 +129,7 @@ class Bot(HealthMixin):
             if time.time() - self.last_rpc_err > 30:
                 log(f"rpc error: {e}")
                 self.last_rpc_err = time.time()
-            pkeys = sorted({p.curve_key for p in self.ledger.positions.values()} | self.sniper.keys())
+            pkeys = sorted({p.curve_key for p in self.ledger.positions.values()})
             curves = None
             if pkeys:                       # positions first: retry a small positions-only read so stops still fire
                 try:
@@ -146,7 +142,6 @@ class Bot(HealthMixin):
             self.read_ok(time.time())
             for pos in list(self.ledger.positions.values()):
                 self.scan_position(pos, curves.get(pos.curve_key), time.time())
-            self.sniper.scan(curves, time.time())
             return
         self.read_ok(time.time())
         now = time.time()
@@ -154,7 +149,6 @@ class Bot(HealthMixin):
             self.scan_token(tok, curves.get(tok.curve_key), now)
         for pos in list(self.ledger.positions.values()):
             self.scan_position(pos, curves.get(pos.curve_key), now)
-        self.sniper.scan(curves, now)
         for sh in list(self.shadows.values()):
             self.scan_shadow(sh, curves.get(sh.tok.curve_key), now)
         self.rec.sample_all(curves, now)
@@ -376,7 +370,6 @@ class Bot(HealthMixin):
     def save(self) -> None:
         self.ledger.update_drawdown()
         save_state(self.paths["state"], self.ledger)
-        self.sniper.save()
 
     async def housekeeping(self) -> None:
         last_save = last_hb = time.time()
@@ -442,8 +435,6 @@ class Bot(HealthMixin):
                     log(f"unresolved position {m[:6]}: closing at an unverified mark")
                     self.spawn(self.close_position(m, why + "_unverified", latency=False, force_mark=True))
                 await self.settle_tasks(10)
-                await self.sniper.settle(10)
-                await self.sniper.close_all(why)
             for t in bg:
                 t.cancel()
             await asyncio.gather(*bg, return_exceptions=True)

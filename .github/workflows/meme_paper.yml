@@ -30,7 +30,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 358
     steps:
       - name: Validate minutes
         env:
@@ -54,7 +54,7 @@ jobs:
           cat > /tmp/meme_commit.sh <<'SH'
           #!/usr/bin/env bash
           cd "$GITHUB_WORKSPACE"
-          for f in agent_memory/meme_paper.json agent_memory/meme_trades.csv agent_memory/meme_candidates.csv agent_memory/meme_sniper.json agent_memory/meme_sniper_trades.csv data/meme/tracks config/meme_learned.json; do
+          for f in agent_memory/meme_paper.json agent_memory/meme_trades.csv agent_memory/meme_candidates.csv agent_memory/meme_lab.json data/meme/tracks config/meme_learned.json; do
             [ -e "$f" ] && git add -- "$f"
           done
           git diff --cached --quiet && exit 0
@@ -67,6 +67,9 @@ jobs:
           SH
           chmod +x /tmp/meme_commit.sh
           nohup bash -c 'while true; do sleep 1800; /tmp/meme_commit.sh || true; done' > /tmp/meme_commit_loop.log 2>&1 &
+      - name: Strategy backtests alongside the session (every 10 min, low priority, read-only for the bot)
+        run: |
+          nohup bash -c 'while true; do nice -n 19 python scripts/meme_strategy_lab.py --summary agent_memory/meme_lab.json || true; sleep 600; done' > /tmp/meme_lab.log 2>&1 &
       - name: Run paper bot
         env:
           MINUTES: ${{ inputs.minutes }}
@@ -75,6 +78,11 @@ jobs:
         if: always()
         continue-on-error: true
         run: cd src && python -m meme.tuner
+      - name: Final strategy backtest on the finished session
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/meme_strategy_lab.py --summary agent_memory/meme_lab.json
       - name: Final commit of state
         if: always()
         run: if [ -x /tmp/meme_commit.sh ]; then /tmp/meme_commit.sh; fi

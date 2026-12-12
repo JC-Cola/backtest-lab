@@ -57,9 +57,7 @@ class HealthMixin:
         return (f"<b>meme paper</b> session done{' (stopped from dashboard)' if self.stopped else ''}\nequity {s['equity']:.4f} SOL (start {self.ledger.start_bankroll:.2f}) | "
                 f"trades {s['trades']} win {s['win_rate']} | pnl {s['total_pnl_sol']:+.4f} SOL | maxDD {s['max_drawdown_pct']}%\n"
                 f"tokens seen {s['counters'].get('tokens_seen', 0)}, candidates {s['counters'].get('candidates', 0)}, open {len(self.ledger.positions)}\n"
-                f"rejects: {json.dumps(s['rejects'])}"
-                + (f"\nBlitz (instant sniper): equity {self.sniper.ledger.liq_equity():.4f} SOL, trades {self.sniper.ledger.n_trades}, "
-                   f"session pnl {self.sniper.session_pnl:+.4f} SOL" if getattr(self, "sniper", None) and self.sniper.enabled else ""))
+                f"rejects: {json.dumps(s['rejects'])}")
 
     async def final_push(self) -> None:
         """Dashboard status -> idle with the final snapshot (best effort, 5 s socket timeout)."""

@@ -1,6 +1,7 @@
 """Small shared helpers split out of bot.py (logging, token/shadow records, bankroll + path helpers). PAPER ONLY."""
 from __future__ import annotations
 
+import json
 import os
 import time
 from dataclasses import dataclass, field
@@ -60,6 +61,16 @@ def start_bankroll_sol(acfg: dict, state_path: str) -> float:
 def position_size_sol(start_bankroll: float, acfg: dict) -> float:
     """Each entry is a fixed share of the account's starting bankroll."""
     return round(start_bankroll * acfg["position_pct_of_start"] / 100.0, 6)
+
+
+def read_lab(path: str | None) -> dict | None:
+    """Latest strategy-lab summary for the dashboard (scripts/meme_strategy_lab.py --summary), or None."""
+    try:
+        with open(path or "") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else None
+    except (OSError, ValueError):
+        return None
 
 
 def resolve_paths(cfg: dict, state_dir: str | None) -> dict:

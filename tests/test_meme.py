@@ -414,7 +414,6 @@ def test_duplicate_create_is_ignored():
     b = meme_bot.Bot.__new__(meme_bot.Bot)
     b.seen, b.tokens = {}, {}
     b.cfg, b.scfg = {"chain": {"skip_mayhem": True}}, {"watchlist_max": 400}
-    b.sniper = type("NoSniper", (), {"on_create": lambda self, t, ok: None})()
     b.cutoff, b.stop, b.last_ok_read = 1e18, asyncio.Event(), 1e18
 
     class L:
@@ -501,3 +500,26 @@ def test_feed_lag_uses_chain_block_time():
     assert asyncio.run(late.feed_lag(tok)) == 40.0 and late.ledger.counters["feed_late"] == 1
     none = B(None)
     assert asyncio.run(none.feed_lag(tok)) is None and none.ledger.counters["age_unverified"] == 1
+
+
+def test_strategy_lab_summary_and_reader(tmp_path):
+    import importlib.util
+    import os
+    from meme.common import read_lab
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    spec = importlib.util.spec_from_file_location("lab", os.path.join(root, "scripts", "meme_strategy_lab.py"))
+    lab = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lab)
+    mk = lambda name, entry, n, exp, h1, h2: {"name": name, "entry": entry, "n": n, "win": 40, "exp_pct": exp, "h1_usd": h1, "h2_usd": h2}
+    rows = [mk(lab.CURRENT, lab.CUR_ENTRY, 50, -3.0, -1, -2), mk("a | x", "a", 50, 2.0, 1, 1), mk("a | y", "a", 50, 1.0, 1, -1),
+            mk("tiny | x", "tiny", lab.MIN_N - 1, 90.0, 5, 5), {"name": "none | x", "entry": "none", "n": 0}]
+    d = lab.summary([1, 2, 3], [1], rows)
+    assert (d["launches"], d["tested"], d["profitable_both"]) == (3, 3, 1)      # too-small samples never lead
+    assert d["current"]["exp_pct"] == -3.0 and [r["name"] for r in d["top"]] == ["a | x", lab.CURRENT]
+    p = tmp_path / "lab.json"
+    p.write_text(json.dumps(d))
+    assert read_lab(str(p)) == d
+    p.write_text("{half")
+    assert read_lab(str(p)) is None and read_lab(None) is None and read_lab(str(tmp_path / "no.json")) is None
+    cand = type("P", (), {"cand": {"creator_pct": 2.0}})()
+    assert lab.ember_entry(cand, {"mult": 2.0, "max_creator": 0.01}) is None    # dev still holds: skipped
