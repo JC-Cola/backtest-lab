@@ -749,7 +749,8 @@ function endsLabel(v) {  // "ends 7:43 PM · 29m left" — remaining time from t
   const at = isNaN(e) ? "" : new Date(e).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   if (isNaN(e) || isNaN(nw)) return "ends " + at;
   const left = Math.max(0, (e - nw) / 1000 - (Date.now() - S.recvAt) / 1000);
-  return "ends " + at + " · " + (left >= 60 ? Math.ceil(left / 60) + "m" : Math.round(left) + "s") + " left";
+  const sec = Math.floor(left), h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), ss = sec % 60, p2 = n => String(n).padStart(2, "0");
+  return "ends " + at + " · " + (h ? h + ":" + p2(m) : m) + ":" + p2(ss) + " left";
 }
 function renderAction() {
   const b = $("act"), v = S.view; let t = "Start session", dis = false, arm = false, stop = false;
@@ -900,6 +901,7 @@ document.addEventListener("keydown", (e) => {
     if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
   }
 });
+setInterval(() => { if (S.live && S.view && S.view.status === "running" && !S.armed) renderAction(); }, 1000);
 $("act").addEventListener("click", () => {
   if (!S.live) return; const st = S.view.status;
   if (st === "idle" || ((st === "running" || st === "stopping") && !S.view.online)) { openSheet(); return; }
