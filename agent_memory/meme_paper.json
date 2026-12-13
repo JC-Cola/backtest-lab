@@ -18,25 +18,26 @@
   "max_drawdown_pct": 33.817,
   "equity_peak": 23.64456,
   "rejects": {
-   "creator_holds_gt_limit": 326,
-   "overextended": 163,
+   "creator_holds_gt_limit": 339,
+   "overextended": 169,
    "risk:copycat token": 11,
    "risk:creator history of rugged tokens": 59,
    "rugcheck_error": 12,
    "top10_holders_gt_limit": 59
   },
   "skips": {
-   "curve_anomaly": 1050,
+   "curve_anomaly": 1083,
    "duplicate_create": 4,
-   "mayhem_mode": 4168,
-   "skip_low_sol": 16
+   "mayhem_mode": 4299,
+   "skip_low_sol": 16,
+   "skip_too_late": 4
   },
   "counters": {
-   "candidates": 873,
+   "candidates": 896,
    "entries": 227,
    "exits": 227,
-   "rug_passed": 243,
-   "tokens_seen": 13278
+   "rug_passed": 247,
+   "tokens_seen": 13801
   }
  },
  "internal": {
@@ -59,87 +60,43 @@
    17.407412
   ],
   [
-   1797132843,
-   22.07033
-  ],
-  [
    1797140412,
    20.82141
-  ],
-  [
-   1797145225,
-   19.29364
   ],
   [
    1797148829,
    18.466929
   ],
   [
-   1797151591,
-   16.917688
-  ],
-  [
    1797153213,
    17.109424
-  ],
-  [
-   1797154895,
-   16.975249
   ],
   [
    1797156637,
    16.736368
   ],
   [
-   1797158198,
-   16.03674
-  ],
-  [
    1797159400,
    16.679428
-  ],
-  [
-   1797160301,
-   16.052934
   ],
   [
    1797161262,
    16.052934
   ],
   [
-   1797162043,
-   17.953518
-  ],
-  [
    1797163004,
    17.953518
-  ],
-  [
-   1797163905,
-   17.869095
   ],
   [
    1797165225,
    17.869095
   ],
   [
-   1797166126,
-   17.738089
-  ],
-  [
    1797167027,
    17.801274
   ],
   [
-   1797167808,
-   17.603572
-  ],
-  [
    1797168288,
-   17.603572
-  ],
-  [
-   1797168768,
    17.603572
   ],
   [
@@ -147,23 +104,11 @@
    17.426566
   ],
   [
-   1797169489,
-   18.106297
-  ],
-  [
    1797169910,
    18.071159
   ],
   [
-   1797170330,
-   18.458164
-  ],
-  [
    1797170750,
-   18.581651
-  ],
-  [
-   1797171231,
    18.581651
   ],
   [
@@ -171,127 +116,63 @@
    18.581651
   ],
   [
-   1797172135,
-   18.815227
-  ],
-  [
    1797172572,
    18.590217
-  ],
-  [
-   1797172913,
-   18.189029
   ],
   [
    1797173393,
    18.189029
   ],
   [
-   1797173754,
-   18.477942
-  ],
-  [
    1797174234,
    18.39123
-  ],
-  [
-   1797174594,
-   18.803188
   ],
   [
    1797175015,
    19.043536
   ],
   [
-   1797175435,
-   18.544566
-  ],
-  [
    1797175796,
    18.544566
-  ],
-  [
-   1797175976,
-   18.05109
   ],
   [
    1797176216,
    18.05109
   ],
   [
-   1797176456,
-   18.35822
-  ],
-  [
    1797176637,
    18.739312
-  ],
-  [
-   1797176817,
-   18.483042
   ],
   [
    1797176997,
    18.010784
   ],
   [
-   1797177237,
-   18.023005
-  ],
-  [
    1797177364,
    17.720414
-  ],
-  [
-   1797177538,
-   18.201988
   ],
   [
    1797177694,
    19.222126
   ],
   [
-   1797177878,
-   19.083695
-  ],
-  [
    1797178078,
    19.018111
-  ],
-  [
-   1797178258,
-   19.224328
   ],
   [
    1797178439,
    19.136457
   ],
   [
-   1797178570,
-   19.187067
-  ],
-  [
    1797178799,
    19.187067
-  ],
-  [
-   1797178964,
-   19.981994
   ],
   [
    1797179160,
    19.981994
   ],
   [
-   1797179340,
-   19.620579
-  ],
-  [
    1797179520,
-   19.046668
-  ],
-  [
-   1797179760,
    19.046668
   ],
   [
@@ -299,23 +180,11 @@
    19.046668
   ],
   [
-   1797180181,
-   18.512621
-  ],
-  [
    1797180361,
    18.806938
   ],
   [
-   1797180541,
-   18.938896
-  ],
-  [
    1797180721,
-   19.762745
-  ],
-  [
-   1797180962,
    19.762745
   ],
   [
@@ -323,15 +192,7 @@
    19.762745
   ],
   [
-   1797181442,
-   19.762745
-  ],
-  [
    1797181623,
-   19.216102
-  ],
-  [
-   1797181863,
    19.216102
   ],
   [
@@ -339,31 +200,15 @@
    19.216102
   ],
   [
-   1797182260,
-   18.60341
-  ],
-  [
    1797182463,
    18.569686
-  ],
-  [
-   1797182644,
-   19.052155
   ],
   [
    1797182824,
    18.61972
   ],
   [
-   1797183004,
-   18.404356
-  ],
-  [
    1797183064,
-   18.288931
-  ],
-  [
-   1797183185,
    18.288931
   ],
   [
@@ -371,15 +216,7 @@
    18.288931
   ],
   [
-   1797183425,
-   18.252061
-  ],
-  [
    1797183485,
-   18.214612
-  ],
-  [
-   1797183605,
    18.214612
   ],
   [
@@ -387,15 +224,7 @@
    18.214612
   ],
   [
-   1797183845,
-   18.214612
-  ],
-  [
    1797183966,
-   18.214612
-  ],
-  [
-   1797184086,
    18.214612
   ],
   [
@@ -403,15 +232,7 @@
    18.214612
   ],
   [
-   1797184326,
-   18.214612
-  ],
-  [
    1797184446,
-   18.214612
-  ],
-  [
-   1797184566,
    18.214612
   ],
   [
@@ -419,15 +240,7 @@
    18.214612
   ],
   [
-   1797184807,
-   18.214612
-  ],
-  [
    1797185273,
-   18.214612
-  ],
-  [
-   1797185393,
    18.214612
   ],
   [
@@ -435,15 +248,7 @@
    18.214612
   ],
   [
-   1797185573,
-   18.987434
-  ],
-  [
    1797185693,
-   18.987434
-  ],
-  [
-   1797185813,
    18.987434
   ],
   [
@@ -451,15 +256,7 @@
    18.987434
   ],
   [
-   1797186054,
-   18.987434
-  ],
-  [
    1797186174,
-   18.987434
-  ],
-  [
-   1797186294,
    18.987434
   ],
   [
@@ -467,15 +264,7 @@
    18.987434
   ],
   [
-   1797186534,
-   18.987434
-  ],
-  [
    1797186654,
-   18.987434
-  ],
-  [
-   1797186774,
    18.987434
   ],
   [
@@ -483,15 +272,7 @@
    18.987434
   ],
   [
-   1797187015,
-   18.987434
-  ],
-  [
    1797187135,
-   18.987434
-  ],
-  [
-   1797187255,
    18.987434
   ],
   [
@@ -499,15 +280,7 @@
    18.987434
   ],
   [
-   1797187495,
-   18.987434
-  ],
-  [
    1797187615,
-   18.987434
-  ],
-  [
-   1797187735,
    18.987434
   ],
   [
@@ -515,15 +288,7 @@
    18.584251
   ],
   [
-   1797187915,
-   18.584251
-  ],
-  [
    1797188036,
-   18.584251
-  ],
-  [
-   1797188156,
    18.584251
   ],
   [
@@ -531,15 +296,7 @@
    18.584251
   ],
   [
-   1797188396,
-   18.584251
-  ],
-  [
    1797188516,
-   18.584251
-  ],
-  [
-   1797188636,
    18.584251
   ],
   [
@@ -547,23 +304,11 @@
    18.584251
   ],
   [
-   1797188876,
-   18.584251
-  ],
-  [
    1797188997,
    18.342868
   ],
   [
-   1797189057,
-   18.352297
-  ],
-  [
    1797189177,
-   18.352297
-  ],
-  [
-   1797189297,
    18.352297
   ],
   [
@@ -571,15 +316,7 @@
    18.352297
   ],
   [
-   1797189512,
-   18.411284
-  ],
-  [
    1797189597,
-   18.411284
-  ],
-  [
-   1797189717,
    18.411284
   ],
   [
@@ -587,15 +324,7 @@
    18.411284
   ],
   [
-   1797189957,
-   18.411284
-  ],
-  [
    1797190078,
-   18.411284
-  ],
-  [
-   1797190198,
    18.411284
   ],
   [
@@ -603,15 +332,7 @@
    18.411284
   ],
   [
-   1797190408,
-   18.161319
-  ],
-  [
    1797190464,
-   18.033565
-  ],
-  [
-   1797190597,
    18.033565
   ],
   [
@@ -619,15 +340,7 @@
    18.033565
   ],
   [
-   1797190837,
-   18.020166
-  ],
-  [
    1797190897,
-   17.878108
-  ],
-  [
-   1797191017,
    17.878108
   ],
   [
@@ -635,15 +348,7 @@
    17.878108
   ],
   [
-   1797191258,
-   17.878108
-  ],
-  [
    1797191378,
-   17.878108
-  ],
-  [
-   1797191498,
    17.878108
   ],
   [
@@ -651,15 +356,7 @@
    17.878108
   ],
   [
-   1797191738,
-   17.878108
-  ],
-  [
    1797191858,
-   17.878108
-  ],
-  [
-   1797191918,
    17.878108
   ],
   [
@@ -667,15 +364,7 @@
    17.878108
   ],
   [
-   1797192038,
-   17.878108
-  ],
-  [
    1797192098,
-   17.878108
-  ],
-  [
-   1797192158,
    17.878108
   ],
   [
@@ -683,23 +372,11 @@
    17.870347
   ],
   [
-   1797192233,
-   17.265075
-  ],
-  [
    1797192279,
    17.265075
   ],
   [
-   1797192339,
-   17.511324
-  ],
-  [
    1797192365,
-   17.874081
-  ],
-  [
-   1797192399,
    17.874081
   ],
   [
@@ -707,15 +384,7 @@
    17.874081
   ],
   [
-   1797192519,
-   17.658558
-  ],
-  [
    1797192577,
-   17.604941
-  ],
-  [
-   1797192579,
    17.604941
   ],
   [
@@ -723,15 +392,7 @@
    17.604941
   ],
   [
-   1797192699,
-   17.604941
-  ],
-  [
    1797192759,
-   17.604941
-  ],
-  [
-   1797192819,
    17.604941
   ],
   [
@@ -739,15 +400,7 @@
    17.604941
   ],
   [
-   1797192939,
-   17.604941
-  ],
-  [
    1797192999,
-   17.604941
-  ],
-  [
-   1797193059,
    17.604941
   ],
   [
@@ -755,15 +408,7 @@
    17.604941
   ],
   [
-   1797193179,
-   17.604941
-  ],
-  [
    1797193239,
-   17.604941
-  ],
-  [
-   1797193300,
    17.604941
   ],
   [
@@ -771,15 +416,7 @@
    16.887643
   ],
   [
-   1797193360,
-   16.887643
-  ],
-  [
    1797193420,
-   16.887643
-  ],
-  [
-   1797193480,
    16.887643
   ],
   [
@@ -787,15 +424,7 @@
    16.887643
   ],
   [
-   1797193600,
-   16.887643
-  ],
-  [
    1797193660,
-   16.887643
-  ],
-  [
-   1797193720,
    16.887643
   ],
   [
@@ -803,15 +432,7 @@
    16.887643
   ],
   [
-   1797193840,
-   16.670267
-  ],
-  [
    1797193900,
-   16.670267
-  ],
-  [
-   1797193960,
    16.670267
   ],
   [
@@ -819,15 +440,7 @@
    16.670267
   ],
   [
-   1797194080,
-   16.670267
-  ],
-  [
    1797194140,
-   16.670267
-  ],
-  [
-   1797194200,
    16.670267
   ],
   [
@@ -835,15 +448,7 @@
    16.670267
   ],
   [
-   1797194321,
-   16.670267
-  ],
-  [
    1797194381,
-   16.670267
-  ],
-  [
-   1797194441,
    16.670267
   ],
   [
@@ -851,15 +456,7 @@
    16.670267
   ],
   [
-   1797194561,
-   16.670267
-  ],
-  [
    1797194621,
-   16.670267
-  ],
-  [
-   1797194681,
    16.670267
   ],
   [
@@ -867,23 +464,11 @@
    16.670267
   ],
   [
-   1797194801,
-   16.59244
-  ],
-  [
    1797194834,
    16.289286
   ],
   [
-   1797194861,
-   16.217816
-  ],
-  [
    1797194862,
-   16.217816
-  ],
-  [
-   1797194921,
    16.217816
   ],
   [
@@ -891,15 +476,7 @@
    16.217816
   ],
   [
-   1797195041,
-   16.217816
-  ],
-  [
    1797195101,
-   16.217816
-  ],
-  [
-   1797195161,
    16.217816
   ],
   [
@@ -907,15 +484,7 @@
    16.217816
   ],
   [
-   1797195281,
-   16.217816
-  ],
-  [
    1797195342,
-   16.217816
-  ],
-  [
-   1797195402,
    16.217816
   ],
   [
@@ -923,15 +492,7 @@
    16.217816
   ],
   [
-   1797195522,
-   16.217816
-  ],
-  [
    1797195582,
-   16.217816
-  ],
-  [
-   1797195642,
    16.217816
   ],
   [
@@ -939,15 +500,7 @@
    16.217816
   ],
   [
-   1797195762,
-   16.217816
-  ],
-  [
    1797195822,
-   16.217816
-  ],
-  [
-   1797195882,
    16.217816
   ],
   [
@@ -955,15 +508,7 @@
    16.217816
   ],
   [
-   1797196002,
-   16.217816
-  ],
-  [
    1797196062,
-   16.217816
-  ],
-  [
-   1797196122,
    16.217816
   ],
   [
@@ -971,15 +516,7 @@
    16.217816
   ],
   [
-   1797196243,
-   16.217816
-  ],
-  [
    1797196303,
-   16.217816
-  ],
-  [
-   1797196363,
    16.217816
   ],
   [
@@ -987,15 +524,7 @@
    16.217816
   ],
   [
-   1797196483,
-   16.217816
-  ],
-  [
    1797196543,
-   16.217816
-  ],
-  [
-   1797196603,
    16.217816
   ],
   [
@@ -1003,23 +532,11 @@
    16.217816
   ],
   [
-   1797196723,
-   16.217816
-  ],
-  [
    1797196783,
    16.014517
   ],
   [
-   1797196785,
-   15.791589
-  ],
-  [
    1797196843,
-   15.791589
-  ],
-  [
-   1797196903,
    15.791589
   ],
   [
@@ -1027,15 +544,7 @@
    15.791589
   ],
   [
-   1797197023,
-   15.791589
-  ],
-  [
    1797197083,
-   15.791589
-  ],
-  [
-   1797197143,
    15.791589
   ],
   [
@@ -1043,23 +552,11 @@
    15.791589
   ],
   [
-   1797197264,
-   15.791589
-  ],
-  [
    1797197324,
    15.791589
   ],
   [
-   1797197384,
-   16.064475
-  ],
-  [
    1797197409,
-   16.726591
-  ],
-  [
-   1797197444,
    16.726591
   ],
   [
@@ -1067,23 +564,11 @@
    16.726591
   ],
   [
-   1797197564,
-   16.726591
-  ],
-  [
    1797197624,
    17.236531
   ],
   [
-   1797197629,
-   17.52499
-  ],
-  [
    1797197684,
-   17.52499
-  ],
-  [
-   1797197744,
    17.52499
   ],
   [
@@ -1091,15 +576,7 @@
    17.52499
   ],
   [
-   1797197856,
-   17.354148
-  ],
-  [
    1797197864,
-   17.354148
-  ],
-  [
-   1797197924,
    17.354148
   ],
   [
@@ -1107,15 +584,7 @@
    17.453272
   ],
   [
-   1797198022,
-   17.97823
-  ],
-  [
    1797198044,
-   17.97823
-  ],
-  [
-   1797198105,
    17.97823
   ],
   [
@@ -1123,15 +592,7 @@
    17.97823
   ],
   [
-   1797198256,
-   17.97823
-  ],
-  [
    1797198316,
-   17.97823
-  ],
-  [
-   1797198376,
    17.97823
   ],
   [
@@ -1139,15 +600,7 @@
    17.97823
   ],
   [
-   1797198496,
-   17.97823
-  ],
-  [
    1797198556,
-   17.97823
-  ],
-  [
-   1797198616,
    17.97823
   ],
   [
@@ -1155,15 +608,7 @@
    17.97823
   ],
   [
-   1797198736,
-   17.97823
-  ],
-  [
    1797198796,
-   17.97823
-  ],
-  [
-   1797198856,
    17.97823
   ],
   [
@@ -1171,15 +616,7 @@
    17.553275
   ],
   [
-   1797198916,
-   17.553275
-  ],
-  [
    1797198976,
-   17.553275
-  ],
-  [
-   1797199036,
    17.553275
   ],
   [
@@ -1187,15 +624,7 @@
    17.553275
   ],
   [
-   1797199156,
-   17.553275
-  ],
-  [
    1797199217,
-   17.553275
-  ],
-  [
-   1797199277,
    17.553275
   ],
   [
@@ -1203,15 +632,7 @@
    17.553275
   ],
   [
-   1797199397,
-   17.553275
-  ],
-  [
    1797199457,
-   17.553275
-  ],
-  [
-   1797199517,
    17.553275
   ],
   [
@@ -1219,11 +640,318 @@
    17.553275
   ],
   [
-   1797199637,
+   1797199697,
+   17.553275
+  ],
+  [
+   1797199817,
+   17.553275
+  ],
+  [
+   1797199937,
+   17.553275
+  ],
+  [
+   1797200057,
+   17.553275
+  ],
+  [
+   1797200178,
+   17.553275
+  ],
+  [
+   1797200238,
+   17.553275
+  ],
+  [
+   1797200298,
+   17.553275
+  ],
+  [
+   1797200358,
+   17.553275
+  ],
+  [
+   1797200418,
+   17.553275
+  ],
+  [
+   1797200478,
+   17.553275
+  ],
+  [
+   1797200538,
+   17.553275
+  ],
+  [
+   1797200598,
+   17.553275
+  ],
+  [
+   1797200658,
+   17.553275
+  ],
+  [
+   1797200718,
+   17.553275
+  ],
+  [
+   1797200778,
+   17.553275
+  ],
+  [
+   1797200838,
+   17.553275
+  ],
+  [
+   1797200898,
+   17.553275
+  ],
+  [
+   1797200958,
+   17.553275
+  ],
+  [
+   1797201018,
+   17.553275
+  ],
+  [
+   1797201078,
+   17.553275
+  ],
+  [
+   1797201138,
+   17.553275
+  ],
+  [
+   1797201199,
+   17.553275
+  ],
+  [
+   1797201259,
+   17.553275
+  ],
+  [
+   1797201319,
+   17.553275
+  ],
+  [
+   1797201379,
+   17.553275
+  ],
+  [
+   1797201439,
    17.553275
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "TWIN",
+   "mint": "9AgYBaBgwc2cCcuHy6PaE4adxSYeVPQpKtFhtG7hpump",
+   "reason": "skip_too_late",
+   "at": "2026-12-13T22:38:18Z",
+   "note": "skipped \u00b7 price already climbed too far",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "fomo",
+   "mint": "DgEQRVXtAQL548Z9RQ6kgJm4fvgGMD5Are2VZmPzpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:37:18Z",
+   "note": "skipped \u00b7 dev held 23%",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "MCAP",
+   "mint": "FLPXk9gyj1Zy12ML3ndjpFMF3DKojz7ynVSw5YMmpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:36:56Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "FONE",
+   "mint": "FxwumKavShS3ivLqysMsEssHKb65drc6FRCSAXirpump",
+   "reason": "overextended",
+   "at": "2026-12-13T22:31:23Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 3.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "NOXUMI",
+   "mint": "FV1wT17h5hfparX9Fs4tCL47HC8TeJk4fnVKpJhZpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:31:12Z",
+   "note": "skipped \u00b7 dev held 0.8%",
+   "after_5m_pct": -57.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "RAIL",
+   "mint": "5NxvwjEVQRU892wN87yNL6bBpXYHtHN84ubwj8raraiL",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:25:33Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -22.0
+  },
+  {
+   "kind": "reject",
+   "symbol": "QTAP",
+   "mint": "8bK4c9ooWtCKjewTqu2jx947MiC9z1kb9YeHQEEhpump",
+   "reason": "skip_too_late",
+   "at": "2026-12-13T22:24:01Z",
+   "note": "skipped \u00b7 price already climbed too far",
+   "after_5m_pct": 50.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "TikTok US",
+   "mint": "EcwC5aFEsFj2DJjpCu2uHuLpQbEJg42bft1vvRHT2Rif",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:23:51Z",
+   "note": "skipped \u00b7 dev held 42%",
+   "after_5m_pct": 298.0
+  },
+  {
+   "kind": "reject",
+   "symbol": "MrBeast",
+   "mint": "DXWe2zzjN6uashdLuUasT3p5BVgvbA1rLNVfB6Tcpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:23:07Z",
+   "note": "skipped \u00b7 dev held 23%",
+   "after_5m_pct": -7.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "XBOX",
+   "mint": "2TsLpVnFWAWnPt9XkoqqFomS6CSFPrsj3oXeeRdfpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:21:59Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -55.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "DOOMERS",
+   "mint": "E9CQFjZxsM6jRvsvU9CpTPgZ2F1x2tKk3zXBkSL8pump",
+   "reason": "overextended",
+   "at": "2026-12-13T22:20:15Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 19.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "christmasball",
+   "mint": "2qinubpKLDXofmvyxusarMDnP7eCW7UT4eDBg9Zopump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:19:59Z",
+   "note": "skipped \u00b7 dev held 20%",
+   "after_5m_pct": -81.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "SI",
+   "mint": "4xPDMEU4efqQzpUbKTXUzEbiH7ZbivJ8SLs1WYqFpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:19:01Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -57.1
+  },
+  {
+   "kind": "reject",
+   "symbol": "VAMPER",
+   "mint": "2t92Mzi5cqCqxYbwYgh2Vx7S7Xy2kf7cDPjUbK6Epump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:18:01Z",
+   "note": "skipped \u00b7 dev held 5%",
+   "after_5m_pct": -58.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "AMC",
+   "mint": "9Peneho2yxj3kC7eHDUv47tXqEiNsPn4LjzUuzjcmh7n",
+   "reason": "overextended",
+   "at": "2026-12-13T22:17:43Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -91.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "TikTok US",
+   "mint": "5Phi94LMTDgCMcBqnjvq4UvGwomCxhFkxc3r59EcxttK",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:16:23Z",
+   "note": "skipped \u00b7 dev held 42%",
+   "after_5m_pct": 0.0
+  },
+  {
+   "kind": "reject",
+   "symbol": "Susanito",
+   "mint": "F8bshvkJ9zxEFwAUBPcW3NUp4zqC7XcQvtcCsB49pump",
+   "reason": "skip_too_late",
+   "at": "2026-12-13T22:15:47Z",
+   "note": "skipped \u00b7 price already climbed too far",
+   "after_5m_pct": 20.0
+  },
+  {
+   "kind": "reject",
+   "symbol": "NOCAP",
+   "mint": "4fEaX3jEVbkAhKeFGcQsdqazgm69jcoT7gNJ8Yatpump",
+   "reason": "overextended",
+   "at": "2026-12-13T22:15:21Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -17.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "TikTok US",
+   "mint": "FydsP1UuNto3ajhadKfAarTikc95Xw2Fd1HCzTawxo87",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:15:03Z",
+   "note": "skipped \u00b7 dev held 42%",
+   "after_5m_pct": -64.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "vampurr2",
+   "mint": "ANNFwf4TX1f5xLn3q8H63bkxaETQ2FyjiohEWJbqpump",
+   "reason": "overextended",
+   "at": "2026-12-13T22:14:48Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -84.8
+  },
+  {
+   "kind": "reject",
+   "symbol": "wuf",
+   "mint": "EFMCQGuT7uMLVjwDwUkUbeL7rTLZCLYmhk1UtjTUpump",
+   "reason": "skip_too_late",
+   "at": "2026-12-13T22:13:49Z",
+   "note": "skipped \u00b7 price already climbed too far",
+   "after_5m_pct": 59.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "TikTok US",
+   "mint": "2j3MbPxSvPs9PPu3Ug9ExLcTFj6jdD2PkCWwyaRdQghv",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T22:12:17Z",
+   "note": "skipped \u00b7 dev held 42%",
+   "after_5m_pct": -63.8
+  },
+  {
+   "kind": "reject",
+   "symbol": "Clavicuilar",
+   "mint": "Dhk6Z3TnELdycPpJG9WJfhWfssdpe8EXX5P4MNyspump",
+   "reason": "overextended",
+   "at": "2026-12-13T22:08:38Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 11.1
+  },
   {
    "kind": "reject",
    "symbol": "MAKER",
@@ -1231,7 +959,7 @@
    "reason": "overextended",
    "at": "2026-12-13T22:07:44Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": null
+   "after_5m_pct": 8.8
   },
   {
    "kind": "reject",
@@ -1240,7 +968,7 @@
    "reason": "skip_low_sol",
    "at": "2026-12-13T22:07:33Z",
    "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": null
+   "after_5m_pct": 23.5
   },
   {
    "kind": "reject",
@@ -1287,217 +1015,6 @@
    "at": "2026-12-13T21:53:45Z",
    "note": "skipped \u00b7 dev held 23%",
    "after_5m_pct": -23.0
-  },
-  {
-   "kind": "reject",
-   "symbol": "Doomscroll",
-   "mint": "9N2bDHtdiJESHzc56RGACBAmMSch2hMTZDE1YFZHpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:49:51Z",
-   "note": "skipped \u00b7 dev held 10%",
-   "after_5m_pct": -76.3
-  },
-  {
-   "kind": "reject",
-   "symbol": "Doomscroll",
-   "mint": "7tDd2kiRraqK34idcXaJUDiMNC37bSG2GZ98VxVDpump",
-   "reason": "overextended",
-   "at": "2026-12-13T21:47:44Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -86.7
-  },
-  {
-   "kind": "reject",
-   "symbol": "fomo",
-   "mint": "3AjwFMP2cWGb1WPq6A591xm7gjNBkR2AaU1KA7y3pump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:46:27Z",
-   "note": "skipped \u00b7 dev held 23%",
-   "after_5m_pct": -50.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "PLAYERPAD",
-   "mint": "CAQ7YWBb7aHM3h6xV2ZQr1aQx4soxFkcass8B8fnpump",
-   "reason": "overextended",
-   "at": "2026-12-13T21:45:28Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -15.5
-  },
-  {
-   "kind": "reject",
-   "symbol": "PATCH",
-   "mint": "67a7KSywwPhKKDKJ9vgNBbJMhZbdWPtPqgPB3B8Ppump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:41:43Z",
-   "note": "skipped \u00b7 dev held 1%",
-   "after_5m_pct": null
-  },
-  {
-   "kind": "reject",
-   "symbol": "FOUR",
-   "mint": "4duLjE359JkRvVM5pFBkLfzMSUAtwTmCN6jLCkJ4Four",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:41:31Z",
-   "note": "skipped \u00b7 dev held 1.0%",
-   "after_5m_pct": null
-  },
-  {
-   "kind": "reject",
-   "symbol": "LASTBEAT",
-   "mint": "EKywAokGv5twykUWKveGMXpwR2WfS2Gnn9BQ3d46BEAT",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:41:03Z",
-   "note": "skipped \u00b7 dev held 2%",
-   "after_5m_pct": null
-  },
-  {
-   "kind": "trade",
-   "symbol": "Megafone",
-   "mint": "DriCdqf38uza4aPQ5VXFoWifBrP5FCtUrC19Sefwpump",
-   "pnl_sol": 0.624083,
-   "pnl_pct": 71.69,
-   "reason": "time_stop",
-   "at": "2026-12-13T21:40:22Z",
-   "note": "bought \u00b7 sold +72%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "BURNBALL",
-   "mint": "HZDC3P8P22AEB54VMhpEzheKR79uTwPe8Nek3ZiNpump",
-   "reason": "risk:creator history of rugged tokens",
-   "at": "2026-12-13T21:38:41Z",
-   "note": "skipped \u00b7 creator history of rugged tokens",
-   "after_5m_pct": null
-  },
-  {
-   "kind": "trade",
-   "symbol": "testicle",
-   "mint": "GL5L72AC5QSEaw8rKcpM9ki5gVksMrta7GrugX17pump",
-   "pnl_sol": -0.170843,
-   "pnl_pct": -19.62,
-   "reason": "trailing_stop",
-   "at": "2026-12-13T21:37:36Z",
-   "note": "bought \u00b7 sold -20%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "CALLDROP",
-   "mint": "2e1Rmgnx5u6xAzQMUQxdXP6ce2KLB4PRmzd4dWUgpump",
-   "reason": "overextended",
-   "at": "2026-12-13T21:35:38Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": 26.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "Snowpad",
-   "mint": "8hmWLUF5n9FskvDYKHdDpYXhfPQzBucDt22vxe5qpump",
-   "reason": "skip_low_sol",
-   "at": "2026-12-13T21:34:11Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -64.0
-  },
-  {
-   "kind": "trade",
-   "symbol": "Discipline",
-   "mint": "yPKdGNBD41vWouG1Dp6cMF1oLtAc9eN4TeUEmz3pump",
-   "pnl_sol": 0.7984,
-   "pnl_pct": 91.71,
-   "reason": "time_stop",
-   "at": "2026-12-13T21:33:49Z",
-   "note": "bought \u00b7 sold +92%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "fomo",
-   "mint": "9Sm6rmY4uRCyeDbfRwbdPSNYWVyCDhVt9Swps5fJpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:32:31Z",
-   "note": "skipped \u00b7 dev held 24%",
-   "after_5m_pct": -18.7
-  },
-  {
-   "kind": "reject",
-   "symbol": "GTA6 Coin",
-   "mint": "EPuUr1dTCJwPHZeRzsH1spn6hbcTaYqhsteuafACpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:32:25Z",
-   "note": "skipped \u00b7 dev held 21%",
-   "after_5m_pct": -51.9
-  },
-  {
-   "kind": "trade",
-   "symbol": "HONSE",
-   "mint": "9LSfv54RLmdUhk1BpZNiFDuoYmJKiWfGkKExqXRbpump",
-   "pnl_sol": 0.935002,
-   "pnl_pct": 107.4,
-   "reason": "take_profit",
-   "at": "2026-12-13T21:30:09Z",
-   "note": "bought \u00b7 sold +107%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "snowball",
-   "mint": "GZr4joSShhLD3U6NR3s8nvvvd5xSK9Ro4fyuUXgppump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:30:09Z",
-   "note": "skipped \u00b7 dev held 3%",
-   "after_5m_pct": -52.7
-  },
-  {
-   "kind": "reject",
-   "symbol": "CALLDROP",
-   "mint": "HFZJfGhHpZ7Ug1ETDCfrdUD9M7sshk6dP2Ju5DH7pump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:28:07Z",
-   "note": "skipped \u00b7 dev held 5%",
-   "after_5m_pct": -70.5
-  },
-  {
-   "kind": "reject",
-   "symbol": "Claude AI",
-   "mint": "6MecSwovJm8najJJSKmmPLQL81xr9AaWsYCxvUGJMPD5",
-   "reason": "overextended",
-   "at": "2026-12-13T21:27:54Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -1.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "HONSE",
-   "mint": "556W5QT3dV3hA5CFvCvfww1rP8dauQ5K39W2anRxpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:26:43Z",
-   "note": "skipped \u00b7 dev held 9%",
-   "after_5m_pct": -79.7
-  },
-  {
-   "kind": "reject",
-   "symbol": "MINER",
-   "mint": "F8d13WF78x1BeoNin7dxoyAfEgYnzrjqCKdtthnppump",
-   "reason": "overextended",
-   "at": "2026-12-13T21:24:38Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": 0.0
-  },
-  {
-   "kind": "reject",
-   "symbol": "Rockstar",
-   "mint": "3Q2kJVgj7uKoyTtHqWxjhSed4DBDouY44YWFLjJLpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-13T21:24:27Z",
-   "note": "skipped \u00b7 dev held 24%",
-   "after_5m_pct": -23.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "BID",
-   "mint": "2ewXoDQw6cxmWJSVnNSTuhWb3a9tbx6QR1s5Y7RJpump",
-   "reason": "skip_low_sol",
-   "at": "2026-12-13T21:23:43Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -53.4
   }
  ],
  "xbuzz_daily": {
@@ -1505,5 +1022,5 @@
  },
  "positions": {},
  "started_at": "2026-12-12T19:07:41Z",
- "updated_at": "2026-12-13T22:08:17Z"
+ "updated_at": "2026-12-13T22:38:19Z"
 }
