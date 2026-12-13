@@ -79,10 +79,11 @@ def score(trades: list[dict], tracks: list, latency_s: float, since: str = SINCE
 
 
 # ---- round two (picked 2026-12-13 from coins recorded before SINCE2; fixed, do not tune on the results) ----------------------
-SINCE2 = "2026-12-13T21:45:00Z"
+SINCE2 = "2026-12-13T21:36:00Z"
+MAX_BUY_MULT = 2.5                                      # price at the order / price at launch
 MIN_LAUNCH_PCT = 5.0                                    # the creator bought at least this % of the supply in the launch transaction
 HOT_SHARE, HOT_WINDOW_S, HOT_MIN_COINS, SETTLE_S = 0.41, 1800.0, 8, 600.0
-CHECKS2 = {"launch_buy": f"Creator bought {MIN_LAUNCH_PCT:g}%+ at launch", "hot": "Hot market in the last 30 minutes"}
+CHECKS2 = {"early": f"Price under {MAX_BUY_MULT:g}x launch when buying", "launch_buy": f"Creator bought {MIN_LAUNCH_PCT:g}%+ at launch", "hot": "Hot market in the last 30 minutes"}
 
 
 def hot_market(tracks: list, now: float) -> bool | None:
@@ -91,12 +92,21 @@ def hot_market(tracks: list, now: float) -> bool | None:
     return sum(done) / len(done) > HOT_SHARE if len(done) >= HOT_MIN_COINS else None
 
 
+def early_buy(p, t_dec: float) -> bool | None:
+    """Was the newest price known when the order went out still under MAX_BUY_MULT times the launch price?"""
+    i = bisect_right(p.ts, t_dec) - 1
+    return p.px[i] / p.cp < MAX_BUY_MULT if i >= 0 and not p.cmp[i] and p.cp > 0 else None
+
+
 def score2(trades: list[dict], tracks: list, wallet_rows: list[dict], latency_s: float, since: str = SINCE2) -> dict:
     """Closed trades opened since `since`, split by the round-two checks. A trade without the needed data is left out of that check."""
     took = {r["mint"]: float(r["creator_launch_pct"]) for r in wallet_rows if r.get("status") == "ok"}
+    by_mint = {t.mint: t for t in tracks}
     new = [r for r in trades if r["opened_at"] >= since]
-    res = [(float(r["pnl_pct"]), {"launch_buy": took[r["mint"]] >= MIN_LAUNCH_PCT if r["mint"] in took else None,
-                                  "hot": hot_market(tracks, epoch(r["opened_at"]) - latency_s)}) for r in new]
+    sent = lambda r: epoch(r["opened_at"]) - latency_s
+    res = [(float(r["pnl_pct"]), {"early": early_buy(by_mint[r["mint"]], sent(r) - by_mint[r["mint"]].created) if r["mint"] in by_mint else None,
+                                  "launch_buy": took[r["mint"]] >= MIN_LAUNCH_PCT if r["mint"] in took else None,
+                                  "hot": hot_market(tracks, sent(r))}) for r in new]
     return {"since": since, "trades": len(res), "rows": [
         {"key": k, "label": lab, "keep": _side([x for x, e in res if e[k] is True]), "skip": _side([x for x, e in res if e[k] is False])}
         for k, lab in CHECKS2.items()]}
