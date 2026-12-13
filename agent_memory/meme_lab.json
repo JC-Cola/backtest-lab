@@ -1,146 +1,146 @@
 {
- "at": "2026-12-13T04:45:52Z",
- "launches": 4824,
- "candidates": 480,
+ "at": "2026-12-13T05:16:12Z",
+ "launches": 4929,
+ "candidates": 495,
  "tested": 558,
- "profitable_both": 12,
+ "profitable_both": 16,
  "current": {
   "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-  "n": 182,
-  "win": 46,
+  "n": 190,
+  "win": 45,
   "exp_pct": 1.54,
-  "h1_usd": 29.27,
-  "h2_usd": 40.8
+  "h1_usd": 38.67,
+  "h2_usd": 34.53
  },
  "top": [
   {
    "name": "buy at 2-3x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 300s \u00b7 trail 25%",
-   "n": 146,
+   "n": 153,
    "win": 38,
-   "exp_pct": 4.48,
-   "h1_usd": 28.33,
-   "h2_usd": 135.13
+   "exp_pct": 3.75,
+   "h1_usd": 48.4,
+   "h2_usd": 94.99
   },
   {
    "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 300s \u00b7 trail 25%",
-   "n": 182,
+   "n": 190,
    "win": 39,
-   "exp_pct": 2.61,
-   "h1_usd": -41.88,
-   "h2_usd": 160.58
-  },
-  {
-   "name": "buy at 2-4x while still being bought | TP +100 \u00b7 SL -25 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 191,
-   "win": 39,
-   "exp_pct": -1.97,
-   "h1_usd": -69.38,
-   "h2_usd": -24.75
+   "exp_pct": 2.2,
+   "h1_usd": -21.8,
+   "h2_usd": 126.24
   },
   {
    "name": "buy at 2-4x, dev up to 10% | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 274,
+   "n": 284,
    "win": 42,
-   "exp_pct": -2.29,
-   "h1_usd": -14.45,
-   "h2_usd": -142.62
+   "exp_pct": -2.13,
+   "h1_usd": -12.98,
+   "h2_usd": -138.37
   },
   {
-   "name": "buy at 2-4x after a 10s pause, dev holds nothing | TP +50 \u00b7 SL -25 \u00b7 max 120s \u00b7 trail 25%",
-   "n": 157,
-   "win": 31,
-   "exp_pct": -3.24,
-   "h1_usd": -99.38,
-   "h2_usd": -27.94
+   "name": "buy at 2-4x while still being bought | TP +100 \u00b7 SL -25 \u00b7 max 60s \u00b7 trail 25%",
+   "n": 197,
+   "win": 38,
+   "exp_pct": -2.56,
+   "h1_usd": -55.41,
+   "h2_usd": -70.67
+  },
+  {
+   "name": "buy at 2x+ | TP +50 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
+   "n": 295,
+   "win": 44,
+   "exp_pct": -3.11,
+   "h1_usd": -124.1,
+   "h2_usd": -104.98
   }
  ],
  "checks": {
   "since": "2026-12-12T21:10:00Z",
-  "trades": 85,
+  "trades": 92,
   "no_track": 0,
   "rows": [
    {
     "key": "sol",
     "label": "At least 22 SOL already in the coin",
     "keep": {
-     "n": 44,
-     "win": 50,
-     "avg": 9.51
+     "n": 46,
+     "win": 52,
+     "avg": 11.22
     },
     "skip": {
-     "n": 41,
+     "n": 46,
      "win": 37,
-     "avg": -9.6
+     "avg": -9.94
     }
    },
    {
     "key": "top10",
     "label": "Top 10 holders own 24% or less",
     "keep": {
-     "n": 54,
-     "win": 44,
-     "avg": 2.7
+     "n": 59,
+     "win": 46,
+     "avg": 3.78
     },
     "skip": {
-     "n": 31,
+     "n": 33,
      "win": 42,
-     "avg": -3.89
+     "avg": -4.98
     }
    },
    {
     "key": "run",
     "label": "Up 14% or less in the last 10s",
     "keep": {
-     "n": 44,
-     "win": 41,
-     "avg": -3.74
+     "n": 48,
+     "win": 46,
+     "avg": -1.13
     },
     "skip": {
-     "n": 41,
-     "win": 46,
-     "avg": 4.62
+     "n": 44,
+     "win": 43,
+     "avg": 2.57
     }
    },
    {
     "key": "creator",
     "label": "No earlier launch by this creator",
     "keep": {
-     "n": 55,
-     "win": 53,
-     "avg": 9.48
+     "n": 58,
+     "win": 55,
+     "avg": 10.89
     },
     "skip": {
-     "n": 30,
-     "win": 27,
-     "avg": -16.56
+     "n": 34,
+     "win": 26,
+     "avg": -16.85
     }
    },
    {
     "key": "name",
     "label": "No same-ticker launch in the past hour",
     "keep": {
-     "n": 56,
-     "win": 43,
-     "avg": -2.55
+     "n": 60,
+     "win": 45,
+     "avg": -1.71
     },
     "skip": {
-     "n": 29,
-     "win": 45,
-     "avg": 5.78
+     "n": 32,
+     "win": 44,
+     "avg": 5.05
     }
    },
    {
     "key": "all",
     "label": "All five checks pass",
     "keep": {
-     "n": 4,
-     "win": 75,
-     "avg": 20.85
+     "n": 5,
+     "win": 80,
+     "avg": 23.69
     },
     "skip": {
-     "n": 81,
-     "win": 42,
-     "avg": -0.72
+     "n": 87,
+     "win": 43,
+     "avg": -0.69
     }
    }
   ]
