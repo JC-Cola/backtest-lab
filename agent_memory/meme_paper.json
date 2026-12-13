@@ -1,50 +1,50 @@
 {
  "account": {
   "start_bankroll_sol": 8.703706,
-  "cash": 11.225218716573346
+  "cash": 11.115340429814974
  },
  "stats": {
-  "equity": 11.225219,
-  "spot_equity": 11.225219,
-  "cash": 11.225219,
-  "trades": 69,
-  "wins": 36,
-  "win_rate": 0.5217,
-  "total_pnl_sol": 2.521513,
-  "avg_win_sol": 0.22025,
-  "avg_loss_sol": -0.163863,
+  "equity": 11.11534,
+  "spot_equity": 11.11534,
+  "cash": 11.11534,
+  "trades": 72,
+  "wins": 37,
+  "win_rate": 0.5139,
+  "total_pnl_sol": 2.411634,
+  "avg_win_sol": 0.21513,
+  "avg_loss_sol": -0.15852,
   "max_drawdown_sol": 1.096599,
   "max_drawdown_pct": 9.276,
   "equity_peak": 11.82228,
   "rejects": {
-   "creator_holds_gt_limit": 72,
-   "overextended": 58,
+   "creator_holds_gt_limit": 76,
+   "overextended": 60,
    "risk:copycat token": 1,
    "risk:creator history of rugged tokens": 7,
    "top10_holders_gt_limit": 28
   },
   "skips": {
-   "curve_anomaly": 341,
-   "mayhem_mode": 1337
+   "curve_anomaly": 353,
+   "mayhem_mode": 1386
   },
   "counters": {
-   "candidates": 235,
-   "entries": 69,
-   "exits": 69,
-   "rug_passed": 69,
-   "tokens_seen": 3592
+   "candidates": 244,
+   "entries": 72,
+   "exits": 72,
+   "rug_passed": 72,
+   "tokens_seen": 3820
   }
  },
  "internal": {
-  "n_wins": 36,
-  "gross_win": 7.928984184658364,
-  "gross_loss": 5.407471468085007,
-  "total_pnl": 2.5215127165733553,
-  "n_trades": 69,
-  "sessions": 1,
+  "n_wins": 37,
+  "gross_win": 7.959822641167959,
+  "gross_loss": 5.548188211352974,
+  "total_pnl": 2.411634429814984,
+  "n_trades": 72,
+  "sessions": 2,
   "best_pnl": 1.0551120178372089,
   "worst_pnl": -0.3799900310291024,
-  "event_seq": 138,
+  "event_seq": 144,
   "n_unverified": 2,
   "unverified_pnl": 0.03950135507400748,
   "max_unobserved_s": 0.0
@@ -1085,9 +1085,205 @@
   [
    1797122823,
    11.225219
+  ],
+  [
+   1797125035,
+   11.225219
+  ],
+  [
+   1797125095,
+   11.225219
+  ],
+  [
+   1797125155,
+   11.225219
+  ],
+  [
+   1797125215,
+   11.225219
+  ],
+  [
+   1797125275,
+   11.225219
+  ],
+  [
+   1797125335,
+   11.12046
+  ],
+  [
+   1797125370,
+   11.109358
+  ],
+  [
+   1797125395,
+   11.109358
+  ],
+  [
+   1797125455,
+   11.109358
+  ],
+  [
+   1797125515,
+   11.109358
+  ],
+  [
+   1797125575,
+   11.109358
+  ],
+  [
+   1797125635,
+   11.109358
+  ],
+  [
+   1797125695,
+   11.109358
+  ],
+  [
+   1797125755,
+   11.109358
+  ],
+  [
+   1797125815,
+   11.109358
+  ],
+  [
+   1797125875,
+   11.109358
+  ],
+  [
+   1797125935,
+   11.13371
+  ],
+  [
+   1797125964,
+   11.084502
+  ],
+  [
+   1797125995,
+   11.084502
+  ],
+  [
+   1797126055,
+   11.084502
+  ],
+  [
+   1797126116,
+   11.084502
+  ],
+  [
+   1797126176,
+   11.084502
+  ],
+  [
+   1797126236,
+   11.084502
+  ],
+  [
+   1797126296,
+   11.084502
+  ],
+  [
+   1797126356,
+   11.111751
+  ],
+  [
+   1797126360,
+   11.11534
+  ],
+  [
+   1797126416,
+   11.11534
+  ],
+  [
+   1797126476,
+   11.11534
   ]
  ],
  "recent": [
+  {
+   "kind": "trade",
+   "symbol": "wifmas",
+   "mint": "GCbvFbX77n39F2KUTqkh8NDztu2NGyGMJmqiXHnupump",
+   "pnl_sol": 0.030838,
+   "pnl_pct": 7.08,
+   "reason": "time_stop",
+   "at": "2026-12-13T01:46:00Z",
+   "note": "bought \u00b7 sold +7%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "POOP",
+   "mint": "E3UnsGbqv3cwgSSxzayBiX7q5swz3zn6TKx2xY4Zpump",
+   "reason": "overextended",
+   "at": "2026-12-13T01:42:13Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -83.4
+  },
+  {
+   "kind": "trade",
+   "symbol": "WASH",
+   "mint": "2WwNtjWaatzxZVDsZpaKbBDbi2xRYo1MwgsuiUzCpump",
+   "pnl_sol": -0.024856,
+   "pnl_pct": -5.71,
+   "reason": "trailing_stop",
+   "at": "2026-12-13T01:39:24Z",
+   "note": "bought \u00b7 sold -6%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "CONCENTRIC",
+   "mint": "5XQ4MLPCvCHzdWYMNr2trnDBXMxBMRXFWdAFuV1mpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T01:36:07Z",
+   "note": "skipped \u00b7 dev held 15%",
+   "after_5m_pct": 1.1
+  },
+  {
+   "kind": "reject",
+   "symbol": "CI",
+   "mint": "GXQqyVqcLCLD4XiHWdfS8RQaUqQ9AGcfFrKZMpKkpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T01:29:37Z",
+   "note": "skipped \u00b7 dev held 14%",
+   "after_5m_pct": 159.5
+  },
+  {
+   "kind": "trade",
+   "symbol": "BlueDraft",
+   "mint": "CwFu5yGSjYKF3NxyakdVpWKMPn45hf4dYA4Ye9ubpump",
+   "pnl_sol": -0.115861,
+   "pnl_pct": -26.61,
+   "reason": "time_stop",
+   "at": "2026-12-13T01:29:30Z",
+   "note": "bought \u00b7 sold -27%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "FLOOR",
+   "mint": "Hxo4Wv19fcGTQN5YbEDS5a9ghEBDNwcSXMfoCcYypump",
+   "reason": "overextended",
+   "at": "2026-12-13T01:29:15Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -34.8
+  },
+  {
+   "kind": "reject",
+   "symbol": "XQC",
+   "mint": "Ds9seMjFKQJKbybodzDBoSZGjSQio9re7ojCez9fRtwQ",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T01:29:04Z",
+   "note": "skipped \u00b7 dev held 2%",
+   "after_5m_pct": -9.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "CI",
+   "mint": "EFM5ZePDsX6ho1Bs7jocPiyro3c54pkWuVmRHeNGpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-13T01:25:47Z",
+   "note": "skipped \u00b7 dev held 13%",
+   "after_5m_pct": -82.0
+  },
   {
    "kind": "reject",
    "symbol": "STUART",
@@ -1285,101 +1481,12 @@
    "at": "2026-12-13T00:10:57Z",
    "note": "skipped \u00b7 already past the max multiple",
    "after_5m_pct": -30.3
-  },
-  {
-   "kind": "trade",
-   "symbol": "CTO",
-   "mint": "DVYDAuPLHHQZZ8XqwcrwgLBjCHoYGFRKNNG7Vfispump",
-   "pnl_sol": -0.170116,
-   "pnl_pct": -39.07,
-   "reason": "stop_loss",
-   "at": "2026-12-13T00:09:56Z",
-   "note": "bought \u00b7 sold -39%"
-  },
-  {
-   "kind": "trade",
-   "symbol": "CTO",
-   "mint": "J3U3SLpSGfaG1zYqd611X9geGE8iu69kaRMomx3Xpump",
-   "pnl_sol": -0.337214,
-   "pnl_pct": -77.45,
-   "reason": "stop_loss",
-   "at": "2026-12-13T00:08:34Z",
-   "note": "bought \u00b7 sold -77%",
-   "x_posts": 20
-  },
-  {
-   "kind": "trade",
-   "symbol": "Yonezu",
-   "mint": "HKzRsWvRrhi7ThUDPHyfqeUsQSEwewZ2vVbJBZoapump",
-   "pnl_sol": -0.194495,
-   "pnl_pct": -44.67,
-   "reason": "stop_loss",
-   "at": "2026-12-13T00:06:12Z",
-   "note": "bought \u00b7 sold -45%",
-   "x_posts": 0
-  },
-  {
-   "kind": "trade",
-   "symbol": "CLAYPET",
-   "mint": "96PEKKDWVk1SZMfbEJPt9MYLhGE8pSQtxNPjnk1Zpump",
-   "pnl_sol": 0.395096,
-   "pnl_pct": 90.75,
-   "reason": "take_profit",
-   "at": "2026-12-13T00:02:48Z",
-   "note": "bought \u00b7 sold +91%",
-   "x_posts": 4
-  },
-  {
-   "kind": "reject",
-   "symbol": "CLAYPET",
-   "mint": "E43eqYYQPTczSRnVGaiHiiybjHBF5xUTwg5KWfwepump",
-   "reason": "overextended",
-   "at": "2026-12-13T00:01:49Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": 103.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "SOVRA",
-   "mint": "4tALW2CiZQ8TbgSfc7ZcfbyHsyMXgimpGvXXwwEcpump",
-   "reason": "overextended",
-   "at": "2026-12-12T23:59:07Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": 3.0
-  },
-  {
-   "kind": "reject",
-   "symbol": "FOIL",
-   "mint": "PtYDb4uwSLmTZQCDCReDSZNnmTg5J9t3B3rdrNJpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-12T23:58:29Z",
-   "note": "skipped \u00b7 dev held 3%",
-   "after_5m_pct": -70.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "NAKAMOTO",
-   "mint": "HaAURRNQv66Us92opBcJmL9KRL3QHh8LUcC3EDKHpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-12T23:57:13Z",
-   "note": "skipped \u00b7 dev held 3%",
-   "after_5m_pct": -55.8
-  },
-  {
-   "kind": "trade",
-   "symbol": "drinkcat",
-   "mint": "DWt9kfy5VVqrAekxr7YZTM7mGxRXDdf91hWjWNqNpump",
-   "pnl_sol": -0.059175,
-   "pnl_pct": -13.59,
-   "reason": "time_stop",
-   "at": "2026-12-12T23:55:10Z",
-   "note": "bought \u00b7 sold -14%"
   }
  ],
  "xbuzz_daily": {
-  "2026-12-13": 18
+  "2026-12-13": 21
  },
  "positions": {},
  "started_at": "2026-12-12T19:07:41Z",
- "updated_at": "2026-12-13T00:47:41Z"
+ "updated_at": "2026-12-13T01:48:56Z"
 }
