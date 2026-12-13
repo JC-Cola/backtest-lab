@@ -620,3 +620,22 @@ def test_watch_checks_never_reach_the_bot():
     for f in os.listdir(root):
         if f.endswith(".py") and f != "watch.py":
             assert "import watch" not in open(os.path.join(root, f)).read()
+
+
+def test_round_two_checks_split_new_trades_without_lookahead():
+    from types import SimpleNamespace as N
+    from meme import watch
+    t0 = watch.epoch(watch.SINCE2) + 5000
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+    coins = [N(created=t0 - 900 - i, maxmult=5.0) for i in range(6)] + [N(created=t0 - 900, maxmult=2.5) for _ in range(4)]
+    assert watch.hot_market(coins, t0) is True
+    assert watch.hot_market(coins, t0 - 400) is None                    # their ten minutes are not over yet: unknown
+    cold = [N(created=c.created, maxmult=2.5) for c in coins]
+    assert watch.hot_market(cold, t0) is False and watch.hot_market(coins[:7], t0) is None
+    rows = [{"mint": m, "opened_at": iso(t), "pnl_pct": p} for m, t, p in
+            (("a", t0, "50"), ("b", t0, "-40"), ("c", t0, "10"), ("a", t0 - 9000, "999"))]
+    wal = [{"mint": "a", "status": "ok", "creator_launch_pct": "5.0"}, {"mint": "b", "status": "ok", "creator_launch_pct": "4.9"},
+           {"mint": "c", "status": "history_too_long", "creator_launch_pct": ""}]
+    d = watch.score2(rows, coins, wal, 1.0)
+    assert d["trades"] == 3 and d["rows"][0]["keep"] == {"n": 1, "win": 100, "avg": 50.0} and d["rows"][0]["skip"]["avg"] == -40.0
+    assert d["rows"][1]["keep"]["n"] == 3

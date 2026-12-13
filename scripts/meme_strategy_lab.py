@@ -196,11 +196,15 @@ def run_ember(cands):
     return out
 
 
-def watch_checks(alltr, trades_csv) -> dict | None:
+def watch_checks(alltr, trades_csv, wallets_csv="") -> dict | None:
     """Real paper trades split by the watch-only entry checks (meme/watch.py); None if there is nothing to read."""
     try:
+        wal = []
+        if os.path.exists(wallets_csv):
+            with open(wallets_csv, newline="") as f:
+                wal = list(csv.DictReader(f))
         with open(trades_csv, newline="") as f:
-            return watch.score(list(csv.DictReader(f)), alltr, LAT)
+            return watch.score2(list(csv.DictReader(f)), alltr, wal, LAT)
     except (OSError, KeyError, ValueError) as e:
         print(f"watch checks skipped: {type(e).__name__}: {e}")
         return None
@@ -253,6 +257,7 @@ def main(argv=None):
     ap.add_argument("--tracks", default=os.path.join(ROOT, "data", "meme", "tracks"))
     ap.add_argument("--trades", default=os.path.join(ROOT, CFG["paths"]["trades"]))
     ap.add_argument("--fast", default=os.path.join(ROOT, CFG["paths"]["fast"]))
+    ap.add_argument("--wallets", default=os.path.join(ROOT, "agent_memory", "meme_wallets.csv"))
     ap.add_argument("--json")
     ap.add_argument("--summary", help="write the small dashboard summary here")
     a = ap.parse_args(argv)
@@ -265,7 +270,7 @@ def main(argv=None):
     if a.json:
         json.dump({"ember": e}, open(a.json, "w"), indent=1)
 
-    checks = watch_checks(alltr, a.trades)
+    checks = watch_checks(alltr, a.trades, a.wallets)
     if checks:
         print(f"\n=== WATCH-ONLY CHECKS on {checks['trades']} real paper trades since {checks['since']} ===")
         for r in checks["rows"]:

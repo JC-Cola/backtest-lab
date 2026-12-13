@@ -76,3 +76,27 @@ def score(trades: list[dict], tracks: list, latency_s: float, since: str = SINCE
     rows = [{"key": k, "label": lab, "keep": _side([x for x, e in res if e[k] is True]),
              "skip": _side([x for x, e in res if e[k] is False])} for k, lab in CHECKS.items()]
     return {"since": since, "trades": len(res), "no_track": missing, "rows": rows}
+
+
+# ---- round two (picked 2026-12-13 from coins recorded before SINCE2; fixed, do not tune on the results) ----------------------
+SINCE2 = "2026-12-13T21:45:00Z"
+MIN_LAUNCH_PCT = 5.0                                    # the creator bought at least this % of the supply in the launch transaction
+HOT_SHARE, HOT_WINDOW_S, HOT_MIN_COINS, SETTLE_S = 0.41, 1800.0, 8, 600.0
+CHECKS2 = {"launch_buy": f"Creator bought {MIN_LAUNCH_PCT:g}%+ at launch", "hot": "Hot market in the last 30 minutes"}
+
+
+def hot_market(tracks: list, now: float) -> bool | None:
+    """Of the coins that reached 2x and whose ten minutes ended in the last half hour, did more than HOT_SHARE reach 4x?"""
+    done = [p.maxmult >= 4 for p in tracks if p.maxmult >= 2 and now - HOT_WINDOW_S <= p.created + SETTLE_S <= now]
+    return sum(done) / len(done) > HOT_SHARE if len(done) >= HOT_MIN_COINS else None
+
+
+def score2(trades: list[dict], tracks: list, wallet_rows: list[dict], latency_s: float, since: str = SINCE2) -> dict:
+    """Closed trades opened since `since`, split by the round-two checks. A trade without the needed data is left out of that check."""
+    took = {r["mint"]: float(r["creator_launch_pct"]) for r in wallet_rows if r.get("status") == "ok"}
+    new = [r for r in trades if r["opened_at"] >= since]
+    res = [(float(r["pnl_pct"]), {"launch_buy": took[r["mint"]] >= MIN_LAUNCH_PCT if r["mint"] in took else None,
+                                  "hot": hot_market(tracks, epoch(r["opened_at"]) - latency_s)}) for r in new]
+    return {"since": since, "trades": len(res), "rows": [
+        {"key": k, "label": lab, "keep": _side([x for x, e in res if e[k] is True]), "skip": _side([x for x, e in res if e[k] is False])}
+        for k, lab in CHECKS2.items()]}
