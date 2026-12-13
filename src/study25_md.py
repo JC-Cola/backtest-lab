@@ -16,8 +16,8 @@ def verdict(R):
                 f"{'PASS' if dc['pass'] else 'FAIL'} against 1.5..4.0." if dc else "No data check recorded."))
     passed = h["passed"]
     if not passed:
-        return ("**No rule passes the gate on the held-out window (2021-01-04 to 2026-11-30): ranking stocks against each other on intraday "
-                "returns does not make money after costs here.** Nothing changes in live trading.")
+        return ("**No rule passes the gate on the held-out window (2021-01-04 to 2026-11-30): none of the three shows a profit after costs "
+                "that can be told apart from luck.** Nothing changes in live trading.")
     frag = [k for k in passed if h["rules"][k]["fragile"]]
     return (f"**{len(passed)} of 3 rules pass the gate: {', '.join(passed)}.** "
             + (f"Fragile (break-even under 3 bp per side): {', '.join(frag)}. " if frag else "")
@@ -53,6 +53,8 @@ def section(title, h):
     for k, nm in (("r1_vw", "dollar-volume weights"), ("r1_ew", "equal weights")):
         v = h["r1"][k]
         L.append(f"- {nm}: gross {f2(v['gross']['mean_bp'])} bp/day, net 1x {f2(v['net_1x']['mean_bp'])} bp/day.")
+    ex = {k: len(h["rules"][k]["exits"]) for k in ("R3", "R4")}
+    L += ["", f"Held names whose prices ended before the next rebalance, over all dates computed (closed at the last price, which understates losses on failed firms): {ex}."]
     big = {k: len(h["rules"][k]["big_moves_over_50pct"]) for k in ("R2", "R3", "R4")}
     L += ["", f"Moves beyond +-50% in held names (listed in the JSON, not clipped): {big}.", ""]
     return L
@@ -65,6 +67,11 @@ def markdown(R):
     if dc:
         L += ["## Data check (R1, not a test)", "", f"Gross, dollar-volume weights, {dc['window'][0]} to {dc['window'][1]}: {dc['bp_per_day']:.2f} bp/day (t {dc['t']:.2f}); "
               f"required 1.5 to 4.0: {'PASS' if dc['pass'] else 'FAIL'}. By year: " + ", ".join(f"{y} {v:.2f}" for y, v in dc["by_year_bp"].items()) + ".", ""]
+    import study25_data as DT
+    L += ["## Data notes", "", "- Ticker periods blanked because they belonged to another company (decided before any result): "
+          + ", ".join(f"{s} {a}..{b}" for s, a, b in DT.TICKER_FIXES) + ".",
+          "- About 3% of 2016 and 2% of 2017 member stock-days have no prices (13 and 7 renamed tickers). 2021 onward is at least 99.9% covered.",
+          "- The membership file ends 2026-08-18 and is carried forward to 2026-11-30.", ""]
     if "held_out" in R:
         L += section("Held-out", R["held_out"])
     if "search" in R:
