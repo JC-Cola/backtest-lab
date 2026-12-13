@@ -51,6 +51,11 @@ def enough_sol(real_sol: float, cfg: dict) -> bool:
     return real_sol >= cfg.get("min_sol_at_buy", 0.0)
 
 
+def early_enough(price: float, creation_price: float, cfg: dict) -> bool:
+    """Checked once, when the buy would go out: the price must still be under this multiple of the launch price."""
+    return mcap_multiple(price, creation_price) < cfg.get("max_mult_at_buy", 1e9)
+
+
 def can_enter(cash: float, n_open: int, already_open: bool, size: float, priority_fee: float, max_open: int) -> str | None:
     """None if an entry is allowed, else the skip reason."""
     if already_open:

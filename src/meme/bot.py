@@ -283,6 +283,8 @@ class Bot(HealthMixin):
         sh = self.shadows.get(tok.mint)
         if not strategy.enough_sol(sh.last_sol if sh else 0.0, self.scfg):
             return self.set_outcome(tok.mint, "skip_low_sol")
+        if not strategy.early_enough(sh.last_price if sh else 1e9, tok.creation_price, self.scfg):
+            return self.set_outcome(tok.mint, "skip_too_late")
         n_open = len(self.ledger.positions) + self.pending_entries
         cash = self.ledger.cash - self.pending_entries * (size + prio)
         why = strategy.can_enter(cash, n_open, tok.mint in self.ledger.positions, size, prio, self.acfg["max_open"])

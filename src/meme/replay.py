@@ -148,6 +148,9 @@ def simulate(ptracks: list[PTrack], params: dict, cfg: dict, bankroll_sol: float
         if not strategy.enough_sol(p.rs[k], scfg):
             skips["low_sol"] = skips.get("low_sol", 0) + 1
             continue
+        if not strategy.early_enough(p.px[k], p.cp, scfg):
+            skips["too_late"] = skips.get("too_late", 0) + 1
+            continue
         plans.append((p.created + d_rel, d_rel, i, p))
     plans.sort(key=lambda x: x[0])
 
