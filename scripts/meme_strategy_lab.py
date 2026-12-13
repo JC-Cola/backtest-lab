@@ -18,7 +18,7 @@ import json
 import os
 import sys
 import time
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src"))
@@ -124,11 +124,11 @@ def label(ex):
 # ---- Ember: rug-checked candidates -------------------------------------------------------------------------------
 S = CFG["strategy"]
 dev_rule = lambda pct: "dev holds nothing" if pct <= 0.01 else f"dev up to {pct:g}%"
-CUR_ENTRY = f"buy at {S['min_mcap_multiple']:g}-{S['max_mcap_multiple']:g}x, {dev_rule(RC['max_creator_pct'])}"
+CUR_ENTRY = f"buy at {S['min_mcap_multiple']:g}-{S['max_mcap_multiple']:g}x, {dev_rule(RC['max_creator_pct'])}" + (f", {S['min_sol_at_buy']:g}+ SOL in the coin" if S.get("min_sol_at_buy") else "")
 CUR_EXIT = {"tp": round(S["take_profit_pct"]), "sl": round(S["stop_loss_pct"]), "hold": round(S["time_stop_min"] * 60), "trail": round(S.get("trailing_stop_pct", 0)) or None}
 MAX_DEV = 10.0              # dev limit for entry rules that do not set their own
 EMBER_ENTRIES = {
-    CUR_ENTRY: {"mult": S["min_mcap_multiple"], "max_mult": S["max_mcap_multiple"], "max_creator": RC["max_creator_pct"]},
+    CUR_ENTRY: {"mult": S["min_mcap_multiple"], "max_mult": S["max_mcap_multiple"], "max_creator": RC["max_creator_pct"], "min_sol": S.get("min_sol_at_buy", 0)},
     "buy at 2-4x, dev up to 10%": {"mult": 2.0, "max_mult": 4.0},
     "buy at 1.3x+": {"mult": 1.3},
     "buy at 2x+": {"mult": 2.0},
@@ -171,6 +171,8 @@ def ember_entry(p, rule):
     d = ts[i] + max(p.rug_delay, 0)                   # order goes out after the rug check
     vt = p.verdict_t                                  # rug report must be from that moment (no look-ahead)
     if vt is None or not (d - replay.REPORT_MAX_AGE_S <= vt <= d + replay.REPORT_FUTURE_TOL_S):
+        return None
+    if rule.get("min_sol") and rs[bisect_right(ts, d) - 1] < rule["min_sol"]:
         return None
     return d if d < ts[-1] else None                  # the decision time itself (not rounded up to the next sample)
 

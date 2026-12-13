@@ -42,6 +42,7 @@ class Shadow:
     row: dict
     prices: dict = field(default_factory=dict)
     last_price: float = 0.0
+    last_sol: float = 0.0        # real SOL in the curve at the newest read
     verdict_set: bool = False
     note: str = ""
 

@@ -46,6 +46,11 @@ def exit_reason(pnl: float, held_s: float, complete: bool, cfg: dict, peak_pnl: 
     return None
 
 
+def enough_sol(real_sol: float, cfg: dict) -> bool:
+    """Checked once, when the buy would go out: a coin below the minimum is skipped for good, not waited for."""
+    return real_sol >= cfg.get("min_sol_at_buy", 0.0)
+
+
 def can_enter(cash: float, n_open: int, already_open: bool, size: float, priority_fee: float, max_open: int) -> str | None:
     """None if an entry is allowed, else the skip reason."""
     if already_open:

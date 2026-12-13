@@ -10,7 +10,7 @@ is "unknown" and is SKIPPED, never assumed to pass.
 """
 from __future__ import annotations
 
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 
 from . import strategy
 from .broker import PaperBroker, quote_sell_at_price
@@ -144,6 +144,10 @@ def simulate(ptracks: list[PTrack], params: dict, cfg: dict, bankroll_sol: float
         if p.verdict_t is None or not (d_rel - REPORT_MAX_AGE_S <= p.verdict_t <= d_rel + REPORT_FUTURE_TOL_S):
             skips["no_contemporaneous_report"] = skips.get("no_contemporaneous_report", 0) + 1
             continue                                        # the only report we have was taken at another time
+        k = bisect_right(p.ts, d_rel) - 1                   # newest read when the order would go out
+        if not strategy.enough_sol(p.rs[k], scfg):
+            skips["low_sol"] = skips.get("low_sol", 0) + 1
+            continue
         plans.append((p.created + d_rel, d_rel, i, p))
     plans.sort(key=lambda x: x[0])
 

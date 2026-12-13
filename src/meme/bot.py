@@ -179,7 +179,7 @@ class Bot(HealthMixin):
             row = {"mint": tok.mint, "symbol": tok.symbol, "created_at": iso(tok.created_at), "candidate_at": iso(now),
                    "age_s": round(age, 1), "creation_price": f"{tok.creation_price:.12g}", "price_cand": f"{c.price:.12g}",
                    "mcap_mult": round(mult, 3), "real_sol": round(c.rsol, 3)}
-            self.shadows[tok.mint] = Shadow(tok, now, c.price, row, last_price=c.price)
+            self.shadows[tok.mint] = Shadow(tok, now, c.price, row, last_price=c.price, last_sol=c.rsol)
             self.ledger.bump("counters", "candidates")
             self.rec.candidate(tok, now, age, mult, c.rsol)
             self.live.candidate_found(tok.mint, tok.symbol, age, c.mcap_sol, mult, c.rsol)
@@ -194,7 +194,7 @@ class Bot(HealthMixin):
     def scan_shadow(self, sh: Shadow, c: Curve | None, now: float) -> None:
         el = now - sh.t0
         if c is not None and not c.complete:
-            sh.last_price = c.price
+            sh.last_price, sh.last_sol = c.price, c.rsol
         elif c is not None and c.complete:
             sh.note = "graduated"
         for off in self.offsets:
@@ -280,6 +280,9 @@ class Bot(HealthMixin):
         size, prio = position_size_sol(self.ledger.start_bankroll, self.acfg), self.fcfg["priority_fee_sol"]
         if time.time() > self.cutoff or self.stop.is_set():
             return self.set_outcome(tok.mint, "entry_cutoff")
+        sh = self.shadows.get(tok.mint)
+        if not strategy.enough_sol(sh.last_sol if sh else 0.0, self.scfg):
+            return self.set_outcome(tok.mint, "skip_low_sol")
         n_open = len(self.ledger.positions) + self.pending_entries
         cash = self.ledger.cash - self.pending_entries * (size + prio)
         why = strategy.can_enter(cash, n_open, tok.mint in self.ledger.positions, size, prio, self.acfg["max_open"])

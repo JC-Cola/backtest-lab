@@ -1,5 +1,5 @@
 {
-  "_note": "PAPER ONLY. No keys, no signing, no real orders. Strategy v5 (2026-12-12): buy at 2-4x only if the dev holds nothing; TP +100, SL -40, 25% trailing stop, 60s max hold.",
+  "_note": "PAPER ONLY. No keys, no signing, no real orders. Strategy v6 (2026-12-13): v5 plus at least 22 SOL in the coin when buying. Buy at 2-4x only if the dev holds nothing; TP +100, SL -40, 25% trailing stop, 60s max hold.",
   "feed": {
     "ws_url": "wss://pumpportal.fun/api/data",
     "reconnect_min_s": 1.0,
@@ -45,6 +45,7 @@
     "min_mcap_multiple": 2.0,
     "max_mcap_multiple": 4.0,
     "min_real_sol": 2.0,
+    "min_sol_at_buy": 22.0,
     "take_profit_pct": 100.0,
     "stop_loss_pct": -40.0,
     "trailing_stop_pct": 25.0,
