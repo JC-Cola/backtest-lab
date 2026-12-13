@@ -21,6 +21,7 @@ from .common import (ROOT, Shadow, Tok, effective_cutoff_min, log, position_size
 from .feed import run_feed
 from .health import HealthMixin
 from .fastwatch import FastWatch
+from .rescale import rescale_account
 from .xbuzz import XBuzz, trade_fields
 from .recorder import Recorder
 from .snapshot import LiveState, build_snapshot
@@ -37,7 +38,9 @@ class Bot(HealthMixin):
         self.chain = ChainClient(cfg["chain"])
         self.rc = rugcheck.RugCheckClient(cfg["rugcheck"])
         self.broker = PaperBroker(self.fcfg)
+        rescale_account(paths["state"], paths["trades"], self.acfg.get("start_bankroll_usd"), log)
         self.ledger: Ledger = load_state(paths["state"], start_bankroll_sol(self.acfg, paths["state"]))
+        self.ledger.start_usd = self.acfg.get("start_bankroll_usd") or self.ledger.start_usd
         self.ledger.sessions += 1
         reconcile_trades(paths["trades"], self.ledger, log)
         self.tokens: dict[str, Tok] = {}

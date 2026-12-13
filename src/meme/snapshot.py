@@ -200,7 +200,7 @@ def build_snapshot(ls: LiveState, tokens: list[dict], now: float) -> dict:
         "v": V, "at": iso(now), "paper": True,
         "session": {"n": L.sessions, "started_at": iso(ls.started_at), "ends_at": iso(ls.ends_at), "minutes": round(ls.minutes, 2),
                     "trades": ls.session_trades, "pnl_sol": round(ls.session_pnl, 6)},
-        "account": {"start_sol": L.start_bankroll, "equity_sol": round(eq, 6), "cash_sol": round(L.cash, 6),
+        "account": {"start_usd": L.start_usd, "start_sol": L.start_bankroll, "equity_sol": round(eq, 6), "cash_sol": round(L.cash, 6),
                     "pnl_sol": round(eq - L.start_bankroll, 6), "mult": round(eq / L.start_bankroll, 4) if L.start_bankroll else 1.0,
                     "sol_usd": ls.sol_usd, "spot_equity_sol": round(L.equity(), 6)},
         "stats": {"trades": L.n_trades, "wins": L.n_wins, "win_rate": round(L.n_wins / L.n_trades, 4) if L.n_trades else 0.0,

@@ -150,6 +150,7 @@ class Ledger:
     event_seq: int = 0
     equity_curve: list = field(default_factory=list)   # [[epoch_s, equity_sol], ...] spans sessions, <= EQUITY_CAP points
     recent: list = field(default_factory=list)         # dashboard "Done" list (newest first, <= 30), spans sessions
+    start_usd: float = 500.0                           # dollar size the account was built with (see rescale.py)
     xbuzz_daily: dict = field(default_factory=dict)    # X Flux searches used per UTC day {"YYYY-MM-DD": n}
 
     def bump(self, bucket: str, key: str, n: int = 1) -> None:
@@ -224,7 +225,7 @@ class Ledger:
                 "skips": dict(sorted(self.skips.items())), "counters": dict(sorted(self.counters.items()))}
 
     def to_json(self) -> dict:
-        return {"account": {"start_bankroll_sol": self.start_bankroll, "cash": self.cash}, "stats": self.stats(),
+        return {"account": {"start_bankroll_sol": self.start_bankroll, "cash": self.cash, "start_usd": self.start_usd}, "stats": self.stats(),
                 "internal": {"n_wins": self.n_wins, "gross_win": self.gross_win, "gross_loss": self.gross_loss,
                              "total_pnl": self.total_pnl, "n_trades": self.n_trades, "sessions": self.sessions,
                              "best_pnl": self.best_pnl, "worst_pnl": self.worst_pnl, "event_seq": self.event_seq,
@@ -240,6 +241,7 @@ class Ledger:
     def from_json(cls, d: dict, start_bankroll: float) -> "Ledger":
         a, st, it = d.get("account", {}), d.get("stats", {}), d.get("internal", {})
         led = cls(a.get("start_bankroll_sol", start_bankroll), a.get("cash", start_bankroll))
+        led.start_usd = float(a.get("start_usd") or 500.0)
         led.n_trades, led.n_wins = it.get("n_trades", 0), it.get("n_wins", 0)
         led.gross_win, led.gross_loss, led.total_pnl = it.get("gross_win", 0.0), it.get("gross_loss", 0.0), it.get("total_pnl", 0.0)
         led.sessions = it.get("sessions", 0)

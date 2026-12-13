@@ -275,7 +275,7 @@ def test_snapshot_shape_and_limits():
     snap = snapshot.build_snapshot(ls, toks, 1500.0)
     assert set(snap) == SNAP_KEYS and snap["v"] == 1 and snap["paper"] is True
     assert set(snap["session"]) == {"n", "started_at", "ends_at", "minutes", "trades", "pnl_sol"} and snap["session"]["trades"] == 1
-    assert set(snap["account"]) == {"start_sol", "equity_sol", "cash_sol", "pnl_sol", "mult", "sol_usd", "spot_equity_sol"} and snap["account"]["sol_usd"] is None
+    assert set(snap["account"]) == {"start_usd", "start_sol", "equity_sol", "cash_sol", "pnl_sol", "mult", "sol_usd", "spot_equity_sol"} and snap["account"]["sol_usd"] is None
     assert set(snap["stats"]) == {"trades", "wins", "win_rate", "best_sol", "worst_sol", "max_dd_pct", "open", "unverified_exits", "unverified_pnl_sol", "max_unobserved_s"} and snap["stats"]["wins"] == 1
     assert set(snap["counters"]) == {"tokens_seen", "candidates", "entries"}
     assert len(snap["recent"]) == 30 and len(snap["events"]) == 20 and len(snap["ticker"]) == 12

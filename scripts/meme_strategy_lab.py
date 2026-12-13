@@ -32,7 +32,7 @@ F, CH, RC = CFG["fill"], CFG["chain"], CFG["rugcheck"]
 BROKER = PaperBroker(F)
 LAT = F["latency_s"]
 USD = 57.8
-SIZE = 500 / USD * 0.05     # SOL per trade
+SIZE = CFG["account"]["start_bankroll_usd"] / USD * CFG["account"]["position_pct_of_start"] / 100     # SOL per trade
 MIN_N = 30                  # fewer trades than this is never shown as a leading strategy
 
 
