@@ -7,8 +7,8 @@ Does any published rule that **ranks stocks against each other** on intraday ret
 **Null:** none does. The self-learning search cannot test these: its rules trade one symbol at a time.
 
 ## Sources, and what was actually read
-- **BDS:** Baltussen, Da & Soebhag, "End-of-Day Reversal" (full PDF, September 2026 version, www3.nd.edu/~zda/EOD.pdf).
-- **VZ:** Vidovich & Zerjal, "The End-of-Day Reversal After 2019" (full PDF, arXiv 2611.09286), an out-of-sample test of BDS.
+- **BDS:** Baltussen, Da & Soebhag, "End-of-Day Reversal" (PDF, September 2026 version; data, sorting, main-result and cost sections read; www3.nd.edu/~zda/EOD.pdf).
+- **VZ:** Vidovich & Zerjal, "The End-of-Day Reversal After 2019" (PDF, arXiv 2611.09286; abstract, introduction and design read), an out-of-sample test of BDS.
 - **XZ:** Xu & Zhu, "A Tale of One Day: Morning Momentum, Afternoon Reversal" (SSRN 4192163). SSRN refused access. The rules below
   come from two summaries (CXO Advisory; Papers With Backtest), so they are a **reconstruction**, not a confirmed replication.
 - **Dropped:** Brogaard, Han & Kim, "Intraday Residual Reversal" (SSRN 4731947). It needs a model on 15 stock anomalies that the
