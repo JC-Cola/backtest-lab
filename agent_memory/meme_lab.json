@@ -1,132 +1,132 @@
 {
- "at": "2026-12-13T08:05:13Z",
- "launches": 5397,
- "candidates": 545,
+ "at": "2026-12-13T08:35:30Z",
+ "launches": 5507,
+ "candidates": 563,
  "tested": 558,
  "profitable_both": 0,
  "current": {
   "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-  "n": 205,
+  "n": 209,
   "win": 42,
   "exp_pct": -0.33,
-  "h1_usd": 246.74,
-  "h2_usd": -280.96
+  "h1_usd": 227.51,
+  "h2_usd": -262.12
  },
  "top": [
   {
    "name": "buy at 2-3x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 300s \u00b7 trail 25%",
-   "n": 166,
+   "n": 170,
+   "win": 35,
+   "exp_pct": 1.46,
+   "h1_usd": 225.0,
+   "h2_usd": -100.81
+  },
+  {
+   "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 300s \u00b7 trail 25%",
+   "n": 209,
    "win": 36,
-   "exp_pct": 1.08,
-   "h1_usd": 263.62,
-   "h2_usd": -173.82
-  },
-  {
-   "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 205,
-   "win": 42,
-   "exp_pct": -0.33,
-   "h1_usd": 246.74,
-   "h2_usd": -280.96
-  },
-  {
-   "name": "buy at 2-4x while still being bought | TP +100 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 215,
-   "win": 31,
-   "exp_pct": -3.55,
-   "h1_usd": -61.91,
-   "h2_usd": -319.68
+   "exp_pct": -0.05,
+   "h1_usd": 140.44,
+   "h2_usd": -146.15
   },
   {
    "name": "buy at 2-4x, dev up to 10% | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 311,
+   "n": 316,
    "win": 40,
-   "exp_pct": -3.64,
-   "h1_usd": 145.0,
-   "h2_usd": -711.64
+   "exp_pct": -3.68,
+   "h1_usd": 87.85,
+   "h2_usd": -669.79
+  },
+  {
+   "name": "buy at 2-4x while still being bought | TP +100 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
+   "n": 217,
+   "win": 30,
+   "exp_pct": -3.69,
+   "h1_usd": -107.0,
+   "h2_usd": -293.18
   },
   {
    "name": "buy at 2x+ | TP +50 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 322,
-   "win": 42,
-   "exp_pct": -4.47,
-   "h1_usd": -127.57,
-   "h2_usd": -592.53
+   "n": 327,
+   "win": 41,
+   "exp_pct": -4.5,
+   "h1_usd": -184.72,
+   "h2_usd": -550.68
   }
  ],
  "checks": {
   "since": "2026-12-12T21:10:00Z",
-  "trades": 107,
+  "trades": 112,
   "no_track": 0,
   "rows": [
    {
     "key": "sol",
     "label": "At least 22 SOL already in the coin",
     "keep": {
-     "n": 49,
-     "win": 49,
-     "avg": 9.54
+     "n": 50,
+     "win": 50,
+     "avg": 9.46
     },
     "skip": {
-     "n": 58,
-     "win": 31,
-     "avg": -13.02
+     "n": 62,
+     "win": 32,
+     "avg": -12.09
     }
    },
    {
     "key": "top10",
     "label": "Top 10 holders own 24% or less",
     "keep": {
-     "n": 66,
+     "n": 68,
      "win": 41,
-     "avg": 0.36
+     "avg": 0.0
     },
     "skip": {
-     "n": 41,
-     "win": 37,
-     "avg": -7.58
+     "n": 44,
+     "win": 39,
+     "avg": -6.3
     }
    },
    {
     "key": "run",
     "label": "Up 14% or less in the last 10s",
     "keep": {
-     "n": 59,
-     "win": 39,
-     "avg": -5.03
+     "n": 62,
+     "win": 40,
+     "avg": -4.58
     },
     "skip": {
-     "n": 48,
+     "n": 50,
      "win": 40,
-     "avg": 0.2
+     "avg": 0.14
     }
    },
    {
     "key": "creator",
     "label": "No earlier launch by this creator",
     "keep": {
-     "n": 64,
+     "n": 67,
      "win": 52,
-     "avg": 8.05
+     "avg": 7.88
     },
     "skip": {
-     "n": 43,
-     "win": 21,
-     "avg": -18.66
+     "n": 45,
+     "win": 22,
+     "avg": -17.89
     }
    },
    {
     "key": "name",
     "label": "No same-ticker launch in the past hour",
     "keep": {
-     "n": 74,
-     "win": 38,
-     "avg": -5.77
+     "n": 78,
+     "win": 40,
+     "avg": -5.24
     },
     "skip": {
-     "n": 33,
-     "win": 42,
-     "avg": 4.24
+     "n": 34,
+     "win": 41,
+     "avg": 3.88
     }
    },
    {
@@ -138,9 +138,9 @@
      "avg": 23.69
     },
     "skip": {
-     "n": 102,
-     "win": 37,
-     "avg": -3.98
+     "n": 107,
+     "win": 38,
+     "avg": -3.69
     }
    }
   ]
