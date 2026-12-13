@@ -1,0 +1,39 @@
+name: meme_wallets
+# WATCH-ONLY: after each meme_paper session, look up launch insiders for the recorded coins (public chain data, no keys).
+# Separate machine from the bot, so it cannot slow down or affect a trade. Writes only agent_memory/meme_wallets.csv.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [meme_paper]
+    types: [completed]
+
+concurrency:
+  group: backtest-lab-meme-wallets
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/meme_wallets.py --max-min 100
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -e agent_memory/meme_wallets.csv ] || exit 0
+          git add agent_memory/meme_wallets.csv
+          git diff --cached --quiet && exit 0
+          git commit -q -m "meme wallets $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
