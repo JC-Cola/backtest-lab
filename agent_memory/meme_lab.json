@@ -1,71 +1,71 @@
 {
- "at": "2026-12-13T19:35:49Z",
- "launches": 8491,
- "candidates": 809,
- "tested": 558,
- "profitable_both": 0,
+ "at": "2026-12-13T19:57:09Z",
+ "launches": 8595,
+ "candidates": 816,
+ "tested": 620,
+ "profitable_both": 49,
  "current": {
-  "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-  "n": 294,
-  "win": 41,
-  "exp_pct": 0.26,
-  "h1_usd": 282.41,
-  "h2_usd": -244.75
+  "name": "buy at 2-4x, dev holds nothing, 22+ SOL in the coin | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
+  "n": 147,
+  "win": 46,
+  "exp_pct": 7.34,
+  "h1_usd": 425.95,
+  "h2_usd": 113.62
  },
  "top": [
   {
+   "name": "buy at 2-4x, dev holds nothing, 22+ SOL in the coin | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
+   "n": 147,
+   "win": 46,
+   "exp_pct": 7.34,
+   "h1_usd": 425.95,
+   "h2_usd": 113.62
+  },
+  {
    "name": "buy at 2-3x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 300s \u00b7 trail 25%",
-   "n": 247,
+   "n": 249,
    "win": 38,
-   "exp_pct": 1.89,
-   "h1_usd": 433.39,
-   "h2_usd": -199.72
+   "exp_pct": 1.79,
+   "h1_usd": 412.91,
+   "h2_usd": -190.3
   },
   {
    "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 120s \u00b7 trail 25%",
-   "n": 294,
+   "n": 296,
    "win": 39,
-   "exp_pct": 0.85,
-   "h1_usd": 249.86,
-   "h2_usd": -124.8
+   "exp_pct": 0.89,
+   "h1_usd": 229.39,
+   "h2_usd": -97.86
   },
   {
    "name": "buy at 2-4x while still being bought | TP +100 \u00b7 SL -25 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 336,
+   "n": 341,
    "win": 38,
-   "exp_pct": -1.03,
-   "h1_usd": 24.0,
-   "h2_usd": -197.31
+   "exp_pct": -1.2,
+   "h1_usd": 35.61,
+   "h2_usd": -239.45
   },
   {
-   "name": "buy at 2-4x, dev up to 10% | TP +100 \u00b7 SL -25 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 467,
-   "win": 38,
-   "exp_pct": -2.48,
-   "h1_usd": -147.81,
-   "h2_usd": -431.21
-  },
-  {
-   "name": "buy at 2x+ | TP +100 \u00b7 SL -25 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 478,
-   "win": 38,
-   "exp_pct": -3.16,
-   "h1_usd": -324.97,
-   "h2_usd": -431.21
+   "name": "buy at 2-4x, dev up to 10% | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
+   "n": 472,
+   "win": 39,
+   "exp_pct": -2.57,
+   "h1_usd": -55.91,
+   "h2_usd": -551.09
   }
  ],
  "checks": {
   "since": "2026-12-12T21:10:00Z",
-  "trades": 196,
+  "trades": 197,
   "no_track": 0,
   "rows": [
    {
     "key": "sol",
     "label": "At least 22 SOL already in the coin",
     "keep": {
-     "n": 90,
-     "win": 46,
-     "avg": 8.35
+     "n": 91,
+     "win": 45,
+     "avg": 8.06
     },
     "skip": {
      "n": 106,
@@ -82,9 +82,9 @@
      "avg": -0.51
     },
     "skip": {
-     "n": 73,
-     "win": 37,
-     "avg": -3.09
+     "n": 74,
+     "win": 36,
+     "avg": -3.29
     }
    },
    {
@@ -96,18 +96,18 @@
      "avg": -4.75
     },
     "skip": {
-     "n": 95,
+     "n": 96,
      "win": 41,
-     "avg": 2.02
+     "avg": 1.81
     }
    },
    {
     "key": "creator",
     "label": "No earlier launch by this creator",
     "keep": {
-     "n": 107,
-     "win": 46,
-     "avg": 2.71
+     "n": 108,
+     "win": 45,
+     "avg": 2.52
     },
     "skip": {
      "n": 89,
@@ -119,9 +119,9 @@
     "key": "name",
     "label": "No same-ticker launch in the past hour",
     "keep": {
-     "n": 141,
+     "n": 142,
      "win": 38,
-     "avg": -4.41
+     "avg": -4.5
     },
     "skip": {
      "n": 55,
@@ -138,9 +138,9 @@
      "avg": 9.2
     },
     "skip": {
-     "n": 185,
+     "n": 186,
      "win": 38,
-     "avg": -2.1
+     "avg": -2.19
     }
    }
   ]
