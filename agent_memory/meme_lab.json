@@ -1,90 +1,90 @@
 {
- "at": "2026-12-13T09:05:47Z",
- "launches": 5606,
- "candidates": 577,
+ "at": "2026-12-13T09:36:05Z",
+ "launches": 5688,
+ "candidates": 583,
  "tested": 558,
  "profitable_both": 0,
  "current": {
   "name": "buy at 2-4x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-  "n": 217,
-  "win": 41,
-  "exp_pct": -0.98,
-  "h1_usd": 220.93,
-  "h2_usd": -327.65
+  "n": 221,
+  "win": 42,
+  "exp_pct": -0.84,
+  "h1_usd": 184.51,
+  "h2_usd": -277.2
  },
  "top": [
   {
    "name": "buy at 2-3x, dev holds nothing | TP +100 \u00b7 SL -40 \u00b7 max 300s \u00b7 trail 25%",
-   "n": 177,
+   "n": 182,
    "win": 36,
-   "exp_pct": 0.89,
-   "h1_usd": 250.76,
-   "h2_usd": -171.65
+   "exp_pct": 1.07,
+   "h1_usd": 224.68,
+   "h2_usd": -127.47
   },
   {
    "name": "buy at 2-4x, dev holds nothing | TP +30 \u00b7 SL -40 \u00b7 max 300s \u00b7 trail 25%",
-   "n": 216,
+   "n": 221,
    "win": 48,
-   "exp_pct": -0.16,
-   "h1_usd": 212.71,
-   "h2_usd": -230.5
+   "exp_pct": -0.25,
+   "h1_usd": 176.28,
+   "h2_usd": -203.75
   },
   {
    "name": "buy at 2-4x while still being bought | TP +100 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 224,
+   "n": 228,
    "win": 30,
-   "exp_pct": -3.76,
-   "h1_usd": -141.05,
-   "h2_usd": -279.89
+   "exp_pct": -3.8,
+   "h1_usd": -151.39,
+   "h2_usd": -281.81
   },
   {
    "name": "buy at 2-4x, dev up to 10% | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 325,
-   "win": 39,
-   "exp_pct": -4.09,
-   "h1_usd": 48.31,
-   "h2_usd": -712.42
+   "n": 329,
+   "win": 40,
+   "exp_pct": -3.95,
+   "h1_usd": 11.89,
+   "h2_usd": -661.96
   },
   {
-   "name": "buy at 2x+ | TP +50 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 336,
-   "win": 33,
-   "exp_pct": -4.62,
-   "h1_usd": -485.97,
-   "h2_usd": -289.57
+   "name": "buy at 2x+ | TP +50 \u00b7 SL -25 \u00b7 max 60s \u00b7 trail 25%",
+   "n": 340,
+   "win": 39,
+   "exp_pct": -4.57,
+   "h1_usd": -358.48,
+   "h2_usd": -419.17
   }
  ],
  "checks": {
   "since": "2026-12-12T21:10:00Z",
-  "trades": 119,
+  "trades": 123,
   "no_track": 0,
   "rows": [
    {
     "key": "sol",
     "label": "At least 22 SOL already in the coin",
     "keep": {
-     "n": 55,
-     "win": 49,
-     "avg": 7.5
+     "n": 56,
+     "win": 48,
+     "avg": 7.03
     },
     "skip": {
-     "n": 64,
-     "win": 31,
-     "avg": -13.13
+     "n": 67,
+     "win": 33,
+     "avg": -11.85
     }
    },
    {
     "key": "top10",
     "label": "Top 10 holders own 24% or less",
     "keep": {
-     "n": 73,
-     "win": 40,
-     "avg": -1.61
+     "n": 74,
+     "win": 41,
+     "avg": -1.13
     },
     "skip": {
-     "n": 46,
+     "n": 49,
      "win": 39,
-     "avg": -6.74
+     "avg": -6.46
     }
    },
    {
@@ -96,32 +96,32 @@
      "avg": -5.66
     },
     "skip": {
-     "n": 54,
+     "n": 58,
      "win": 41,
-     "avg": -1.11
+     "avg": -0.56
     }
    },
    {
     "key": "creator",
     "label": "No earlier launch by this creator",
     "keep": {
-     "n": 70,
+     "n": 72,
      "win": 51,
-     "avg": 7.03
+     "avg": 7.3
     },
     "skip": {
-     "n": 49,
-     "win": 22,
-     "avg": -18.77
+     "n": 51,
+     "win": 24,
+     "avg": -18.16
     }
    },
    {
     "key": "name",
     "label": "No same-ticker launch in the past hour",
     "keep": {
-     "n": 84,
-     "win": 38,
-     "avg": -6.84
+     "n": 88,
+     "win": 39,
+     "avg": -6.22
     },
     "skip": {
      "n": 35,
@@ -138,9 +138,9 @@
      "avg": 18.8
     },
     "skip": {
-     "n": 113,
+     "n": 117,
      "win": 38,
-     "avg": -4.78
+     "avg": -4.38
     }
    }
   ]
