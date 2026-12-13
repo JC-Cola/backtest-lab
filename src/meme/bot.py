@@ -20,6 +20,7 @@ from .common import (ROOT, Shadow, Tok, effective_cutoff_min, log, position_size
                      start_bankroll_sol)
 from .feed import run_feed
 from .health import HealthMixin
+from .fastwatch import FastWatch
 from .xbuzz import XBuzz, trade_fields
 from .recorder import Recorder
 from .snapshot import LiveState, build_snapshot
@@ -65,6 +66,7 @@ class Bot(HealthMixin):
                                   iso(self.end), log, self.on_stop_request, stop_after_s,
                                   str(Path(paths["state"]).with_name("last_snapshot.json")))
         self.xb = XBuzz(cfg.get("xbuzz", {}), self.ledger.xbuzz_daily, self.on_xbuzz, log)    # shadow only
+        self.fast = FastWatch(cfg.get("fast", {}), self.scfg, self.fcfg, paths.get("fast", ""), paths.get("fast_usage", ""), log)   # watch-only
 
     def on_xbuzz(self, mint: str, res: dict) -> None:
         self.live.x_result(mint, res)
@@ -402,7 +404,8 @@ class Bot(HealthMixin):
         log(f"start: paper bankroll {self.ledger.cash:.4f} SOL, {len(self.ledger.positions)} carried positions, "
             f"{(self.end - self.start) / 60:.1f} min, entry cutoff in {(self.cutoff - self.start) / 60:.1f} min")
         feed_t = asyncio.create_task(run_feed(self.cfg["feed"], self.on_create, self.stop, log))
-        bg = [asyncio.create_task(c) for c in (self.poll_loop(), self.rug_worker(), self.housekeeping(), self.xb.run())]
+        bg = [asyncio.create_task(c) for c in (self.poll_loop(), self.rug_worker(), self.housekeeping(), self.xb.run(),
+                                                self.fast.run(lambda: self.ledger.positions))]
         log("xbuzz: " + (f"on ({self.xb.used_today(time.time())}/{self.xb.cfg['max_per_day']} searches used today)"
                          if self.xb.enabled else "off (no XFLUX_API_KEY)"))
         self.pub.t0 = time.monotonic()

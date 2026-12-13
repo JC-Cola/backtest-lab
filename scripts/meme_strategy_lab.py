@@ -23,7 +23,7 @@ from bisect import bisect_left
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-from meme import replay, watch  # noqa: E402
+from meme import fastwatch, replay, watch  # noqa: E402
 from meme.broker import PaperBroker, quote_sell_at_price  # noqa: E402
 from meme.recorder import read_tracks  # noqa: E402
 
@@ -250,6 +250,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tracks", default=os.path.join(ROOT, "data", "meme", "tracks"))
     ap.add_argument("--trades", default=os.path.join(ROOT, CFG["paths"]["trades"]))
+    ap.add_argument("--fast", default=os.path.join(ROOT, CFG["paths"]["fast"]))
     ap.add_argument("--json")
     ap.add_argument("--summary", help="write the small dashboard summary here")
     a = ap.parse_args(argv)
@@ -267,10 +268,13 @@ def main(argv=None):
         print(f"\n=== WATCH-ONLY CHECKS on {checks['trades']} real paper trades since {checks['since']} ===")
         for r in checks["rows"]:
             print(f"{r['label']:44} would keep {r['keep']}   would skip {r['skip']}")
+    fast = fastwatch.score_files(a.trades, a.fast)
+    if fast:
+        print(f"\n=== WATCH-ONLY FASTER PRICE CHECKS (same trades) === all {fast['all']}   stop-losses {fast['stops']}   unscored {fast['unscored']}")
     if a.summary:
         tmp = a.summary + ".tmp"
         with open(tmp, "w") as f:
-            json.dump({**summary(alltr, cands, e), "checks": checks}, f, indent=1)
+            json.dump({**summary(alltr, cands, e), "checks": checks, "fast": fast}, f, indent=1)
         os.replace(tmp, a.summary)                       # atomic: the bot reads this file while we write
 
 

@@ -267,6 +267,7 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
       <div class="card" id="rejWrap"><div class="lbl" style="margin-bottom:12px">Why tokens were skipped</div><div class="bars" id="rej"></div></div>
       <div class="card lab" id="lab" hidden><div class="lbl" style="margin-bottom:8px">Strategy backtests</div><p id="labS"></p><ul class="labl" id="labL"></ul></div>
       <div class="card lab" id="chk" hidden><div class="lbl" style="margin-bottom:8px">Checks being watched</div><p id="chkS"></p><ul class="labl" id="chkL"></ul></div>
+      <div class="card lab" id="fst" hidden><div class="lbl" style="margin-bottom:8px">Faster price checks</div><p id="fstS"></p><ul class="labl" id="fstL"></ul></div>
     </section>
 
     <section class="col">
@@ -831,6 +832,19 @@ function renderLab(l) {
   row(l.current, true);
   (Array.isArray(l.top) ? l.top : []).filter(r => r && !(l.current && r.name === l.current.name)).slice(0, 4).forEach(r => row(r, false));
 }
+function renderFast(f) {
+  const box = $("fst"); f = f && typeof f === "object" && f.all && isNum(f.all.n) ? f : null;
+  box.hidden = !f; if (!f || !sig(box, JSON.stringify(f))) return;
+  const p = $("fstS"), ul = $("fstL"), goal = isNum(f.goal) ? f.goal : 30, pct = (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%"; p.textContent = ""; ul.textContent = "";
+  p.append("Would checking prices every second have sold better? Ember still ", el("b", "", "trades on its normal checks"), ". Judge this after " + goal + " stop-losses.");
+  [["Stop-losses", f.stops], ["All trades", f.all]].forEach(([name, s]) => {
+    const li = el("li", ""); li.append(el("span", "ln", name));
+    if (!s || !s.n || !isNum(s.fast) || !isNum(s.live)) li.append(el("span", "lv few", "waiting for trades"));
+    else li.append(el("span", "lv " + (!(f.stops && f.stops.n >= goal) ? "few" : s.diff < 0 ? "dn" : "up"), pct(s.diff) + " difference"),
+      el("span", "ls", s.n + (s.n === 1 ? " trade. " : " trades. ") + "Ember averaged " + pct(s.live) + ", faster checks " + pct(s.fast) + "."));
+    ul.append(li);
+  });
+}
 function renderChecks(c) {
   const box = $("chk"); c = c && typeof c === "object" && Array.isArray(c.rows) ? c : null;
   box.hidden = !(c && isNum(c.trades));
@@ -863,7 +877,7 @@ function renderAll() {
   USD_LIVE = isNum(acc.sol_usd) && acc.sol_usd > 0 ? acc.sol_usd : null; USD = rateOf(acc);
   renderTicker(sn.ticker); renderEquity(acc); renderStats(sn.stats, sn.counters); renderLearning(sn.learning);
   renderChart(sn.equity_curve, acc.equity_sol, acc.start_sol);
-  renderWorking(sn.working, sn.counters); renderRejects(sn.rejects); renderLab(sn.lab); renderChecks(sn.lab && sn.lab.checks);
+  renderWorking(sn.working, sn.counters); renderRejects(sn.rejects); renderLab(sn.lab); renderChecks(sn.lab && sn.lab.checks); renderFast(sn.lab && sn.lab.fast);
   renderPositions(sn.positions); renderDone(sn.recent);
   renderAction();
 }

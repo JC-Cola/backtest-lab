@@ -79,11 +79,21 @@
     "trades": "agent_memory/meme_trades.csv",
     "candidates": "agent_memory/meme_candidates.csv",
     "tracks": "data/meme/tracks",
-    "lab": "agent_memory/meme_lab.json"
+    "lab": "agent_memory/meme_lab.json",
+    "fast": "agent_memory/meme_fast.csv",
+    "fast_usage": "agent_memory/meme_fast_usage.json"
   },
   "learning": {
     "_doc": "Tuner proposals are applied only after beating current settings on sessions recorded after the proposal. auto_promote=false: even then it waits for approval (set true to apply automatically).",
     "auto_promote": false
+  },
+  "fast": {
+    "_doc": "WATCH-ONLY faster price checks on open trades via Helius (env HELIUS_API_KEY; off without it). Never affects a trade. Free plan: 1M requests/month, 10/s.",
+    "enabled": true,
+    "base_url": "https://mainnet.helius-rpc.com",
+    "interval_s": 1.0,
+    "timeout_s": 3.0,
+    "max_requests_per_month": 800000
   },
   "xbuzz": {
     "_doc": "X buzz SHADOW check via X Flux search (env XFLUX_API_KEY). Bought tokens only; never blocks a trade. Free plan: 30 searches/day, 1/min.",
