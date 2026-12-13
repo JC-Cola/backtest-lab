@@ -1,6 +1,6 @@
 name: meme_paper
-# PAPER-ONLY pump.fun sniper simulation (no keys, no signing, no orders). Manual sessions only: started from the dashboard
-# (workflow_dispatch with `minutes`, 10-340). The bot pushes live state to Supabase (meme_put) and ends early if Stop is pressed.
+# PAPER-ONLY pump.fun sniper simulation (no keys, no signing, no orders). Started from the dashboard, or one after another
+# by the Supabase timer private.meme_auto_tick when automatic sessions are on (workflow_dispatch with `minutes`, 10-340). The bot pushes live state to Supabase (meme_put) and ends early if Stop is pressed.
 # State: agent_memory/meme_paper.json, meme_trades.csv, meme_candidates.csv, data/meme/tracks/*.jsonl.gz (price tracks for
 # replay) and config/meme_learned.json (written by the tuner after the bot step) are committed every 30 min and at the end.
 on:
@@ -41,6 +41,8 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v4
+        with:
+          ref: main          # newest commit when the job starts: a queued run must not load the balance from before the last session's final save
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

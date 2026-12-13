@@ -29,7 +29,7 @@ body { margin: 0; color: var(--star); font: 400 14px/1.4 var(--sans); overflow-x
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--nebula); outline-offset: 2px; border-radius: 8px; }
 .app { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 132px) calc(env(safe-area-inset-left) + 14px); }
+  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 206px) calc(env(safe-area-inset-left) + 14px); }
 .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid var(--edge); }
 /* header */
 .hdr { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; }
@@ -209,6 +209,13 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .spin, .pulse, .pill.live::before { animation: none; } .row.new, .toast, .sheet, .end { animation: none; }
   * { transition: none !important; }
 }
+.auto { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 52px; margin-top: 10px; padding: 8px 14px; text-align: left; font: inherit; color: var(--star); background: var(--glass); border: 1px solid var(--edge); border-radius: 14px; cursor: pointer; }
+.auto:disabled { opacity: .55; cursor: default; }
+.auto b { display: block; font-size: 14px; font-weight: 600; } .auto small { display: block; font-size: 13px; line-height: 1.35; color: var(--mut); }
+.auto i { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: rgba(241,238,255,.18); }
+.auto i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--star); }
+.auto[aria-checked="true"] i { background: var(--nebula); } .auto[aria-checked="true"] i::after { left: 21px; }
+.auto:focus-visible { outline: 2px solid var(--star); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -265,6 +272,7 @@ ul.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
     <section class="col">
       <div class="action" id="action"><div class="in">
         <button class="big" id="act" type="button" disabled>Start session</button>
+        <button class="auto" id="auto" type="button" role="switch" aria-checked="false" disabled><span><b>Automatic sessions</b><small id="autoS">Off</small></span><i aria-hidden="true"></i></button>
         <div class="pm">Paper money — no real funds</div>
       </div></div>
       <div class="donewrap"><div class="h2"><b id="doneT">Trades</b><span id="doneCnt"></span></div><ul class="list" id="done"></ul></div>
@@ -544,7 +552,7 @@ function renderHeader() {
 }
 function renderFresh() {
   const v = S.view; if (!v || !S.live) { $("fresh").textContent = ""; return; }
-  if (v.status === "idle") { $("fresh").textContent = "no session running · press Start"; return; }
+  if (v.status === "idle") { $("fresh").textContent = v.auto && !v.auto_held ? "between sessions" : "no session running · press Start"; return; }
   const hb = Date.parse(v.heartbeat_at), nw = Date.parse(v.now);
   if (isNaN(hb) || isNaN(nw)) { $("fresh").textContent = ""; return; }
   const age = (nw - hb) / 1000 + (Date.now() - S.recvAt) / 1000;
@@ -782,10 +790,18 @@ function renderAction() {
   else if (v.status === "starting") { t = "Starting…"; dis = true; }
   else if ((v.status === "running" || v.status === "stopping") && !v.online) { t = "Start session"; dis = !!S.sheetBusy; }  // stale session: allow a new start
   else if (v.status === "stopping" || v.stop_requested) { t = "Stopping…"; dis = true; }
-  else if (v.status === "running") { arm = S.armed; stop = !S.armed; t = S.armed ? "Tap again to stop" : "Stop session · " + endsLabel(v); }
+  else if (v.status === "running") { arm = S.armed; stop = !S.armed; t = S.armed ? (v.auto ? "Tap again to stop and turn off automatic" : "Tap again to stop") : "Stop session · " + endsLabel(v); }
+  else if (v.auto && !v.auto_held) { t = "Next session starts soon"; dis = true; }
   else if (S.sheetBusy) dis = true;
   b.textContent = t; b.disabled = dis; cls(b, "arm", arm); cls(b, "stop", stop);
   if (S.live && v.status !== "running") S.armed = false;
+  renderAuto();
+}
+function renderAuto() {
+  const b = $("auto"), v = S.view, on = !!(S.live && v.auto);
+  b.disabled = !S.live || !!S.autoBusy; b.setAttribute("aria-checked", String(on));
+  $("autoS").textContent = S.autoErr || (!on ? "Off. Sessions start only when you press Start" : v.auto_held ? "Paused: 8 starts in 24 hours. Turn off and on to resume"
+    : v.status === "idle" ? "On. The next one starts in a few minutes" : "On. A new session follows this one");
 }
 function renderSess() {
   const v = S.view; let s = "";
@@ -885,7 +901,7 @@ function ingest(v) {
   const prev = S.view && S.live ? S.view : null, sn = v.snapshot && typeof v.snapshot === "object" ? v.snapshot : {}, acc = sn.account || {}, ses = sn.session || {};
   if (v.status === "running" || v.status === "starting" || v.status === "stopping") {
     if (isNum(ses.trades)) S.lastRun = { trades: ses.trades, pnl: isNum(ses.pnl_sol) ? ses.pnl_sol : 0, startEq: (isNum(acc.equity_sol) ? acc.equity_sol : 0) - (isNum(ses.pnl_sol) ? ses.pnl_sol : 0) };
-  } else if (prev && prev.status !== "idle" && v.status === "idle" && S.lastRun && S.lastRun.trades > 0) { showEnd(S.lastRun, acc, sn.stats); S.lastRun = null; }
+  } else if (prev && prev.status !== "idle" && v.status === "idle" && S.lastRun && S.lastRun.trades > 0 && !v.auto) { showEnd(S.lastRun, acc, sn.stats); S.lastRun = null; }
   handleEvents(sn);
   const seen = sn.counters && sn.counters.tokens_seen;       // each newly seen token is born as a star (first poll ignored)
   if (isNum(seen)) { if (S.seen !== null && seen > S.seen) galaxyBirth(Math.min(6, seen - S.seen)); S.seen = seen; }
@@ -956,6 +972,13 @@ async function doStop() {
   catch (e) { S.err = errInfo(e); renderErr(); }
   poll(true);
 }
+$("auto").addEventListener("click", async () => {
+  if (!S.live || S.autoBusy) return;
+  const on = !S.view.auto; S.autoBusy = true; S.autoErr = ""; renderAuto();
+  try { await sql("select private.meme_auto(" + on + ") as r"); S.view.auto = on; }
+  catch (e) { S.autoErr = "Couldn't change this. " + errInfo(e).msg; }
+  S.autoBusy = false; renderAction(); poll(true);
+});
 $("shGo").addEventListener("click", doStart);
 $("shCancel").addEventListener("click", closeSheet);
 sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
