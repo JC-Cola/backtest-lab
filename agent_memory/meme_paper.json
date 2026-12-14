@@ -1,57 +1,57 @@
 {
  "account": {
   "start_bankroll_sol": 17.407412,
-  "cash": 15.530113218646187,
+  "cash": 15.064092181505279,
   "start_usd": 1000.0
  },
  "stats": {
-  "equity": 15.530113,
-  "spot_equity": 15.530113,
-  "cash": 15.530113,
-  "trades": 263,
+  "equity": 15.064092,
+  "spot_equity": 15.064092,
+  "cash": 15.064092,
+  "trades": 266,
   "wins": 104,
-  "win_rate": 0.3954,
-  "total_pnl_sol": -1.877299,
+  "win_rate": 0.391,
+  "total_pnl_sol": -2.34332,
   "avg_win_sol": 0.39741,
-  "avg_loss_sol": -0.271748,
+  "avg_loss_sol": -0.269592,
   "max_drawdown_sol": 9.713805,
   "max_drawdown_pct": 41.083,
   "equity_peak": 23.64456,
   "rejects": {
-   "creator_holds_gt_limit": 489,
-   "overextended": 258,
+   "creator_holds_gt_limit": 500,
+   "overextended": 260,
    "risk:copycat token": 44,
-   "risk:creator history of rugged tokens": 83,
+   "risk:creator history of rugged tokens": 86,
    "rugcheck_error": 17,
    "rugcheck_incomplete": 2,
-   "top10_holders_gt_limit": 77
+   "top10_holders_gt_limit": 78
   },
   "skips": {
-   "curve_anomaly": 1512,
+   "curve_anomaly": 1526,
    "duplicate_create": 19,
-   "mayhem_mode": 6783,
+   "mayhem_mode": 6884,
    "skip_low_sol": 83,
    "skip_too_late": 23
   },
   "counters": {
-   "candidates": 1339,
-   "entries": 263,
-   "exits": 263,
+   "candidates": 1359,
+   "entries": 266,
+   "exits": 266,
    "rpc_blind_s": 32,
-   "rug_passed": 369,
-   "tokens_seen": 20146
+   "rug_passed": 372,
+   "tokens_seen": 20519
   }
  },
  "internal": {
   "n_wins": 104,
   "gross_win": 41.33063438244019,
-  "gross_loss": 43.20793316379401,
-  "total_pnl": -1.87729878135378,
-  "n_trades": 263,
+  "gross_loss": 43.673954200934915,
+  "total_pnl": -2.3433198184946873,
+  "n_trades": 266,
   "sessions": 9,
   "best_pnl": 2.1102240356744177,
   "worst_pnl": -0.7599800620582048,
-  "event_seq": 526,
+  "event_seq": 532,
   "n_unverified": 2,
   "unverified_pnl": 0.07900271014801497,
   "max_unobserved_s": 0.0
@@ -668,9 +668,324 @@
   [
    1797252841,
    15.530113
+  ],
+  [
+   1797252901,
+   15.530113
+  ],
+  [
+   1797252961,
+   15.454123
+  ],
+  [
+   1797253013,
+   15.33349
+  ],
+  [
+   1797253021,
+   15.33349
+  ],
+  [
+   1797253081,
+   15.33349
+  ],
+  [
+   1797253142,
+   15.33349
+  ],
+  [
+   1797253202,
+   15.33349
+  ],
+  [
+   1797253262,
+   15.33349
+  ],
+  [
+   1797253322,
+   15.33349
+  ],
+  [
+   1797253382,
+   15.33349
+  ],
+  [
+   1797253442,
+   15.33349
+  ],
+  [
+   1797253502,
+   15.33349
+  ],
+  [
+   1797253562,
+   15.33349
+  ],
+  [
+   1797253622,
+   15.33349
+  ],
+  [
+   1797253682,
+   15.33349
+  ],
+  [
+   1797253742,
+   15.33349
+  ],
+  [
+   1797253802,
+   15.33349
+  ],
+  [
+   1797253862,
+   15.33349
+  ],
+  [
+   1797253922,
+   15.33349
+  ],
+  [
+   1797253982,
+   15.33349
+  ],
+  [
+   1797254042,
+   15.33349
+  ],
+  [
+   1797254103,
+   15.33349
+  ],
+  [
+   1797254163,
+   15.33349
+  ],
+  [
+   1797254223,
+   15.33349
+  ],
+  [
+   1797254283,
+   15.231471
+  ],
+  [
+   1797254332,
+   15.119572
+  ],
+  [
+   1797254343,
+   15.119572
+  ],
+  [
+   1797254403,
+   15.119572
+  ],
+  [
+   1797254463,
+   15.119572
+  ],
+  [
+   1797254523,
+   15.083149
+  ],
+  [
+   1797254534,
+   15.064092
+  ],
+  [
+   1797254583,
+   15.064092
+  ],
+  [
+   1797254643,
+   15.064092
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "Claude AI",
+   "mint": "F1ZUPBg4By3VoaQPzTGuRworb6Nj39JPQUVdEAvAfDbb",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:22:34Z",
+   "note": "skipped \u00b7 dev held 43%",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "trade",
+   "symbol": "Tetris",
+   "mint": "7k59G1ATqSrNBGTcDwctXRLaUPL2k3W64NYXmWhupump",
+   "pnl_sol": -0.05548,
+   "pnl_pct": -6.37,
+   "reason": "time_stop",
+   "at": "2026-12-14T13:22:14Z",
+   "note": "bought \u00b7 sold -6%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "SCRATCH",
+   "mint": "67dS8pchBXMhh3aPbLfgu8tGKF6wVtSdFwZFHsmMSCRT",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:21:02Z",
+   "note": "skipped \u00b7 dev held 5%",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "WEIGHTS",
+   "mint": "A6VxXKmnfqEPFJrwyEo6kd3hcuCmu2xvZAuAdcqFpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:20:02Z",
+   "note": "skipped \u00b7 dev held 25%",
+   "after_5m_pct": -24.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "INFDAY",
+   "mint": "4JeQyknxgqQZQ1yHGP4YgDUTiGLJYSfuz2GV6q1epump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:19:54Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -67.0
+  },
+  {
+   "kind": "trade",
+   "symbol": "MONKEY",
+   "mint": "4zei85uaptMfqkEE3F3TTnQQiNYpmMtQRRcRWmdgpump",
+   "pnl_sol": -0.213918,
+   "pnl_pct": -24.57,
+   "reason": "time_stop",
+   "at": "2026-12-14T13:18:52Z",
+   "note": "bought \u00b7 sold -25%"
+  },
+  {
+   "kind": "reject",
+   "symbol": "Inscribe",
+   "mint": "E8BZPgwz2zpXqmZgUc1wvyGt4VDE3i9A7Zw2myFUpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:17:20Z",
+   "note": "skipped \u00b7 dev held 24%",
+   "after_5m_pct": -8.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "SPECTRA",
+   "mint": "3TAW1WwXUzwnbiV9CyZWGqi4V3f6sM6wW32Hh79Kpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:15:41Z",
+   "note": "skipped \u00b7 dev held 8%",
+   "after_5m_pct": 62.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "Claude AI",
+   "mint": "6vcvfjRCAcmBmL3yZ3tiihiAKQMTxiqMjvoKxtKcmVQ",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:13:59Z",
+   "note": "skipped \u00b7 dev held 43%",
+   "after_5m_pct": 324.7
+  },
+  {
+   "kind": "reject",
+   "symbol": "LOOK",
+   "mint": "3sFJLgcqz5v1T7BSpKLGXHw7icaqoRs1YENSq7ghpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:12:33Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -70.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "fomo",
+   "mint": "GVVYspCZZkCZJhYmD1QQfN6a25JPWNfcfcpkfNggpump",
+   "reason": "risk:creator history of rugged tokens",
+   "at": "2026-12-14T13:12:19Z",
+   "note": "skipped \u00b7 creator history of rugged tokens",
+   "after_5m_pct": -12.9
+  },
+  {
+   "kind": "reject",
+   "symbol": "Claude AI",
+   "mint": "5Q67mFDth6VzVjR1SzDKGXhiA2f2h84E5yg7fWuSAGQQ",
+   "reason": "risk:creator history of rugged tokens",
+   "at": "2026-12-14T13:11:09Z",
+   "note": "skipped \u00b7 creator history of rugged tokens",
+   "after_5m_pct": -64.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "LOOK",
+   "mint": "FDbgxKXXwCa11149grLQV1SdDbzJfF1R8rAo5YLcpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:09:37Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -59.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "Claude AI",
+   "mint": "GuJsYB3uvmoSXK3PnJKMLZ3b75ZTzomn8qfRAqZm21aK",
+   "reason": "risk:creator history of rugged tokens",
+   "at": "2026-12-14T13:07:39Z",
+   "note": "skipped \u00b7 creator history of rugged tokens",
+   "after_5m_pct": -63.9
+  },
+  {
+   "kind": "reject",
+   "symbol": "Claude AI",
+   "mint": "3xwF1mAu9x2LQULNBSMrmZ7KvcFge7qQuZ39VEZni9p3",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:04:15Z",
+   "note": "skipped \u00b7 dev held 43%",
+   "after_5m_pct": -64.0
+  },
+  {
+   "kind": "reject",
+   "symbol": "PORSCHE",
+   "mint": "BQeT9isdaWwFMk8C7HoWfQbMmDv9jUqLpE5y4LsYpump",
+   "reason": "overextended",
+   "at": "2026-12-14T13:03:44Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 50.7
+  },
+  {
+   "kind": "reject",
+   "symbol": "PORSCHE",
+   "mint": "YfWajwtyzQZxTb9hFMLknLG4rYrPPaCGFyBvBpxV5Uk",
+   "reason": "top10_holders_gt_limit",
+   "at": "2026-12-14T13:03:09Z",
+   "note": "skipped \u00b7 top10 held 41%",
+   "after_5m_pct": -69.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "Claude AI",
+   "mint": "BtqNF9kkkHT8rE9xyznLBu5Q5LtLNnKhpJugD6eBGEDJ",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-14T13:02:03Z",
+   "note": "skipped \u00b7 dev held 43%",
+   "after_5m_pct": -63.8
+  },
+  {
+   "kind": "reject",
+   "symbol": "ASI",
+   "mint": "AWzpdwPX47crnvutymMXkSG4aphZ9SvKKhZhfLfrpump",
+   "reason": "overextended",
+   "at": "2026-12-14T13:01:58Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 44.4
+  },
+  {
+   "kind": "trade",
+   "symbol": "XTC",
+   "mint": "5Sig9zMJpaLF2KLBw8Fr42FuhxA2gsJSTV6FiCigpump",
+   "pnl_sol": -0.196623,
+   "pnl_pct": -22.59,
+   "reason": "time_stop",
+   "at": "2026-12-14T12:56:53Z",
+   "note": "bought \u00b7 sold -23%"
+  },
   {
    "kind": "reject",
    "symbol": "RUNE",
@@ -678,7 +993,7 @@
    "reason": "creator_holds_gt_limit",
    "at": "2026-12-14T12:54:39Z",
    "note": "skipped \u00b7 dev held 1%",
-   "after_5m_pct": null
+   "after_5m_pct": -30.4
   },
   {
    "kind": "reject",
@@ -687,7 +1002,7 @@
    "reason": "creator_holds_gt_limit",
    "at": "2026-12-14T12:51:39Z",
    "note": "skipped \u00b7 dev held 1%",
-   "after_5m_pct": null
+   "after_5m_pct": -20.6
   },
   {
    "kind": "reject",
@@ -696,7 +1011,7 @@
    "reason": "skip_low_sol",
    "at": "2026-12-14T12:50:27Z",
    "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": null
+   "after_5m_pct": -42.0
   },
   {
    "kind": "reject",
@@ -761,190 +1076,6 @@
    "reason": "time_stop",
    "at": "2026-12-14T12:37:37Z",
    "note": "bought \u00b7 sold -14%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "TRIM",
-   "mint": "Df13mdMwYtEArZmSmiHXMeRP9YFUVPntyNXag2yxpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-14T12:37:22Z",
-   "note": "skipped \u00b7 dev held 0.1%",
-   "after_5m_pct": -39.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "Inscribe",
-   "mint": "FJW99cZyiTBkaVaUKpadDfq5MZ24ScwktcpVVzMHpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-14T12:33:48Z",
-   "note": "skipped \u00b7 dev held 22%",
-   "after_5m_pct": -24.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "ONCHAIN",
-   "mint": "GuuHF15b2vB8zRLGmUUqrR68BEAMdJtUqzhkKjWiKTSB",
-   "reason": "skip_low_sol",
-   "at": "2026-12-14T12:33:44Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -30.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "Slopios",
-   "mint": "2L96Rcwcnxefx9o6z298wKYih7qMmogxx4zGEFg6pump",
-   "reason": "skip_low_sol",
-   "at": "2026-12-14T12:29:42Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -43.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "ICAT",
-   "mint": "EHTD77VAsa4wSGcfWjDLQkPXivwvBtH2qGoNd8T1cUch",
-   "reason": "skip_low_sol",
-   "at": "2026-12-14T12:29:04Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": 162.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "shrexmas",
-   "mint": "BKtD7oAsfKnxjiZpPL2KA9TRMxJxX2xqgZUPpsUnpump",
-   "reason": "risk:creator history of rugged tokens",
-   "at": "2026-12-14T12:24:16Z",
-   "note": "skipped \u00b7 creator history of rugged tokens",
-   "after_5m_pct": 88.3
-  },
-  {
-   "kind": "reject",
-   "symbol": "INU",
-   "mint": "Z8WrcbuzyyvxMozfNgMtEF2qfCpbF321KFyQP1RXkee",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-14T12:22:28Z",
-   "note": "skipped \u00b7 dev held 2%",
-   "after_5m_pct": 2.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "MOGDEV",
-   "mint": "H5n5niBhJ7w859xZxS1B9MEPXAPXTCtDucFfEndWv25z",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-14T12:19:54Z",
-   "note": "skipped \u00b7 dev held 3%",
-   "after_5m_pct": 71.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "Inscribe",
-   "mint": "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump",
-   "reason": "skip_low_sol",
-   "at": "2026-12-14T12:07:47Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": 342.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "LAMPORT",
-   "mint": "JDeSjNwDRwa4FJsWzHmvfaCztuTcqpf7bSgVRn5upump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-14T12:06:25Z",
-   "note": "skipped \u00b7 dev held 3%",
-   "after_5m_pct": -10.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "QTC",
-   "mint": "9jN3DomLBc76zaCcDPtNhRYbpDeakftVQEo3vtj3pump",
-   "reason": "skip_low_sol",
-   "at": "2026-12-14T12:06:05Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -44.1
-  },
-  {
-   "kind": "trade",
-   "symbol": "q-proof",
-   "mint": "9ciuDX4KccPyPbUeQNnvGtQf7ZFfmco3iLm2HbwpBQub",
-   "pnl_sol": -0.166969,
-   "pnl_pct": -19.18,
-   "reason": "trailing_stop",
-   "at": "2026-12-14T11:56:54Z",
-   "note": "bought \u00b7 sold -19%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "WIAP",
-   "mint": "G8EnsDa8jDHTpDF7ac77fCjsMbd4i95NZPiYXkfjpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-14T11:54:27Z",
-   "note": "skipped \u00b7 dev held 3%",
-   "after_5m_pct": 96.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "CyberChef",
-   "mint": "DiEYb2ASGJdrMKkw7SytKeiAmpAkQpuCP9NKkTf8zpCA",
-   "reason": "skip_low_sol",
-   "at": "2026-12-14T11:53:23Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -49.6
-  },
-  {
-   "kind": "trade",
-   "symbol": "zazu",
-   "mint": "75UScrmu54SnKHipbghPPxTA798SHiSTCdzjBkTD6b74",
-   "pnl_sol": -0.436795,
-   "pnl_pct": -50.17,
-   "reason": "stop_loss",
-   "at": "2026-12-14T11:50:31Z",
-   "note": "bought \u00b7 sold -50%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "fomo",
-   "mint": "2axkjnJsmEwhJ9RCrF8BWgfW8Wtve4Dbm5z9poLYEmc4",
-   "reason": "risk:creator history of rugged tokens",
-   "at": "2026-12-14T11:49:49Z",
-   "note": "skipped \u00b7 creator history of rugged tokens",
-   "after_5m_pct": 329.9
-  },
-  {
-   "kind": "trade",
-   "symbol": "ACT:C",
-   "mint": "4pnabaYC6izwBnFX3fEoMFF7rkPVWKj34mQc44Acpump",
-   "pnl_sol": 0.930717,
-   "pnl_pct": 106.91,
-   "reason": "take_profit",
-   "at": "2026-12-14T11:48:27Z",
-   "note": "bought \u00b7 sold +107%"
-  },
-  {
-   "kind": "reject",
-   "symbol": "fomo",
-   "mint": "5kM6o44HWGXvvSpaWANnAo6ndKYwxUbZAKuEB3Qkgfwg",
-   "reason": "risk:creator history of rugged tokens",
-   "at": "2026-12-14T11:47:47Z",
-   "note": "skipped \u00b7 creator history of rugged tokens",
-   "after_5m_pct": -64.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "fomo",
-   "mint": "BRW4UPjkFAu6SS8SkNLJjQktC8kBViqw2iBuWKNXVQWX",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-14T11:45:29Z",
-   "note": "skipped \u00b7 dev held 43%",
-   "after_5m_pct": -61.7
-  },
-  {
-   "kind": "trade",
-   "symbol": "ACT:C",
-   "mint": "98LdWcs2pjoA75gD1Mbr3Wuzqk7nGu1SjDJJCzDFpump",
-   "pnl_sol": 0.575094,
-   "pnl_pct": 66.06,
-   "reason": "time_stop",
-   "at": "2026-12-14T11:45:03Z",
-   "note": "bought \u00b7 sold +66%"
   }
  ],
  "xbuzz_daily": {
@@ -952,5 +1083,5 @@
  },
  "positions": {},
  "started_at": "2026-12-12T19:07:41Z",
- "updated_at": "2026-12-14T12:55:01Z"
+ "updated_at": "2026-12-14T13:25:03Z"
 }
