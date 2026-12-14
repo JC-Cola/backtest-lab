@@ -1,5 +1,5 @@
-<!-- pl: intraday=-14.32 qlib=-62.17 ta=-170.01 -->
-# Trading report 2026-12-11 (Friday)
+<!-- pl: intraday=-113.74 qlib=-83.64 ta=-48.4 -->
+# Trading report 2026-12-14 (Monday)
 
 All times are New York time. Paper money only. Live paper accounts: Intraday (strategy: Noise band), qlib, TradingAgents; the news shadow test and the FinRL shadow account are simulated (no orders). The long-term account was retired 2026-11-09; day-trader-skill and Pelosi were retired 2026-11-23.
 
@@ -7,161 +7,159 @@ All times are New York time. Paper money only. Live paper accounts: Intraday (st
 
 | Account | Value now | Today | Since start |
 |---|---|---|---|
-| Intraday | $26,212.51 | -$14.32 (-0.05%) | +$1,212.51 (+4.85%) |
-| qlib | $24,708.99 | -$62.17 (-0.25%) | -$291.01 (-1.16%) |
-| TradingAgents | $23,127.70 | -$170.01 (-0.73%) | -$1,872.30 (-7.49%) |
-| **Total** | **$74,049.20** | -$246.50 | -$950.80 |
-| News trader (shadow, momentum-1d) | $25,685.15 | +$338.92 (+1.34%) | +$685.15 (+2.74%) |
-| News trader (shadow, llm-5d) | $24,856.36 | -$45.12 (-0.18%) | -$143.64 (-0.57%) |
-| News trader (shadow, learned) | $25,024.71 | -$54.19 (-0.22%) | +$24.71 (+0.10%) |
-| News trader (shadow, llm_mem-5d) | $24,993.66 | -$51.98 (-0.21%) | -$6.34 (-0.03%) |
-| FinRL (shadow) | $23,664.35 | n/a | -$1,335.65 (-5.34%) |
-| Noise band shadow (live_sim, simulated) | $25,249.56 | -$23.07 (-0.09%) | +$249.56 (+1.00%) |
-| Noise band shadow (ewm_h10, simulated) | $25,219.81 | -$23.08 (-0.09%) | +$219.81 (+0.88%) |
-| Noise band shadow (ewm_h3, simulated) | $25,178.27 | -$23.55 (-0.09%) | +$178.27 (+0.71%) |
+| Intraday | $26,098.23 | -$113.74 (-0.43%) | +$1,098.23 (+4.39%) |
+| qlib | $24,613.25 | -$83.64 (-0.34%) | -$386.75 (-1.55%) |
+| TradingAgents | $23,097.43 | -$48.40 (-0.21%) | -$1,902.57 (-7.61%) |
+| **Total** | **$73,808.91** | -$245.78 | -$1,191.09 |
+| News trader (shadow, momentum-1d) | $25,741.61 | +$56.46 (+0.22%) | +$741.61 (+2.97%) |
+| News trader (shadow, llm-5d) | $25,092.28 | +$235.92 (+0.95%) | +$92.28 (+0.37%) |
+| News trader (shadow, learned) | $25,066.43 | +$41.72 (+0.17%) | +$66.43 (+0.27%) |
+| News trader (shadow, llm_mem-5d) | $25,065.60 | +$71.94 (+0.29%) | +$65.60 (+0.26%) |
+| FinRL (shadow) | $23,501.58 | n/a | -$1,498.42 (-5.99%) |
+| Noise band shadow (live_sim, simulated) | $25,143.86 | -$105.70 (-0.42%) | +$143.86 (+0.58%) |
+| Noise band shadow (ewm_h10, simulated) | $25,114.11 | -$105.70 (-0.42%) | +$114.11 (+0.46%) |
+| Noise band shadow (ewm_h3, simulated) | $25,125.27 | -$53.00 (-0.21%) | +$125.27 (+0.50%) |
 
 ## 1. Intraday
 
-- Value now: **$26,212.51**
-- Change today: -$14.32 (-0.05%)
-- Since the $25,000.00 start: +$1,212.51 (+4.85%)
-- Cash: $26,212.51
+- Value now: **$26,098.23**
+- Change today: -$113.74 (-0.43%)
+- Since the $25,000.00 start: +$1,098.23 (+4.39%)
+- Cash: $26,098.23
 - Open positions: none
-- Report card (27 days to 2026-12-11): CAGR +55.6%, Sharpe 4.16, Sortino 13.32, max drawdown -1.0%, win days 50%, vol 10.8%, beta -0.18
+- Report card (28 days to 2026-12-14): CAGR +47.2%, Sharpe 3.66, Sortino 11.06, max drawdown -1.0%, win days 47%, vol 10.7%, beta -0.17
 
 ### Strategies
 
 | Strategy | Status | Symbols | Since | Trades | Realized P/L | Win rate | Open |
 |---|---|---|---|---|---|---|---|
-| Noise band | live | SPY+QQQ | 2026-11-04 | 69 | +$1,220.28 | 59% | flat |
-| **All strategies** | | | | 69 | +$1,220.28 | 59% | flat |
+| Noise band | live | SPY+QQQ | 2026-11-04 | 76 | +$1,106.53 | 54% | flat |
+| **All strategies** | | | | 76 | +$1,106.53 | 54% | flat |
 
-Realized P/L of the strategies adds up to the account's +$1,220.28.
+Realized P/L of the strategies adds up to the account's +$1,106.54.
 
 ### Trades today
 
 | Time (NY) | Symbol | Side | Qty | Avg fill | Why |
 |---|---|---|---|---|---|
-| 11:02 | SPY | buy | 18 | $707.91 | long: price 708.11 vs upper 706.44, lower 699.89, VWAP 704.81 |
-| 11:02 | QQQ | buy | 20 | $640.00 | long: price 640.52 vs upper 638.56, lower 627.66, VWAP 636.05 |
-| 15:02 | SPY | sell | 18 | $706.66 | flat: price 706.92 vs upper 708.76, lower 697.56, VWAP 707.63 |
-| 15:02 | QQQ | sell | 20 | $640.40 | flat: price 640.62 vs upper 641.1, lower 625.12, VWAP 639.56 |
+| 10:02 | QQQ | buy | 20 | $648.01 | long: price 647.8 vs upper 644.77, lower 637.52, VWAP 647.62 |
+| 11:02 | QQQ | sell | 20 | $644.88 | flat: price 645.14 vs upper 646.31, lower 635.99, VWAP 647.59 |
+| 13:02 | SPY | sell | 18 | $700.28 | short: price 700.18 vs upper 711.89, lower 701.12, VWAP 706.55 |
+| 14:02 | SPY | buy | 18 | $703.13 | flat: price 703.14 vs upper 711.99, lower 701.03, VWAP 705.8 |
 
 ### Intraday checks today
 
 | Time (NY) | Symbol | Decision | Price | Upper | Lower | VWAP |
 |---|---|---|---|---|---|---|
-| 10:02 | SPY | flat | 702.73 | 705.57 | 700.76 | 703.58 |
-| 10:02 | QQQ | flat | 633.0 | 636.71 | 629.5 | 633.94 |
-| 11:02 | SPY | long | 708.11 | 706.44 | 699.89 | 704.81 |
-| 11:02 | QQQ | long | 640.52 | 638.56 | 627.66 | 636.05 |
-| 12:02 | SPY | long | 708.77 | 706.12 | 700.2 | 706.59 |
-| 12:02 | QQQ | long | 641.94 | 638.3 | 627.92 | 637.98 |
-| 13:02 | SPY | long | 709.49 | 708.15 | 698.17 | 707.24 |
-| 13:02 | QQQ | long | 643.38 | 639.95 | 626.27 | 638.76 |
-| 14:02 | SPY | long | 708.8 | 708.2 | 698.12 | 707.52 |
-| 14:02 | QQQ | long | 642.54 | 640.22 | 626.01 | 639.17 |
-| 15:02 | SPY | flat | 706.92 | 708.76 | 697.56 | 707.63 |
-| 15:02 | QQQ | flat | 640.62 | 641.1 | 625.12 | 639.56 |
+| 10:02 | SPY | flat | 709.55 | 709.63 | 703.37 | 709.79 |
+| 10:02 | QQQ | long | 647.8 | 644.77 | 637.52 | 647.62 |
+| 11:02 | SPY | flat | 707.77 | 710.46 | 702.54 | 709.7 |
+| 11:02 | QQQ | flat | 645.14 | 646.31 | 635.99 | 647.59 |
+| 12:02 | SPY | flat | 704.18 | 709.95 | 703.06 | 708.09 |
+| 12:02 | QQQ | flat | 640.34 | 645.84 | 636.46 | 646.31 |
+| 13:02 | SPY | short | 700.18 | 711.89 | 701.12 | 706.55 |
+| 13:02 | QQQ | flat | 635.79 | 647.49 | 634.82 | 642.81 |
+| 14:02 | SPY | flat | 703.14 | 711.99 | 701.03 | 705.8 |
+| 14:02 | QQQ | flat | 638.86 | 647.83 | 634.47 | 642.06 |
+| 15:01 | SPY | flat | 702.28 | 712.0 | 701.01 | 705.34 |
+| 15:01 | QQQ | flat | 637.89 | 647.95 | 634.36 | 641.69 |
 
 ## 2. qlib
 
-- Value now: **$24,708.99**
-- Change today: -$62.17 (-0.25%)
-- Since the $25,000.00 start: -$291.01 (-1.16%)
-- Cash: $3,184.37
+- Value now: **$24,613.25**
+- Change today: -$83.64 (-0.34%)
+- Since the $25,000.00 start: -$386.75 (-1.55%)
+- Cash: $3,268.99
 
 | Symbol | Qty | Entry | Now | P/L |
 |---|---|---|---|---|
-| ADM | 6 | $65.67 | $61.86 | -$22.83 |
-| ADSK | 2 | $240.75 | $229.44 | -$22.61 |
-| ALAB | 2 | $187.56 | $187.25 | -$0.63 |
-| ALB | 6 | $79.00 | $78.61 | -$2.34 |
-| ALLE | 2 | $186.37 | $186.15 | -$0.44 |
-| AMAT | 1 | $333.41 | $309.74 | -$23.67 |
-| AMD | 1 | $421.79 | $419.90 | -$1.89 |
-| AON | 1 | $322.55 | $321.61 | -$0.94 |
-| AOS | 7 | $65.94 | $64.28 | -$11.65 |
-| APA | 11 | $44.45 | $40.02 | -$48.77 |
-| ARE | 12 | $37.74 | $37.60 | -$1.68 |
-| BA | 3 | $164.62 | $160.20 | -$13.26 |
-| BE | 2 | $178.78 | $176.59 | -$4.38 |
-| BG | 5 | $94.83 | $88.52 | -$31.53 |
-| BIIB | 1 | $261.44 | $300.00 | +$38.56 |
-| BKR | 10 | $48.40 | $46.39 | -$20.08 |
-| CBOE | 1 | $354.50 | $374.47 | +$19.97 |
-| CDNS | 1 | $287.96 | $300.29 | +$12.33 |
-| COIN | 4 | $114.23 | $98.24 | -$63.96 |
-| CRWV | 10 | $46.47 | $41.02 | -$54.45 |
-| DASH | 2 | $155.80 | $172.37 | +$33.14 |
-| DLTR | 3 | $143.74 | $147.88 | +$12.41 |
-| EFX | 2 | $178.56 | $175.83 | -$5.46 |
-| FICO | 1 | $674.67 | $611.59 | -$63.08 |
-| FISV | 9 | $61.57 | $48.80 | -$114.93 |
-| GDDY | 4 | $101.00 | $102.85 | +$7.40 |
-| GEHC | 5 | $81.99 | $78.41 | -$17.88 |
-| GIS | 15 | $31.90 | $31.54 | -$5.46 |
-| GOOG | 1 | $276.58 | $265.75 | -$10.83 |
-| HAS | 4 | $108.90 | $118.85 | +$39.81 |
-| IBKR | 6 | $77.70 | $77.12 | -$3.51 |
-| JKHY | 2 | $171.93 | $153.20 | -$37.47 |
-| KDP | 13 | $34.34 | $32.94 | -$18.20 |
-| LYB | 9 | $53.88 | $47.49 | -$57.53 |
-| MGM | 15 | $33.07 | $33.26 | +$2.81 |
-| MOS | 23 | $21.20 | $20.67 | -$12.19 |
-| MPC | 1 | $362.50 | $347.80 | -$14.70 |
-| MRNA | 2 | $243.81 | $234.70 | -$18.21 |
-| NCLH | 26 | $18.73 | $19.10 | +$9.66 |
-| NOW | 5 | $82.82 | $75.76 | -$35.29 |
-| QCOM | 3 | $159.41 | $155.65 | -$11.29 |
-| RCL | 1 | $316.93 | $332.00 | +$15.07 |
-| RVTY | 3 | $151.76 | $147.87 | -$11.67 |
-| SKYD | 77 | $6.35 | $7.06 | +$55.02 |
-| SNPS | 1 | $444.00 | $431.49 | -$12.51 |
-| TMO | 1 | $692.24 | $671.34 | -$20.90 |
-| TPR | 4 | $124.92 | $120.92 | -$16.01 |
-| TRI | 4 | $107.49 | $105.48 | -$8.05 |
-| TXN | 1 | $245.35 | $275.40 | +$30.05 |
-| WST | 1 | $378.19 | $366.52 | -$11.67 |
+| ADM | 6 | $65.67 | $61.47 | -$25.17 |
+| ADSK | 2 | $240.75 | $225.40 | -$30.70 |
+| ALB | 6 | $79.00 | $78.18 | -$4.92 |
+| ALLE | 2 | $186.37 | $182.51 | -$7.72 |
+| AMAT | 1 | $333.41 | $299.49 | -$33.92 |
+| AON | 1 | $322.55 | $317.92 | -$4.63 |
+| AOS | 7 | $65.94 | $63.35 | -$18.16 |
+| APA | 11 | $44.45 | $39.81 | -$51.07 |
+| ARE | 12 | $37.74 | $38.88 | +$13.68 |
+| BA | 3 | $164.62 | $152.05 | -$37.71 |
+| BE | 2 | $178.78 | $178.10 | -$1.36 |
+| BG | 5 | $94.83 | $87.30 | -$37.63 |
+| BIIB | 1 | $261.44 | $300.32 | +$38.88 |
+| BKR | 10 | $48.40 | $45.02 | -$33.78 |
+| CBOE | 1 | $354.50 | $367.36 | +$12.86 |
+| CDNS | 1 | $287.96 | $307.75 | +$19.79 |
+| COIN | 4 | $114.23 | $95.04 | -$76.76 |
+| CRM | 2 | $166.35 | $165.01 | -$2.68 |
+| CRWV | 10 | $46.47 | $39.85 | -$66.15 |
+| DASH | 2 | $155.80 | $172.23 | +$32.86 |
+| DLTR | 3 | $143.74 | $146.65 | +$8.72 |
+| EIX | 7 | $61.83 | $62.88 | +$7.38 |
+| FDS | 1 | $312.00 | $299.97 | -$12.03 |
+| FICO | 1 | $674.67 | $623.30 | -$51.37 |
+| FISV | 9 | $61.57 | $48.50 | -$117.63 |
+| GDDY | 4 | $101.00 | $103.86 | +$11.44 |
+| GIS | 15 | $31.90 | $31.59 | -$4.73 |
+| GOOG | 1 | $276.58 | $264.05 | -$12.53 |
+| HAS | 4 | $108.90 | $117.73 | +$35.32 |
+| IBKR | 6 | $77.70 | $78.30 | +$3.57 |
+| JKHY | 3 | $164.32 | $153.24 | -$33.24 |
+| KDP | 13 | $34.34 | $33.12 | -$15.86 |
+| LYB | 9 | $53.88 | $46.69 | -$64.73 |
+| MGM | 15 | $33.07 | $32.88 | -$2.89 |
+| MOS | 23 | $21.20 | $20.75 | -$10.35 |
+| MPC | 1 | $362.50 | $344.20 | -$18.30 |
+| MRNA | 2 | $243.81 | $228.00 | -$31.61 |
+| NCLH | 26 | $18.73 | $18.35 | -$9.77 |
+| NOW | 5 | $82.82 | $78.00 | -$24.11 |
+| OMC | 5 | $90.25 | $89.74 | -$2.55 |
+| QCOM | 3 | $159.41 | $148.90 | -$31.54 |
+| RCL | 1 | $316.93 | $316.99 | +$0.06 |
+| RVTY | 3 | $151.76 | $146.60 | -$15.47 |
+| SKYD | 77 | $6.35 | $7.80 | +$111.80 |
+| SNPS | 1 | $444.00 | $452.28 | +$8.28 |
+| TMO | 1 | $692.24 | $672.39 | -$19.85 |
+| TPL | 1 | $261.21 | $263.96 | +$2.75 |
+| TRI | 4 | $107.49 | $104.20 | -$13.17 |
+| TXN | 1 | $245.35 | $263.35 | +$18.00 |
+| WST | 1 | $378.19 | $365.44 | -$12.75 |
 - Includes split correction +$628.67 (SNDK, Alpaca paper bug)
-- Report card (18 days to 2026-12-10): CAGR -39.6%, Sharpe -0.74, Sortino -1.04, max drawdown -12.6%, win days 39%, vol 51.4%, beta 1.55
-- Holding 50 picks; last rebalance on 2026-12-10 data (13 orders queued)
+- Report card (19 days to 2026-12-11): CAGR -39.1%, Sharpe -0.76, Sortino -1.07, max drawdown -12.6%, win days 37%, vol 49.8%, beta 1.53
+- Holding 50 picks; last rebalance on 2026-12-11 data (11 orders queued)
 
 ### Trades today
 
 | Time (NY) | Symbol | Side | Qty | Avg fill | Why |
 |---|---|---|---|---|---|
-| 09:30 | HUBB | sell | 1 | $416.20 | rebalance: out |
-| 09:30 | MU | sell | 1 | $724.69 | rebalance: out |
-| 09:30 | TPR | buy | 1 | $121.12 | rebalance: in |
-| 09:30 | ARE | buy | 12 | $37.74 | rebalance: in |
-| 09:31 | CCL | sell | 17 | $29.96 | rebalance: out |
-| 09:31 | BE | buy | 2 | $178.78 | rebalance: in |
-| 09:31 | JKHY | sell | 1 | $159.98 | rebalance: out |
-| 09:32 | BX | sell | 4 | $112.24 | rebalance: out |
-| 09:32 | ALB | buy | 6 | $79.00 | rebalance: in |
-| 09:33 | MRNA | buy | 1 | $239.11 | rebalance: in |
-| 09:33 | ALLE | buy | 2 | $186.37 | rebalance: in |
-| 09:33 | AON | buy | 1 | $322.55 | rebalance: in |
-| 09:35 | NFLX | sell | 8 | $59.28 | rebalance: out |
+| 09:31 | TPR | sell | 4 | $121.08 | rebalance: out |
+| 09:32 | FDS | buy | 1 | $312.00 | rebalance: in |
+| 09:32 | OMC | buy | 5 | $90.25 | rebalance: in |
+| 09:32 | ALAB | sell | 2 | $189.86 | rebalance: out |
+| 09:33 | AMD | sell | 1 | $422.06 | rebalance: out |
+| 09:33 | GEHC | sell | 5 | $78.17 | rebalance: out |
+| 09:33 | JKHY | buy | 1 | $152.90 | rebalance: in |
+| 09:33 | TPL | buy | 1 | $261.21 | rebalance: in |
+| 09:33 | EFX | sell | 2 | $175.29 | rebalance: out |
+| 09:34 | CRM | buy | 2 | $166.35 | rebalance: in |
+| 09:35 | EIX | buy | 7 | $61.83 | rebalance: in |
 
 ## 3. TradingAgents
 
-- Value now: **$23,127.70**
-- Change today: -$170.01 (-0.73%)
-- Since the $25,000.00 start: -$1,872.30 (-7.49%)
-- Cash: $23,109.99
+- Value now: **$23,097.43**
+- Change today: -$48.40 (-0.21%)
+- Since the $25,000.00 start: -$1,902.57 (-7.61%)
+- Cash: $21,770.65
 
 | Symbol | Qty | Entry | Now | P/L |
 |---|---|---|---|---|
-| MET | 25 | $91.48 | $88.72 | -$68.90 |
-| NTRS | -14 | $155.93 | $154.38 | +$21.76 |
-| NVDA | 17 | $128.53 | $127.98 | -$9.35 |
-| PRU | 21 | $108.65 | $105.94 | -$56.87 |
-| QQQ | -3 | $634.52 | $641.05 | -$19.59 |
-| SNPS | 4 | $452.96 | $431.49 | -$85.88 |
-| SPY | -6 | $714.16 | $707.03 | +$42.81 |
-- Report card (22 days to 2026-12-10): CAGR -55.8%, Sharpe -7.43, Sortino -7.77, max drawdown -7.9%, win days 27%, vol 10.9%, beta 0.22
+| HBAN | -183 | $12.84 | $12.95 | -$19.53 |
+| MET | 25 | $91.48 | $88.03 | -$86.15 |
+| NVDA | 17 | $128.53 | $124.40 | -$70.21 |
+| PRU | 21 | $108.65 | $106.26 | -$50.15 |
+| QQQ | -3 | $634.52 | $634.84 | -$0.96 |
+| SHOP | 7 | $163.07 | $164.89 | +$12.75 |
+| SPY | -3 | $714.16 | $700.04 | +$42.38 |
+- Report card (23 days to 2026-12-11): CAGR -57.1%, Sharpe -7.85, Sortino -8.08, max drawdown -8.4%, win days 26%, vol 10.7%, beta 0.22
 
 ### Decisions today
 
@@ -171,39 +169,40 @@ None.
 
 | Time (NY) | Symbol | Side | Qty | Avg fill | Why |
 |---|---|---|---|---|---|
-| 09:31 | QQQ | sell | 3 | $634.52 | Underweight: Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. |
-| 09:32 | FTNT | sell | 12 | $169.07 | Exit: dropped off tonight's watchlist: position closed at the next open |
-| 09:34 | MET | buy | 25 | $91.48 | Overweight: Initiate a long position in MET at current levels ($91.56) using a 50% standard allocation to capture value amidst oversold conditions. |
-| 09:34 | SPY | sell | 3 | $705.38 | Sell: Execute a 20% reduction in SPY allocation immediately to protect against structural downside. |
-| 09:35 | PRU | buy | 21 | $108.65 | Overweight: Initiate an exploratory position at 25% of standard allocation to capitalize on the 200 SMA support level. |
+| 09:32 | SPY | buy | 3 | $708.18 | Underweight: Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. |
+| 09:35 | NTRS | buy | 14 | $155.62 | Exit: dropped off tonight's watchlist: position closed at the next open |
+| 09:36 | SHOP | buy | 7 | $163.07 | Overweight: Initiate an Overweight position by scaling in with 0.5x to 1x of standard allocation, avoiding a full commitment at current breakout levels... |
+| 09:36 | SNPS | sell | 4 | $438.80 | Exit: dropped off tonight's watchlist: position closed at the next open |
+| 09:36 | HBAN | sell | 183 | $12.84 | Underweight: We are maintaining an Underweight stance on HBAN given the unquantified risk associated with the ongoing cybersecurity incident. |
 
 ### Plans, stops and scale-ins
 
-- FTNT: position closed
+- NTRS: position closed
+- SNPS: position closed
 
 | Symbol | Side | Stop | Target | Pending scale-ins |
 |---|---|---|---|---|
+| HBAN | short | none | none | none |
 | MET | long | $87.00 | none | none |
-| NTRS | short | none | none | none |
 | NVDA | long | none | none | none |
 | PRU | long | none | none | none |
 | QQQ | short | none | none | none |
-| SNPS | long | none | none | none |
+| SHOP | long | $141.80 | none | none |
 | SPY | short | none | none | none |
 
 ## 4. News shadow test
 
-- Shocks today: 15: HBAN -6.8%, SHOP +10.2%, APA -8.2%, CF -7.4%, HAL -8.0%, UAL +10.8%, AVGO +8.6%, JKHY -5.2%, DVN -5.1%, FANG -5.8%
+- Shocks today: 9: BMY -8.4%, PFG +5.1%, CMG -5.8%, BA -5.4%, INCY +5.9%, AFL -4.2%, PEP +3.6%, GILD -4.0%, JPM -2.9%
 
 | Rule | Closed trades | Avg % per trade |
 |---|---|---|
-| llm | 57 | -0.64% |
-| momentum | 330 | -0.15% |
-| reversal | 330 | -0.05% |
+| llm | 58 | -0.72% |
+| momentum | 350 | -0.21% |
+| reversal | 350 | +0.01% |
 
 ## Problems
 
-- ta: sell 25 MET order was canceled (sent 09:34 NY)
+- ta: sell 7 SHOP order was canceled (sent 09:36 NY)
 
 ## Research
 
