@@ -1341,7 +1341,7 @@ The 5-day alpha of plus 2.6 percent shows a positive relative return despite a n
 
 <!-- ENTRY_END -->
 
-[2026-12-03 | SPY | Hold | pending]
+[2026-12-03 | SPY | Hold | -3.1% | +0.0% | 5d | resolved:2026-12-11]
 
 DECISION:
 **Rating**: Hold
@@ -1354,9 +1354,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The negative 3.1 percent raw return against flat alpha over five days reflects short-term market noise rather than a structural shift, making this window far too short to judge a three-to-six-month consolidation thesis. This initial downward drift actually supports the conservative view that elevated volatility and overhead resistance create near-term whipsaw risk before any breakout. Future analyses should incorporate tighter short-term volatility buffers to better time entry points during range-bound consolidation phases.
+
 <!-- ENTRY_END -->
 
-[2026-12-03 | QQQ | Hold | pending]
+[2026-12-03 | QQQ | Hold | -2.1% | +1.0% | 5d | resolved:2026-12-11]
 
 DECISION:
 **Rating**: Hold
@@ -1369,9 +1372,12 @@ DECISION:
 
 **Time Horizon**: 1-3 months
 
+REFLECTION:
+The 5-day alpha of plus 1.0 percent against a negative raw return of 2.1 percent shows relative outperformance during a broader market drawdown, though this short window is insufficient to judge a one-to-three month structural thesis. This relative resilience supports the decision to hold rather than sell, validating the caution against aggressive capital deployment while overhead resistance looms. Future analyses should better isolate relative strength metrics from macro rate headwinds to distinguish true accumulation from transient relief bounces.
+
 <!-- ENTRY_END -->
 
-[2026-12-03 | NVDA | Overweight | pending]
+[2026-12-03 | NVDA | Overweight | -8.1% | -5.0% | 5d | resolved:2026-12-11]
 
 DECISION:
 **Rating**: Overweight
@@ -1384,9 +1390,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The five-day alpha of minus 5.0 percent demonstrates immediate pain for the overweight call, though this window is far too short to fairly judge a three to six month valuation thesis. This sharp near-term drawdown undercuts the argument that regulatory noise was merely over-discounted, instead validating the conservative analyst's warnings about breaking key moving averages. Future analyses must incorporate stricter technical confirmation before initiating phased accumulation, ensuring entries follow price stabilization rather than preempting it based on fundamentals alone.
+
 <!-- ENTRY_END -->
 
-[2026-12-03 | DXCM | Overweight | pending]
+[2026-12-03 | DXCM | Overweight | +7.1% | +10.2% | 5d | resolved:2026-12-11]
 
 DECISION:
 **Rating**: Overweight
@@ -1399,9 +1408,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +10.2% validates the tactical overweight entry by capturing an immediate sharp rebound from oversold conditions, though this 1-week window is far too short to judge the 3-to-6-month thesis. This rapid bounce supports the view that the sell-off driven by regulatory headlines was an overreaction, though it does not yet resolve the longer-term TAM contraction risks. A concrete lesson for the next analysis is to incorporate ATR-based volatility bands to better time initial scaling tranches during high-volume liquidations.
+
 <!-- ENTRY_END -->
 
-[2026-12-03 | BIIB | Hold | pending]
+[2026-12-03 | BIIB | Hold | +0.1% | +3.2% | 5d | resolved:2026-12-11]
 
 DECISION:
 **Rating**: Hold
@@ -1413,6 +1425,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of plus 3.2 percent shows modest relative outperformance against a flat raw return, though this window is far too short to judge the multi-month mean-reversion thesis. This initial price resilience actually supports the cautious hold rating by demonstrating that strong fundamental catalysts can temporarily stall expected pullbacks from overbought levels. Future analyses of technically exhausted breakouts must better weigh relative sector strength against the immediate probability of a deep technical correction.
 
 <!-- ENTRY_END -->
 
@@ -1846,6 +1861,81 @@ DECISION:
 **Investment Thesis**: The investment case is anchored in Shopify's structural growth and institutional sponsorship, evidenced by the 87-million-share volume spike and the recent breakthrough of resistance. While the conservative analyst correctly notes the risks of a 65x forward P/E and overextension past the upper Bollinger band, the 'runaway leader' nature of the asset makes aggressive mean-reversion waiting strategies suboptimal. The strategy relies on the neutral analyst's recommendation to scale in gradually, balancing the capture of strong fundamental momentum with capital preservation against potential volatility. This thesis remains valid as long as the asset holds the $141 support level; failure to hold this level suggests institutional distribution and would necessitate a tactical exit.
 
 **Price Target**: 185.0
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-14 | SPY | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Reduce core exposure to SPY by 20-25% to mitigate risk in a confirmed corrective regime. Maintain this reduced position while the instrument trends below both the 50-day and 200-day SMAs, avoiding any new capital deployment until price action clears the 10-day EMA and exhibits a trend reversal.
+
+**Investment Thesis**: The decision is anchored in the significant technical deterioration of SPY, specifically the death cross formation and the index trading decisively below both the 200-day SMA ($733.33) and 50-day SMA ($747.48). While the Conservative Analyst correctly highlights that selling into Bollinger band support ($694.47) and oversold RSI levels (34.11) risks locking in losses at a potential exhaustion point, the downward trend alignment takes precedence over mean-reversion signals in the current macro climate. Previous neutral 'Hold' ratings have failed to protect against recent downside, confirming that passive management is insufficient during structural breakdowns. The Underweight rating acknowledges the technical damage while preserving capital for potential re-entry. This stance will be re-evaluated if SPY sustains a close above the 10-day EMA ($716.12) or if the MACD histogram begins to flatten, signaling a stabilization of momentum.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-14 | QQQ | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Reduce QQQ exposure by 25-30% to align with the dominant bearish technical trend. Maintain a position while keeping stop-loss levels outside of immediate intraday noise, specifically avoiding the aggressive stop-loss errors identified in the debate. Do not initiate new long positions until a sustainable base is formed or critical moving averages are reclaimed.
+
+**Investment Thesis**: The decision to move to Underweight is driven by the structural failure of QQQ, currently trading significantly below both its 50-day ($686.34) and 200-day ($685.40) moving averages. The debate highlighted that while the aggressive analyst sought an overly tight stop-loss at the $619 support level—effectively creating a negative risk-reward trade given the $17.68 ATR—the Neutral analyst correctly identified that the technical and macro trend clearly favors the seller. With a 99.55% probability of zero rate cuts in 2026 and ongoing index reconstitution turbulence, the macroeconomic environment remains hostile to tech-heavy valuations. This thesis will be invalidated if QQQ establishes a confirmed base of support and reclaims its 50-day moving average, signaling an end to the current structural downtrend.
+
+**Price Target**: 619.0
+
+**Time Horizon**: 1-3 months
+
+<!-- ENTRY_END -->
+
+[2026-12-14 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an Overweight position at a standard 1.0x allocation to capture extreme valuation disconnects while maintaining risk discipline. Deploy capital in a staggered manner near the $118.48 lower Bollinger Band support, avoiding the aggressive 1.5x sizing that ignores high-volatility risks. Use a tight, ATR-adjusted stop-loss near $112.55 to protect against a structural breakdown of the bullish thesis.
+
+**Investment Thesis**: The investment thesis relies on the statistically anomalous valuation of NVDA, where a forward P/E of 7.44 and 62.5% net profit margins decouple from the stock's current price action. While the Conservative analyst rightly points out the severe technical downtrend—specifically the breach of the 50-day ($182.38) and 200-day ($199.43) moving averages—the aggressive valuation floor argued by the Aggressive analyst offers an asymmetric risk-reward profile that is too compelling to ignore. The Neutral analyst provides the necessary tactical middle ground: rejecting the 1.5x size proposal to mitigate the risk of high-beta drawdowns ($9.79 ATR), while acknowledging that waiting for 'perfect' technical confirmation (10-day EMA reclaim) risks missing the recovery of a firm generating nearly $98 billion in free cash flow. This thesis remains valid as long as the fundamental earnings power holds; it is invalidated by a sustained breach of the $112.55 stop-loss, which would signal that institutional distribution and structural headwinds have overwhelmed the valuation floor.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-14 | BMY | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Maintain a defensive, reduced exposure position of 0.5x standard allocation. Avoid initiating aggressive new short positions at current technical exhaustion levels, as excessive volatility risks a mean-reversion squeeze, but do not add to long exposure due to fundamental pipeline impairments.
+
+**Investment Thesis**: The bearish thesis is structurally sound, centered on the failure of the milvexian trial and the looming 2028 Eliquis patent cliff, which are not temporary headwinds but fundamental impairments to long-term growth. While the aggressive analyst's call for a momentum short is valid in a vacuum, the conservative and neutral analysts correctly identify that entering a short position directly into an RSI of 30.76 and beneath the lower Bollinger band risks a violent short-squeeze. The 'value' argument is rejected because the 8.19x Forward P/E reflects genuine structural risk rather than mispricing. A 0.5x position size strikes the necessary balance, mitigating the risk of immediate volatility whipsaws while refusing to bet on a full recovery until the balance sheet leverage improves or pipeline visibility clears.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-14 | PFG | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position size; do not add or trim. Allow the asset to stabilize above the 200-day SMA ($104.38) before considering increased exposure to mitigate risks associated with the recent cyber incident and ongoing technical weakness. Utilize a hard stop at $89.0 to protect against potential structural downside.
+
+**Investment Thesis**: The investment case for PFG presents a standoff between compelling fundamental valuation and significant technical and operational risks. The aggressive bull case is supported by a 9.40x forward P/E, 16.11% ROE, and a 3.79% dividend yield; however, this is countered by the conservative assessment that the recent 12-day cyber lockout presents long-term reputational risks that may weigh on client retention. Technically, the stock is struggling with overhead supply and trades below critical moving averages, and with an average true range (ATR) of 3.98, the volatility remains too high to justify an entry. We hold to prioritize capital preservation, waiting for price stabilization above the 200-day moving average to confirm that the technical breakdown was a temporary overreaction rather than a fundamental shift.
+
+**Price Target**: not provided
 
 **Time Horizon**: 3-6 months
 

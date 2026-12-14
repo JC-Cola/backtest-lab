@@ -103,6 +103,37 @@
    "scale": [],
    "status": "active"
   },
+  "BMY": {
+   "date": "2026-12-14",
+   "decision_id": "2026-12-14|BMY",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": 0.1,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 0.5,
+    "max_total_x": 0.5,
+    "not_executed": [
+     "no stop in the paragraph"
+    ],
+    "notes": [
+     "fundamental pipeline impairments",
+     "excessive volatility risks a mean-reversion squeeze"
+    ],
+    "rating": "Underweight",
+    "ref_price": 54.86,
+    "scale_in": [],
+    "side": "short",
+    "stop": null,
+    "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
   "COO": {
    "date": "2026-12-04",
    "decision_id": "2026-12-04|COO",
@@ -684,15 +715,7 @@
    "log": [],
    "offhours_note": "stale",
    "opened": true,
-   "placed": {
-    "at": "2026-12-11T14:41:03+00:00",
-    "ids": [
-     "1e2dc2fa-4b56-4bd0-b478-00e943414534"
-    ],
-    "qty": 25,
-    "stop": 87.0,
-    "tp": null
-   },
+   "placed": null,
    "plan": {
     "base": 0.1,
     "exits": [],
@@ -844,31 +867,38 @@
    "waiting_on": "3b6b72c9-f928-4bec-a4d4-d8030b72dcf8"
   },
   "NVDA": {
-   "date": "2026-12-11",
-   "decision_id": "2026-12-11|NVDA",
+   "date": "2026-12-14",
+   "decision_id": "2026-12-14|NVDA",
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": null,
+   "placed": {
+    "at": "2026-12-14T22:40:04+00:00",
+    "ids": [
+     "4c0a7f25-cc05-42f0-80f4-4edca31af76a"
+    ],
+    "qty": 17,
+    "stop": 112.55,
+    "tp": null
+   },
    "plan": {
-    "base": null,
+    "base": 0.1,
     "exits": [],
     "horizon": null,
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "no stop in the paragraph"
+     "scale-in near $118.48: initial entry already uses the 1x allowed"
     ],
     "notes": [
-     "consistent pattern of short-term alpha failure in recent NVDA trades despite attractive valuation metrics",
-     "fundamental value has repeatedly proven insufficient to stem near-term downside volatility"
+     "avoid the aggressive 1.5x sizing that ignores high-volatility risks"
     ],
-    "rating": "Hold",
-    "ref_price": 125.44,
+    "rating": "Overweight",
+    "ref_price": 123.54,
     "scale_in": [],
     "side": "long",
-    "stop": null,
-    "stop_type": null,
+    "stop": 112.55,
+    "stop_type": "price",
     "tp": null
    },
    "scale": [],
@@ -933,6 +963,36 @@
    "scale": [],
    "status": "closed"
   },
+  "PFG": {
+   "date": "2026-12-14",
+   "decision_id": "2026-12-14|PFG",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": null,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 1.0,
+    "not_executed": [
+     "no open position or no price to validate against: levels not executed"
+    ],
+    "notes": [
+     "recent cyber incident",
+     "ongoing technical weakness"
+    ],
+    "rating": "Hold",
+    "ref_price": 94.205,
+    "scale_in": [],
+    "side": null,
+    "stop": null,
+    "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
   "PRU": {
    "date": "2026-12-10",
    "decision_id": "2026-12-10|PRU",
@@ -965,8 +1025,8 @@
    "status": "active"
   },
   "QQQ": {
-   "date": "2026-12-11",
-   "decision_id": "2026-12-11|QQQ",
+   "date": "2026-12-14",
+   "decision_id": "2026-12-14|QQQ",
    "exits": [],
    "log": [],
    "opened": true,
@@ -979,11 +1039,12 @@
     "max_total_x": 1.0,
     "not_executed": [
      "initial size 0.25x unverified: using the default 1x",
-     "stop $619.85 is on the wrong side of $640.19 for a short: skipped"
+     "no stop in the paragraph"
     ],
     "notes": [
-     "volatile market conditions",
-     "dominant bearish structural trend"
+     "align with dominant bearish technical trend",
+     "avoid aggressive stop-loss errors identified in the debate",
+     "do not initiate new long positions until a sustainable base is formed or critical moving averages are reclaimed"
     ],
     "rating": "Underweight",
     "ref_price": 632.21,
@@ -1121,8 +1182,8 @@
    "waiting_on": "cc1adda2-3b25-451d-bb5c-76eb96edc179"
   },
   "SPY": {
-   "date": "2026-12-11",
-   "decision_id": "2026-12-11|SPY",
+   "date": "2026-12-14",
+   "decision_id": "2026-12-14|SPY",
    "exits": [],
    "log": [],
    "opened": true,
@@ -1134,12 +1195,12 @@
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "initial size 0.25x unverified: using the default 1x",
+     "initial size 0.2x unverified: using the default 1x",
      "no stop in the paragraph"
     ],
     "notes": [
-     "confirmed technical breakdown below major moving averages",
-     "elevated $12.96 ATR volatility"
+     "confirmed corrective regime",
+     "avoid new capital deployment until trend reversal"
     ],
     "rating": "Underweight",
     "ref_price": 705.35,
