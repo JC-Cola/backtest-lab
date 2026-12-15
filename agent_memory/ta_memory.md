@@ -1431,7 +1431,7 @@ The 5-day alpha of plus 3.2 percent shows modest relative outperformance against
 
 <!-- ENTRY_END -->
 
-[2026-12-04 | QQQ | Underweight | pending]
+[2026-12-04 | QQQ | Underweight | -1.9% | +1.4% | 5d | resolved:2026-12-14]
 
 DECISION:
 **Rating**: Underweight
@@ -1444,9 +1444,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 1.4 percent confirms short-term outperformance as QQQ fell less than the broader market, though this five-day window is far too brief to judge a three-to-six-month structural thesis. This brief price action supports the defensive underweight stance by validating that capital preservation works during market weakness, even if the primary driver was relative beta rather than institutional distribution. Future analyses should explicitly incorporate short-term hedging mechanics to protect downside risk while waiting for multi-month technical triggers like the 200-day moving average reclamation.
+
 <!-- ENTRY_END -->
 
-[2026-12-04 | NVDA | Buy | pending]
+[2026-12-04 | NVDA | Buy | -5.5% | -2.3% | 5d | resolved:2026-12-14]
 
 DECISION:
 **Rating**: Buy
@@ -1459,9 +1462,12 @@ DECISION:
 
 **Time Horizon**: 6-12 months
 
+REFLECTION:
+The 5-day alpha of -2.3% shows immediate near-term pain for our bullish call, though this five-day window is far too short to judge a 6-12 month fundamental thesis. This early drawdown undercuts our valuation-floor assumption, demonstrating that sentiment-driven selling can pressure the stock further than anticipated despite attractive multiples. The key lesson for the next analysis is to strictly enforce wider scaling tiers to better absorb high-ATR volatility when initiating positions in volatile momentum names.
+
 <!-- ENTRY_END -->
 
-[2026-12-04 | ULTA | Overweight | pending]
+[2026-12-04 | ULTA | Overweight | -3.5% | -0.3% | 5d | resolved:2026-12-14]
 
 DECISION:
 **Rating**: Overweight
@@ -1474,9 +1480,12 @@ DECISION:
 
 **Time Horizon**: not provided
 
+REFLECTION:
+The 5-day alpha of -0.3% against a raw return of -3.5% shows the directional call was poorly timed, though this short window is insufficient to judge the multi-week fundamental thesis. The immediate drawdown validates the bear case warning regarding technical overextension and the risk of buying near upper Bollinger Band resistance. Future analyses must incorporate stricter momentum filters to prevent initiating overweight positions immediately following overbought technical readings, regardless of fundamental strength.
+
 <!-- ENTRY_END -->
 
-[2026-12-04 | COO | Hold | pending]
+[2026-12-04 | COO | Hold | -3.2% | +0.1% | 5d | resolved:2026-12-14]
 
 DECISION:
 **Rating**: Hold
@@ -1488,6 +1497,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of plus 0.1 percent against a negative 3.2 percent raw return is too short to judge a multi-month turnaround thesis. This brief window supports the cautious technical stance of waiting below the 200-day moving average rather than deploying fresh capital prematurely. Future analyses should explicitly weigh short-term momentum signals against cash flow strength when deciding whether to initiate starter positions ahead of moving average breakouts.
 
 <!-- ENTRY_END -->
 
@@ -1936,6 +1948,81 @@ DECISION:
 **Investment Thesis**: The investment case for PFG presents a standoff between compelling fundamental valuation and significant technical and operational risks. The aggressive bull case is supported by a 9.40x forward P/E, 16.11% ROE, and a 3.79% dividend yield; however, this is countered by the conservative assessment that the recent 12-day cyber lockout presents long-term reputational risks that may weigh on client retention. Technically, the stock is struggling with overhead supply and trades below critical moving averages, and with an average true range (ATR) of 3.98, the volatility remains too high to justify an entry. We hold to prioritize capital preservation, waiting for price stabilization above the 200-day moving average to confirm that the technical breakdown was a temporary overreaction rather than a fundamental shift.
 
 **Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-15 | SPY | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Reduce core exposure to SPY by 25% immediately to mitigate structural downside risk. Utilize any technical relief rallies toward the 10 EMA near $711.11 to complete the reduction, while maintaining a stop-loss order above the breached 200 SMA ($733.36) to guard against sudden volatility.
+
+**Investment Thesis**: The decision to move Underweight is anchored in the decisive structural breakdown of the 50 SMA and 200 SMA, compounded by accelerating negative momentum (MACD at -12.02). While the Neutral analyst correctly notes that an RSI of 31.33 and lower Bollinger Band penetration indicate exhaustion, the weight of evidence favors the Conservative and Aggressive assessments that the fundamental backdrop—specifically the absence of rate cuts through 2026 and heavy institutional distribution of 74.8 million shares—creates a high-probability environment for further downside. The technical breach confirms a regime shift that overrides the potential for a short-term mean-reversion bounce. This rating will be reconsidered if SPY sustains a daily close back above the 200 SMA ($733.36), signaling a structural reclaim of trend support.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-15 | QQQ | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Reduce current QQQ position by 25-30% to align with the dominant structural downtrend. Maintain this defensive posture and refrain from new capital deployment until the index shows sustained stabilization, specifically reclaiming the 50-day moving average on confirmed volume.
+
+**Investment Thesis**: The decision to move to Underweight is driven by the consensus across all analysts regarding the violation of critical technical levels, including the 50-day and 200-day SMAs and the recent Nasdaq death cross. While the aggressive analyst suggests shorting, the Neutral analyst's framework provides superior risk management: a 25-30% reduction effectively lowers exposure to high-beta institutional distribution without the excessive danger of taking on leveraged short positions in a high-ATR environment ($17.34). This thesis is anchored in the reality that the index remains structurally broken; attempting to front-run a bottom before the index reclaims key moving averages historically results in capital erosion, as noted in our past lessons. We will maintain this Underweight stance and reassess our exposure only if the index validates a trend reversal by reclaiming the 50-day moving average ($683.75) or finds sustained support at the lower Bollinger Band ($616.55).
+
+**Price Target**: 616.55
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-15 | NVDA | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain the current position but cease all new capital deployment. Given the string of failed attempts to bottom-fish this asset, prioritize technical confirmation of a trend reversal over speculative entry at oversold levels. Implement a strict stop-loss at 105.78 to prevent further capital erosion should the structural bearish narrative take hold.
+
+**Investment Thesis**: The debate highlights a critical disconnect between NVDA's strong fundamental metrics—specifically a forward P/E of 7.17x and high free cash flow—and the harsh reality of its technical downtrend. Previous attempts to initiate positions based on 'oversold' RSI and valuation floors have consistently failed, resulting in significant negative alpha (e.g., -2.3% to -15.0% range). The Bear case regarding structural headwinds (vendor financing, regulatory risk) currently outweighs the Bull case for mean reversion, as the stock has repeatedly ignored support levels. We are adopting a Hold stance to reconcile the long-term fundamental potential with the reality of persistent institutional distribution. This thesis remains valid unless a clear technical reversal or positive earnings catalyst invalidates the current structural concerns.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-15 | ORCL | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain a neutral position on ORCL given the intense conflict between robust cloud growth and systemic debt risk. Avoid initiating new exposure until the price sustains a breakout above the 50-day SMA ($119.76) or macro conditions shift to lower interest rate risks. If current holdings are overweight, utilize relief rallies to trim and mitigate volatility exposure.
+
+**Investment Thesis**: The investment case for ORCL is currently deadlocked. The aggressive bull case highlights a compelling 38% year-over-year cloud revenue growth and strong FY2026 operating cash flow of $32 billion, justifying a low forward P/E valuation. However, the conservative and neutral assessments rightly identify that this valuation discount is priced in for a reason: a debt-to-equity ratio exceeding 210%, significant vendor financing risks with Nvidia, and a challenging macro environment with zero expected rate cuts. Technically, while the stock has reclaimed the 10 EMA ($101.95) and the middle Bollinger band, it remains trapped in a primary downtrend well below both the 50-day ($119.76) and 200-day ($148.47) SMAs. Given the $7.09 ATR, the risk of a false breakout remains high. A more constructive stance will only be warranted if the company demonstrates fiscal discipline that reduces the cash flow deficit or if the stock price proves it can sustain levels above key resistance, signaling that the structural downtrend has been broken.
+
+**Price Target**: 119.76
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-15 | PFE | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain the current position without adding exposure while the stock tests critical support at the 200-day SMA ($26.45). Heavy institutional selling pressure and negative MACD momentum outweigh the fundamental valuation appeal for now. Wait for confirmed price stabilization above support before reconsidering an entry.
+
+**Investment Thesis**: The debate for PFE is split between deep fundamental value and severe technical headwinds. While the bull case highlights an attractive 6.15% dividend yield, a forward P/E of 9.03, and past insider accumulation as indicators of a generational bottom, these are countered by significant institutional distribution (99.5 million shares) and a clear breach of the Bollinger Lower Band. The structural drag of the $5B patent cliff remains a primary concern for institutional investors, creating 'falling knife' conditions that ignore the potential of the oncology and metabolic pipelines. We have chosen to hold because, despite the oversold RSI of 31 and proximity to moving average support, the intense selling volume suggests the market is not yet finished discounting the near-term revenue uncertainty. We will shift from Hold to Buy only upon clear evidence of price consolidation and a neutral-to-positive shift in momentum.
+
+**Price Target**: 26.45
 
 **Time Horizon**: 3-6 months
 

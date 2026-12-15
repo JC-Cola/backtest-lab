@@ -869,38 +869,66 @@
    "waiting_on": "3b6b72c9-f928-4bec-a4d4-d8030b72dcf8"
   },
   "NVDA": {
-   "date": "2026-12-14",
-   "decision_id": "2026-12-14|NVDA",
+   "date": "2026-12-15",
+   "decision_id": "2026-12-15|NVDA",
    "exits": [],
    "log": [],
    "opened": true,
    "placed": {
-    "at": "2026-12-14T22:40:04+00:00",
+    "at": "2026-12-15T22:39:50+00:00",
     "ids": [
-     "4c0a7f25-cc05-42f0-80f4-4edca31af76a"
+     "c9a12217-d329-466c-b296-9de54958ce1f"
     ],
     "qty": 17,
-    "stop": 112.55,
+    "stop": 105.78,
     "tp": null
    },
    "plan": {
-    "base": 0.1,
+    "base": null,
     "exits": [],
     "horizon": null,
     "initial_x": 1.0,
     "max_total_x": 1.0,
-    "not_executed": [
-     "scale-in near $118.48: initial entry already uses the 1x allowed"
-    ],
+    "not_executed": [],
     "notes": [
-     "avoid the aggressive 1.5x sizing that ignores high-volatility risks"
+     "cease all new capital deployment",
+     "prioritize technical confirmation of a trend reversal over speculative entry at oversold levels",
+     "structural bearish narrative"
     ],
-    "rating": "Overweight",
-    "ref_price": 123.54,
+    "rating": "Hold",
+    "ref_price": 119.22,
     "scale_in": [],
     "side": "long",
-    "stop": 112.55,
+    "stop": 105.78,
     "stop_type": "price",
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
+  },
+  "ORCL": {
+   "date": "2026-12-15",
+   "decision_id": "2026-12-15|ORCL",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": null,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 1.0,
+    "not_executed": [],
+    "notes": [
+     "intense conflict between robust cloud growth and systemic debt risk",
+     "macro conditions shift to lower interest rate risks"
+    ],
+    "rating": "Hold",
+    "ref_price": 108.38,
+    "scale_in": [],
+    "side": null,
+    "stop": null,
+    "stop_type": null,
     "tp": null
    },
    "scale": [],
@@ -964,6 +992,37 @@
    },
    "scale": [],
    "status": "closed"
+  },
+  "PFE": {
+   "date": "2026-12-15",
+   "decision_id": "2026-12-15|PFE",
+   "exits": [],
+   "log": [],
+   "opened": false,
+   "placed": null,
+   "plan": {
+    "base": null,
+    "exits": [],
+    "horizon": null,
+    "initial_x": 1.0,
+    "not_executed": [
+     "no open position or no price to validate against: levels not executed"
+    ],
+    "notes": [
+     "institutional selling pressure",
+     "negative MACD momentum",
+     "fundamental valuation appeal"
+    ],
+    "rating": "Hold",
+    "ref_price": 26.59,
+    "scale_in": [],
+    "side": null,
+    "stop": null,
+    "stop_type": null,
+    "tp": null
+   },
+   "scale": [],
+   "status": "active"
   },
   "PFG": {
    "date": "2026-12-14",
@@ -1030,8 +1089,8 @@
    "waiting_on": "a7f7065f-4c4d-4b7f-b78b-03fee22459af"
   },
   "QQQ": {
-   "date": "2026-12-14",
-   "decision_id": "2026-12-14|QQQ",
+   "date": "2026-12-15",
+   "decision_id": "2026-12-15|QQQ",
    "exits": [],
    "log": [],
    "opened": true,
@@ -1043,13 +1102,10 @@
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "initial size 0.25x unverified: using the default 1x",
      "no stop in the paragraph"
     ],
     "notes": [
-     "align with dominant bearish technical trend",
-     "avoid aggressive stop-loss errors identified in the debate",
-     "do not initiate new long positions until a sustainable base is formed or critical moving averages are reclaimed"
+     "reclaiming the 50-day moving average on confirmed volume"
     ],
     "rating": "Underweight",
     "ref_price": 632.21,
@@ -1068,15 +1124,7 @@
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": {
-    "at": "2026-12-14T14:41:29+00:00",
-    "ids": [
-     "105ed7c7-c16a-4c1f-9242-24aff509fd56"
-    ],
-    "qty": 7,
-    "stop": 141.8,
-    "tp": null
-   },
+   "placed": null,
    "plan": {
     "base": 0.1,
     "exits": [],
@@ -1187,12 +1235,20 @@
    "waiting_on": "cc1adda2-3b25-451d-bb5c-76eb96edc179"
   },
   "SPY": {
-   "date": "2026-12-14",
-   "decision_id": "2026-12-14|SPY",
+   "date": "2026-12-15",
+   "decision_id": "2026-12-15|SPY",
    "exits": [],
    "log": [],
    "opened": true,
-   "placed": null,
+   "placed": {
+    "at": "2026-12-15T22:39:50+00:00",
+    "ids": [
+     "94c6a804-d792-4ba5-b316-5daa536a2136"
+    ],
+    "qty": 3,
+    "stop": 733.36,
+    "tp": null
+   },
    "plan": {
     "base": 0.1,
     "exits": [],
@@ -1200,19 +1256,18 @@
     "initial_x": 1.0,
     "max_total_x": 1.0,
     "not_executed": [
-     "initial size 0.2x unverified: using the default 1x",
-     "no stop in the paragraph"
+     "initial size 0.25x unverified: using the default 1x"
     ],
     "notes": [
-     "confirmed corrective regime",
-     "avoid new capital deployment until trend reversal"
+     "mitigate structural downside risk",
+     "guard against sudden volatility"
     ],
     "rating": "Underweight",
-    "ref_price": 705.35,
+    "ref_price": 688.52,
     "scale_in": [],
     "side": "short",
-    "stop": null,
-    "stop_type": null,
+    "stop": 733.36,
+    "stop_type": "sma",
     "tp": null
    },
    "scale": [],
