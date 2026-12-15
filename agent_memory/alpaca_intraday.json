@@ -1,28 +1,18 @@
 {
- "generated": "2026-12-15T18:02:19+00:00",
+ "generated": "2026-12-15T18:32:20+00:00",
  "start_equity": 25000.0,
- "equity": 26099.31,
- "cash": 38588.97,
+ "equity": 26098.59,
+ "cash": 26098.59,
  "last_equity": 26097.69,
- "positions": [
-  {
-   "symbol": "SPY",
-   "qty": -18.0,
-   "avg_price": 693.96,
-   "price": 693.87,
-   "value": -12489.66,
-   "pl": 1.62,
-   "pl_pct": 0.00013
-  }
- ],
+ "positions": [],
  "orders": [
   {
    "date": "2026-12-15T18:02+00:00",
    "symbol": "SPY",
    "side": "buy",
    "qty": 18.0,
-   "status": "new",
-   "price": null,
+   "status": "filled",
+   "price": 693.91,
    "id": "92a5c87d-e517-4eb7-95e7-77129f584825",
    "cid": "noise-SPY-day-20261215180218746598"
   },
@@ -432,9 +422,9 @@
   },
   {
    "date": "2026-12-15",
-   "pl": 1.62,
-   "pct": 0.006,
-   "equity": 26099.31
+   "pl": 0.9,
+   "pct": 0.003,
+   "equity": 26098.59
   }
  ],
  "history": {
@@ -874,6 +864,30 @@
    [
     1797357600,
     26126.58
+   ],
+   [
+    1797357900,
+    26098.59
+   ],
+   [
+    1797358200,
+    26098.59
+   ],
+   [
+    1797358500,
+    26098.59
+   ],
+   [
+    1797358800,
+    26098.59
+   ],
+   [
+    1797359100,
+    26098.59
+   ],
+   [
+    1797359400,
+    26098.59
    ]
   ],
   "1W": [
@@ -1368,6 +1382,14 @@
    [
     1797357600,
     26126.58
+   ],
+   [
+    1797358500,
+    26098.59
+   ],
+   [
+    1797359400,
+    26098.59
    ]
   ],
   "1M": [
@@ -1934,6 +1956,10 @@
    [
     1797355800,
     26115.69
+   ],
+   [
+    1797359400,
+    26098.59
    ]
   ],
   "ALL": [
@@ -2054,13 +2080,53 @@
     26097.69
    ],
    [
-    1797357740,
-    26099.31
+    1797359541,
+    26098.59
    ]
   ]
  },
  "balance_history": {
   "rows": [
+   {
+    "time": "2026-12-15 13:02:23",
+    "balance_before": 26107.32,
+    "balance_after": 26107.44,
+    "realized_pnl": 0.12,
+    "action": "Close short position for symbol SPY at price 693.84 for 1 units. Position AVG Price was 693.96",
+    "order_id": "92a5c87d-e517-4eb7-95e7-77129f584825"
+   },
+   {
+    "time": "2026-12-15 13:02:23",
+    "balance_before": 26107.14,
+    "balance_after": 26107.32,
+    "realized_pnl": 0.18,
+    "action": "Close short position for symbol SPY at price 693.87 for 2 units. Position AVG Price was 693.96",
+    "order_id": "92a5c87d-e517-4eb7-95e7-77129f584825"
+   },
+   {
+    "time": "2026-12-15 13:02:22",
+    "balance_before": 26106.98,
+    "balance_after": 26107.14,
+    "realized_pnl": 0.16,
+    "action": "Close short position for symbol SPY at price 693.88 for 2 units. Position AVG Price was 693.96",
+    "order_id": "92a5c87d-e517-4eb7-95e7-77129f584825"
+   },
+   {
+    "time": "2026-12-15 13:02:21",
+    "balance_before": 26106.78,
+    "balance_after": 26106.98,
+    "realized_pnl": 0.2,
+    "action": "Close short position for symbol SPY at price 693.92 for 5 units. Position AVG Price was 693.96",
+    "order_id": "92a5c87d-e517-4eb7-95e7-77129f584825"
+   },
+   {
+    "time": "2026-12-15 13:02:19",
+    "balance_before": 26106.54,
+    "balance_after": 26106.78,
+    "realized_pnl": 0.24,
+    "action": "Close short position for symbol SPY at price 693.93 for 8 units. Position AVG Price was 693.96",
+    "order_id": "92a5c87d-e517-4eb7-95e7-77129f584825"
+   },
    {
     "time": "2026-12-14 14:02:16",
     "balance_before": 26157.84,
@@ -2670,11 +2736,11 @@
     "order_id": "7d46f0c3-a02d-433e-a7d3-791597c57c26"
    }
   ],
-  "realized": 1106.54,
-  "unrealized": 1.62,
-  "equity": 26099.31,
-  "available": 19854.48,
-  "margin": 6244.83,
+  "realized": 1107.44,
+  "unrealized": 0,
+  "equity": 26098.59,
+  "available": 26098.59,
+  "margin": 0.0,
   "start_balance": 25000.0
  }
 }
