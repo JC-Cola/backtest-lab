@@ -1,0 +1,37 @@
+name: ta_flatten
+# One-off, manual only: cancel every open order and close every position on the TradingAgents PAPER account (ALPACA_TA_*), used when
+# System C was demoted to shadow on 2026-12-16. ta_broker.client_from_env refuses anything that is not a paper ("PA...") account.
+# Market orders sent outside the regular session wait for the next open.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  flatten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALPACA_TA_API_KEY: ${{ secrets.ALPACA_TA_API_KEY }}
+      ALPACA_TA_SECRET_KEY: ${{ secrets.ALPACA_TA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install alpaca-py
+      - name: Cancel orders and close positions (paper only)
+        run: |
+          cd src
+          python - <<'PY'
+          import ta_broker
+          c = ta_broker.client_from_env()
+          if c is None:
+              raise SystemExit("no TradingAgents paper keys")
+          before = [(p.symbol, p.qty) for p in c.get_all_positions()]
+          print("positions before:", before)
+          res = c.close_all_positions(cancel_orders=True)
+          print("close requests sent:", len(res))
+          print("open orders now:", [(o.symbol, o.side, o.qty, o.status) for o in c.get_orders()])
+          PY
