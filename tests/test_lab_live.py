@@ -48,8 +48,10 @@ def test_js_ledger_matches_python():
 
 def test_template_three_accounts_live_and_no_long_term():
     t = TPL.read_text()
-    for acct in ("id", "dts", "ta"):
+    for acct in ("id", "dts"):
         assert f"select private.alpaca_live('{acct}') as d" in t
+    # TradingAgents is a shadow since 2026-12-16; its old paper account now runs the momentum-1d paper twin, so it is never polled as TradingAgents
+    assert "alpaca_live('ta')" not in t and "alpaca_daily('ta')" not in t
     assert "alpaca_live('lt')" not in t and 'lt: "select' not in t          # long-term is gone and never queried
     assert "RETIRED" not in t and "Long-term" not in t and 'data-f="longterm"' not in t
     assert "Live data not set up yet" in t
@@ -144,7 +146,7 @@ def test_canon_series_funding_amount_and_empty():
 
 def test_template_daily_wiring():
     t = TPL.read_text()
-    for acct in ("id", "dts", "ta"):
+    for acct in ("id", "dts"):   # not 'ta': TradingAgents is a shadow ledger since 2026-12-16
         assert f"select private.alpaca_daily('{acct}') as d" in t
     assert "300000" in t and "snapshot as of" in t and "doesn't reconcile" in t and "pcal-recon" in t
     assert "A.calendar" not in t and "base.calendar" not in t     # the calendar no longer reads the embedded series except via canonOf()

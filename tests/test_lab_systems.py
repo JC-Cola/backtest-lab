@@ -23,7 +23,12 @@ def test_template_has_account_switch_by_repo_name_and_compare():
         assert needle in t
     # same storage key as before; the old "longterm" value falls back to Ours
     assert 'localStorage.getItem("lab-lfilter")' in t and 'localStorage.setItem("lab-lfilter"' in t
-    assert 'if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || f === "finrl" || ACCF[f]) lfilter = f' in t   # the old System B value now opens qlib; retired shadows fall back to Intraday
+    assert 'if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f' in t   # the old System B value now opens qlib; retired shadows (FinRL too) fall back to Intraday
+    # FinRL retired 2026-12-16: no switch button, no view, never fetched live
+    assert 'data-f="finrl"' not in t and 'id="view-finrl"' not in t and "renderFinrl" not in t and 'shadowFile("finrl_shadow.json")' not in t
+    # TradingAgents is a shadow since 2026-12-16: labelled so, no live Alpaca key (its old paper account runs the momentum-1d paper twin)
+    assert "shadow, no orders since 2026-12-16" in nav and 'f: "ta", key: null' in t and 'snap: "system_ta", shadow: true' in t
+    assert "Paper money; it has its own account" not in t and "all four accounts" not in t
 
 
 def test_template_reads_system_snapshots_and_shows_decisions():
@@ -74,3 +79,55 @@ def test_built_page_has_the_accounts_and_no_long_term():
     for gone in ("alpaca", "research", "paper"):
         assert gone not in D
     assert D["book"] and all(b["family"] == "Intraday" for b in D["book"])
+
+
+def test_news_tiles_follow_the_selected_account_and_retired_dates():
+    t = TPL.read_text()
+    news = t.split("function renderNews()")[1].split("function renderNvar()")[0]
+    assert "NA.accounts[newsVar]" in news and "A.win_rate" in news and "A.avg_pct" in news and "A.n_closed" in news
+    assert 'id="news-sum-all"' in t and "All rules pooled" in t            # the pooled shadow-log figures stay, labelled as such
+    assert "NVARS.includes(v)" in t                                          # a stored retired variant (e.g. learned) falls back to momentum-1d
+    nvar = t.split("function renderNvar()")[1].split("function renderNewsTrades()")[0]
+    assert "a.retired || NA.retired.retired" in nvar                       # learned was retired 2026-12-16, the batch 2026-12-09
+    assert 'NA.accounts["momentum-5d"]' not in t and "The six simulated" not in t
+
+
+def test_slim_news_account_stats_from_every_closed_trade():
+    import build_lab
+    tr = [{"status": "open", "pl": 5.0, "pct": 1.0}] + [{"status": "closed", "pl": p, "pct": p / 10} for p in (10.0, -20.0, 30.0, 0.0)]
+    d = {"started": "2026-11-12", "accounts": {"momentum-1d": {"n_closed": 4, "win_rate": 0.5, "trades": tr, "balance_history": {"rows": []}},
+                                               "llm_mem-5d": {"n_closed": 0, "win_rate": None, "trades": tr[:1]}}}
+    s = build_lab.slim_news_account(d, max_closed=1)
+    a = s["accounts"]["momentum-1d"]
+    assert a["avg_pct"] == 0.5 and a["n_wins"] == 2 and len(a["trades"]) == 2          # stats over all 4 closed trades, list capped
+    assert s["accounts"]["llm_mem-5d"]["avg_pct"] is None and s["accounts"]["llm_mem-5d"]["n_wins"] == 0
+
+
+def test_slim_ta_shadow_mode_drops_paper_leftovers():
+    import build_lab
+    assert build_lab.slim_ta(None) is None
+    paper = {"mode": "paper", "orders": [1], "history": {"1D": [[1, 2]]}, "last_equity": 9}
+    assert build_lab.slim_ta(paper) == paper                                            # a pre-switch paper snapshot passes through
+    cal = [{"date": "2026-12-16", "pl": 10.0, "pct": 0.04, "equity": 25010.0}, {"date": "2026-12-17", "pl": -5.0, "pct": -0.02, "equity": 25005.0}]
+    st = {"mode": "shadow", "start_equity": 25000.0, "equity": 25005.0, "cash": 20000.0, "last_equity": 23118.33, "orders": [{"symbol": "SPY"}],
+          "order_cids": {"a": "b"}, "history": {"1D": [[1797325200, 23055.82]]}, "calendar": cal,
+          "positions": [{"symbol": "SPY", "value": -1000.0, "pl": 3.0}, {"symbol": "NVDA", "value": 2000.0, "pl": -1.5}],
+          "balance_history": {"rows": [{"realized_pnl": 3.5}], "realized": 3.5, "start_balance": 25000.0}}
+    s = build_lab.slim_ta(st)
+    assert "orders" not in s and "order_cids" not in s and s["last_equity"] == 25010.0          # stale paper fields gone; day P&L from the ledger
+    assert [p[1] for p in s["history"]["ALL"]] == [25010.0, 25005.0] and s["history"]["1D"] == s["history"]["ALL"][-2:]
+    assert s["history"]["ALL"][0][0] == 1797454800                                         # 2026-12-16 16:00 New York
+    bh = s["balance_history"]
+    assert bh["equity"] == 25005.0 and bh["unrealized"] == 1.5 and bh["available"] == 20000.0 and bh["realized"] == 3.5 and len(bh["rows"]) == 1
+    assert build_lab.slim_ta({"mode": "shadow", "equity": 25000.0, "calendar": []})["last_equity"] == 25000.0
+
+
+def test_book_ranks_are_renumbered_after_hiding_losers():
+    import build_lab
+    book = [{"evidence": {"score": 3 - i // 2, "beat": 0.9 - i / 100}} for i in range(6)]
+    build_lab.rank_book(book)
+    shown = [b for i, b in enumerate(book) if i not in (1, 4)]                             # keep_positive hid two
+    build_lab.rank_book(shown)
+    assert [b["rank"] for b in shown] == [1, 2, 3, 4]
+    src = (ROOT / "src" / "build_lab.py").read_text().split("def main():")[1]
+    assert src.index("keep_positive(") < src.index("rank_book(book)  # number the shown")

@@ -1,10 +1,11 @@
-"""Builds report/lab.html (the Strategy Lab dashboard): the intraday research plus the snapshots of the three live
-accounts (Intraday, qlib, TradingAgents) plus the News trader shadow test. Long-term data is no longer built or embedded. BOOK/LAB_DAILY/build_market stay
+"""Builds report/lab.html (the Strategy Lab dashboard): the intraday research plus the snapshots of the two live paper
+accounts (Intraday, qlib), the TradingAgents shadow (no orders since 2026-12-16) and the News trader shadow test. Long-term data is no longer built or embedded. BOOK/LAB_DAILY/build_market stay
 defined because briefing_inputs and candidates still use them. Every number on the page is net of costs."""
 from __future__ import annotations
 
 import json
 import math
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -400,6 +401,10 @@ def slim_news_account(d, max_closed=150, max_rows=40):
     for k, a in d["accounts"].items():
         a = dict(a)
         tr = a.get("trades") or []
+        closed = [t for t in tr if t.get("status") == "closed" and t.get("pct") is not None]
+        # the page's per-account tiles: computed here from EVERY closed trade (the list below is capped)
+        a["avg_pct"] = round(sum(t["pct"] for t in closed) / len(closed), 3) if closed else None
+        a["n_wins"] = sum(1 for t in closed if (t.get("pl") or 0) > 0)
         a["trades"] = [dict(t, headline=(t.get("headline") or "")[:110]) for t in tr if t.get("status") == "open"] + \
                       [dict(t, headline=(t.get("headline") or "")[:110]) for t in tr if t.get("status") != "open"][:max_closed]
         bh = dict(a.get("balance_history") or {})
@@ -407,6 +412,35 @@ def slim_news_account(d, max_closed=150, max_rows=40):
         a["balance_history"] = bh
         out["accounts"][k] = a
     return out
+
+
+def _ny_close_epoch(day):
+    from datetime import time
+    from zoneinfo import ZoneInfo
+    return int(datetime.combine(datetime.fromisoformat(day).date(), time(16), ZoneInfo("America/New_York")).astimezone(timezone.utc).timestamp())
+
+
+def slim_ta(d):
+    """TradingAgents (agent_memory/system_ta.json). A SHADOW since 2026-12-16 (no orders). In "shadow" mode the top level is the simulated
+    ledger, but the old paper account's orders / order tags / intraday history / last_equity are still in the file: they are dropped here and
+    last_equity, history (daily closes) and the balance-history totals are derived from the ledger itself. A "paper" snapshot (written before
+    the switch) is passed through unchanged. None when the file does not exist."""
+    if not isinstance(d, dict):
+        return None
+    if d.get("mode") != "shadow":
+        return d
+    d = {k: v for k, v in d.items() if k not in ("orders", "order_cids", "history", "plan_events", "orders_log")}
+    start = d.get("start_equity") or 25000.0
+    cal = [c for c in d.get("calendar") or [] if isinstance(c, dict) and c.get("equity") is not None]
+    d["last_equity"] = cal[-2]["equity"] if len(cal) > 1 else start
+    hist = [[_ny_close_epoch(c["date"]), c["equity"]] for c in cal]
+    d["history"] = {"ALL": hist, "1M": hist[-23:], "1W": hist[-6:], "1D": hist[-2:]}
+    bh = dict(d.get("balance_history") or {})
+    pos = [p for p in d.get("positions") or [] if isinstance(p, dict)]
+    bh.update(equity=d.get("equity"), unrealized=round(sum(p.get("pl") or 0 for p in pos), 2), available=d.get("cash"), margin=None,
+              start_balance=bh.get("start_balance") or start, rows=bh.get("rows") or [], realized=bh.get("realized") or 0.0)
+    d["balance_history"] = bh
+    return d
 
 
 def slim_momentum_paper(d, max_orders=60):
@@ -505,18 +539,20 @@ def main():
     portfolios = json.loads(ip.read_text()).get("portfolios", []) if ip.exists() else []
     portfolios = [pf for pf in portfolios if pf["oos"]["total"] > 0]  # money-makers only
     book, hidden = ftmo_lab.keep_positive(book, markets)
+    rank_book(book)  # number the shown strategies 1..n again (the hidden losers left gaps in the book's #ranks)
     qp = ROOT / "results" / "qlib15.json"
     qbt = slim_qlib_backtest(json.loads(qp.read_text())) if qp.exists() else None
     blob = json.dumps({"portfolios": portfolios, "hidden": hidden, "book": book, "markets": markets, **lab_research.page_data(),
                        "alpaca_intraday": _snapshot("alpaca_intraday.json"),
                        "intraday_strategies": intraday_strategies.load_registry(),
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
-                       "system_ta": _snapshot("system_ta.json"),
+                       "system_ta": slim_ta(_snapshot("system_ta.json")),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "momentum_paper": slim_momentum_paper(_snapshot("momentum_paper.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16; its state file is kept,
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "momentum_paper": slim_momentum_paper(_snapshot("momentum_paper.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16 (state file kept, not shown)
                        "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")),
                        "regime_shadow": slim_regime_shadow(_snapshot("regime_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
-                       "adjustments": adjustments.load(), "generated": results_meta["generated"]},
+                       "adjustments": adjustments.load(), "generated": results_meta["generated"],
+                       "built": datetime.now(timezone.utc).isoformat(timespec="minutes")},
                       separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "report" / "lab_template.html").read_text().replace("/*LAB*/", blob)
     out = ROOT / "report" / "lab.html"
