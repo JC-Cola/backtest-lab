@@ -1581,6 +1581,86 @@
    "rationale": "dropped off tonight's watchlist: position closed at the next open",
    "horizon": null,
    "source": "rotation"
+  },
+  {
+   "id": "2026-12-16|SPY",
+   "date": "2026-12-16",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current exposure to SPY while observing key support and resistance levels. Refrain from deploying new capital until the index reclaims the 10 EMA at 708.39 to confirm a momentum shift, and do not reduce positions unless the lower Bollinger band support at 686.57 is decisively breached.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-16|QQQ",
+   "date": "2026-12-16",
+   "symbol": "QQQ",
+   "rating": "Underweight",
+   "target": -0.1,
+   "rationale": "Reduce current QQQ exposure by 25-30% to mitigate downside risk from the prevailing structural downtrend and elevated volatility. Halt all new entries, prioritize capital preservation, and maintain this defensive posture until the index convincingly reclaims its 50-day SMA.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-16|NVDA",
+   "date": "2026-12-16",
+   "symbol": "NVDA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a partial position in NVDA to exploit the valuation dislocation while mitigating high-ATR volatility. Deploy 50% of the target allocation immediately at current levels and reserve the remaining capital for deployment only after a decisive break above the $135.75 VWMA level. Maintain strict risk management given the ongoing structural downtrend.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-16|JBL",
+   "date": "2026-12-16",
+   "symbol": "JBL",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate an Overweight position in JBL by layering capital to manage high ATR volatility and technical overextension. Deploy 50% of the target allocation at current levels and utilize limit orders to scale into the remaining 50% on pullbacks toward the $260-$270 support zone.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-16|TRMB",
+   "date": "2026-12-16",
+   "symbol": "TRMB",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate an overweight position on TRMB given the combination of robust free cash flow, significant buybacks, and a pivot toward a higher-margin software model. Enter near $55.00 with a stop-loss at $51.30 to manage volatility, sizing the position at 1.5x standard allocation to capitalize on the structural value realization.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-16|BMY",
+   "date": "2026-12-16",
+   "symbol": "BMY",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-16|HBAN",
+   "date": "2026-12-16",
+   "symbol": "HBAN",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-16|SHOP",
+   "date": "2026-12-16",
+   "symbol": "SHOP",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
   }
  ],
  "runs": [
@@ -1887,24 +1967,36 @@
    },
    "calls": 94,
    "seconds": 509
+  },
+  {
+   "date": "2026-12-16",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Underweight",
+    "NVDA": "Overweight",
+    "JBL": "Overweight",
+    "TRMB": "Overweight"
+   },
+   "calls": 89,
+   "seconds": 454
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-15"
+  "last_ok": "2026-12-16"
  },
  "shadow": {
-  "equity": 24615.94,
+  "equity": 24936.19,
   "positions": [
    {
     "symbol": "BMY",
     "side": "short",
     "qty": -45.0798,
     "avg_price": 54.2092,
-    "price": 53.52,
-    "value": -2412.67,
-    "pl": 31.07,
-    "pl_pct": 0.01271,
+    "price": 53.42,
+    "value": -2408.16,
+    "pl": 35.57,
+    "pl_pct": 0.01456,
     "entry_date": "2026-12-15",
     "rating": "Underweight",
     "rationale": "Maintain a defensive, reduced exposure position of 0.5x standard allocation. Avoid initiating aggressive new short positions at current technical exhaustion levels, as excessive volatility risks a mean-reversion squeeze, but do not add to long exposure due to fundamental pipeline impairments."
@@ -1914,36 +2006,23 @@
     "side": "long",
     "qty": 11.0194,
     "avg_price": 230.9362,
-    "price": 231.75,
-    "value": 2553.75,
-    "pl": 8.97,
-    "pl_pct": 0.00352,
+    "price": 235.05,
+    "value": 2590.11,
+    "pl": 45.33,
+    "pl_pct": 0.01781,
     "entry_date": "2026-12-01",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5% to 0.75% portfolio allocation at current levels (~$235.24). Place a firm stop-loss at $204.0 to account for volatility, and scale into the full position only upon a confirmed breakout above the 50 SMA resistance at $244.63."
-   },
-   {
-    "symbol": "HBAN",
-    "side": "short",
-    "qty": -192.6682,
-    "avg_price": 12.8024,
-    "price": 12.645,
-    "value": -2436.29,
-    "pl": 30.33,
-    "pl_pct": 0.0123,
-    "entry_date": "2026-12-14",
-    "rating": "Underweight",
-    "rationale": "We are maintaining an Underweight stance on HBAN given the unquantified risk associated with the ongoing cybersecurity incident. Investors should reduce current exposure to half of a standard allocation, avoiding all new entries until price action stabilizes and management provides a clear assessment of operational liabilities."
    },
    {
     "symbol": "NBIS",
     "side": "long",
     "qty": 20.951,
     "avg_price": 123.4797,
-    "price": 85.535,
-    "value": 1792.04,
-    "pl": -794.98,
-    "pl_pct": -0.30729,
+    "price": 93.345,
+    "value": 1955.67,
+    "pl": -631.35,
+    "pl_pct": -0.24405,
     "entry_date": "2026-11-13",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5x position in NBIS at current levels near $128.64 to capture the oversold bounce. Limit downside with a stop-loss at $110.00, acknowledging the high Average True Range, and look to scale to a full 1.0x position only if the stock sustains support above $118.94. Monitor quarterly CapEx efficiency as the primary indicator for long-term thesis viability."
@@ -1953,10 +2032,10 @@
     "side": "long",
     "qty": 19.5908,
     "avg_price": 130.7161,
-    "price": 119.22,
-    "value": 2335.62,
-    "pl": -225.22,
-    "pl_pct": -0.08795,
+    "price": 123.06,
+    "value": 2410.84,
+    "pl": -149.99,
+    "pl_pct": -0.05857,
     "entry_date": "2026-12-08",
     "rating": "Overweight",
     "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -1966,10 +2045,10 @@
     "side": "long",
     "qty": 7.0696,
     "avg_price": 355.7261,
-    "price": 439.64,
-    "value": 3108.08,
-    "pl": 593.24,
-    "pl_pct": 0.23589,
+    "price": 455.165,
+    "value": 3217.83,
+    "pl": 702.99,
+    "pl_pct": 0.27954,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a long position in PANW with a 0.5% to 0.75% portfolio allocation, utilizing the current market price near $339.92. Manage risk by placing a tight stop-loss near the recent swing lows around $309-$311 rather than the distant 200 SMA, ensuring disciplined exposure while the stock works to reclaim the 50-day moving average."
@@ -1979,36 +2058,23 @@
     "side": "short",
     "qty": -3.9464,
     "avg_price": 633.6632,
-    "price": 626.38,
-    "value": -2471.95,
-    "pl": 28.74,
-    "pl_pct": 0.01149,
+    "price": 639.02,
+    "value": -2521.83,
+    "pl": -21.14,
+    "pl_pct": -0.00845,
     "entry_date": "2026-12-11",
     "rating": "Underweight",
     "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
-   },
-   {
-    "symbol": "SHOP",
-    "side": "long",
-    "qty": 15.3753,
-    "avg_price": 160.4921,
-    "price": 168.455,
-    "value": 2590.05,
-    "pl": 122.43,
-    "pl_pct": 0.04962,
-    "entry_date": "2026-12-14",
-    "rating": "Overweight",
-    "rationale": "Initiate an Overweight position by scaling in with 0.5x to 1x of standard allocation, avoiding a full commitment at current breakout levels to manage entry risk. Use a trailing stop-loss near $141.80 to mitigate volatility exposure while capturing momentum from the recent $2 trillion GMV milestone."
    },
    {
     "symbol": "SPY",
     "side": "short",
     "qty": -3.4864,
     "avg_price": 707.4885,
-    "price": 688.52,
-    "value": -2400.46,
-    "pl": 66.13,
-    "pl_pct": 0.02681,
+    "price": 696.11,
+    "value": -2426.92,
+    "pl": 39.67,
+    "pl_pct": 0.01608,
     "entry_date": "2026-12-14",
     "rating": "Underweight",
     "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
@@ -2018,10 +2084,10 @@
     "side": "short",
     "qty": -7.1162,
     "avg_price": 359.718,
-    "price": 366.19,
-    "value": -2605.88,
-    "pl": -46.06,
-    "pl_pct": -0.01799,
+    "price": 363.5,
+    "value": -2586.74,
+    "pl": -26.91,
+    "pl_pct": -0.01051,
     "entry_date": "2026-12-08",
     "rating": "Underweight",
     "rationale": "Reduce current TSLA exposure by 25-50% to mitigate risks associated with the recent structural breakdown. Tighten risk management by placing a stop-loss just below the $368.12 level. Avoid new capital commitments until the stock demonstrates a confirmed base and regains key moving averages."
@@ -2031,10 +2097,10 @@
     "side": "long",
     "qty": 7.1163,
     "avg_price": 353.3907,
-    "price": 337.85,
-    "value": 2404.24,
-    "pl": -110.59,
-    "pl_pct": -0.04398,
+    "price": 338.96,
+    "value": 2412.14,
+    "pl": -102.69,
+    "pl_pct": -0.04083,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a staggered long position in UNH to capture fundamental value during this liquidity-driven dislocation. Deploy half of the target 5% allocation at current levels (~$349) and reserve the remainder for accumulation upon signs of price consolidation or if the stock probes support at $325. Maintain a firm stop-loss below $325 to manage exposure to the ongoing technical breakdown and regulatory volatility."
@@ -2042,40 +2108,46 @@
   ],
   "pending": [
    {
+    "symbol": "BMY",
+    "signal_date": "2026-12-16",
+    "rating": "Exit",
+    "target": 0.0
+   },
+   {
     "symbol": "HBAN",
-    "signal_date": "2026-12-15",
+    "signal_date": "2026-12-16",
     "rating": "Exit",
     "target": 0.0
    },
    {
-    "symbol": "MET",
-    "signal_date": "2026-12-15",
-    "rating": "Exit",
-    "target": 0.0
+    "symbol": "JBL",
+    "signal_date": "2026-12-16",
+    "rating": "Overweight",
+    "target": 0.1
    },
    {
-    "symbol": "PRU",
-    "signal_date": "2026-12-15",
-    "rating": "Exit",
-    "target": 0.0
+    "symbol": "NVDA",
+    "signal_date": "2026-12-16",
+    "rating": "Overweight",
+    "target": 0.1
    },
    {
     "symbol": "QQQ",
-    "signal_date": "2026-12-15",
+    "signal_date": "2026-12-16",
     "rating": "Underweight",
     "target": -0.1
    },
    {
     "symbol": "SHOP",
-    "signal_date": "2026-12-15",
+    "signal_date": "2026-12-16",
     "rating": "Exit",
     "target": 0.0
    },
    {
-    "symbol": "SPY",
-    "signal_date": "2026-12-15",
-    "rating": "Underweight",
-    "target": -0.1
+    "symbol": "TRMB",
+    "signal_date": "2026-12-16",
+    "rating": "Overweight",
+    "target": 0.1
    }
   ],
   "trades": [
@@ -2768,6 +2840,36 @@
     "rationale": "Initiate an exploratory position at 25% of standard allocation to capitalize on the 200 SMA support level. Use a wider stop-loss than originally proposed to account for PRU's $3.13 ATR, preventing premature stops caused by intraday volatility.",
     "exit_reason": "exit",
     "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "HBAN",
+    "side": "short",
+    "qty": 192.6682,
+    "entry_date": "2026-12-14",
+    "entry_px": 12.8024,
+    "exit_date": "2026-12-16",
+    "exit_px": 12.6725,
+    "pnl": 24.54,
+    "pnl_pct": 0.995,
+    "rating": "Underweight",
+    "rationale": "We are maintaining an Underweight stance on HBAN given the unquantified risk associated with the ongoing cybersecurity incident. Investors should reduce current exposure to half of a standard allocation, avoiding all new entries until price action stabilizes and management provides a clear assessment of operational liabilities.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "SHOP",
+    "side": "long",
+    "qty": 15.3753,
+    "entry_date": "2026-12-14",
+    "entry_px": 160.4921,
+    "exit_date": "2026-12-16",
+    "exit_px": 167.5365,
+    "pnl": 107.81,
+    "pnl_pct": 4.369,
+    "rating": "Overweight",
+    "rationale": "Initiate an Overweight position by scaling in with 0.5x to 1x of standard allocation, avoiding a full commitment at current breakout levels to manage entry risk. Use a trailing stop-loss near $141.80 to mitigate volatility exposure while capturing momentum from the recent $2 trillion GMV milestone.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
    }
   ],
   "calendar": [
@@ -2920,16 +3022,22 @@
     "pl": 173.68,
     "pct": 0.711,
     "equity": 24615.94
+   },
+   {
+    "date": "2026-12-16",
+    "pl": 320.25,
+    "pct": 1.301,
+    "equity": 24936.19
    }
   ],
   "stats": {
-   "total_pct": -1.536,
+   "total_pct": -0.255,
    "max_dd_pct": -9.002,
-   "sharpe": -0.242,
-   "trades": 46,
-   "win_rate": 0.348,
-   "days": 25,
-   "equity": 24615.94
+   "sharpe": 0.107,
+   "trades": 48,
+   "win_rate": 0.375,
+   "days": 26,
+   "equity": 24936.19
   }
  },
  "orders_log": [
@@ -3657,77 +3765,128 @@
    "status": "accepted"
   }
  ],
- "generated": "2026-12-15T22:39:54+00:00",
+ "generated": "2026-12-16T22:39:19+00:00",
  "start_equity": 25000.0,
- "equity": 23132.62,
- "cash": 27323.53,
+ "equity": 24936.19,
+ "cash": 22293.24,
  "last_equity": 23118.33,
  "positions": [
   {
    "symbol": "BMY",
-   "qty": -21.0,
-   "avg_price": 54.259524,
-   "price": 53.65,
-   "value": -1126.65,
-   "pl": 12.800004,
-   "pl_pct": 0.01123,
+   "side": "short",
+   "qty": -45.0798,
+   "avg_price": 54.2092,
+   "price": 53.42,
+   "value": -2408.16,
+   "pl": 35.57,
+   "pl_pct": 0.01456,
+   "entry_date": "2026-12-15",
    "rating": "Underweight",
    "rationale": "Maintain a defensive, reduced exposure position of 0.5x standard allocation. Avoid initiating aggressive new short positions at current technical exhaustion levels, as excessive volatility risks a mean-reversion squeeze, but do not add to long exposure due to fundamental pipeline impairments."
   },
   {
-   "symbol": "HBAN",
-   "qty": -183.0,
-   "avg_price": 12.843169,
-   "price": 12.6898,
-   "value": -2322.2334,
-   "pl": 28.066527,
-   "pl_pct": 0.01194,
-   "rating": "Underweight",
-   "rationale": "We are maintaining an Underweight stance on HBAN given the unquantified risk associated with the ongoing cybersecurity incident. Investors should reduce current exposure to half of a standard allocation, avoiding all new entries until price action stabilizes and management provides a clear assessment of operational liabilities."
+   "symbol": "CRWD",
+   "side": "long",
+   "qty": 11.0194,
+   "avg_price": 230.9362,
+   "price": 235.05,
+   "value": 2590.11,
+   "pl": 45.33,
+   "pl_pct": 0.01781,
+   "entry_date": "2026-12-01",
+   "rating": "Overweight",
+   "rationale": "Initiate a 0.5% to 0.75% portfolio allocation at current levels (~$235.24). Place a firm stop-loss at $204.0 to account for volatility, and scale into the full position only upon a confirmed breakout above the 50 SMA resistance at $244.63."
+  },
+  {
+   "symbol": "NBIS",
+   "side": "long",
+   "qty": 20.951,
+   "avg_price": 123.4797,
+   "price": 93.345,
+   "value": 1955.67,
+   "pl": -631.35,
+   "pl_pct": -0.24405,
+   "entry_date": "2026-11-13",
+   "rating": "Overweight",
+   "rationale": "Initiate a 0.5x position in NBIS at current levels near $128.64 to capture the oversold bounce. Limit downside with a stop-loss at $110.00, acknowledging the high Average True Range, and look to scale to a full 1.0x position only if the stock sustains support above $118.94. Monitor quarterly CapEx efficiency as the primary indicator for long-term thesis viability."
   },
   {
    "symbol": "NVDA",
-   "qty": 17.0,
-   "avg_price": 128.53,
-   "price": 119.36,
-   "value": 2029.12,
-   "pl": -155.89,
-   "pl_pct": -0.07135,
-   "rating": "Hold",
-   "rationale": "Maintain the current position but cease all new capital deployment. Given the string of failed attempts to bottom-fish this asset, prioritize technical confirmation of a trend reversal over speculative entry at oversold levels. Implement a strict stop-loss at 105.78 to prevent further capital erosion should the structural bearish narrative take hold."
+   "side": "long",
+   "qty": 19.5908,
+   "avg_price": 130.7161,
+   "price": 123.06,
+   "value": 2410.84,
+   "pl": -149.99,
+   "pl_pct": -0.05857,
+   "entry_date": "2026-12-08",
+   "rating": "Overweight",
+   "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
+  },
+  {
+   "symbol": "PANW",
+   "side": "long",
+   "qty": 7.0696,
+   "avg_price": 355.7261,
+   "price": 455.165,
+   "value": 3217.83,
+   "pl": 702.99,
+   "pl_pct": 0.27954,
+   "entry_date": "2026-11-19",
+   "rating": "Overweight",
+   "rationale": "Initiate a long position in PANW with a 0.5% to 0.75% portfolio allocation, utilizing the current market price near $339.92. Manage risk by placing a tight stop-loss near the recent swing lows around $309-$311 rather than the distant 200 SMA, ensuring disciplined exposure while the stock works to reclaim the 50-day moving average."
   },
   {
    "symbol": "QQQ",
-   "qty": -3.0,
-   "avg_price": 634.52,
-   "price": 627.37,
-   "value": -1882.11,
-   "pl": 21.45,
-   "pl_pct": 0.01127,
+   "side": "short",
+   "qty": -3.9464,
+   "avg_price": 633.6632,
+   "price": 639.02,
+   "value": -2521.83,
+   "pl": -21.14,
+   "pl_pct": -0.00845,
+   "entry_date": "2026-12-11",
    "rating": "Underweight",
-   "rationale": "Reduce current QQQ position by 25-30% to align with the dominant structural downtrend. Maintain this defensive posture and refrain from new capital deployment until the index shows sustained stabilization, specifically reclaiming the 50-day moving average on confirmed volume."
-  },
-  {
-   "symbol": "SHOP",
-   "qty": 7.0,
-   "avg_price": 163.07,
-   "price": 168.25,
-   "value": 1177.75,
-   "pl": 36.26,
-   "pl_pct": 0.03177,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position by scaling in with 0.5x to 1x of standard allocation, avoiding a full commitment at current breakout levels to manage entry risk. Use a trailing stop-loss near $141.80 to mitigate volatility exposure while capturing momentum from the recent $2 trillion GMV milestone."
+   "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
   },
   {
    "symbol": "SPY",
-   "qty": -3.0,
-   "avg_price": 705.38,
-   "price": 688.93,
-   "value": -2066.79,
-   "pl": 49.35,
-   "pl_pct": 0.02332,
+   "side": "short",
+   "qty": -3.4864,
+   "avg_price": 707.4885,
+   "price": 696.11,
+   "value": -2426.92,
+   "pl": 39.67,
+   "pl_pct": 0.01608,
+   "entry_date": "2026-12-14",
    "rating": "Underweight",
-   "rationale": "Reduce core exposure to SPY by 25% immediately to mitigate structural downside risk. Utilize any technical relief rallies toward the 10 EMA near $711.11 to complete the reduction, while maintaining a stop-loss order above the breached 200 SMA ($733.36) to guard against sudden volatility."
+   "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
+  },
+  {
+   "symbol": "TSLA",
+   "side": "short",
+   "qty": -7.1162,
+   "avg_price": 359.718,
+   "price": 363.5,
+   "value": -2586.74,
+   "pl": -26.91,
+   "pl_pct": -0.01051,
+   "entry_date": "2026-12-08",
+   "rating": "Underweight",
+   "rationale": "Reduce current TSLA exposure by 25-50% to mitigate risks associated with the recent structural breakdown. Tighten risk management by placing a stop-loss just below the $368.12 level. Avoid new capital commitments until the stock demonstrates a confirmed base and regains key moving averages."
+  },
+  {
+   "symbol": "UNH",
+   "side": "long",
+   "qty": 7.1163,
+   "avg_price": 353.3907,
+   "price": 338.96,
+   "value": 2412.14,
+   "pl": -102.69,
+   "pl_pct": -0.04083,
+   "entry_date": "2026-11-19",
+   "rating": "Overweight",
+   "rationale": "Initiate a staggered long position in UNH to capture fundamental value during this liquidity-driven dislocation. Deploy half of the target 5% allocation at current levels (~$349) and reserve the remainder for accumulation upon signs of price consolidation or if the stock probes support at $325. Maintain a firm stop-loss below $325 to manage exposure to the ongoing technical breakdown and regulatory volatility."
   }
  ],
  "orders": [
@@ -3885,153 +4044,159 @@
  "calendar": [
   {
    "date": "2026-11-10",
-   "pl": 31.79,
-   "pct": 0.13,
-   "equity": 25031.79
+   "pl": 73.76,
+   "pct": 0.295,
+   "equity": 25073.76
   },
   {
    "date": "2026-11-11",
-   "pl": -62.92,
-   "pct": -0.25,
-   "equity": 24968.87
+   "pl": -72.79,
+   "pct": -0.29,
+   "equity": 25000.97
   },
   {
    "date": "2026-11-12",
-   "pl": 294.37,
-   "pct": 1.18,
-   "equity": 25263.24
+   "pl": 864.12,
+   "pct": 3.456,
+   "equity": 25865.09
   },
   {
    "date": "2026-11-13",
-   "pl": -254.12,
-   "pct": -1.01,
-   "equity": 25009.12
+   "pl": -76.51,
+   "pct": -0.296,
+   "equity": 25788.58
   },
   {
    "date": "2026-11-16",
-   "pl": -307.19,
-   "pct": -1.23,
-   "equity": 24701.93
+   "pl": -476.49,
+   "pct": -1.848,
+   "equity": 25312.1
   },
   {
    "date": "2026-11-17",
-   "pl": -75.78,
-   "pct": -0.31,
-   "equity": 24626.15
+   "pl": -114.29,
+   "pct": -0.452,
+   "equity": 25197.81
   },
   {
    "date": "2026-11-18",
-   "pl": -169.48,
-   "pct": -0.69,
-   "equity": 24456.67
+   "pl": -54.34,
+   "pct": -0.216,
+   "equity": 25143.47
   },
   {
    "date": "2026-11-19",
-   "pl": -257.27,
-   "pct": -1.05,
-   "equity": 24199.4
+   "pl": -493.5,
+   "pct": -1.963,
+   "equity": 24649.97
   },
   {
    "date": "2026-11-20",
-   "pl": -291.92,
-   "pct": -1.21,
-   "equity": 23907.48
+   "pl": -1065.58,
+   "pct": -4.323,
+   "equity": 23584.4
   },
   {
    "date": "2026-11-23",
-   "pl": 85.62,
-   "pct": 0.36,
-   "equity": 23993.1
+   "pl": 1526.58,
+   "pct": 6.473,
+   "equity": 25110.97
   },
   {
    "date": "2026-11-24",
-   "pl": -56.7,
-   "pct": -0.24,
-   "equity": 23936.4
+   "pl": -469.7,
+   "pct": -1.871,
+   "equity": 24641.27
   },
   {
    "date": "2026-11-25",
-   "pl": 81.07,
-   "pct": 0.34,
-   "equity": 24017.47
+   "pl": 125.25,
+   "pct": 0.508,
+   "equity": 24766.52
   },
   {
    "date": "2026-11-27",
-   "pl": 20.88,
-   "pct": 0.09,
-   "equity": 24038.35
+   "pl": 240.53,
+   "pct": 0.971,
+   "equity": 25007.05
   },
   {
    "date": "2026-11-30",
-   "pl": -117.02,
-   "pct": -0.49,
-   "equity": 23921.33
+   "pl": 435.61,
+   "pct": 1.742,
+   "equity": 25442.66
   },
   {
    "date": "2026-12-01",
-   "pl": 241.55,
-   "pct": 1.01,
-   "equity": 24162.88
+   "pl": 629.03,
+   "pct": 2.472,
+   "equity": 26071.7
   },
   {
    "date": "2026-12-02",
-   "pl": -268.88,
-   "pct": -1.11,
-   "equity": 23894.0
+   "pl": -151.64,
+   "pct": -0.582,
+   "equity": 25920.06
   },
   {
    "date": "2026-12-03",
-   "pl": -66.74,
-   "pct": -0.28,
-   "equity": 23827.26
+   "pl": 940.08,
+   "pct": 3.627,
+   "equity": 26860.14
   },
   {
    "date": "2026-12-04",
-   "pl": -297.34,
-   "pct": -1.25,
-   "equity": 23529.92
+   "pl": -614.08,
+   "pct": -2.286,
+   "equity": 26246.06
   },
   {
    "date": "2026-12-07",
-   "pl": -64.72,
-   "pct": -0.28,
-   "equity": 23465.2
+   "pl": -642.82,
+   "pct": -2.449,
+   "equity": 25603.24
   },
   {
    "date": "2026-12-08",
-   "pl": -8.59,
-   "pct": -0.04,
-   "equity": 23456.61
+   "pl": 170.22,
+   "pct": 0.665,
+   "equity": 25773.46
   },
   {
    "date": "2026-12-09",
-   "pl": -4.42,
-   "pct": -0.02,
-   "equity": 23452.19
+   "pl": 56.5,
+   "pct": 0.219,
+   "equity": 25829.96
   },
   {
    "date": "2026-12-10",
-   "pl": -154.48,
-   "pct": -0.66,
-   "equity": 23297.71
+   "pl": -818.07,
+   "pct": -3.167,
+   "equity": 25011.89
   },
   {
    "date": "2026-12-11",
-   "pl": -151.88,
-   "pct": -0.65,
-   "equity": 23145.83
+   "pl": -340.72,
+   "pct": -1.362,
+   "equity": 24671.17
   },
   {
    "date": "2026-12-14",
-   "pl": -27.5,
-   "pct": -0.12,
-   "equity": 23118.33
+   "pl": -228.91,
+   "pct": -0.928,
+   "equity": 24442.26
   },
   {
    "date": "2026-12-15",
-   "pl": 14.29,
-   "pct": 0.062,
-   "equity": 23132.62
+   "pl": 173.68,
+   "pct": 0.711,
+   "equity": 24615.94
+  },
+  {
+   "date": "2026-12-16",
+   "pl": 320.25,
+   "pct": 1.301,
+   "equity": 24936.19
   }
  ],
  "history": {
@@ -5927,1628 +6092,1112 @@
  "balance_history": {
   "rows": [
    {
-    "time": "2026-12-15 09:35:13",
-    "balance_before": 23324.2,
-    "balance_after": 23319.91,
-    "realized_pnl": -4.3,
-    "action": "Close long position for symbol MET at price 87.18 for 1 units. Position AVG Price was 91.476",
-    "order_id": "6f0379eb-1ace-4d5e-b8b0-7271a2048b70"
-   },
-   {
-    "time": "2026-12-15 09:33:56",
-    "balance_before": 23328.38,
-    "balance_after": 23324.2,
-    "realized_pnl": -4.18,
-    "action": "Close long position for symbol MET at price 87.3 for 1 units. Position AVG Price was 91.476",
-    "order_id": "6f0379eb-1ace-4d5e-b8b0-7271a2048b70"
-   },
-   {
-    "time": "2026-12-15 09:33:04",
-    "balance_before": 23336.83,
-    "balance_after": 23328.38,
-    "realized_pnl": -8.45,
-    "action": "Close long position for symbol MET at price 87.25 for 2 units. Position AVG Price was 91.476",
-    "order_id": "6f0379eb-1ace-4d5e-b8b0-7271a2048b70"
-   },
-   {
-    "time": "2026-12-15 09:32:10",
-    "balance_before": 23395.59,
-    "balance_after": 23336.83,
-    "realized_pnl": -58.76,
-    "action": "Close long position for symbol PRU at price 105.85 for 21 units. Position AVG Price was 108.64809524",
-    "order_id": "a7f7065f-4c4d-4b7f-b78b-03fee22459af"
-   },
-   {
-    "time": "2026-12-15 09:30:47",
-    "balance_before": 23474.89,
-    "balance_after": 23395.59,
-    "realized_pnl": -79.3,
-    "action": "Close long position for symbol MET at price 87.7 for 21 units. Position AVG Price was 91.476",
-    "order_id": "6f0379eb-1ace-4d5e-b8b0-7271a2048b70"
-   },
-   {
-    "time": "2026-12-14 09:36:18",
-    "balance_before": 23484.74,
-    "balance_after": 23474.89,
-    "realized_pnl": -9.85,
-    "action": "Close long position for symbol SNPS at price 443.11 for 1 units. Position AVG Price was 452.96",
-    "order_id": "cc1adda2-3b25-451d-bb5c-76eb96edc179"
-   },
-   {
-    "time": "2026-12-14 09:35:27",
-    "balance_before": 23483.8,
-    "balance_after": 23484.74,
-    "realized_pnl": 0.94,
-    "action": "Close short position for symbol NTRS at price 155.62 for 3 units. Position AVG Price was 155.93428571",
-    "order_id": "3b6b72c9-f928-4bec-a4d4-d8030b72dcf8"
-   },
-   {
-    "time": "2026-12-14 09:34:41",
-    "balance_before": 23483.48,
-    "balance_after": 23483.8,
-    "realized_pnl": 0.31,
-    "action": "Close short position for symbol NTRS at price 155.62 for 1 units. Position AVG Price was 155.93428571",
-    "order_id": "3b6b72c9-f928-4bec-a4d4-d8030b72dcf8"
-   },
-   {
-    "time": "2026-12-14 09:34:16",
-    "balance_before": 23508.8,
-    "balance_after": 23483.48,
-    "realized_pnl": -25.32,
-    "action": "Close long position for symbol SNPS at price 440.3 for 2 units. Position AVG Price was 452.96",
-    "order_id": "cc1adda2-3b25-451d-bb5c-76eb96edc179"
-   },
-   {
-    "time": "2026-12-14 09:32:37",
-    "balance_before": 23490.85,
-    "balance_after": 23508.8,
-    "realized_pnl": 17.96,
-    "action": "Close short position for symbol SPY at price 708.18 for 3 units. Position AVG Price was 714.165",
-    "order_id": "f712fcd9-d2b2-4b65-b095-145224ff76f2"
-   },
-   {
-    "time": "2026-12-14 09:31:57",
-    "balance_before": 23487.7,
-    "balance_after": 23490.85,
-    "realized_pnl": 3.14,
-    "action": "Close short position for symbol NTRS at price 155.62 for 10 units. Position AVG Price was 155.93428571",
-    "order_id": "3b6b72c9-f928-4bec-a4d4-d8030b72dcf8"
-   },
-   {
-    "time": "2026-12-14 09:31:05",
-    "balance_before": 23509.16,
-    "balance_after": 23487.7,
-    "realized_pnl": -21.46,
-    "action": "Close long position for symbol SNPS at price 431.5 for 1 units. Position AVG Price was 452.96",
-    "order_id": "cc1adda2-3b25-451d-bb5c-76eb96edc179"
-   },
-   {
-    "time": "2026-12-11 09:32:53",
-    "balance_before": 23642.04,
-    "balance_after": 23509.16,
-    "realized_pnl": -132.88,
-    "action": "Close long position for symbol FTNT at price 169.07 for 12 units. Position AVG Price was 180.14333333",
-    "order_id": "14fd2774-2145-4704-8301-ccb4b595b04b"
+    "time": "2026-12-16 09:30:00",
+    "balance_before": 24939.17,
+    "balance_after": 25046.98,
+    "realized_pnl": 107.81,
+    "action": "Close long position for symbol SHOP at price 167.5365 for 15.3753 units. Position AVG Price was 160.4921"
    },
    {
-    "time": "2026-12-09 09:32:49",
-    "balance_before": 23644.75,
-    "balance_after": 23642.04,
-    "realized_pnl": -2.71,
-    "action": "Close short position for symbol QQQ at price 650.02 for 1 units. Position AVG Price was 647.31333333",
-    "order_id": "3117ce56-df48-4da8-9d3d-edf69c4f2d3b"
+    "time": "2026-12-16 09:30:00",
+    "balance_before": 24914.64,
+    "balance_after": 24939.17,
+    "realized_pnl": 24.54,
+    "action": "Close short position for symbol HBAN at price 12.6725 for 192.6682 units. Position AVG Price was 12.8024"
    },
    {
-    "time": "2026-12-09 09:32:30",
-    "balance_before": 23647.86,
-    "balance_after": 23644.75,
-    "realized_pnl": -3.11,
-    "action": "Close short position for symbol QQQ at price 650.42 for 1 units. Position AVG Price was 647.31333333",
-    "order_id": "3117ce56-df48-4da8-9d3d-edf69c4f2d3b"
+    "time": "2026-12-15 09:30:00",
+    "balance_before": 24961.74,
+    "balance_after": 24914.64,
+    "realized_pnl": -47.1,
+    "action": "Close long position for symbol PRU at price 106.0288 for 23.1549 units. Position AVG Price was 108.0416"
    },
    {
-    "time": "2026-12-09 09:32:12",
-    "balance_before": 23671.47,
-    "balance_after": 23647.86,
-    "realized_pnl": -23.61,
-    "action": "Close long position for symbol ULTA at price 661.57 for 1 units. Position AVG Price was 685.185",
-    "order_id": "95ebd45a-0054-467f-abf7-ffd9d98cf578"
+    "time": "2026-12-15 09:30:00",
+    "balance_before": 25044.56,
+    "balance_after": 24961.74,
+    "realized_pnl": -82.82,
+    "action": "Close long position for symbol MET at price 87.5925 for 27.6207 units. Position AVG Price was 90.5731"
    },
    {
-    "time": "2026-12-09 09:31:08",
-    "balance_before": 23673.65,
-    "balance_after": 23671.47,
-    "realized_pnl": -2.18,
-    "action": "Close short position for symbol QQQ at price 649.49 for 1 units. Position AVG Price was 647.31333333",
-    "order_id": "3117ce56-df48-4da8-9d3d-edf69c4f2d3b"
+    "time": "2026-12-14 09:30:00",
+    "balance_before": 25081.23,
+    "balance_after": 25044.56,
+    "realized_pnl": -36.67,
+    "action": "Close short position for symbol SPY at price 707.7715 for 7.1168 units. Position AVG Price was 702.7594"
    },
    {
-    "time": "2026-12-09 09:30:24",
-    "balance_before": 23696.31,
-    "balance_after": 23673.65,
-    "realized_pnl": -22.66,
-    "action": "Close long position for symbol ULTA at price 662.52 for 1 units. Position AVG Price was 685.185",
-    "order_id": "95ebd45a-0054-467f-abf7-ffd9d98cf578"
+    "time": "2026-12-14 09:30:00",
+    "balance_before": 25206.48,
+    "balance_after": 25081.23,
+    "realized_pnl": -125.25,
+    "action": "Close long position for symbol SNPS at price 431.0138 for 5.7046 units. Position AVG Price was 452.8806"
    },
    {
-    "time": "2026-12-08 09:34:29",
-    "balance_before": 23690.7,
-    "balance_after": 23696.31,
-    "realized_pnl": 5.61,
-    "action": "Close long position for symbol DXCM at price 76.46 for 1 units. Position AVG Price was 70.84878788",
-    "order_id": "41258888-afe2-4451-bae3-85bacc22b66e"
+    "time": "2026-12-14 09:30:00",
+    "balance_before": 25187.35,
+    "balance_after": 25206.48,
+    "realized_pnl": 19.13,
+    "action": "Close short position for symbol NTRS at price 154.976 for 16.537 units. Position AVG Price was 156.1638"
    },
    {
-    "time": "2026-12-08 09:33:56",
-    "balance_before": 23685.11,
-    "balance_after": 23690.7,
-    "realized_pnl": 5.59,
-    "action": "Close long position for symbol DXCM at price 76.44 for 1 units. Position AVG Price was 70.84878788",
-    "order_id": "41258888-afe2-4451-bae3-85bacc22b66e"
+    "time": "2026-12-11 09:30:00",
+    "balance_before": 25118.31,
+    "balance_after": 25187.35,
+    "realized_pnl": 69.04,
+    "action": "Close short position for symbol SPY at price 703.0406 for 3.5421 units. Position AVG Price was 722.6754"
    },
    {
-    "time": "2026-12-08 09:33:16",
-    "balance_before": 23679.66,
-    "balance_after": 23685.11,
-    "realized_pnl": 5.45,
-    "action": "Close long position for symbol DXCM at price 76.3 for 1 units. Position AVG Price was 70.84878788",
-    "order_id": "41258888-afe2-4451-bae3-85bacc22b66e"
+    "time": "2026-12-11 09:30:00",
+    "balance_before": 25170.66,
+    "balance_after": 25118.31,
+    "realized_pnl": -52.36,
+    "action": "Close long position for symbol QQQ at price 633.6632 for 3.9864 units. Position AVG Price was 646.6693"
    },
    {
-    "time": "2026-12-08 09:32:20",
-    "balance_before": 23523.92,
-    "balance_after": 23679.66,
-    "realized_pnl": 155.74,
-    "action": "Close long position for symbol DXCM at price 76.04 for 30 units. Position AVG Price was 70.84878788",
-    "order_id": "41258888-afe2-4451-bae3-85bacc22b66e"
+    "time": "2026-12-11 09:30:00",
+    "balance_before": 25335.94,
+    "balance_after": 25170.66,
+    "realized_pnl": -165.28,
+    "action": "Close long position for symbol FTNT at price 169.5861 for 14.2293 units. Position AVG Price was 181.1662"
    },
    {
-    "time": "2026-12-08 09:31:43",
-    "balance_before": 23668.18,
-    "balance_after": 23523.92,
-    "realized_pnl": -144.26,
-    "action": "Close long position for symbol NVDA at price 131.5 for 16 units. Position AVG Price was 140.51606061",
-    "order_id": "2175f6ff-e564-400d-9a00-add7031128a0"
+    "time": "2026-12-09 09:30:00",
+    "balance_before": 25382.03,
+    "balance_after": 25335.94,
+    "realized_pnl": -46.09,
+    "action": "Close long position for symbol ULTA at price 663.3673 for 3.8886 units. Position AVG Price was 675.085"
    },
    {
-    "time": "2026-12-07 09:35:38",
-    "balance_before": 23683.56,
-    "balance_after": 23668.18,
-    "realized_pnl": -15.38,
-    "action": "Close long position for symbol QQQ at price 646.27 for 1 units. Position AVG Price was 661.64666667",
-    "order_id": "ddef4951-652d-4773-a76b-4448de227cb6"
+    "time": "2026-12-09 09:30:00",
+    "balance_before": 25382.59,
+    "balance_after": 25382.03,
+    "realized_pnl": -0.56,
+    "action": "Close short position for symbol QQQ at price 646.6693 for 4.0579 units. Position AVG Price was 646.6606"
    },
    {
-    "time": "2026-12-07 09:35:00",
-    "balance_before": 23683.21,
-    "balance_after": 23683.56,
-    "realized_pnl": 0.35,
-    "action": "Close long position for symbol IQV at price 263.19 for 1 units. Position AVG Price was 262.83888889",
-    "order_id": "bd3e4e71-31ac-4b08-8056-f3d61f6a1f34"
+    "time": "2026-12-08 09:30:00",
+    "balance_before": 25437.59,
+    "balance_after": 25382.59,
+    "realized_pnl": -55.0,
+    "action": "Close long position for symbol SPY at price 722.6754 for 3.533 units. Position AVG Price was 738.0976"
    },
    {
-    "time": "2026-12-07 09:34:10",
-    "balance_before": 23719.34,
-    "balance_after": 23683.21,
-    "realized_pnl": -36.13,
-    "action": "Close long position for symbol QQQ at price 643.58 for 2 units. Position AVG Price was 661.64666667",
-    "order_id": "ddef4951-652d-4773-a76b-4448de227cb6"
+    "time": "2026-12-08 09:30:00",
+    "balance_before": 25396.6,
+    "balance_after": 25437.59,
+    "realized_pnl": 40.99,
+    "action": "Close long position for symbol NVDA at price 130.6639 for 40.5032 units. Position AVG Price was 129.6259"
    },
    {
-    "time": "2026-12-07 09:33:09",
-    "balance_before": 23719.17,
-    "balance_after": 23719.34,
-    "realized_pnl": 0.17,
-    "action": "Close long position for symbol IQV at price 263.01 for 1 units. Position AVG Price was 262.83888889",
-    "order_id": "bd3e4e71-31ac-4b08-8056-f3d61f6a1f34"
+    "time": "2026-12-08 09:30:00",
+    "balance_before": 25234.89,
+    "balance_after": 25396.6,
+    "realized_pnl": 161.71,
+    "action": "Close long position for symbol DXCM at price 75.8548 for 37.5561 units. Position AVG Price was 71.5343"
    },
    {
-    "time": "2026-12-07 09:31:29",
-    "balance_before": 23718.04,
-    "balance_after": 23719.17,
-    "realized_pnl": 1.13,
-    "action": "Close long position for symbol IQV at price 263 for 7 units. Position AVG Price was 262.83888889",
-    "order_id": "bd3e4e71-31ac-4b08-8056-f3d61f6a1f34"
+    "time": "2026-12-07 09:30:00",
+    "balance_before": 25270.61,
+    "balance_after": 25234.89,
+    "realized_pnl": -35.72,
+    "action": "Close long position for symbol QQQ at price 646.6606 for 3.8134 units. Position AVG Price was 655.8962"
    },
    {
-    "time": "2026-12-04 09:34:45",
-    "balance_before": 23745.88,
-    "balance_after": 23718.04,
-    "realized_pnl": -27.84,
-    "action": "Close long position for symbol NVDA at price 140.98 for 2 units. Position AVG Price was 154.89933333",
-    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+    "time": "2026-12-07 09:30:00",
+    "balance_before": 25473.29,
+    "balance_after": 25270.61,
+    "realized_pnl": -202.68,
+    "action": "Close long position for symbol NVDA at price 129.5741 for 19.1735 units. Position AVG Price was 140.118"
    },
    {
-    "time": "2026-12-04 09:34:37",
-    "balance_before": 23760.03,
-    "balance_after": 23745.88,
-    "realized_pnl": -14.15,
-    "action": "Close long position for symbol NVDA at price 140.75 for 1 units. Position AVG Price was 154.89933333",
-    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+    "time": "2026-12-07 09:30:00",
+    "balance_before": 25436.21,
+    "balance_after": 25473.29,
+    "realized_pnl": 37.08,
+    "action": "Close long position for symbol IQV at price 264.0772 for 9.9597 units. Position AVG Price was 260.3021"
    },
    {
-    "time": "2026-12-04 09:34:02",
-    "balance_before": 23774.13,
-    "balance_after": 23760.03,
-    "realized_pnl": -14.1,
-    "action": "Close long position for symbol NVDA at price 140.8 for 1 units. Position AVG Price was 154.89933333",
-    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+    "time": "2026-12-04 09:30:00",
+    "balance_before": 25882.0,
+    "balance_after": 25436.21,
+    "realized_pnl": -445.78,
+    "action": "Close long position for symbol NVDA at price 140.062 for 34.0606 units. Position AVG Price was 153.1206"
    },
    {
-    "time": "2026-12-04 09:33:05",
-    "balance_before": 23789.02,
-    "balance_after": 23774.13,
-    "realized_pnl": -14.89,
-    "action": "Close long position for symbol NVDA at price 140.01 for 1 units. Position AVG Price was 154.89933333",
-    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+    "time": "2026-12-04 09:30:00",
+    "balance_before": 26023.81,
+    "balance_after": 25882.0,
+    "realized_pnl": -141.81,
+    "action": "Close long position for symbol CPRT at price 28.7443 for 85.8045 units. Position AVG Price was 30.3911"
    },
    {
-    "time": "2026-12-04 09:31:40",
-    "balance_before": 23945.81,
-    "balance_after": 23789.02,
-    "realized_pnl": -156.79,
-    "action": "Close long position for symbol NVDA at price 139.22 for 10 units. Position AVG Price was 154.89933333",
-    "order_id": "fc306c39-e0ae-4939-af54-8cba82331e9b"
+    "time": "2026-12-03 09:30:00",
+    "balance_before": 25757.07,
+    "balance_after": 26023.81,
+    "realized_pnl": 266.74,
+    "action": "Close long position for symbol BE at price 231.6937 for 12.1369 units. Position AVG Price was 209.6719"
    },
    {
-    "time": "2026-12-03 09:34:06",
-    "balance_before": 23947.68,
-    "balance_after": 23945.81,
-    "realized_pnl": -1.87,
-    "action": "Close long position for symbol CPRT at price 28.68 for 1 units. Position AVG Price was 30.55307692",
-    "order_id": "ceea811e-221a-454a-9d86-00281d83b5fe"
+    "time": "2026-12-02 09:30:00",
+    "balance_before": 25794.77,
+    "balance_after": 25757.07,
+    "realized_pnl": -37.7,
+    "action": "Close long position for symbol VRTX at price 524.645 for 4.6965 units. Position AVG Price was 532.5665"
    },
    {
-    "time": "2026-12-03 09:33:35",
-    "balance_before": 23961.14,
-    "balance_after": 23947.68,
-    "realized_pnl": -13.46,
-    "action": "Close long position for symbol CPRT at price 28.63 for 7 units. Position AVG Price was 30.55307692",
-    "order_id": "ceea811e-221a-454a-9d86-00281d83b5fe"
+    "time": "2026-12-02 09:30:00",
+    "balance_before": 25875.82,
+    "balance_after": 25794.77,
+    "realized_pnl": -81.05,
+    "action": "Close short position for symbol SPY at price 738.0976 for 3.5106 units. Position AVG Price was 715.1569"
    },
    {
-    "time": "2026-12-03 09:31:42",
-    "balance_before": 23968.28,
-    "balance_after": 23961.14,
-    "realized_pnl": -7.13,
-    "action": "Close long position for symbol CPRT at price 28.77 for 4 units. Position AVG Price was 30.55307692",
-    "order_id": "ceea811e-221a-454a-9d86-00281d83b5fe"
+    "time": "2026-12-02 09:30:00",
+    "balance_before": 25920.91,
+    "balance_after": 25875.82,
+    "realized_pnl": -45.1,
+    "action": "Close long position for symbol SNDK at price 89.0022 for 27.6016 units. Position AVG Price was 90.6181"
    },
    {
-    "time": "2026-12-03 09:31:20",
-    "balance_before": 24011.56,
-    "balance_after": 23968.28,
-    "realized_pnl": -43.28,
-    "action": "Close long position for symbol CPRT at price 28.95 for 27 units. Position AVG Price was 30.55307692",
-    "order_id": "ceea811e-221a-454a-9d86-00281d83b5fe"
+    "time": "2026-12-02 09:30:00",
+    "balance_before": 25987.99,
+    "balance_after": 25920.91,
+    "realized_pnl": -67.08,
+    "action": "Close long position for symbol NVDA at price 153.0594 for 16.1911 units. Position AVG Price was 157.1714"
    },
    {
-    "time": "2026-12-02 10:55:38",
-    "balance_before": 24006.79,
-    "balance_after": 24011.56,
-    "realized_pnl": 4.77,
-    "action": "Close long position for symbol BE at price 222.33 for 1 units. Position AVG Price was 217.56",
-    "order_id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889"
+    "time": "2026-12-01 09:30:00",
+    "balance_before": 25657.35,
+    "balance_after": 25987.99,
+    "realized_pnl": 330.64,
+    "action": "Close long position for symbol NVDA at price 157.1086 for 33.9516 units. Position AVG Price was 147.3395"
    },
    {
-    "time": "2026-12-02 10:55:37",
-    "balance_before": 23992.48,
-    "balance_after": 24006.79,
-    "realized_pnl": 14.31,
-    "action": "Close long position for symbol BE at price 222.33 for 3 units. Position AVG Price was 217.56",
-    "order_id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889"
+    "time": "2026-11-30 09:30:00",
+    "balance_before": 25725.58,
+    "balance_after": 25657.35,
+    "realized_pnl": -68.23,
+    "action": "Close short position for symbol QQQ at price 655.8962 for 3.8607 units. Position AVG Price was 638.3523"
    },
    {
-    "time": "2026-12-02 10:55:37",
-    "balance_before": 23982.94,
-    "balance_after": 23992.48,
-    "realized_pnl": 9.54,
-    "action": "Close long position for symbol BE at price 222.33 for 2 units. Position AVG Price was 217.56",
-    "order_id": "20bfe57d-ea79-46ec-a1ec-eb661cfc1889"
+    "time": "2026-11-30 09:30:00",
+    "balance_before": 25913.04,
+    "balance_after": 25725.58,
+    "realized_pnl": -187.46,
+    "action": "Close long position for symbol NVDA at price 147.2805 for 15.7836 units. Position AVG Price was 159.1268"
    },
    {
-    "time": "2026-12-02 09:31:49",
-    "balance_before": 24019.88,
-    "balance_after": 23982.94,
-    "realized_pnl": -36.94,
-    "action": "Close short position for symbol SPY at price 739.05 for 1 units. Position AVG Price was 702.11333333",
-    "order_id": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6"
+    "time": "2026-11-30 09:30:00",
+    "balance_before": 25521.12,
+    "balance_after": 25913.04,
+    "realized_pnl": 391.92,
+    "action": "Close long position for symbol ADI at price 350.5299 for 8.1507 units. Position AVG Price was 302.3805"
    },
    {
-    "time": "2026-12-02 09:31:34",
-    "balance_before": 24046.58,
-    "balance_after": 24019.88,
-    "realized_pnl": -26.7,
-    "action": "Close long position for symbol VRTX at price 524.91 for 3 units. Position AVG Price was 533.81",
-    "order_id": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70"
+    "time": "2026-11-25 09:30:00",
+    "balance_before": 25531.56,
+    "balance_after": 25521.12,
+    "realized_pnl": -10.43,
+    "action": "Close long position for symbol INTU at price 273.4453 for 8.5902 units. Position AVG Price was 274.6049"
    },
    {
-    "time": "2026-12-02 09:31:04",
-    "balance_before": 24165.96,
-    "balance_after": 24046.58,
-    "realized_pnl": -119.38,
-    "action": "Close long position for symbol SNDK at price 89.34 for 28 units. Position AVG Price was 93.60357143",
-    "order_id": "3beea552-248c-4ea3-869b-59057c31e9d7"
+    "time": "2026-11-24 09:30:00",
+    "balance_before": 25627.04,
+    "balance_after": 25531.56,
+    "realized_pnl": -95.48,
+    "action": "Close long position for symbol WSM at price 209.998 for 11.2882 units. Position AVG Price was 218.4137"
    },
    {
-    "time": "2026-12-02 09:30:50",
-    "balance_before": 24239.13,
-    "balance_after": 24165.96,
-    "realized_pnl": -73.17,
-    "action": "Close short position for symbol SPY at price 738.7 for 2 units. Position AVG Price was 702.11333333",
-    "order_id": "8822c7af-0f01-4b9e-a62b-2b3a79a709f6"
+    "time": "2026-11-24 09:30:00",
+    "balance_before": 25657.73,
+    "balance_after": 25627.04,
+    "realized_pnl": -30.7,
+    "action": "Close long position for symbol SPY at price 715.1569 for 3.2562 units. Position AVG Price was 724.4399"
    },
    {
-    "time": "2026-12-02 09:30:11",
-    "balance_before": 24248.33,
-    "balance_after": 24239.13,
-    "realized_pnl": -9.2,
-    "action": "Close long position for symbol VRTX at price 524.61 for 1 units. Position AVG Price was 533.81",
-    "order_id": "7eecac75-a3e0-4c5d-8bab-10ae3ae6ec70"
+    "time": "2026-11-24 09:30:00",
+    "balance_before": 25706.33,
+    "balance_after": 25657.73,
+    "realized_pnl": -48.59,
+    "action": "Close long position for symbol PDD at price 85.4029 for 28.3056 units. Position AVG Price was 87.1024"
    },
    {
-    "time": "2026-11-30 09:36:44",
-    "balance_before": 24089.6,
-    "balance_after": 24248.33,
-    "realized_pnl": 158.73,
-    "action": "Close long position for symbol ADI at price 354.51 for 3 units. Position AVG Price was 301.6",
-    "order_id": "354aaa12-6321-479d-883d-c8785ab4417c"
+    "time": "2026-11-24 09:30:00",
+    "balance_before": 25505.49,
+    "balance_after": 25706.33,
+    "realized_pnl": 200.84,
+    "action": "Close long position for symbol NVDA at price 159.0632 for 32.8899 units. Position AVG Price was 152.9256"
    },
    {
-    "time": "2026-11-30 09:35:42",
-    "balance_before": 24036.19,
-    "balance_after": 24089.6,
-    "realized_pnl": 53.41,
-    "action": "Close long position for symbol ADI at price 355.01 for 1 units. Position AVG Price was 301.6",
-    "order_id": "354aaa12-6321-479d-883d-c8785ab4417c"
+    "time": "2026-11-23 09:30:00",
+    "balance_before": 25544.06,
+    "balance_after": 25505.49,
+    "realized_pnl": -38.57,
+    "action": "Close short position for symbol SPY at price 724.4399 for 3.4545 units. Position AVG Price was 713.4173"
    },
    {
-    "time": "2026-11-30 09:31:36",
-    "balance_before": 23884.36,
-    "balance_after": 24036.19,
-    "realized_pnl": 151.83,
-    "action": "Close long position for symbol ADI at price 352.21 for 3 units. Position AVG Price was 301.6",
-    "order_id": "354aaa12-6321-479d-883d-c8785ab4417c"
+    "time": "2026-11-20 09:30:00",
+    "balance_before": 25679.39,
+    "balance_after": 25544.06,
+    "realized_pnl": -135.33,
+    "action": "Close long position for symbol SPY at price 713.4173 for 3.3161 units. Position AVG Price was 754.0808"
    },
    {
-    "time": "2026-11-30 09:31:03",
-    "balance_before": 23898.64,
-    "balance_after": 23884.36,
-    "realized_pnl": -14.28,
-    "action": "Close short position for symbol QQQ at price 656.05 for 3 units. Position AVG Price was 651.29",
-    "order_id": "42a5d7c0-1542-4cf2-b69c-05b54bf974b7"
+    "time": "2026-11-20 09:30:00",
+    "balance_before": 25767.02,
+    "balance_after": 25679.39,
+    "realized_pnl": -87.63,
+    "action": "Close long position for symbol QQQ at price 638.3523 for 3.8116 units. Position AVG Price was 661.2122"
    },
    {
-    "time": "2026-11-25 09:33:18",
-    "balance_before": 23901.58,
-    "balance_after": 23898.64,
-    "realized_pnl": -2.94,
-    "action": "Close long position for symbol INTU at price 272.06 for 1 units. Position AVG Price was 275.005",
-    "order_id": "7998c884-7299-4e23-827f-657da42041d7"
+    "time": "2026-11-20 09:30:00",
+    "balance_before": 25667.94,
+    "balance_after": 25767.02,
+    "realized_pnl": 99.08,
+    "action": "Close short position for symbol NKE at price 34.0468 for 71.0698 units. Position AVG Price was 35.4479"
    },
    {
-    "time": "2026-11-25 09:31:04",
-    "balance_before": 23904.0,
-    "balance_after": 23901.58,
-    "realized_pnl": -2.42,
-    "action": "Close long position for symbol INTU at price 274.2 for 3 units. Position AVG Price was 275.005",
-    "order_id": "7998c884-7299-4e23-827f-657da42041d7"
+    "time": "2026-11-19 09:30:00",
+    "balance_before": 25769.29,
+    "balance_after": 25667.94,
+    "realized_pnl": -101.35,
+    "action": "Close long position for symbol NVDA at price 152.8644 for 15.8273 units. Position AVG Price was 159.2368"
    },
    {
-    "time": "2026-11-24 09:34:22",
-    "balance_before": 23916.24,
-    "balance_after": 23904.0,
-    "realized_pnl": -12.24,
-    "action": "Close long position for symbol WSM at price 208.16 for 1 units. Position AVG Price was 220.4",
-    "order_id": "7a361793-79bf-4ea5-959e-8fb89c219b08"
+    "time": "2026-11-18 09:30:00",
+    "balance_before": 25837.94,
+    "balance_after": 25769.29,
+    "realized_pnl": -68.65,
+    "action": "Close long position for symbol STE at price 258.5283 for 9.7136 units. Position AVG Price was 265.5431"
    },
    {
-    "time": "2026-11-24 09:33:15",
-    "balance_before": 23962.8,
-    "balance_after": 23916.24,
-    "realized_pnl": -46.56,
-    "action": "Close long position for symbol WSM at price 208.76 for 4 units. Position AVG Price was 220.4",
-    "order_id": "7a361793-79bf-4ea5-959e-8fb89c219b08"
+    "time": "2026-11-18 09:30:00",
+    "balance_before": 25801.16,
+    "balance_after": 25837.94,
+    "realized_pnl": 36.78,
+    "action": "Close short position for symbol QQQ at price 661.2122 for 3.843 units. Position AVG Price was 670.9158"
    },
    {
-    "time": "2026-11-24 09:32:05",
-    "balance_before": 23971.1,
-    "balance_after": 23962.8,
-    "realized_pnl": -8.3,
-    "action": "Close long position for symbol SPY at price 712.9 for 1 units. Position AVG Price was 721.2",
-    "order_id": "e408a1a7-5a14-4d7c-9f24-8c5537dd227f"
+    "time": "2026-11-18 09:30:00",
+    "balance_before": 25796.96,
+    "balance_after": 25801.16,
+    "realized_pnl": 4.2,
+    "action": "Close long position for symbol NVDA at price 159.1732 for 32.4426 units. Position AVG Price was 159.0118"
    },
    {
-    "time": "2026-11-24 09:30:24",
-    "balance_before": 23985.46,
-    "balance_after": 23971.1,
-    "realized_pnl": -14.36,
-    "action": "Close long position for symbol SPY at price 714.02 for 2 units. Position AVG Price was 721.2",
-    "order_id": "e408a1a7-5a14-4d7c-9f24-8c5537dd227f"
+    "time": "2026-11-18 09:30:00",
+    "balance_before": 25759.9,
+    "balance_after": 25796.96,
+    "realized_pnl": 37.06,
+    "action": "Close long position for symbol CSCO at price 95.8808 for 27.2938 units. Position AVG Price was 94.5039"
    },
    {
-    "time": "2026-11-24 09:30:02",
-    "balance_before": 24017.83,
-    "balance_after": 23985.46,
-    "realized_pnl": -32.37,
-    "action": "Close long position for symbol PDD at price 85.05 for 21 units. Position AVG Price was 86.59142857",
-    "order_id": "dac0f448-1b34-4ee3-a05e-6fb73bc9ee82"
+    "time": "2026-11-17 09:30:00",
+    "balance_before": 25747.09,
+    "balance_after": 25759.9,
+    "realized_pnl": 12.81,
+    "action": "Close long position for symbol GPN at price 88.6923 for 29.3189 units. Position AVG Price was 88.2376"
    },
    {
-    "time": "2026-11-20 10:45:18",
-    "balance_before": 24048.8,
-    "balance_after": 24017.83,
-    "realized_pnl": -30.97,
-    "action": "Close long position for symbol NVDA at price 136.1 for 1 units. Position AVG Price was 167.07125",
-    "order_id": "943cf6f3-b23d-4f98-9881-020a26563f82"
+    "time": "2026-11-16 09:30:00",
+    "balance_before": 25782.42,
+    "balance_after": 25747.09,
+    "realized_pnl": -35.34,
+    "action": "Close long position for symbol QQQ at price 670.9158 for 3.6752 units. Position AVG Price was 680.3961"
    },
    {
-    "time": "2026-11-20 10:45:17",
-    "balance_before": 24110.76,
-    "balance_after": 24048.8,
-    "realized_pnl": -61.96,
-    "action": "Close long position for symbol NVDA at price 136.09 for 2 units. Position AVG Price was 167.07125",
-    "order_id": "943cf6f3-b23d-4f98-9881-020a26563f82"
+    "time": "2026-11-16 09:30:00",
+    "balance_before": 25948.89,
+    "balance_after": 25782.42,
+    "realized_pnl": -166.46,
+    "action": "Close long position for symbol NVDA at price 158.9482 for 15.2318 units. Position AVG Price was 169.844"
    },
    {
-    "time": "2026-11-20 10:45:16",
-    "balance_before": 24513.91,
-    "balance_after": 24110.76,
-    "realized_pnl": -403.15,
-    "action": "Close long position for symbol NVDA at price 136.06 for 13 units. Position AVG Price was 167.07125",
-    "order_id": "943cf6f3-b23d-4f98-9881-020a26563f82"
+    "time": "2026-11-13 09:30:00",
+    "balance_before": 25328.83,
+    "balance_after": 25948.89,
+    "realized_pnl": 620.06,
+    "action": "Close long position for symbol NVDA at price 169.776 for 33.1161 units. Position AVG Price was 151.0202"
    },
    {
-    "time": "2026-11-20 09:33:29",
-    "balance_before": 24540.67,
-    "balance_after": 24513.91,
-    "realized_pnl": -26.76,
-    "action": "Close long position for symbol SPY at price 712.16 for 1 units. Position AVG Price was 738.91666667",
-    "order_id": "7a9f4ffa-3a98-4d6f-8e61-5d5385a1d659"
-   },
-   {
-    "time": "2026-11-20 09:32:29",
-    "balance_before": 24532.82,
-    "balance_after": 24540.67,
-    "realized_pnl": 7.84,
-    "action": "Close short position for symbol NKE at price 34.36 for 8 units. Position AVG Price was 35.34058824",
-    "order_id": "9690a696-dd82-4d6c-b53f-01077c5866fd"
-   },
-   {
-    "time": "2026-11-20 09:32:21",
-    "balance_before": 24605.74,
-    "balance_after": 24532.82,
-    "realized_pnl": -72.91,
-    "action": "Close long position for symbol QQQ at price 637.15 for 2 units. Position AVG Price was 673.60666667",
-    "order_id": "7c076cc8-8a11-45df-b1f6-a3a4fa6b3ade"
-   },
-   {
-    "time": "2026-11-20 09:32:18",
-    "balance_before": 24631.69,
-    "balance_after": 24605.74,
-    "realized_pnl": -25.96,
-    "action": "Close long position for symbol SPY at price 712.96 for 1 units. Position AVG Price was 738.91666667",
-    "order_id": "7a9f4ffa-3a98-4d6f-8e61-5d5385a1d659"
-   },
-   {
-    "time": "2026-11-20 09:31:27",
-    "balance_before": 24560.26,
-    "balance_after": 24631.69,
-    "realized_pnl": 71.44,
-    "action": "Close short position for symbol NKE at price 34.15 for 60 units. Position AVG Price was 35.34058824",
-    "order_id": "9690a696-dd82-4d6c-b53f-01077c5866fd"
-   },
-   {
-    "time": "2026-11-20 09:31:10",
-    "balance_before": 24596.83,
-    "balance_after": 24560.26,
-    "realized_pnl": -36.58,
-    "action": "Close long position for symbol QQQ at price 637.03 for 1 units. Position AVG Price was 673.60666667",
-    "order_id": "7c076cc8-8a11-45df-b1f6-a3a4fa6b3ade"
-   },
-   {
-    "time": "2026-11-20 09:31:05",
-    "balance_before": 24623.55,
-    "balance_after": 24596.83,
-    "realized_pnl": -26.72,
-    "action": "Close long position for symbol SPY at price 712.2 for 1 units. Position AVG Price was 738.91666667",
-    "order_id": "7a9f4ffa-3a98-4d6f-8e61-5d5385a1d659"
-   },
-   {
-    "time": "2026-11-19 12:03:24",
-    "balance_before": 24778.05,
-    "balance_after": 24623.55,
-    "realized_pnl": -154.5,
-    "action": "Close long position for symbol UNH at price 324.87 for 6 units. Position AVG Price was 350.62",
-    "order_id": "dab7dede-9799-42fc-8a3d-6c525b7afb80"
-   },
-   {
-    "time": "2026-11-18 10:00:35",
-    "balance_before": 24838.14,
-    "balance_after": 24778.05,
-    "realized_pnl": -60.09,
-    "action": "Close long position for symbol SPY at price 734.55 for 3 units. Position AVG Price was 754.58",
-    "order_id": "bcef3882-d169-4e34-bc6d-a4e0650173ae"
-   },
-   {
-    "time": "2026-11-18 09:33:49",
-    "balance_before": 24850.35,
-    "balance_after": 24838.14,
-    "realized_pnl": -12.21,
-    "action": "Close long position for symbol STE at price 255.4 for 1 units. Position AVG Price was 267.61111111",
-    "order_id": "787cf2bd-63b5-40d5-ad87-536d6a739fc1"
-   },
-   {
-    "time": "2026-11-18 09:33:18",
-    "balance_before": 24851.06,
-    "balance_after": 24850.35,
-    "realized_pnl": -0.71,
-    "action": "Close long position for symbol CSCO at price 95.25 for 16 units. Position AVG Price was 95.29461538",
-    "order_id": "254651bf-3bbc-4f13-ae89-30ced0fa50f1"
-   },
-   {
-    "time": "2026-11-18 09:32:59",
-    "balance_before": 24851.15,
-    "balance_after": 24851.06,
-    "realized_pnl": -0.09,
-    "action": "Close long position for symbol CSCO at price 95.25 for 2 units. Position AVG Price was 95.29461538",
-    "order_id": "254651bf-3bbc-4f13-ae89-30ced0fa50f1"
-   },
-   {
-    "time": "2026-11-18 09:32:57",
-    "balance_before": 24864.97,
-    "balance_after": 24851.15,
-    "realized_pnl": -13.81,
-    "action": "Close long position for symbol STE at price 253.8 for 1 units. Position AVG Price was 267.61111111",
-    "order_id": "787cf2bd-63b5-40d5-ad87-536d6a739fc1"
-   },
-   {
-    "time": "2026-11-18 09:32:12",
-    "balance_before": 24863.24,
-    "balance_after": 24864.97,
-    "realized_pnl": 1.72,
-    "action": "Close long position for symbol CSCO at price 95.51 for 8 units. Position AVG Price was 95.29461538",
-    "order_id": "254651bf-3bbc-4f13-ae89-30ced0fa50f1"
-   },
-   {
-    "time": "2026-11-18 09:32:07",
-    "balance_before": 24862.13,
-    "balance_after": 24863.24,
-    "realized_pnl": 1.11,
-    "action": "Close short position for symbol QQQ at price 661.99 for 3 units. Position AVG Price was 662.36",
-    "order_id": "aa2e31e0-a4a8-43d0-ab19-397cdce62e68"
-   },
-   {
-    "time": "2026-11-18 09:32:07",
-    "balance_before": 24960.7,
-    "balance_after": 24862.13,
-    "realized_pnl": -98.57,
-    "action": "Close long position for symbol STE at price 253.53 for 7 units. Position AVG Price was 267.61111111",
-    "order_id": "787cf2bd-63b5-40d5-ad87-536d6a739fc1"
-   },
-   {
-    "time": "2026-11-17 09:33:19",
-    "balance_before": 24962.67,
-    "balance_after": 24960.7,
-    "realized_pnl": -1.97,
-    "action": "Close long position for symbol GPN at price 88.32 for 3 units. Position AVG Price was 88.97571429",
-    "order_id": "22d0ee45-8d65-457b-b83e-6aa09ff390a9"
-   },
-   {
-    "time": "2026-11-17 09:32:16",
-    "balance_before": 24967.91,
-    "balance_after": 24962.67,
-    "realized_pnl": -5.25,
-    "action": "Close long position for symbol GPN at price 88.32 for 8 units. Position AVG Price was 88.97571429",
-    "order_id": "22d0ee45-8d65-457b-b83e-6aa09ff390a9"
-   },
-   {
-    "time": "2026-11-17 09:30:22",
-    "balance_before": 24971.07,
-    "balance_after": 24967.91,
-    "realized_pnl": -3.16,
-    "action": "Close long position for symbol GPN at price 88.79 for 17 units. Position AVG Price was 88.97571429",
-    "order_id": "22d0ee45-8d65-457b-b83e-6aa09ff390a9"
-   },
-   {
-    "time": "2026-11-16 09:34:16",
-    "balance_before": 24983.71,
-    "balance_after": 24971.07,
-    "realized_pnl": -12.64,
-    "action": "Close long position for symbol QQQ at price 668.39 for 1 units. Position AVG Price was 681.02666667",
-    "order_id": "2398ed9e-f2ae-4d80-ab28-79590aa05d82"
-   },
-   {
-    "time": "2026-11-16 09:33:28",
-    "balance_before": 24996.24,
-    "balance_after": 24983.71,
-    "realized_pnl": -12.54,
-    "action": "Close long position for symbol QQQ at price 668.49 for 1 units. Position AVG Price was 681.02666667",
-    "order_id": "2398ed9e-f2ae-4d80-ab28-79590aa05d82"
-   },
-   {
-    "time": "2026-11-16 09:32:29",
-    "balance_before": 25008.01,
-    "balance_after": 24996.24,
-    "realized_pnl": -11.77,
-    "action": "Close long position for symbol QQQ at price 669.26 for 1 units. Position AVG Price was 681.02666667",
-    "order_id": "2398ed9e-f2ae-4d80-ab28-79590aa05d82"
-   },
-   {
-    "time": "2026-11-13 10:20:30",
-    "balance_before": 25234.26,
-    "balance_after": 25008.01,
-    "realized_pnl": -226.25,
-    "action": "Close long position for symbol NBIS at price 109.88 for 19 units. Position AVG Price was 121.78789474",
-    "order_id": "96c99bf8-3b4f-4615-984d-718ccd2313f5"
-   },
-   {
-    "time": "2026-11-12 09:32:07",
-    "balance_before": 25076.4,
-    "balance_after": 25234.26,
-    "realized_pnl": 157.86,
-    "action": "Close short position for symbol NVDA at price 153.8 for 9 units. Position AVG Price was 171.34",
-    "order_id": "68500d76-33b6-4a2a-b772-6987fd6bbc98"
-   },
-   {
-    "time": "2026-11-12 09:31:41",
+    "time": "2026-11-12 09:30:00",
     "balance_before": 25000.0,
-    "balance_after": 25076.4,
-    "realized_pnl": 76.4,
-    "action": "Close short position for symbol NVDA at price 152.24 for 4 units. Position AVG Price was 171.34",
-    "order_id": "68500d76-33b6-4a2a-b772-6987fd6bbc98"
+    "balance_after": 25328.83,
+    "realized_pnl": 328.83,
+    "action": "Close short position for symbol NVDA at price 151.0202 for 14.3703 units. Position AVG Price was 173.9352"
    }
   ],
-  "realized": -1680.09,
-  "unrealized": -7.96,
-  "equity": 23132.62,
-  "available": 15623.52,
-  "margin": 5302.33,
+  "realized": 46.98,
+  "unrealized": -108.52,
+  "equity": 24936.19,
   "start_balance": 25000.0
  },
- "mode": "paper",
+ "mode": "shadow",
  "trades": [
   {
-   "symbol": "MET",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 91.476,
-   "exit_px": 87.18,
-   "exit_date": "2026-12-15",
-   "pnl": -4.3,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in MET at current levels ($91.56) using a 50% standard allocation to capture value amidst oversold conditions. Maintain a strict stop-loss near $87.00 to account for technical volatility, while preparing to scale in the remaining 50% once stabilization is confirmed above the 200 SMA support."
-  },
-  {
-   "symbol": "MET",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 91.476,
-   "exit_px": 87.3,
-   "exit_date": "2026-12-15",
-   "pnl": -4.18,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in MET at current levels ($91.56) using a 50% standard allocation to capture value amidst oversold conditions. Maintain a strict stop-loss near $87.00 to account for technical volatility, while preparing to scale in the remaining 50% once stabilization is confirmed above the 200 SMA support."
-  },
-  {
-   "symbol": "MET",
-   "side": "long",
-   "qty": 2.0,
-   "entry_px": 91.476,
-   "exit_px": 87.25,
-   "exit_date": "2026-12-15",
-   "pnl": -8.45,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in MET at current levels ($91.56) using a 50% standard allocation to capture value amidst oversold conditions. Maintain a strict stop-loss near $87.00 to account for technical volatility, while preparing to scale in the remaining 50% once stabilization is confirmed above the 200 SMA support."
-  },
-  {
-   "symbol": "PRU",
-   "side": "long",
-   "qty": 21.0,
-   "entry_px": 108.64809524,
-   "exit_px": 105.85,
-   "exit_date": "2026-12-15",
-   "pnl": -58.76,
-   "rating": "Overweight",
-   "rationale": "Initiate an exploratory position at 25% of standard allocation to capitalize on the 200 SMA support level. Use a wider stop-loss than originally proposed to account for PRU's $3.13 ATR, preventing premature stops caused by intraday volatility."
-  },
-  {
-   "symbol": "MET",
-   "side": "long",
-   "qty": 21.0,
-   "entry_px": 91.476,
-   "exit_px": 87.7,
-   "exit_date": "2026-12-15",
-   "pnl": -79.3,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in MET at current levels ($91.56) using a 50% standard allocation to capture value amidst oversold conditions. Maintain a strict stop-loss near $87.00 to account for technical volatility, while preparing to scale in the remaining 50% once stabilization is confirmed above the 200 SMA support."
-  },
-  {
-   "symbol": "SNPS",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 452.96,
-   "exit_px": 443.11,
-   "exit_date": "2026-12-14",
-   "pnl": -9.85,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position in SNPS with a 0.75% portfolio allocation. Mitigate high ATR volatility by scaling into the position over the next three sessions rather than executing a single market order, prioritizing accumulation near the 50 SMA of $453.76 rather than chasing the upper Bollinger Band."
-  },
-  {
-   "symbol": "NTRS",
+   "symbol": "NVDA",
    "side": "short",
-   "qty": 3.0,
-   "entry_px": 155.93428571,
-   "exit_px": 155.62,
-   "exit_date": "2026-12-14",
-   "pnl": 0.94,
+   "qty": 14.3703,
+   "entry_date": "2026-11-10",
+   "entry_px": 173.9352,
+   "exit_date": "2026-11-12",
+   "exit_px": 151.0202,
+   "pnl": 328.83,
+   "pnl_pct": 13.156,
    "rating": "Underweight",
-   "rationale": "Maintain the position but reduce exposure by 25-30% to mitigate downside risk in a volatile technical environment. Do not initiate new positions until the stock reclaims its 200-day moving average, signaling a trend reversal. Hold the remaining allocation to avoid liquidating at peak pessimism and to retain exposure to the company's strong fundamental base."
+   "rationale": "Reduce core exposure by 25-30% to manage heightened regulatory and institutional risks, but avoid panic selling at current lows. Instead, execute these trims on a tactical bounce toward the 10-day EMA near $196.97. Do not seek to add to the position until the 200-day SMA ($204.35) is reclaimed.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in NVDA, utilizing a staggered entry to account for current volatility. Allocate an initial tranche at market prices near $173.73, while retaining liquidity to increase exposure if the stock tests $170.64, keeping a stop-loss at $165.00."
   },
   {
-   "symbol": "NTRS",
-   "side": "short",
-   "qty": 1.0,
-   "entry_px": 155.93428571,
-   "exit_px": 155.62,
-   "exit_date": "2026-12-14",
-   "pnl": 0.31,
-   "rating": "Underweight",
-   "rationale": "Maintain the position but reduce exposure by 25-30% to mitigate downside risk in a volatile technical environment. Do not initiate new positions until the stock reclaims its 200-day moving average, signaling a trend reversal. Hold the remaining allocation to avoid liquidating at peak pessimism and to retain exposure to the company's strong fundamental base."
-  },
-  {
-   "symbol": "SNPS",
+   "symbol": "NVDA",
    "side": "long",
-   "qty": 2.0,
-   "entry_px": 452.96,
-   "exit_px": 440.3,
-   "exit_date": "2026-12-14",
-   "pnl": -25.32,
+   "qty": 33.1161,
+   "entry_date": "2026-11-12",
+   "entry_px": 151.0202,
+   "exit_date": "2026-11-13",
+   "exit_px": 169.776,
+   "pnl": 620.06,
+   "pnl_pct": 12.398,
+   "rating": "Buy",
+   "rationale": "Initiate a long position in NVDA, utilizing a staggered entry to account for current volatility. Allocate an initial tranche at market prices near $173.73, while retaining liquidity to increase exposure if the stock tests $170.64, keeping a stop-loss at $165.00.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in NVDA using a tiered entry strategy to capture the current valuation dislocation while respecting extreme volatility. Execute an initial 0.5x tranche immediately to capitalize on the oversold RSI, deploying the remaining 1.0x allocation only upon price stabilization above $175 or consolidation near $165. Maintain a strict stop-loss at $146.49 to manage downside risk associated with the current leadership uncertainty."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 15.2318,
+   "entry_date": "2026-11-13",
+   "entry_px": 169.844,
+   "exit_date": "2026-11-16",
+   "exit_px": 158.9482,
+   "pnl": -166.46,
+   "pnl_pct": -6.435,
    "rating": "Overweight",
-   "rationale": "Initiate an Overweight position in SNPS with a 0.75% portfolio allocation. Mitigate high ATR volatility by scaling into the position over the next three sessions rather than executing a single market order, prioritizing accumulation near the 50 SMA of $453.76 rather than chasing the upper Bollinger Band."
+   "rationale": "Initiate a long position in NVDA using a tiered entry strategy to capture the current valuation dislocation while respecting extreme volatility. Execute an initial 0.5x tranche immediately to capitalize on the oversold RSI, deploying the remaining 1.0x allocation only upon price stabilization above $175 or consolidation near $165. Maintain a strict stop-loss at $146.49 to manage downside risk associated with the current leadership uncertainty.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position at 1.5x standard allocation using a tiered strategy to capitalize on extreme valuation compression. Purchase 50% immediately at $162.85 to capture oversold mean-reversion, with the remaining 50% deployed upon evidence of consolidation above $160 over three sessions. Maintain a stop-loss at $145 to mitigate tail risk from ongoing technical momentum decay."
+  },
+  {
+   "symbol": "QQQ",
+   "side": "long",
+   "qty": 3.6752,
+   "entry_date": "2026-11-12",
+   "entry_px": 680.3961,
+   "exit_date": "2026-11-16",
+   "exit_px": 670.9158,
+   "pnl": -35.34,
+   "pnl_pct": -1.413,
+   "rating": "Overweight",
+   "rationale": "Initiate a 0.5x standard allocation in QQQ at current levels (~$690.38) to capture institutional accumulation support. Maintain a strict stop-loss below the 200-day SMA at $675.00 to mitigate volatility risks, and scale up to a full 1.0x position only upon a decisive close above the $718.87 resistance level.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "We are reducing QQQ exposure by 20-30% to align with the technical breakdown below the 200-day moving average ($681.20). This defensive posture preserves capital against macro headwinds while avoiding total divestment in a volatile market. We will await a confirmed reclamation of the 200-day moving average before considering a re-entry."
+  },
+  {
+   "symbol": "GPN",
+   "side": "long",
+   "qty": 29.3189,
+   "entry_date": "2026-11-13",
+   "entry_px": 88.2376,
+   "exit_date": "2026-11-17",
+   "exit_px": 88.6923,
+   "pnl": 12.81,
+   "pnl_pct": 0.495,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position, capping exposure at a 0.5x standard allocation to manage the stock's high volatility. Scale into the position near current levels ($87.09) to capitalize on the mispriced forward valuation, while maintaining a firm risk-off trigger below the 200-day SMA ($77.63).",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "CSCO",
+   "side": "long",
+   "qty": 27.2938,
+   "entry_date": "2026-11-16",
+   "entry_px": 94.5039,
+   "exit_date": "2026-11-18",
+   "exit_px": 95.8808,
+   "pnl": 37.06,
+   "pnl_pct": 1.437,
+   "rating": "Overweight",
+   "rationale": "Initiate a 5% position in CSCO with a disciplined, staggered entry strategy. Buy 50% of the target allocation at current levels near $95.64 and utilize limit orders to scale in the remaining 50% upon testing support near the lower Bollinger Band at $93.17, while maintaining a firm stop-loss at $89.26.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 32.4426,
+   "entry_date": "2026-11-16",
+   "entry_px": 159.0118,
+   "exit_date": "2026-11-18",
+   "exit_px": 159.1732,
+   "pnl": 4.2,
+   "pnl_pct": 0.081,
+   "rating": "Buy",
+   "rationale": "Initiate a long position at 1.5x standard allocation using a tiered strategy to capitalize on extreme valuation compression. Purchase 50% immediately at $162.85 to capture oversold mean-reversion, with the remaining 50% deployed upon evidence of consolidation above $160 over three sessions. Maintain a stop-loss at $145 to mitigate tail risk from ongoing technical momentum decay.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a staged accumulation of NVDA utilizing 1.5x of a standard allocation. Avoid immediate full-size market orders due to high volatility and bearish momentum; instead, scale in over the next 5-10 trading sessions near Bollinger support to mitigate downside risk."
+  },
+  {
+   "symbol": "QQQ",
+   "side": "short",
+   "qty": 3.843,
+   "entry_date": "2026-11-16",
+   "entry_px": 670.9158,
+   "exit_date": "2026-11-18",
+   "exit_px": 661.2122,
+   "pnl": 36.78,
+   "pnl_pct": 1.426,
+   "rating": "Underweight",
+   "rationale": "We are reducing QQQ exposure by 20-30% to align with the technical breakdown below the 200-day moving average ($681.20). This defensive posture preserves capital against macro headwinds while avoiding total divestment in a volatile market. We will await a confirmed reclamation of the 200-day moving average before considering a re-entry.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in QQQ at current levels, sizing at 0.5x of a standard allocation to mitigate volatility risk. Protect the capital with a hard stop-loss near the $630.00 level to avoid structural breakdown, while maintaining dry powder to increase exposure only upon reclaiming the 200-day moving average at $681.58. This approach balances the opportunity of an oversold, high-quality asset with necessary caution regarding current bearish macro headwinds."
+  },
+  {
+   "symbol": "STE",
+   "side": "long",
+   "qty": 9.7136,
+   "entry_date": "2026-11-16",
+   "entry_px": 265.5431,
+   "exit_date": "2026-11-18",
+   "exit_px": 258.5283,
+   "pnl": -68.65,
+   "pnl_pct": -2.661,
+   "rating": "Overweight",
+   "rationale": "Initiate a partial, scaled position in STE at current levels (~$264.32) with 50% of the target allocation to participate in the strong earnings momentum. Retain the remaining 50% of liquidity to add on a pullback to the $250-$255 range. Tighten the stop-loss strategy to 1.5 times the Average True Range (ATR) rather than the 50 SMA to manage near-term volatility risk without exposing the portfolio to a 20% drawdown.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 15.8273,
+   "entry_date": "2026-11-18",
+   "entry_px": 159.2368,
+   "exit_date": "2026-11-19",
+   "exit_px": 152.8644,
+   "pnl": -101.35,
+   "pnl_pct": -4.021,
+   "rating": "Overweight",
+   "rationale": "Initiate a staged accumulation of NVDA utilizing 1.5x of a standard allocation. Avoid immediate full-size market orders due to high volatility and bearish momentum; instead, scale in over the next 5-10 trading sessions near Bollinger support to mitigate downside risk.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in NVDA with a split-tranche strategy to manage high volatility. Deploy an initial 0.5x allocation at current levels (~$150.96), while reserving capital for a second 0.5x tranche if the price hits the $144 support zone. Maintain a stop-loss at $139.50, acknowledging the need for wider-than-usual tolerance given the $9.68 ATR."
+  },
+  {
+   "symbol": "NKE",
+   "side": "short",
+   "qty": 71.0698,
+   "entry_date": "2026-11-18",
+   "entry_px": 35.4479,
+   "exit_date": "2026-11-20",
+   "exit_px": 34.0468,
+   "pnl": 99.08,
+   "pnl_pct": 3.933,
+   "rating": "Underweight",
+   "rationale": "Trimming exposure by 50% is the most prudent strategy to manage near-term downside risks. Avoid new capital deployment until NKE reclaims the 50-day moving average and stabilizes earnings momentum. Protect the portfolio from the multi-year turnaround execution risk.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "QQQ",
+   "side": "long",
+   "qty": 3.8116,
+   "entry_date": "2026-11-18",
+   "entry_px": 661.2122,
+   "exit_date": "2026-11-20",
+   "exit_px": 638.3523,
+   "pnl": -87.63,
+   "pnl_pct": -3.477,
+   "rating": "Overweight",
+   "rationale": "Initiate a long position in QQQ at current levels, sizing at 0.5x of a standard allocation to mitigate volatility risk. Protect the capital with a hard stop-loss near the $630.00 level to avoid structural breakdown, while maintaining dry powder to increase exposure only upon reclaiming the 200-day moving average at $681.58. This approach balances the opportunity of an oversold, high-quality asset with necessary caution regarding current bearish macro headwinds.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Reduce current QQQ exposure by 15-20% immediately to preserve capital. Utilize any near-term mean-reversion bounces towards the $667.71 level to exit further into strength, while maintaining a firm stop-loss at $684.94."
+  },
+  {
+   "symbol": "SPY",
+   "side": "long",
+   "qty": 3.3161,
+   "entry_date": "2026-11-12",
+   "entry_px": 754.0808,
+   "exit_date": "2026-11-20",
+   "exit_px": 713.4173,
+   "pnl": -135.33,
+   "pnl_pct": -5.412,
+   "rating": "Overweight",
+   "rationale": "Initiate an initial 50% position in SPY at current levels near $760 to capture strong institutional accumulation, with the remainder of the allocation deployed upon a confirmed daily close above the $764.55 50-day SMA. Maintain a firm stop-loss at $730.00 to protect against a structural breakdown below the 200-day moving average.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Reduce current long exposure by 25-50% to manage risk within this high-volatility regime (ATR $12.21). Do not attempt to catch a mean-reversion bounce; prioritize capital preservation until a structural reclaim of the 200-day moving average at $730.20 is confirmed."
   },
   {
    "symbol": "SPY",
    "side": "short",
-   "qty": 3.0,
-   "entry_px": 714.165,
-   "exit_px": 708.18,
-   "exit_date": "2026-12-14",
-   "pnl": 17.96,
+   "qty": 3.4545,
+   "entry_date": "2026-11-20",
+   "entry_px": 713.4173,
+   "exit_date": "2026-11-23",
+   "exit_px": 724.4399,
+   "pnl": -38.57,
+   "pnl_pct": -1.565,
    "rating": "Underweight",
-   "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
-  },
-  {
-   "symbol": "NTRS",
-   "side": "short",
-   "qty": 10.0,
-   "entry_px": 155.93428571,
-   "exit_px": 155.62,
-   "exit_date": "2026-12-14",
-   "pnl": 3.14,
-   "rating": "Underweight",
-   "rationale": "Maintain the position but reduce exposure by 25-30% to mitigate downside risk in a volatile technical environment. Do not initiate new positions until the stock reclaims its 200-day moving average, signaling a trend reversal. Hold the remaining allocation to avoid liquidating at peak pessimism and to retain exposure to the company's strong fundamental base."
-  },
-  {
-   "symbol": "SNPS",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 452.96,
-   "exit_px": 431.5,
-   "exit_date": "2026-12-14",
-   "pnl": -21.46,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position in SNPS with a 0.75% portfolio allocation. Mitigate high ATR volatility by scaling into the position over the next three sessions rather than executing a single market order, prioritizing accumulation near the 50 SMA of $453.76 rather than chasing the upper Bollinger Band."
-  },
-  {
-   "symbol": "FTNT",
-   "side": "long",
-   "qty": 12.0,
-   "entry_px": 180.14333333,
-   "exit_px": 169.07,
-   "exit_date": "2026-12-11",
-   "pnl": -132.88,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position in FTNT, balancing structural fundamental quality against technical overextension. Deploy 50% of the target allocation immediately at current levels, with limit orders set to accumulate the remaining 50% on pullbacks toward the 50 SMA range ($155-$160). Maintain a strict stop-loss below the $150 level to mitigate downside risk."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "short",
-   "qty": 1.0,
-   "entry_px": 647.31333333,
-   "exit_px": 650.02,
-   "exit_date": "2026-12-09",
-   "pnl": -2.71,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x standard allocation at the current $649.73 level, leveraging the observed easing of downside momentum. Maintain a strict stop-loss at $614.57 to manage risk amidst the $17.58 ATR, and defer further accumulation until the index reclaims the 10 EMA at $654.82. This phased entry balances the potential for a mean-reversion bounce against the ongoing structural downtrend."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "short",
-   "qty": 1.0,
-   "entry_px": 647.31333333,
-   "exit_px": 650.42,
-   "exit_date": "2026-12-09",
-   "pnl": -3.11,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x standard allocation at the current $649.73 level, leveraging the observed easing of downside momentum. Maintain a strict stop-loss at $614.57 to manage risk amidst the $17.58 ATR, and defer further accumulation until the index reclaims the 10 EMA at $654.82. This phased entry balances the potential for a mean-reversion bounce against the ongoing structural downtrend."
-  },
-  {
-   "symbol": "ULTA",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 685.185,
-   "exit_px": 661.57,
-   "exit_date": "2026-12-09",
-   "pnl": -23.61,
-   "rating": "Overweight",
-   "rationale": "Initiate or increase exposure to ULTA using a 0.75x to 1.0x allocation, prioritizing limit orders at the $646.82 level to capture pullbacks rather than chasing current upper Bollinger Band resistance. Manage downside risk by placing stops below structural support, accounting for the $20.12 ATR to avoid premature stop-outs during normal volatility."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "short",
-   "qty": 1.0,
-   "entry_px": 647.31333333,
-   "exit_px": 649.49,
-   "exit_date": "2026-12-09",
-   "pnl": -2.18,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x standard allocation at the current $649.73 level, leveraging the observed easing of downside momentum. Maintain a strict stop-loss at $614.57 to manage risk amidst the $17.58 ATR, and defer further accumulation until the index reclaims the 10 EMA at $654.82. This phased entry balances the potential for a mean-reversion bounce against the ongoing structural downtrend."
-  },
-  {
-   "symbol": "ULTA",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 685.185,
-   "exit_px": 662.52,
-   "exit_date": "2026-12-09",
-   "pnl": -22.66,
-   "rating": "Overweight",
-   "rationale": "Initiate or increase exposure to ULTA using a 0.75x to 1.0x allocation, prioritizing limit orders at the $646.82 level to capture pullbacks rather than chasing current upper Bollinger Band resistance. Manage downside risk by placing stops below structural support, accounting for the $20.12 ATR to avoid premature stop-outs during normal volatility."
-  },
-  {
-   "symbol": "DXCM",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 70.84878788,
-   "exit_px": 76.46,
-   "exit_date": "2026-12-08",
-   "pnl": 5.61,
-   "rating": "Overweight",
-   "rationale": "Initiate an initial position at 25% of standard allocation to capitalize on the oversold conditions while managing volatility risk. Stagger the remaining exposure over the next 2-4 weeks, contingent on volume recession and price stabilization above the $70 support level. Maintain a hard stop-loss at $65 to mitigate downside risk from potential earnings revisions."
-  },
-  {
-   "symbol": "DXCM",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 70.84878788,
-   "exit_px": 76.44,
-   "exit_date": "2026-12-08",
-   "pnl": 5.59,
-   "rating": "Overweight",
-   "rationale": "Initiate an initial position at 25% of standard allocation to capitalize on the oversold conditions while managing volatility risk. Stagger the remaining exposure over the next 2-4 weeks, contingent on volume recession and price stabilization above the $70 support level. Maintain a hard stop-loss at $65 to mitigate downside risk from potential earnings revisions."
-  },
-  {
-   "symbol": "DXCM",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 70.84878788,
-   "exit_px": 76.3,
-   "exit_date": "2026-12-08",
-   "pnl": 5.45,
-   "rating": "Overweight",
-   "rationale": "Initiate an initial position at 25% of standard allocation to capitalize on the oversold conditions while managing volatility risk. Stagger the remaining exposure over the next 2-4 weeks, contingent on volume recession and price stabilization above the $70 support level. Maintain a hard stop-loss at $65 to mitigate downside risk from potential earnings revisions."
-  },
-  {
-   "symbol": "DXCM",
-   "side": "long",
-   "qty": 30.0,
-   "entry_px": 70.84878788,
-   "exit_px": 76.04,
-   "exit_date": "2026-12-08",
-   "pnl": 155.74,
-   "rating": "Overweight",
-   "rationale": "Initiate an initial position at 25% of standard allocation to capitalize on the oversold conditions while managing volatility risk. Stagger the remaining exposure over the next 2-4 weeks, contingent on volume recession and price stabilization above the $70 support level. Maintain a hard stop-loss at $65 to mitigate downside risk from potential earnings revisions."
+   "rationale": "Reduce current long exposure by 25-50% to manage risk within this high-volatility regime (ATR $12.21). Do not attempt to catch a mean-reversion bounce; prioritize capital preservation until a structural reclaim of the 200-day moving average at $730.20 is confirmed.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in SPY with a conservative, tiered entry strategy. Purchase an initial 15% allocation now to capitalize on extreme oversold conditions, with limit orders for the remainder placed at 3% and 6% lower to manage volatility risks. Maintain a strict stop-loss at $620.83 to defend against structural breakdown."
   },
   {
    "symbol": "NVDA",
    "side": "long",
-   "qty": 16.0,
-   "entry_px": 140.51606061,
-   "exit_px": 131.5,
-   "exit_date": "2026-12-08",
-   "pnl": -144.26,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 661.64666667,
-   "exit_px": 646.27,
-   "exit_date": "2026-12-07",
-   "pnl": -15.38,
-   "rating": "Underweight",
-   "rationale": "Reduce current QQQ exposure by 25-30% to align with the persistent structural downtrend and mitigate risks from institutional distribution. We will not deploy new capital until the index reclaims the 200-day SMA ($684.33) on significant volume, prioritizing defensive capital preservation over speculative attempts to front-run mean-reversion."
-  },
-  {
-   "symbol": "IQV",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 262.83888889,
-   "exit_px": 263.19,
-   "exit_date": "2026-12-07",
-   "pnl": 0.35,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "long",
-   "qty": 2.0,
-   "entry_px": 661.64666667,
-   "exit_px": 643.58,
-   "exit_date": "2026-12-07",
-   "pnl": -36.13,
-   "rating": "Underweight",
-   "rationale": "Reduce current QQQ exposure by 25-30% to align with the persistent structural downtrend and mitigate risks from institutional distribution. We will not deploy new capital until the index reclaims the 200-day SMA ($684.33) on significant volume, prioritizing defensive capital preservation over speculative attempts to front-run mean-reversion."
-  },
-  {
-   "symbol": "IQV",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 262.83888889,
-   "exit_px": 263.01,
-   "exit_date": "2026-12-07",
-   "pnl": 0.17,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk."
-  },
-  {
-   "symbol": "IQV",
-   "side": "long",
-   "qty": 7.0,
-   "entry_px": 262.83888889,
-   "exit_px": 263.0,
-   "exit_date": "2026-12-07",
-   "pnl": 1.13,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 2.0,
-   "entry_px": 154.89933333,
-   "exit_px": 140.98,
-   "exit_date": "2026-12-04",
-   "pnl": -27.84,
-   "rating": "Overweight",
-   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 154.89933333,
-   "exit_px": 140.75,
-   "exit_date": "2026-12-04",
-   "pnl": -14.15,
-   "rating": "Overweight",
-   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 154.89933333,
-   "exit_px": 140.8,
-   "exit_date": "2026-12-04",
-   "pnl": -14.1,
-   "rating": "Overweight",
-   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 154.89933333,
-   "exit_px": 140.01,
-   "exit_date": "2026-12-04",
-   "pnl": -14.89,
-   "rating": "Overweight",
-   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 10.0,
-   "entry_px": 154.89933333,
-   "exit_px": 139.22,
-   "exit_date": "2026-12-04",
-   "pnl": -156.79,
-   "rating": "Overweight",
-   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
-  },
-  {
-   "symbol": "CPRT",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 30.55307692,
-   "exit_px": 28.68,
-   "exit_date": "2026-12-03",
-   "pnl": -1.87,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50."
-  },
-  {
-   "symbol": "CPRT",
-   "side": "long",
-   "qty": 7.0,
-   "entry_px": 30.55307692,
-   "exit_px": 28.63,
-   "exit_date": "2026-12-03",
-   "pnl": -13.46,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50."
-  },
-  {
-   "symbol": "CPRT",
-   "side": "long",
-   "qty": 4.0,
-   "entry_px": 30.55307692,
-   "exit_px": 28.77,
-   "exit_date": "2026-12-03",
-   "pnl": -7.13,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50."
-  },
-  {
-   "symbol": "CPRT",
-   "side": "long",
-   "qty": 27.0,
-   "entry_px": 30.55307692,
-   "exit_px": 28.95,
-   "exit_date": "2026-12-03",
-   "pnl": -43.28,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50."
-  },
-  {
-   "symbol": "BE",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 217.56,
-   "exit_px": 222.33,
-   "exit_date": "2026-12-02",
-   "pnl": 4.77,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles."
-  },
-  {
-   "symbol": "BE",
-   "side": "long",
-   "qty": 3.0,
-   "entry_px": 217.56,
-   "exit_px": 222.33,
-   "exit_date": "2026-12-02",
-   "pnl": 14.31,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles."
-  },
-  {
-   "symbol": "BE",
-   "side": "long",
-   "qty": 2.0,
-   "entry_px": 217.56,
-   "exit_px": 222.33,
-   "exit_date": "2026-12-02",
-   "pnl": 9.54,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position with a 1.5% to 2.0% allocation, utilizing a dollar-cost-average approach over the next 5-10 trading days rather than a single market order. Prioritize accumulation on pullbacks toward the 50-day moving average ($223.11) to mitigate volatility risk, and maintain strict stops below the 200-day moving average ($224.79) to manage potential downside from regulatory hurdles."
-  },
-  {
-   "symbol": "SPY",
-   "side": "short",
-   "qty": 1.0,
-   "entry_px": 702.11333333,
-   "exit_px": 739.05,
-   "exit_date": "2026-12-02",
-   "pnl": -36.94,
-   "rating": "Overweight",
-   "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
-  },
-  {
-   "symbol": "VRTX",
-   "side": "long",
-   "qty": 3.0,
-   "entry_px": 533.81,
-   "exit_px": 524.91,
-   "exit_date": "2026-12-02",
-   "pnl": -26.7,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52."
-  },
-  {
-   "symbol": "SNDK",
-   "side": "long",
-   "qty": 28.0,
-   "entry_px": 93.60357143,
-   "exit_px": 89.34,
-   "exit_date": "2026-12-02",
-   "pnl": -119.38,
-   "rating": "Overweight",
-   "rationale": "Initiate a staged, scaled-in long position at current price levels of $85.36 to capture extreme valuation disconnects, while reserving capital to add exposure only upon a confirmed break above the 10 EMA ($104.14). Limit initial position size to minimize downside risk from current bearish momentum, and maintain a strict hard stop below the $77.10 structural support level. The time horizon for this recovery is 3-6 months."
-  },
-  {
-   "symbol": "SPY",
-   "side": "short",
-   "qty": 2.0,
-   "entry_px": 702.11333333,
-   "exit_px": 738.7,
-   "exit_date": "2026-12-02",
-   "pnl": -73.17,
-   "rating": "Overweight",
-   "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
-  },
-  {
-   "symbol": "VRTX",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 533.81,
-   "exit_px": 524.61,
-   "exit_date": "2026-12-02",
-   "pnl": -9.2,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52."
-  },
-  {
-   "symbol": "ADI",
-   "side": "long",
-   "qty": 3.0,
-   "entry_px": 301.6,
-   "exit_px": 354.51,
-   "exit_date": "2026-11-30",
-   "pnl": 158.73,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position to exploit the disconnect between elite fundamentals and the current technical washout. Scale into the position by deploying an initial tranche at current levels (312.95), while keeping dry powder to add on evidence of price stabilization or further support tests to manage the high ATR of 24.94."
-  },
-  {
-   "symbol": "ADI",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 301.6,
-   "exit_px": 355.01,
-   "exit_date": "2026-11-30",
-   "pnl": 53.41,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position to exploit the disconnect between elite fundamentals and the current technical washout. Scale into the position by deploying an initial tranche at current levels (312.95), while keeping dry powder to add on evidence of price stabilization or further support tests to manage the high ATR of 24.94."
-  },
-  {
-   "symbol": "ADI",
-   "side": "long",
-   "qty": 3.0,
-   "entry_px": 301.6,
-   "exit_px": 352.21,
-   "exit_date": "2026-11-30",
-   "pnl": 151.83,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position to exploit the disconnect between elite fundamentals and the current technical washout. Scale into the position by deploying an initial tranche at current levels (312.95), while keeping dry powder to add on evidence of price stabilization or further support tests to manage the high ATR of 24.94."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "short",
-   "qty": 3.0,
-   "entry_px": 651.29,
-   "exit_px": 656.05,
-   "exit_date": "2026-11-30",
-   "pnl": -14.28,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position at the current $650.99 level using a measured, incremental entry to account for high volatility. We will allocate half of the intended position now to capture institutional stabilization, while maintaining a strict stop-loss at $605.00 to mitigate drawdown risks. Further capital deployment is contingent upon the index reclaiming the 200-day moving average ($682.74)."
-  },
-  {
-   "symbol": "INTU",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 275.005,
-   "exit_px": 272.06,
-   "exit_date": "2026-11-25",
-   "pnl": -2.94,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in INTU at current oversold levels, scaling in cautiously rather than entering full size immediately. Deploy an initial 0.5x tranche at the current price of $270.44 to capitalize on the RSI extremes, reserving additional liquidity to layer in only if the technicals stabilize, while maintaining a strict stop-loss 10% below entry to mitigate momentum decay."
-  },
-  {
-   "symbol": "INTU",
-   "side": "long",
-   "qty": 3.0,
-   "entry_px": 275.005,
-   "exit_px": 274.2,
-   "exit_date": "2026-11-25",
-   "pnl": -2.42,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in INTU at current oversold levels, scaling in cautiously rather than entering full size immediately. Deploy an initial 0.5x tranche at the current price of $270.44 to capitalize on the RSI extremes, reserving additional liquidity to layer in only if the technicals stabilize, while maintaining a strict stop-loss 10% below entry to mitigate momentum decay."
-  },
-  {
-   "symbol": "WSM",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 220.4,
-   "exit_px": 208.16,
+   "qty": 32.8899,
+   "entry_date": "2026-11-19",
+   "entry_px": 152.9256,
    "exit_date": "2026-11-24",
-   "pnl": -12.24,
-   "rating": "Overweight",
-   "rationale": "Initiate a partial long position of 0.5x allocation in WSM to capitalize on a technical mean reversion near the 200 SMA support at $216.50. Given the high volatility (ATR $11.44), we will employ a wider risk threshold than a tight stop-loss to avoid being shaken out by noise, holding for a 3-6 month horizon to allow the fundamental valuation gap to close."
-  },
-  {
-   "symbol": "WSM",
-   "side": "long",
-   "qty": 4.0,
-   "entry_px": 220.4,
-   "exit_px": 208.76,
-   "exit_date": "2026-11-24",
-   "pnl": -46.56,
-   "rating": "Overweight",
-   "rationale": "Initiate a partial long position of 0.5x allocation in WSM to capitalize on a technical mean reversion near the 200 SMA support at $216.50. Given the high volatility (ATR $11.44), we will employ a wider risk threshold than a tight stop-loss to avoid being shaken out by noise, holding for a 3-6 month horizon to allow the fundamental valuation gap to close."
-  },
-  {
-   "symbol": "SPY",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 721.2,
-   "exit_px": 712.9,
-   "exit_date": "2026-11-24",
-   "pnl": -8.3,
-   "rating": "Underweight",
-   "rationale": "Reduce exposure to `SPY` by 25% to 30%. The current technical breakdown below critical moving averages, combined with a volatile macroeconomic landscape, necessitates immediate capital preservation. Cease all new capital deployment and \"buy-the-dip\" strategies until the index demonstrates a technical reversal, specifically reclaiming the 200-day SMA."
-  },
-  {
-   "symbol": "SPY",
-   "side": "long",
-   "qty": 2.0,
-   "entry_px": 721.2,
-   "exit_px": 714.02,
-   "exit_date": "2026-11-24",
-   "pnl": -14.36,
-   "rating": "Underweight",
-   "rationale": "Reduce exposure to `SPY` by 25% to 30%. The current technical breakdown below critical moving averages, combined with a volatile macroeconomic landscape, necessitates immediate capital preservation. Cease all new capital deployment and \"buy-the-dip\" strategies until the index demonstrates a technical reversal, specifically reclaiming the 200-day SMA."
+   "exit_px": 159.0632,
+   "pnl": 200.84,
+   "pnl_pct": 3.993,
+   "rating": "Buy",
+   "rationale": "Initiate a long position in NVDA with a split-tranche strategy to manage high volatility. Deploy an initial 0.5x allocation at current levels (~$150.96), while reserving capital for a second 0.5x tranche if the price hits the $144 support zone. Maintain a stop-loss at $139.50, acknowledging the need for wider-than-usual tolerance given the $9.68 ATR.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate an Overweight position in NVDA using a tiered entry strategy to capture extreme fundamental value while managing technical volatility. Execute an initial 0.5x standard allocation at current levels (~$165), planning to scale to a full 1.5x position only upon a confirmed close above the $170-$180 resistance zone. Maintain a strict stop-loss below the $125 structural support to mitigate downside risk."
   },
   {
    "symbol": "PDD",
    "side": "long",
-   "qty": 21.0,
-   "entry_px": 86.59142857,
-   "exit_px": 85.05,
+   "qty": 28.3056,
+   "entry_date": "2026-11-20",
+   "entry_px": 87.1024,
    "exit_date": "2026-11-24",
-   "pnl": -32.37,
+   "exit_px": 85.4029,
+   "pnl": -48.59,
+   "pnl_pct": -1.971,
    "rating": "Overweight",
-   "rationale": "Initiate a 0.75x position to capture momentum while mitigating downside risk through tactical limit orders. Focus entry in the $81.00–$82.00 range to avoid chasing volatility, and enforce a strict stop-loss at $78.50. This approach balances the strong earnings fundamentals against the identified technical and regulatory headwinds."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 167.07125,
-   "exit_px": 136.1,
-   "exit_date": "2026-11-20",
-   "pnl": -30.97,
-   "rating": "Buy",
-   "rationale": "Initiate a long position in NVDA using a tiered entry strategy to capture deep fundamental value amid extreme oversold conditions. Deploy an initial 2.5% allocation at current levels, with a secondary 2.5% reserve to average down if the stock consolidates, maintaining a hard stop-loss below 136.10 to manage downside volatility."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 2.0,
-   "entry_px": 167.07125,
-   "exit_px": 136.09,
-   "exit_date": "2026-11-20",
-   "pnl": -61.96,
-   "rating": "Buy",
-   "rationale": "Initiate a long position in NVDA using a tiered entry strategy to capture deep fundamental value amid extreme oversold conditions. Deploy an initial 2.5% allocation at current levels, with a secondary 2.5% reserve to average down if the stock consolidates, maintaining a hard stop-loss below 136.10 to manage downside volatility."
-  },
-  {
-   "symbol": "NVDA",
-   "side": "long",
-   "qty": 13.0,
-   "entry_px": 167.07125,
-   "exit_px": 136.06,
-   "exit_date": "2026-11-20",
-   "pnl": -403.15,
-   "rating": "Buy",
-   "rationale": "Initiate a long position in NVDA using a tiered entry strategy to capture deep fundamental value amid extreme oversold conditions. Deploy an initial 2.5% allocation at current levels, with a secondary 2.5% reserve to average down if the stock consolidates, maintaining a hard stop-loss below 136.10 to manage downside volatility."
+   "rationale": "Initiate a 0.75x position to capture momentum while mitigating downside risk through tactical limit orders. Focus entry in the $81.00–$82.00 range to avoid chasing volatility, and enforce a strict stop-loss at $78.50. This approach balances the strong earnings fundamentals against the identified technical and regulatory headwinds.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   },
   {
    "symbol": "SPY",
    "side": "long",
-   "qty": 1.0,
-   "entry_px": 738.91666667,
-   "exit_px": 712.16,
-   "exit_date": "2026-11-20",
-   "pnl": -26.76,
-   "rating": "Underweight",
-   "rationale": "Reduce current long exposure by 25-50% to manage risk within this high-volatility regime (ATR $12.21). Do not attempt to catch a mean-reversion bounce; prioritize capital preservation until a structural reclaim of the 200-day moving average at $730.20 is confirmed."
-  },
-  {
-   "symbol": "NKE",
-   "side": "short",
-   "qty": 8.0,
-   "entry_px": 35.34058824,
-   "exit_px": 34.36,
-   "exit_date": "2026-11-20",
-   "pnl": 7.84,
-   "rating": "Underweight",
-   "rationale": "Trimming exposure by 50% is the most prudent strategy to manage near-term downside risks. Avoid new capital deployment until NKE reclaims the 50-day moving average and stabilizes earnings momentum. Protect the portfolio from the multi-year turnaround execution risk."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "long",
-   "qty": 2.0,
-   "entry_px": 673.60666667,
-   "exit_px": 637.15,
-   "exit_date": "2026-11-20",
-   "pnl": -72.91,
-   "rating": "Underweight",
-   "rationale": "Reduce current QQQ exposure by 15-20% immediately to preserve capital. Utilize any near-term mean-reversion bounces towards the $667.71 level to exit further into strength, while maintaining a firm stop-loss at $684.94."
-  },
-  {
-   "symbol": "SPY",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 738.91666667,
-   "exit_px": 712.96,
-   "exit_date": "2026-11-20",
-   "pnl": -25.96,
-   "rating": "Underweight",
-   "rationale": "Reduce current long exposure by 25-50% to manage risk within this high-volatility regime (ATR $12.21). Do not attempt to catch a mean-reversion bounce; prioritize capital preservation until a structural reclaim of the 200-day moving average at $730.20 is confirmed."
-  },
-  {
-   "symbol": "NKE",
-   "side": "short",
-   "qty": 60.0,
-   "entry_px": 35.34058824,
-   "exit_px": 34.15,
-   "exit_date": "2026-11-20",
-   "pnl": 71.44,
-   "rating": "Underweight",
-   "rationale": "Trimming exposure by 50% is the most prudent strategy to manage near-term downside risks. Avoid new capital deployment until NKE reclaims the 50-day moving average and stabilizes earnings momentum. Protect the portfolio from the multi-year turnaround execution risk."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 673.60666667,
-   "exit_px": 637.03,
-   "exit_date": "2026-11-20",
-   "pnl": -36.58,
-   "rating": "Underweight",
-   "rationale": "Reduce current QQQ exposure by 15-20% immediately to preserve capital. Utilize any near-term mean-reversion bounces towards the $667.71 level to exit further into strength, while maintaining a firm stop-loss at $684.94."
-  },
-  {
-   "symbol": "SPY",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 738.91666667,
-   "exit_px": 712.2,
-   "exit_date": "2026-11-20",
-   "pnl": -26.72,
-   "rating": "Underweight",
-   "rationale": "Reduce current long exposure by 25-50% to manage risk within this high-volatility regime (ATR $12.21). Do not attempt to catch a mean-reversion bounce; prioritize capital preservation until a structural reclaim of the 200-day moving average at $730.20 is confirmed."
-  },
-  {
-   "symbol": "UNH",
-   "side": "long",
-   "qty": 6.0,
-   "entry_px": 350.62,
-   "exit_px": 324.87,
-   "exit_date": "2026-11-19",
-   "pnl": -154.5,
+   "qty": 3.2562,
+   "entry_date": "2026-11-23",
+   "entry_px": 724.4399,
+   "exit_date": "2026-11-24",
+   "exit_px": 715.1569,
+   "pnl": -30.7,
+   "pnl_pct": -1.301,
    "rating": "Overweight",
-   "rationale": "Initiate a staggered long position in UNH to capture fundamental value during this liquidity-driven dislocation. Deploy half of the target 5% allocation at current levels (~$349) and reserve the remainder for accumulation upon signs of price consolidation or if the stock probes support at $325. Maintain a firm stop-loss below $325 to manage exposure to the ongoing technical breakdown and regulatory volatility."
+   "rationale": "Initiate a long position in SPY with a conservative, tiered entry strategy. Purchase an initial 15% allocation now to capitalize on extreme oversold conditions, with limit orders for the remainder placed at 3% and 6% lower to manage volatility risks. Maintain a strict stop-loss at $620.83 to defend against structural breakdown.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Reduce exposure to `SPY` by 25% to 30%. The current technical breakdown below critical moving averages, combined with a volatile macroeconomic landscape, necessitates immediate capital preservation. Cease all new capital deployment and \"buy-the-dip\" strategies until the index demonstrates a technical reversal, specifically reclaiming the 200-day SMA."
   },
   {
-   "symbol": "SPY",
+   "symbol": "WSM",
    "side": "long",
-   "qty": 3.0,
-   "entry_px": 754.58,
-   "exit_px": 734.55,
-   "exit_date": "2026-11-18",
-   "pnl": -60.09,
-   "rating": "Hold",
-   "rationale": "Maintain the current position in SPY. Avoid new buying until the index confirms a sustained technical recovery by closing above the 10 EMA ($748.34). If SPY decisively breaks and holds below the 200 SMA ($729.79) on high volume, reduce exposure to manage risks associated with ongoing institutional de-leveraging."
-  },
-  {
-   "symbol": "STE",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 267.61111111,
-   "exit_px": 255.4,
-   "exit_date": "2026-11-18",
-   "pnl": -12.21,
+   "qty": 11.2882,
+   "entry_date": "2026-11-20",
+   "entry_px": 218.4137,
+   "exit_date": "2026-11-24",
+   "exit_px": 209.998,
+   "pnl": -95.48,
+   "pnl_pct": -3.873,
    "rating": "Overweight",
-   "rationale": "Initiate a partial, scaled position in STE at current levels (~$264.32) with 50% of the target allocation to participate in the strong earnings momentum. Retain the remaining 50% of liquidity to add on a pullback to the $250-$255 range. Tighten the stop-loss strategy to 1.5 times the Average True Range (ATR) rather than the 50 SMA to manage near-term volatility risk without exposing the portfolio to a 20% drawdown."
+   "rationale": "Initiate a partial long position of 0.5x allocation in WSM to capitalize on a technical mean reversion near the 200 SMA support at $216.50. Given the high volatility (ATR $11.44), we will employ a wider risk threshold than a tight stop-loss to avoid being shaken out by noise, holding for a 3-6 month horizon to allow the fundamental valuation gap to close.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   },
   {
-   "symbol": "CSCO",
+   "symbol": "INTU",
    "side": "long",
-   "qty": 16.0,
-   "entry_px": 95.29461538,
-   "exit_px": 95.25,
-   "exit_date": "2026-11-18",
-   "pnl": -0.71,
+   "qty": 8.5902,
+   "entry_date": "2026-11-23",
+   "entry_px": 274.6049,
+   "exit_date": "2026-11-25",
+   "exit_px": 273.4453,
+   "pnl": -10.43,
+   "pnl_pct": -0.442,
    "rating": "Overweight",
-   "rationale": "Initiate a 5% position in CSCO with a disciplined, staggered entry strategy. Buy 50% of the target allocation at current levels near $95.64 and utilize limit orders to scale in the remaining 50% upon testing support near the lower Bollinger Band at $93.17, while maintaining a firm stop-loss at $89.26."
+   "rationale": "Initiate a long position in INTU at current oversold levels, scaling in cautiously rather than entering full size immediately. Deploy an initial 0.5x tranche at the current price of $270.44 to capitalize on the RSI extremes, reserving additional liquidity to layer in only if the technicals stabilize, while maintaining a strict stop-loss 10% below entry to mitigate momentum decay.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   },
   {
-   "symbol": "CSCO",
+   "symbol": "ADI",
    "side": "long",
-   "qty": 2.0,
-   "entry_px": 95.29461538,
-   "exit_px": 95.25,
-   "exit_date": "2026-11-18",
-   "pnl": -0.09,
+   "qty": 8.1507,
+   "entry_date": "2026-11-25",
+   "entry_px": 302.3805,
+   "exit_date": "2026-11-30",
+   "exit_px": 350.5299,
+   "pnl": 391.92,
+   "pnl_pct": 15.902,
    "rating": "Overweight",
-   "rationale": "Initiate a 5% position in CSCO with a disciplined, staggered entry strategy. Buy 50% of the target allocation at current levels near $95.64 and utilize limit orders to scale in the remaining 50% upon testing support near the lower Bollinger Band at $93.17, while maintaining a firm stop-loss at $89.26."
-  },
-  {
-   "symbol": "STE",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 267.61111111,
-   "exit_px": 253.8,
-   "exit_date": "2026-11-18",
-   "pnl": -13.81,
-   "rating": "Overweight",
-   "rationale": "Initiate a partial, scaled position in STE at current levels (~$264.32) with 50% of the target allocation to participate in the strong earnings momentum. Retain the remaining 50% of liquidity to add on a pullback to the $250-$255 range. Tighten the stop-loss strategy to 1.5 times the Average True Range (ATR) rather than the 50 SMA to manage near-term volatility risk without exposing the portfolio to a 20% drawdown."
-  },
-  {
-   "symbol": "CSCO",
-   "side": "long",
-   "qty": 8.0,
-   "entry_px": 95.29461538,
-   "exit_px": 95.51,
-   "exit_date": "2026-11-18",
-   "pnl": 1.72,
-   "rating": "Overweight",
-   "rationale": "Initiate a 5% position in CSCO with a disciplined, staggered entry strategy. Buy 50% of the target allocation at current levels near $95.64 and utilize limit orders to scale in the remaining 50% upon testing support near the lower Bollinger Band at $93.17, while maintaining a firm stop-loss at $89.26."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "short",
-   "qty": 3.0,
-   "entry_px": 662.36,
-   "exit_px": 661.99,
-   "exit_date": "2026-11-18",
-   "pnl": 1.11,
-   "rating": "Overweight",
-   "rationale": "Initiate a long position in QQQ at current levels, sizing at 0.5x of a standard allocation to mitigate volatility risk. Protect the capital with a hard stop-loss near the $630.00 level to avoid structural breakdown, while maintaining dry powder to increase exposure only upon reclaiming the 200-day moving average at $681.58. This approach balances the opportunity of an oversold, high-quality asset with necessary caution regarding current bearish macro headwinds."
-  },
-  {
-   "symbol": "STE",
-   "side": "long",
-   "qty": 7.0,
-   "entry_px": 267.61111111,
-   "exit_px": 253.53,
-   "exit_date": "2026-11-18",
-   "pnl": -98.57,
-   "rating": "Overweight",
-   "rationale": "Initiate a partial, scaled position in STE at current levels (~$264.32) with 50% of the target allocation to participate in the strong earnings momentum. Retain the remaining 50% of liquidity to add on a pullback to the $250-$255 range. Tighten the stop-loss strategy to 1.5 times the Average True Range (ATR) rather than the 50 SMA to manage near-term volatility risk without exposing the portfolio to a 20% drawdown."
-  },
-  {
-   "symbol": "GPN",
-   "side": "long",
-   "qty": 3.0,
-   "entry_px": 88.97571429,
-   "exit_px": 88.32,
-   "exit_date": "2026-11-17",
-   "pnl": -1.97,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position, capping exposure at a 0.5x standard allocation to manage the stock's high volatility. Scale into the position near current levels ($87.09) to capitalize on the mispriced forward valuation, while maintaining a firm risk-off trigger below the 200-day SMA ($77.63)."
-  },
-  {
-   "symbol": "GPN",
-   "side": "long",
-   "qty": 8.0,
-   "entry_px": 88.97571429,
-   "exit_px": 88.32,
-   "exit_date": "2026-11-17",
-   "pnl": -5.25,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position, capping exposure at a 0.5x standard allocation to manage the stock's high volatility. Scale into the position near current levels ($87.09) to capitalize on the mispriced forward valuation, while maintaining a firm risk-off trigger below the 200-day SMA ($77.63)."
-  },
-  {
-   "symbol": "GPN",
-   "side": "long",
-   "qty": 17.0,
-   "entry_px": 88.97571429,
-   "exit_px": 88.79,
-   "exit_date": "2026-11-17",
-   "pnl": -3.16,
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position, capping exposure at a 0.5x standard allocation to manage the stock's high volatility. Scale into the position near current levels ($87.09) to capitalize on the mispriced forward valuation, while maintaining a firm risk-off trigger below the 200-day SMA ($77.63)."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 681.02666667,
-   "exit_px": 668.39,
-   "exit_date": "2026-11-16",
-   "pnl": -12.64,
-   "rating": "Underweight",
-   "rationale": "We are reducing QQQ exposure by 20-30% to align with the technical breakdown below the 200-day moving average ($681.20). This defensive posture preserves capital against macro headwinds while avoiding total divestment in a volatile market. We will await a confirmed reclamation of the 200-day moving average before considering a re-entry."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 681.02666667,
-   "exit_px": 668.49,
-   "exit_date": "2026-11-16",
-   "pnl": -12.54,
-   "rating": "Underweight",
-   "rationale": "We are reducing QQQ exposure by 20-30% to align with the technical breakdown below the 200-day moving average ($681.20). This defensive posture preserves capital against macro headwinds while avoiding total divestment in a volatile market. We will await a confirmed reclamation of the 200-day moving average before considering a re-entry."
-  },
-  {
-   "symbol": "QQQ",
-   "side": "long",
-   "qty": 1.0,
-   "entry_px": 681.02666667,
-   "exit_px": 669.26,
-   "exit_date": "2026-11-16",
-   "pnl": -11.77,
-   "rating": "Underweight",
-   "rationale": "We are reducing QQQ exposure by 20-30% to align with the technical breakdown below the 200-day moving average ($681.20). This defensive posture preserves capital against macro headwinds while avoiding total divestment in a volatile market. We will await a confirmed reclamation of the 200-day moving average before considering a re-entry."
-  },
-  {
-   "symbol": "NBIS",
-   "side": "long",
-   "qty": 19.0,
-   "entry_px": 121.78789474,
-   "exit_px": 109.88,
-   "exit_date": "2026-11-13",
-   "pnl": -226.25,
-   "rating": "Overweight",
-   "rationale": "Initiate a 0.5x position in NBIS at current levels near $128.64 to capture the oversold bounce. Limit downside with a stop-loss at $110.00, acknowledging the high Average True Range, and look to scale to a full 1.0x position only if the stock sustains support above $118.94. Monitor quarterly CapEx efficiency as the primary indicator for long-term thesis viability."
+   "rationale": "Initiate an Overweight position to exploit the disconnect between elite fundamentals and the current technical washout. Scale into the position by deploying an initial tranche at current levels (312.95), while keeping dry powder to add on evidence of price stabilization or further support tests to manage the high ATR of 24.94.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   },
   {
    "symbol": "NVDA",
+   "side": "long",
+   "qty": 15.7836,
+   "entry_date": "2026-11-24",
+   "entry_px": 159.1268,
+   "exit_date": "2026-11-30",
+   "exit_px": 147.2805,
+   "pnl": -187.46,
+   "pnl_pct": -7.464,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position in NVDA using a tiered entry strategy to capture extreme fundamental value while managing technical volatility. Execute an initial 0.5x standard allocation at current levels (~$165), planning to scale to a full 1.5x position only upon a confirmed close above the $170-$180 resistance zone. Maintain a strict stop-loss below the $125 structural support to mitigate downside risk.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a 0.5x standard allocation in NVDA at current levels near $150.49. This phased approach balances the compelling valuation discount against ongoing technical volatility. Maintain a strict stop-loss at $125.53 to manage the risk of continued downside momentum."
+  },
+  {
+   "symbol": "QQQ",
    "side": "short",
-   "qty": 9.0,
-   "entry_px": 171.34,
-   "exit_px": 153.8,
-   "exit_date": "2026-11-12",
-   "pnl": 157.86,
-   "rating": "Buy",
-   "rationale": "Initiate a long position in NVDA, utilizing a staggered entry to account for current volatility. Allocate an initial tranche at market prices near $173.73, while retaining liquidity to increase exposure if the stock tests $170.64, keeping a stop-loss at $165.00."
+   "qty": 3.8607,
+   "entry_date": "2026-11-20",
+   "entry_px": 638.3523,
+   "exit_date": "2026-11-30",
+   "exit_px": 655.8962,
+   "pnl": -68.23,
+   "pnl_pct": -2.769,
+   "rating": "Underweight",
+   "rationale": "Reduce current QQQ exposure by 15-20% immediately to preserve capital. Utilize any near-term mean-reversion bounces towards the $667.71 level to exit further into strength, while maintaining a firm stop-loss at $684.94.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate an Overweight position at the current $650.99 level using a measured, incremental entry to account for high volatility. We will allocate half of the intended position now to capture institutional stabilization, while maintaining a strict stop-loss at $605.00 to mitigate drawdown risks. Further capital deployment is contingent upon the index reclaiming the 200-day moving average ($682.74)."
   },
   {
    "symbol": "NVDA",
-   "side": "short",
-   "qty": 4.0,
-   "entry_px": 171.34,
-   "exit_px": 152.24,
-   "exit_date": "2026-11-12",
-   "pnl": 76.4,
+   "side": "long",
+   "qty": 33.9516,
+   "entry_date": "2026-11-30",
+   "entry_px": 147.3395,
+   "exit_date": "2026-12-01",
+   "exit_px": 157.1086,
+   "pnl": 330.64,
+   "pnl_pct": 6.61,
    "rating": "Buy",
-   "rationale": "Initiate a long position in NVDA, utilizing a staggered entry to account for current volatility. Allocate an initial tranche at market prices near $173.73, while retaining liquidity to increase exposure if the stock tests $170.64, keeping a stop-loss at $165.00."
+   "rationale": "Initiate a 0.5x standard allocation in NVDA at current levels near $150.49. This phased approach balances the compelling valuation discount against ongoing technical volatility. Maintain a strict stop-loss at $125.53 to manage the risk of continued downside momentum.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in NVDA with a standard 1.0x allocation to balance the high valuation upside against the documented $12.45 ATR volatility. Scale into the position upon a confirmed daily close above the 10 EMA ($154.90) to confirm momentum, while maintaining a firm stop-loss at $125.00 to invalidate the trade if institutional support fails."
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 16.1911,
+   "entry_date": "2026-12-01",
+   "entry_px": 157.1714,
+   "exit_date": "2026-12-02",
+   "exit_px": 153.0594,
+   "pnl": -67.08,
+   "pnl_pct": -2.636,
+   "rating": "Overweight",
+   "rationale": "Initiate a long position in NVDA with a standard 1.0x allocation to balance the high valuation upside against the documented $12.45 ATR volatility. Scale into the position upon a confirmed daily close above the 10 EMA ($154.90) to confirm momentum, while maintaining a firm stop-loss at $125.00 to invalidate the trade if institutional support fails.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside."
+  },
+  {
+   "symbol": "SNDK",
+   "side": "long",
+   "qty": 27.6016,
+   "entry_date": "2026-11-30",
+   "entry_px": 90.6181,
+   "exit_date": "2026-12-02",
+   "exit_px": 89.0022,
+   "pnl": -45.1,
+   "pnl_pct": -1.803,
+   "rating": "Overweight",
+   "rationale": "Initiate a staged, scaled-in long position at current price levels of $85.36 to capture extreme valuation disconnects, while reserving capital to add exposure only upon a confirmed break above the 10 EMA ($104.14). Limit initial position size to minimize downside risk from current bearish momentum, and maintain a strict hard stop below the $77.10 structural support level. The time horizon for this recovery is 3-6 months.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "SPY",
+   "side": "short",
+   "qty": 3.5106,
+   "entry_date": "2026-11-24",
+   "entry_px": 715.1569,
+   "exit_date": "2026-12-02",
+   "exit_px": 738.0976,
+   "pnl": -81.05,
+   "pnl_pct": -3.228,
+   "rating": "Underweight",
+   "rationale": "Reduce exposure to `SPY` by 25% to 30%. The current technical breakdown below critical moving averages, combined with a volatile macroeconomic landscape, necessitates immediate capital preservation. Cease all new capital deployment and \"buy-the-dip\" strategies until the index demonstrates a technical reversal, specifically reclaiming the 200-day SMA.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94."
+  },
+  {
+   "symbol": "VRTX",
+   "side": "long",
+   "qty": 4.6965,
+   "entry_date": "2026-11-30",
+   "entry_px": 532.5665,
+   "exit_date": "2026-12-02",
+   "exit_px": 524.645,
+   "pnl": -37.7,
+   "pnl_pct": -1.507,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position by scaling into VRTX at current levels (~$534). Utilize a phased entry strategy: establish an initial tranche now, with specific instructions to double the allocation upon a successful test of the 50-day SMA support near $525. Protect capital with a stop-loss anchored below the 200-day SMA at $486.52.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "BE",
+   "side": "long",
+   "qty": 12.1369,
+   "entry_date": "2026-12-01",
+   "entry_px": 209.6719,
+   "exit_date": "2026-12-03",
+   "exit_px": 231.6937,
+   "pnl": 266.74,
+   "pnl_pct": 10.482,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position in BE to capture the structural AI data center power demand tailwind. Deploy a 0.5x standard allocation, scaling into the position over 2-3 weeks to mitigate the high $21.53 ATR, and set a hard stop-loss near the 200-day moving average area.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "CPRT",
+   "side": "long",
+   "qty": 85.8045,
+   "entry_date": "2026-12-02",
+   "entry_px": 30.3911,
+   "exit_date": "2026-12-04",
+   "exit_px": 28.7443,
+   "pnl": -141.81,
+   "pnl_pct": -5.438,
+   "rating": "Overweight",
+   "rationale": "Initiate a 0.5x position at current levels near $30.23 to capture mean reversion from oversold conditions. Manage downside risk with a firm stop-loss at $29.40, just below the 50 SMA support. Scale in the remaining 0.5x allocation only if the stock recovers above the 200 SMA of $31.50.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 34.0606,
+   "entry_date": "2026-12-02",
+   "entry_px": 153.1206,
+   "exit_date": "2026-12-04",
+   "exit_px": 140.062,
+   "pnl": -445.78,
+   "pnl_pct": -8.547,
+   "rating": "Buy",
+   "rationale": "Initiate a long position in NVDA using a split-tranche strategy to capture fundamental value while managing technical volatility. Deploy an initial 2.5% allocation at current levels (~$156.67), with a secondary 2.5% tranche triggered upon a successful breakout above the $160 level. Maintain a volatility-adjusted stop-loss at $143.50 to protect capital against regulatory or macro-driven downside.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility."
+  },
+  {
+   "symbol": "IQV",
+   "side": "long",
+   "qty": 9.9597,
+   "entry_date": "2026-12-03",
+   "entry_px": 260.3021,
+   "exit_date": "2026-12-07",
+   "exit_px": 264.0772,
+   "pnl": 37.08,
+   "pnl_pct": 1.43,
+   "rating": "Overweight",
+   "rationale": "Initiate a long position in IQV at current levels ($261.15) to capture fundamental strength while managing technical volatility. Use a split-entry strategy: deploy 50% of the capital immediately and commit the remaining 50% only after a daily close above the 50-day SMA ($264.74). Maintain a strict stop-loss at $214.00 to mitigate downside risk.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 19.1735,
+   "entry_date": "2026-12-04",
+   "entry_px": 140.118,
+   "exit_date": "2026-12-07",
+   "exit_px": 129.5741,
+   "pnl": -202.68,
+   "pnl_pct": -7.544,
+   "rating": "Overweight",
+   "rationale": "Initiate a phased accumulation of NVDA by deploying 50% of a standard position size. Utilize a staggered entry approach to mitigate the high $11.33 ATR, and widen the risk buffer beyond the $131.48 Bollinger level to avoid getting shaken out by standard intraday volatility.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in NVDA using a disciplined, tiered scaling strategy rather than a lump-sum 1.5x allocation to mitigate ongoing technical volatility. Deploy an initial tranche at current levels to capture fundamental value while reserving capital for potential downside, maintaining a strict hard stop-loss at $115.0 to protect against structural failure."
+  },
+  {
+   "symbol": "QQQ",
+   "side": "long",
+   "qty": 3.8134,
+   "entry_date": "2026-11-30",
+   "entry_px": 655.8962,
+   "exit_date": "2026-12-07",
+   "exit_px": 646.6606,
+   "pnl": -35.72,
+   "pnl_pct": -1.428,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position at the current $650.99 level using a measured, incremental entry to account for high volatility. We will allocate half of the intended position now to capture institutional stabilization, while maintaining a strict stop-loss at $605.00 to mitigate drawdown risks. Further capital deployment is contingent upon the index reclaiming the 200-day moving average ($682.74).",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Reduce current QQQ exposure by 25-30% to align with the persistent structural downtrend and mitigate risks from institutional distribution. We will not deploy new capital until the index reclaims the 200-day SMA ($684.33) on significant volume, prioritizing defensive capital preservation over speculative attempts to front-run mean-reversion."
+  },
+  {
+   "symbol": "DXCM",
+   "side": "long",
+   "qty": 37.5561,
+   "entry_date": "2026-12-04",
+   "entry_px": 71.5343,
+   "exit_date": "2026-12-08",
+   "exit_px": 75.8548,
+   "pnl": 161.71,
+   "pnl_pct": 6.019,
+   "rating": "Overweight",
+   "rationale": "Initiate an initial position at 25% of standard allocation to capitalize on the oversold conditions while managing volatility risk. Stagger the remaining exposure over the next 2-4 weeks, contingent on volume recession and price stabilization above the $70 support level. Maintain a hard stop-loss at $65 to mitigate downside risk from potential earnings revisions.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "long",
+   "qty": 40.5032,
+   "entry_date": "2026-12-07",
+   "entry_px": 129.6259,
+   "exit_date": "2026-12-08",
+   "exit_px": 130.6639,
+   "pnl": 40.99,
+   "pnl_pct": 0.781,
+   "rating": "Buy",
+   "rationale": "Initiate a long position in NVDA using a disciplined, tiered scaling strategy rather than a lump-sum 1.5x allocation to mitigate ongoing technical volatility. Deploy an initial tranche at current levels to capture fundamental value while reserving capital for potential downside, maintaining a strict hard stop-loss at $115.0 to protect against structural failure.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
+  },
+  {
+   "symbol": "SPY",
+   "side": "long",
+   "qty": 3.533,
+   "entry_date": "2026-12-02",
+   "entry_px": 738.0976,
+   "exit_date": "2026-12-08",
+   "exit_px": 722.6754,
+   "pnl": -55.0,
+   "pnl_pct": -2.109,
+   "rating": "Overweight",
+   "rationale": "Initiate a small, exploratory starter position in SPY to capture the technical bounce from the 200-day moving average. Maintain a disciplined, wide stop-loss to account for the $14.25 ATR and do not scale into full allocation unless the price decisively clears the 50-day SMA at $755.94.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Reduce SPY exposure by 25-30% to preserve capital amidst a confirmed technical breakdown. Do not attempt to catch a mean-reversion bounce until the index demonstrates structural strength by reclaiming the 200-day SMA. Maintain wide stop-loss buffers to account for the current elevated ATR of 12.88."
+  },
+  {
+   "symbol": "QQQ",
+   "side": "short",
+   "qty": 4.0579,
+   "entry_date": "2026-12-07",
+   "entry_px": 646.6606,
+   "exit_date": "2026-12-09",
+   "exit_px": 646.6693,
+   "pnl": -0.56,
+   "pnl_pct": -0.021,
+   "rating": "Underweight",
+   "rationale": "Reduce current QQQ exposure by 25-30% to align with the persistent structural downtrend and mitigate risks from institutional distribution. We will not deploy new capital until the index reclaims the 200-day SMA ($684.33) on significant volume, prioritizing defensive capital preservation over speculative attempts to front-run mean-reversion.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Initiate a 0.5x standard allocation at the current $649.73 level, leveraging the observed easing of downside momentum. Maintain a strict stop-loss at $614.57 to manage risk amidst the $17.58 ATR, and defer further accumulation until the index reclaims the 10 EMA at $654.82. This phased entry balances the potential for a mean-reversion bounce against the ongoing structural downtrend."
+  },
+  {
+   "symbol": "ULTA",
+   "side": "long",
+   "qty": 3.8886,
+   "entry_date": "2026-12-07",
+   "entry_px": 675.085,
+   "exit_date": "2026-12-09",
+   "exit_px": 663.3673,
+   "pnl": -46.09,
+   "pnl_pct": -1.756,
+   "rating": "Overweight",
+   "rationale": "Initiate or increase exposure to ULTA using a 0.75x to 1.0x allocation, prioritizing limit orders at the $646.82 level to capture pullbacks rather than chasing current upper Bollinger Band resistance. Manage downside risk by placing stops below structural support, accounting for the $20.12 ATR to avoid premature stop-outs during normal volatility.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "FTNT",
+   "side": "long",
+   "qty": 14.2293,
+   "entry_date": "2026-12-09",
+   "entry_px": 181.1662,
+   "exit_date": "2026-12-11",
+   "exit_px": 169.5861,
+   "pnl": -165.28,
+   "pnl_pct": -6.411,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position in FTNT, balancing structural fundamental quality against technical overextension. Deploy 50% of the target allocation immediately at current levels, with limit orders set to accumulate the remaining 50% on pullbacks toward the 50 SMA range ($155-$160). Maintain a strict stop-loss below the $150 level to mitigate downside risk.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "QQQ",
+   "side": "long",
+   "qty": 3.9864,
+   "entry_date": "2026-12-09",
+   "entry_px": 646.6693,
+   "exit_date": "2026-12-11",
+   "exit_px": 633.6632,
+   "pnl": -52.36,
+   "pnl_pct": -2.031,
+   "rating": "Overweight",
+   "rationale": "Initiate a 0.5x standard allocation at the current $649.73 level, leveraging the observed easing of downside momentum. Maintain a strict stop-loss at $614.57 to manage risk amidst the $17.58 ATR, and defer further accumulation until the index reclaims the 10 EMA at $654.82. This phased entry balances the potential for a mean-reversion bounce against the ongoing structural downtrend.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
+  },
+  {
+   "symbol": "SPY",
+   "side": "short",
+   "qty": 3.5421,
+   "entry_date": "2026-12-08",
+   "entry_px": 722.6754,
+   "exit_date": "2026-12-11",
+   "exit_px": 703.0406,
+   "pnl": 69.04,
+   "pnl_pct": 2.697,
+   "rating": "Underweight",
+   "rationale": "Reduce SPY exposure by 25-30% to preserve capital amidst a confirmed technical breakdown. Do not attempt to catch a mean-reversion bounce until the index demonstrates structural strength by reclaiming the 200-day SMA. Maintain wide stop-loss buffers to account for the current elevated ATR of 12.88.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Execute a 20% reduction in SPY allocation immediately to protect against structural downside. Maintain this defensive posture and avoid re-entry until the index decisively reclaims the 200-day SMA ($733.13). Tighten risk parameters using the lower Bollinger Band at $697.48 as the primary point of failure for remaining exposure."
+  },
+  {
+   "symbol": "NTRS",
+   "side": "short",
+   "qty": 16.537,
+   "entry_date": "2026-12-10",
+   "entry_px": 156.1638,
+   "exit_date": "2026-12-14",
+   "exit_px": 154.976,
+   "pnl": 19.13,
+   "pnl_pct": 0.741,
+   "rating": "Underweight",
+   "rationale": "Maintain the position but reduce exposure by 25-30% to mitigate downside risk in a volatile technical environment. Do not initiate new positions until the stock reclaims its 200-day moving average, signaling a trend reversal. Hold the remaining allocation to avoid liquidating at peak pessimism and to retain exposure to the company's strong fundamental base.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "SNPS",
+   "side": "long",
+   "qty": 5.7046,
+   "entry_date": "2026-12-10",
+   "entry_px": 452.8806,
+   "exit_date": "2026-12-14",
+   "exit_px": 431.0138,
+   "pnl": -125.25,
+   "pnl_pct": -4.848,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position in SNPS with a 0.75% portfolio allocation. Mitigate high ATR volatility by scaling into the position over the next three sessions rather than executing a single market order, prioritizing accumulation near the 50 SMA of $453.76 rather than chasing the upper Bollinger Band.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "SPY",
+   "side": "short",
+   "qty": 7.1168,
+   "entry_date": "2026-12-11",
+   "entry_px": 702.7594,
+   "exit_date": "2026-12-14",
+   "exit_px": 707.7715,
+   "pnl": -36.67,
+   "pnl_pct": -0.733,
+   "rating": "Sell",
+   "rationale": "Execute a 20% reduction in SPY allocation immediately to protect against structural downside. Maintain this defensive posture and avoid re-entry until the index decisively reclaims the 200-day SMA ($733.13). Tighten risk parameters using the lower Bollinger Band at $697.48 as the primary point of failure for remaining exposure.",
+   "exit_reason": "re-decided",
+   "exit_rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
+  },
+  {
+   "symbol": "MET",
+   "side": "long",
+   "qty": 27.6207,
+   "entry_date": "2026-12-11",
+   "entry_px": 90.5731,
+   "exit_date": "2026-12-15",
+   "exit_px": 87.5925,
+   "pnl": -82.82,
+   "pnl_pct": -3.311,
+   "rating": "Overweight",
+   "rationale": "Initiate a long position in MET at current levels ($91.56) using a 50% standard allocation to capture value amidst oversold conditions. Maintain a strict stop-loss near $87.00 to account for technical volatility, while preparing to scale in the remaining 50% once stabilization is confirmed above the 200 SMA support.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "PRU",
+   "side": "long",
+   "qty": 23.1549,
+   "entry_date": "2026-12-11",
+   "entry_px": 108.0416,
+   "exit_date": "2026-12-15",
+   "exit_px": 106.0288,
+   "pnl": -47.1,
+   "pnl_pct": -1.883,
+   "rating": "Overweight",
+   "rationale": "Initiate an exploratory position at 25% of standard allocation to capitalize on the 200 SMA support level. Use a wider stop-loss than originally proposed to account for PRU's $3.13 ATR, preventing premature stops caused by intraday volatility.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "HBAN",
+   "side": "short",
+   "qty": 192.6682,
+   "entry_date": "2026-12-14",
+   "entry_px": 12.8024,
+   "exit_date": "2026-12-16",
+   "exit_px": 12.6725,
+   "pnl": 24.54,
+   "pnl_pct": 0.995,
+   "rating": "Underweight",
+   "rationale": "We are maintaining an Underweight stance on HBAN given the unquantified risk associated with the ongoing cybersecurity incident. Investors should reduce current exposure to half of a standard allocation, avoiding all new entries until price action stabilizes and management provides a clear assessment of operational liabilities.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "SHOP",
+   "side": "long",
+   "qty": 15.3753,
+   "entry_date": "2026-12-14",
+   "entry_px": 160.4921,
+   "exit_date": "2026-12-16",
+   "exit_px": 167.5365,
+   "pnl": 107.81,
+   "pnl_pct": 4.369,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position by scaling in with 0.5x to 1x of standard allocation, avoiding a full commitment at current breakout levels to manage entry risk. Use a trailing stop-loss near $141.80 to mitigate volatility exposure while capturing momentum from the recent $2 trillion GMV milestone.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   }
  ],
  "pending": [
   {
+   "symbol": "BMY",
+   "signal_date": "2026-12-16",
+   "rating": "Exit",
+   "target": 0.0
+  },
+  {
    "symbol": "HBAN",
-   "side": "buy",
-   "qty": 183.0,
-   "note": "exit",
-   "stop": null,
-   "status": "accepted"
+   "signal_date": "2026-12-16",
+   "rating": "Exit",
+   "target": 0.0
+  },
+  {
+   "symbol": "JBL",
+   "signal_date": "2026-12-16",
+   "rating": "Overweight",
+   "target": 0.1
+  },
+  {
+   "symbol": "NVDA",
+   "signal_date": "2026-12-16",
+   "rating": "Overweight",
+   "target": 0.1
+  },
+  {
+   "symbol": "QQQ",
+   "signal_date": "2026-12-16",
+   "rating": "Underweight",
+   "target": -0.1
   },
   {
    "symbol": "SHOP",
-   "side": "sell",
-   "qty": 7.0,
-   "note": "exit",
-   "stop": null,
-   "status": "accepted"
+   "signal_date": "2026-12-16",
+   "rating": "Exit",
+   "target": 0.0
+  },
+  {
+   "symbol": "TRMB",
+   "signal_date": "2026-12-16",
+   "rating": "Overweight",
+   "target": 0.1
   }
  ],
  "plans": {
@@ -8509,5 +8158,14 @@
   "NVDA: cancelled 1 old protective order(s), placed GTC STOP stop $105.78 for 17 sh (order c9a12217, accepted)",
   "SPY: placed GTC STOP stop $733.36 for 3 sh (order 94c6a804, accepted)"
  ],
- "earnings_skips": []
+ "earnings_skips": [],
+ "stats": {
+  "total_pct": -0.255,
+  "max_dd_pct": -9.002,
+  "sharpe": 0.107,
+  "trades": 48,
+  "win_rate": 0.375,
+  "days": 26,
+  "equity": 24936.19
+ }
 }

@@ -1503,7 +1503,7 @@ The 5-day alpha of plus 0.1 percent against a negative 3.2 percent raw return is
 
 <!-- ENTRY_END -->
 
-[2026-12-07 | SPY | Underweight | pending]
+[2026-12-07 | SPY | Underweight | -4.9% | +0.0% | 5d | resolved:2026-12-15]
 
 DECISION:
 **Rating**: Underweight
@@ -1516,9 +1516,13 @@ DECISION:
 
 **Time Horizon**: 1-3 months
 
+REFLECTION:
+The 5-day alpha of plus 0.0 percent alongside a raw return of minus 4.9 percent shows the market moved lower in tandem with the broader benchmark, though this five-day window is far too short to judge a multi-month thesis. This immediate
+ downward continuation supports the core thesis that technical breakdown and macroeconomic headwinds would prevent a mean-reversion bounce. Future analyses should incorporate tighter tactical stop-losses for high-ATR environments rather than relying solely on macro defensive posture for short-term capital preservation.
+
 <!-- ENTRY_END -->
 
-[2026-12-07 | QQQ | Underweight | pending]
+[2026-12-07 | QQQ | Underweight | -3.6% | +1.4% | 5d | resolved:2026-12-15]
 
 DECISION:
 **Rating**: Underweight
@@ -1531,9 +1535,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +1.4% against a -3.6% raw return confirms the short-term defensive call, though this window is far too brief to judge a 3-to-6-month thesis. This initial outperformance supports the thesis that reducing exposure during a structural breakdown protects capital against broader market drawdowns. A key lesson for future analyses is to explicitly factor the elevated $18.30 ATR into immediate tactical sizing to avoid premature trimming during normal volatility.
+
 <!-- ENTRY_END -->
 
-[2026-12-07 | NVDA | Overweight | pending]
+[2026-12-07 | NVDA | Overweight | -8.2% | -3.3% | 5d | resolved:2026-12-15]
 
 DECISION:
 **Rating**: Overweight
@@ -1546,9 +1553,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The negative 3.3% alpha over five days confirms immediate pain, though this window is far too short to judge a three to six-month thesis. This initial drawdown directly validates the cautionary technical reality of buying into institutional distribution despite cheap fundamentals. Future analyses of volatile high-momentum names must strictly enforce waiting for a confirmed reclaim of the 50-day moving average rather than attempting to scale in near oversold RSI levels.
+
 <!-- ENTRY_END -->
 
-[2026-12-07 | TSLA | Underweight | pending]
+[2026-12-07 | TSLA | Underweight | +0.4% | +5.3% | 5d | resolved:2026-12-15]
 
 DECISION:
 **Rating**: Underweight
@@ -1561,9 +1571,12 @@ DECISION:
 
 **Time Horizon**: 1-3 months
 
+REFLECTION:
+The 5-day alpha of plus 5.3 percent against SPY validates the immediate bearish directional call, though this window is far too short to judge the broader 1 to 3 month thesis. This short-term outperformance supports the technical portion of the thesis regarding heavy institutional distribution and vulnerability following the loss of key moving averages. Future analyses should better incorporate high ATR volatility parameters to avoid premature sizing adjustments during sharp technical breakdowns.
+
 <!-- ENTRY_END -->
 
-[2026-12-07 | FDX | Hold | pending]
+[2026-12-07 | FDX | Hold | -6.0% | -1.0% | 5d | resolved:2026-12-15]
 
 DECISION:
 **Rating**: Hold
@@ -1575,6 +1588,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The negative 1.0 percent alpha over the five-day window aligns with our neutral stance, though this timeframe is far too short to judge a multi-month thesis. This immediate downward drift supports the conservative view that avoiding new capital near the 200-day moving average was prudent given the active bearish momentum. Future analyses must place greater weight on short-term technical crossovers when initiating holds in high-beta transport stocks.
 
 <!-- ENTRY_END -->
 
@@ -2023,6 +2039,81 @@ DECISION:
 **Investment Thesis**: The debate for PFE is split between deep fundamental value and severe technical headwinds. While the bull case highlights an attractive 6.15% dividend yield, a forward P/E of 9.03, and past insider accumulation as indicators of a generational bottom, these are countered by significant institutional distribution (99.5 million shares) and a clear breach of the Bollinger Lower Band. The structural drag of the $5B patent cliff remains a primary concern for institutional investors, creating 'falling knife' conditions that ignore the potential of the oncology and metabolic pipelines. We have chosen to hold because, despite the oversold RSI of 31 and proximity to moving average support, the intense selling volume suggests the market is not yet finished discounting the near-term revenue uncertainty. We will shift from Hold to Buy only upon clear evidence of price consolidation and a neutral-to-positive shift in momentum.
 
 **Price Target**: 26.45
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-16 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current exposure to SPY while observing key support and resistance levels. Refrain from deploying new capital until the index reclaims the 10 EMA at 708.39 to confirm a momentum shift, and do not reduce positions unless the lower Bollinger band support at 686.57 is decisively breached.
+
+**Investment Thesis**: The current technical landscape reflects a stalemate between aggressive mean-reversion expectations and significant structural damage. While the index is testing a potential support zone near the lower Bollinger band ($686.57) and exhibits oversold conditions (RSI 36.12), the bearish case is bolstered by the index trading beneath the 10 EMA (708.39), 50 SMA (744.09), and 200 SMA (733.47). Relying on oversold indicators to catch a bottom carries excessive risk of further downside, yet exiting at major support levels is reactive. The 'Hold' stance is the only prudent path until price action provides confirmation, either through a sustained reclaim of the 10 EMA signaling a reversal or a definitive break of lower support necessitating capital preservation.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-16 | QQQ | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Reduce current QQQ exposure by 25-30% to mitigate downside risk from the prevailing structural downtrend and elevated volatility. Halt all new entries, prioritize capital preservation, and maintain this defensive posture until the index convincingly reclaims its 50-day SMA.
+
+**Investment Thesis**: The Underweight rating is necessitated by the index trading below both the 50-day ($681.33) and 200-day ($685.70) moving averages, confirming a period of institutional distribution and negative momentum. While debate exists regarding the potential for a 'coiled-spring' rally versus a prolonged correction, the consensus evidence—specifically the $17.20 ATR and the drift toward the $615 lower Bollinger Band—points to high volatility that renders speculative bottom-fishing imprudent. We reject full liquidation in favor of a 25-30% reduction to balance risk management with the possibility of a rebound. This stance remains until the index signals a trend reversal through a sustained reclamation of the 50-day SMA.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-16 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a partial position in NVDA to exploit the valuation dislocation while mitigating high-ATR volatility. Deploy 50% of the target allocation immediately at current levels and reserve the remaining capital for deployment only after a decisive break above the $135.75 VWMA level. Maintain strict risk management given the ongoing structural downtrend.
+
+**Investment Thesis**: The investment thesis is centered on the extreme divergence between NVDA's fundamental cash generation—characterized by a forward P/E of 7.42x and over $77 billion in free cash flow—and the current sentiment-driven technical collapse. While the conservative analyst correctly identifies the risks of catching a 'falling knife' amidst regulatory headwinds and a break below major moving averages (50-day and 200-day), the valuation anomaly is too significant to ignore. Historical performance reviews indicate that previous aggressive full-sized entries into this downtrend caused immediate, avoidable drawdowns. Therefore, this 'Overweight' recommendation adopts the neutral analyst's framework: utilizing a split-tranche entry strategy to balance the fundamental 'buy' signal against the reality of institutional distribution and an ATR of 9.18. This thesis is invalidated if the stock demonstrates sustained structural failure below the $109.50 level, signaling that the regulatory and macro-driven headwinds have structurally impaired the company's long-term earnings potential.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-16 | JBL | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an Overweight position in JBL by layering capital to manage high ATR volatility and technical overextension. Deploy 50% of the target allocation at current levels and utilize limit orders to scale into the remaining 50% on pullbacks toward the $260-$270 support zone.
+
+**Investment Thesis**: The bull thesis is anchored in a significant Q1 earnings blowout and a projected 92% YoY growth in AI-related revenue, confirming Jabil as a critical infrastructure player. While the conservative camp correctly identifies technical overextension with the stock piercing the Bollinger Upper Band and high ATR volatility, the forward P/E of 12.8x indicates the market has not yet fully priced in the fundamental acceleration. We choose to prioritize the structural growth story over short-term liquidity concerns, using a disciplined, multi-tranche entry strategy to mitigate the risk of a mean-reversion pullback.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-16 | TRMB | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an overweight position on TRMB given the combination of robust free cash flow, significant buybacks, and a pivot toward a higher-margin software model. Enter near $55.00 with a stop-loss at $51.30 to manage volatility, sizing the position at 1.5x standard allocation to capitalize on the structural value realization.
+
+**Investment Thesis**: The investment case is anchored in the fundamental transformation of the business, specifically the divestiture of non-core assets generating $2.2 billion in cash, which fuels a $1.7 billion share buyback program. This capital allocation strategy establishes a firm valuation floor and signals management's confidence, outweighing near-term noise regarding revenue timing shifts. While the conservative analyst correctly notes the stock's positioning below the 200-day moving average, the neutral and aggressive arguments regarding the underlying $706.8 million in free cash flow and the successful volume-backed breakout above the 10-day EMA ($55.48) present a stronger case for immediate entry. This thesis would be invalidated if the stock fails to hold the $51.30 support level, indicating that the restructuring catalyst is insufficient to overcome the broader technical downtrend.
+
+**Price Target**: 56.79
 
 **Time Horizon**: 3-6 months
 
