@@ -499,6 +499,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   <h2>News trader (shadow)</h2>
   <div class="cal-sum" id="news-sum"></div>
   <p class="note" id="news-note"></p>
+  <div class="panel" id="mompaper" hidden><div class="ph"><span class="cap">momentum-1d, paper orders</span><span class="r" id="mompaper-r"></span></div><div class="tvwrap"><table class="tvtab" id="mompaper-tab"></table></div></div>
   <div class="panel bh"><div class="bh-head"><div><span class="cap">Running average return per trade, by rule and holding time</span></div><div class="cmp-key" id="news-key"></div></div><div class="bh-plot" id="news-plot"></div></div>
   <div class="panel" id="news-impact-panel" hidden><div class="ph"><span class="cap">What news does</span><span class="r" id="news-impact-r"></span></div><div class="tvwrap"><table class="tvtab" id="news-impact"></table></div></div>
   <div class="panel"><div class="ph"><span class="cap">Results by rule and holding time (closed trades)</span></div><div class="tvwrap"><table class="tvtab" id="news-rules"></table></div></div>
@@ -1464,7 +1465,15 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       if (L.length && L[L.length - 1][0] === d) L.pop(); L.push([d, a.s / a.n, a.n]); }
     return out;
   }
+  function renderMomPaper() {  // real PAPER orders for the momentum-1d rule (momentum_paper.json): equity, P&L since start, the last run's orders
+    const M = D.momentum_paper, box = $("mompaper"); box.hidden = !M; if (!M) return;
+    const pl = M.equity - M.start_equity, lr = M.last_run || {}, tod = M.orders.filter(o => o.date === lr.asof);
+    $("mompaper-r").textContent = `real paper money · since ${M.started} · last run ${lr.asof || "—"}`;
+    ntable("mompaper-tab", ["Equity", "P&L since start", "Orders last run", "Skipped"], [[usd(M.equity, 0), { t: susd(pl) + " (" + (M.start_equity ? (pl / M.start_equity * 100).toFixed(2) : "0.00") + "%)", c: cls(pl) },
+      tod.length ? tod.map(o => `${o.side} ${o.qty} ${o.symbol}${/^error/.test(o.status || "") ? " (failed)" : ""}`).join(", ") : "none", M.skips.length ? M.skips.map(s => s.symbol).join(", ") : "none"]], 99);
+  }
   function renderNews() {
+    renderMomPaper();
     const N = D.news_shadow, sum = $("news-sum");
     if (!N) { sum.replaceChildren(); $("news-note").textContent = "No news-trader data yet."; for (const id of ["news-plot"]) $(id).replaceChildren(); return; }
     const all = N.by.rule["all shocks"] || {}, tot = N.closed.length, avg = tot ? N.closed.reduce((s, c) => s + c[3], 0) / tot : null, wins = N.closed.filter(c => c[3] > 0).length;

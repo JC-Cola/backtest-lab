@@ -82,6 +82,11 @@ jobs:
         continue-on-error: true
         run: |
           cd src && python news_account.py
+      - name: momentum-1d paper twin (real PAPER orders on the ex-TradingAgents account; queue for the next open)
+        if: always()
+        continue-on-error: true
+        run: |
+          cd src && python momentum_paper.py
       - name: Telegram fill alerts (Alpaca paper accounts)
         if: always()
         run: |

@@ -409,6 +409,16 @@ def slim_news_account(d, max_closed=150, max_rows=40):
     return out
 
 
+def slim_momentum_paper(d, max_orders=60):
+    """The momentum-1d paper twin (agent_memory/momentum_paper.json): equity, P&L since start, the newest orders and last skips; None without the file."""
+    if not isinstance(d, dict) or d.get("equity") is None:
+        return None
+    last = (d.get("last_run") or {}).get("asof")
+    return {"label": d.get("label"), "started": d.get("started"), "start_equity": d.get("start_equity"), "equity": d.get("equity"),
+            "last_run": d.get("last_run"), "orders": (d.get("orders") or [])[-max_orders:][::-1],
+            "skips": [s for s in d.get("skips") or [] if s.get("date") == last][:20], "positions": d.get("positions") or []}
+
+
 def slim_finrl(d, max_closed=150, max_rows=40):
     """The FinRL shadow account (agent_memory/finrl_shadow.json) for the page: no internal book / model list, the trade list capped (every open
     position, the newest `max_closed` sells), the ledger capped, and the replay without its daily equity series. None when the file is missing."""
@@ -503,7 +513,7 @@ def main():
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": _snapshot("system_ta.json"),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16; its state file is kept,
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "momentum_paper": slim_momentum_paper(_snapshot("momentum_paper.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16; its state file is kept,
                        "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")),
                        "regime_shadow": slim_regime_shadow(_snapshot("regime_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
                        "adjustments": adjustments.load(), "generated": results_meta["generated"]},

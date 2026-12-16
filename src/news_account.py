@@ -1,4 +1,5 @@
-"""Simulated $25,000 accounts for the News trader shadow test: NO orders are ever placed.
+"""Simulated $25,000 accounts for the News trader shadow test: NO orders are ever placed here (momentum-1d also has a paper twin
+with real Alpaca PAPER orders, momentum_paper.py; these simulated accounts stay as they are).
 
     python news_account.py [--asof YYYY-MM-DD] [--dry-run]
 
