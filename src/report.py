@@ -304,7 +304,7 @@ def ta_extra(state, plans, day, acct):
     return t + ("\n" + table(["Symbol", "Side", "Stop", "Target", "Pending scale-ins"], live) if live else "")
 
 
-NEWS_ACTIVE = ("momentum-1d", "llm-5d", "learned", "llm_mem-5d")   # the retired News variants are not listed
+NEWS_ACTIVE = ("momentum-1d", "llm-5d", "llm_mem-5d")   # the retired News variants are not listed
 
 
 def shadow_row(na, day, key="momentum-1d", name=None):

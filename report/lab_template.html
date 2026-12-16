@@ -1011,7 +1011,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   let lfilter = "intraday";  // "intraday" | "qlib" | "ta" | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows and anything unknown open on Intraday
   try { let f = localStorage.getItem("lab-lfilter"); if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || f === "finrl" || ACCF[f]) lfilter = f; } catch (e) {}
   // The six simulated $25k News trader accounts (news_account.json): registered as offline-only accounts (no live key) so the calendar / balance code is shared.
-  const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-1d", "llm-5d", "learned", "llm_mem-5d"], NNAME = { "momentum-1d": "momentum-1d", "llm-5d": "llm-5d", "learned": "learned", "llm_mem-5d": "LLM + memory" };
+  const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-1d", "llm-5d", "llm_mem-5d"], NNAME = { "momentum-1d": "momentum-1d", "llm-5d": "llm-5d", "learned": "learned", "llm_mem-5d": "LLM + memory" };
   const NLABEL = "shadow · simulated $25k, no orders";
   if (NA) for (const v of Object.keys(NA.accounts)) D["news_acct_" + v] = NA.accounts[v];
   let newsVar = "momentum-1d"; try { const v = localStorage.getItem("lab-newsvar"); if (NA && NA.accounts[v]) newsVar = v; } catch (e) {}

@@ -2,16 +2,16 @@
 
     python news_account.py [--asof YYYY-MM-DD] [--dry-run]
 
-Four ACTIVE accounts (ACTIVE below): momentum-1d and llm-5d (unchanged, start on news_shadow's "started" date) plus "learned"
-(mixed 1d/5d holds chosen per trade) and "llm_mem-5d" (LLM + memory), which start at START on their first nightly run. Four
-accounts were RETIRED on 2026-12-09 (RETIRED): they are no longer sized or marked; their final figures are kept in the "retired"
-section of the output. news_shadow still records every rule's trades (they are the learning data). The trades are the ones
+Three ACTIVE accounts (ACTIVE below): momentum-1d and llm-5d (unchanged, start on news_shadow's "started" date) plus "llm_mem-5d"
+(LLM + memory), which starts at START on its first nightly run. Four accounts were RETIRED on 2026-12-09 (RETIRED) and "learned"
+(mixed 1d/5d holds chosen per trade) on 2026-12-16 (RETIRED_LATER): they are no longer sized or marked; their final figures are
+kept in the "retired" section of the output. news_shadow still records every rule's trades (they are the learning data). The trades are the ones
 agent_memory/news_shadow.json already records (entry at the open of the session after the signal, exit at the open `hold`
 sessions later); this module only sizes them in dollars and marks them to market.
 
 Sizing (fully invested, no leverage, dollar notional, shorts allowed): on each entry date the variant's trades entering that
 day share a budget of start-of-day equity x BUDGET[hold] (1.0 for 1d, 0.2 for 5d, so five overlapping days of 5d trades are
-about 100%), split equally, each capped at MAX_POS of start-of-day equity. In a mixed-hold account ("learned") each hold's trades
+about 100%), split equally, each capped at MAX_POS of start-of-day equity. In a mixed-hold account (hold None, e.g. the retired "learned") each hold's trades
 entering that day share their own hold's budget (so a day with both kinds can use up to 1.2x). Cost: COST per side on the entry notional, so a
 closed trade's dollar P&L is exactly notional x its recorded pnl_pct. Open trades are marked at the daily close (entry cost
 already paid); closed ones are realized at the recorded exit price. Day P&L = change of the day's closing equity, so the
@@ -28,10 +28,12 @@ START = 25_000.0
 BUDGET = {1: 1.0, 5: 0.2}   # share of start-of-day equity a day's entries may use, by holding time
 MAX_POS = 0.20              # cap per trade, share of start-of-day equity
 COST = 0.0005               # per side, on the entry notional (same as news_shadow)
-ACTIVE = [("momentum", 1), ("llm", 5), ("learned", None), ("llm_mem", 5)]   # (rule, hold); hold None = whatever hold each trade carries
+ACTIVE = [("momentum", 1), ("llm", 5), ("llm_mem", 5)]   # (rule, hold); hold None = whatever hold each trade carries
 LEGACY = {"momentum-1d", "llm-5d"}      # these start on news_shadow's "started" date; the others on their first nightly run
 RETIRED = [("momentum", 5), ("reversal", 1), ("reversal", 5), ("llm", 1)]
 RETIRED_ON = "2026-12-09"
+RETIRED_LATER = [("learned", None, "2026-12-16")]   # (rule, hold, retired-on date): a second batch, frozen the same way
+NOTE = "retired 2026-12-09 (momentum-5d, reversal-1d, reversal-5d, llm-1d) and 2026-12-16 (learned): no longer sized or marked; news_shadow still records their trades"
 LABEL = "shadow · simulated $25k, no orders"
 MARKET = "SPY"
 
@@ -161,21 +163,45 @@ def build_account(rule, hold, trades, bars, sessions, asof, start=START, headlin
             "generated": datetime.fromtimestamp(_ny_epoch(last_day), timezone.utc).isoformat() if last_day else None}
 
 
+def _retired_summary(rule, hold, trades, bars, sessions, cap, start, retired=None):
+    a = build_account(rule, hold, trades, bars, sessions, cap, start)
+    out = {"rule": rule, "hold": hold, "equity": a["equity"], "start_equity": a["start_equity"], "pnl": _r2(a["equity"] - a["start_equity"]),
+           "pnl_pct": round((a["equity"] / a["start_equity"] - 1) * 100, 2), "realized": a["realized"], "unrealized": a["unrealized"],
+           "n_closed": a["n_closed"], "n_open": a["n_open"], "win_rate": a["win_rate"]}
+    if retired:
+        out["retired"] = retired
+    return out
+
+
 def retired_section(trades, bars, state, prior=None, start=START):
-    """Final figures of the retired accounts, frozen as of RETIRED_ON. An existing section in the previous output (`prior`) is kept as is;
-    otherwise they are computed once from the recorded trades, marked at the RETIRED_ON close (a pure function of trades and bars)."""
-    if isinstance((prior or {}).get("retired"), dict) and prior["retired"].get("accounts"):
-        return prior["retired"]
+    """Final figures of the retired accounts, frozen as of their retirement dates. An existing section in the previous output (`prior`) is
+    kept as is; otherwise the RETIRED batch is computed once from the recorded trades, marked at the RETIRED_ON close. Each RETIRED_LATER
+    account not yet in the section is then added once, marked at its own date, from the shadow's start or its own start in prior["starts"]
+    (a pure function of trades, bars, state and prior)."""
     started = (state or {}).get("started")
-    cap = RETIRED_ON
-    sessions = sorted({r[0] for r in bars.get(MARKET, []) if started and started <= r[0] <= cap}) or ([started] if started and started <= cap else [])
-    accts = {}
-    for r, h in RETIRED:
-        a = build_account(r, h, trades, bars, sessions, cap, start)
-        accts[vname(r, h)] = {"rule": r, "hold": h, "equity": a["equity"], "start_equity": a["start_equity"], "pnl": _r2(a["equity"] - a["start_equity"]),
-                              "pnl_pct": round((a["equity"] / a["start_equity"] - 1) * 100, 2), "realized": a["realized"], "unrealized": a["unrealized"],
-                              "n_closed": a["n_closed"], "n_open": a["n_open"], "win_rate": a["win_rate"]}
-    return {"retired": RETIRED_ON, "note": "retired 2026-12-09: no longer sized or marked; news_shadow still records their trades", "accounts": accts}
+
+    def sess(first, cap):
+        return sorted({r[0] for r in bars.get(MARKET, []) if first and first <= r[0] <= cap}) or ([first] if first and first <= cap else [])
+
+    old = (prior or {}).get("retired")
+    if isinstance(old, dict) and old.get("accounts"):
+        sec = {**old, "accounts": dict(old["accounts"])}
+    else:
+        s0 = sess(started, RETIRED_ON)
+        sec = {"retired": RETIRED_ON, "note": NOTE,
+               "accounts": {vname(r, h): _retired_summary(r, h, trades, bars, s0, RETIRED_ON, start) for r, h in RETIRED}}
+    starts = (prior or {}).get("starts") or {}
+    added = False
+    for r, h, on in RETIRED_LATER:
+        name = vname(r, h)
+        if name in sec["accounts"]:
+            continue
+        first = starts.get(name) if isinstance(starts.get(name), str) else started
+        sec["accounts"][name] = _retired_summary(r, h, trades, bars, sess(first, on), on, start, on)
+        added = True
+    if added:
+        sec["note"] = NOTE
+    return sec
 
 
 def build(state, bars, asof, start=START, prior=None):

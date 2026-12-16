@@ -29,7 +29,7 @@ def acct(trades, b, hold=1, rule="momentum", asof="2026-11-18"):
 
 def test_empty_state():
     r = NA.build({}, {}, "2026-11-18")
-    assert set(r["accounts"]) == {"momentum-1d", "llm-5d", "learned", "llm_mem-5d"} and r["asof"] is None
+    assert set(r["accounts"]) == {"momentum-1d", "llm-5d", "llm_mem-5d"} and r["asof"] is None
     a = r["accounts"]["momentum-1d"]
     assert a["equity"] == 25000 and a["calendar"] == [] and a["trades"] == [] and a["win_rate"] is None
     r = NA.build({"started": "2026-11-12", "shocks": [], "trades": []}, bars(), "2026-11-18")
@@ -123,9 +123,9 @@ def test_win_rate_variants_and_headline():
     st = {"started": "2026-11-12", "shocks": [{"id": "AAA|2026-11-12", "headlines": ["AAA beats estimates", "x"]}],
           "trades": [tr("AAA", ex="2026-11-16", xpx=110.0), tr("BBB", ex="2026-11-16", xpx=90.0), tr("AAA", hold=5, rule="llm", ex="2026-11-16", xpx=110.0)]}
     r = NA.build(st, b, "2026-11-18")["accounts"]
-    assert set(r) == {"momentum-1d", "llm-5d", "learned", "llm_mem-5d"}     # the four retired variants are not accounts any more
+    assert set(r) == {"momentum-1d", "llm-5d", "llm_mem-5d"}     # the retired variants are not accounts any more
     m = r["momentum-1d"]
-    assert m["win_rate"] == 0.5 and m["n_closed"] == 2 and r["learned"]["n_trades"] == 0 and r["llm-5d"]["n_trades"] == 1
+    assert m["win_rate"] == 0.5 and m["n_closed"] == 2 and r["llm-5d"]["n_trades"] == 1
     assert {t["symbol"]: t["headline"] for t in m["trades"]} == {"AAA": "AAA beats estimates", "BBB": ""}
 
 
@@ -145,7 +145,7 @@ def test_report_row_and_slim():
 
 
 def test_mixed_hold_sizing_and_active_list():
-    assert NA.ACTIVE == [("momentum", 1), ("llm", 5), ("learned", None), ("llm_mem", 5)]
+    assert NA.ACTIVE == [("momentum", 1), ("llm", 5), ("llm_mem", 5)]
     assert NA.vname("learned", None) == "learned" and NA.vname("llm_mem", 5) == "llm_mem-5d"
     b = bars(AAA={"2026-11-13": (100, 100), "2026-11-16": (100, 100)}, BBB={"2026-11-13": (100, 100), "2026-11-18": (100, 100)},
              CCC={"2026-11-13": (100, 100), "2026-11-16": (100, 100)})
@@ -165,9 +165,9 @@ def test_retired_accounts_are_not_sized_but_their_final_figures_are_kept():
     st = {"started": "2026-11-12", "shocks": [], "trades": [tr("AAA", ex="2026-11-16", xpx=110.0),
           tr("BBB", "short", rule="reversal", ex="2026-11-16", xpx=90.0), tr("AAA", rule="llm", hold=1, ex="2026-11-16", xpx=110.0)]}
     r = NA.build(st, b, "2026-11-18")
-    assert not {"reversal-1d", "llm-1d", "reversal-5d", "momentum-5d"} & set(r["accounts"])
+    assert not {"reversal-1d", "llm-1d", "reversal-5d", "momentum-5d", "learned"} & set(r["accounts"])
     ret = r["retired"]
-    assert ret["retired"] == "2026-12-09" and set(ret["accounts"]) == {"momentum-5d", "reversal-1d", "reversal-5d", "llm-1d"}
+    assert ret["retired"] == "2026-12-09" and set(ret["accounts"]) == {"momentum-5d", "reversal-1d", "reversal-5d", "llm-1d", "learned"}
     rv = ret["accounts"]["reversal-1d"]
     assert rv["n_closed"] == 1 and rv["equity"] > 25000 and rv["pnl"] == pytest.approx(rv["equity"] - 25000, abs=0.01) and "trades" not in rv
     assert ret["accounts"]["llm-1d"]["n_closed"] == 1 and ret["accounts"]["momentum-5d"]["n_closed"] == 0
@@ -177,15 +177,30 @@ def test_retired_accounts_are_not_sized_but_their_final_figures_are_kept():
     assert r2["retired"] == ret and r2["accounts"]["momentum-1d"]["equity"] == r["accounts"]["momentum-1d"]["equity"]
 
 
+def test_learned_retired_2026_12_16_is_added_once_and_frozen():
+    b = bars(AAA={"2026-11-13": (100, 100), "2026-11-16": (110, 110)})
+    st = {"started": "2026-11-12", "shocks": [], "trades": [tr("AAA", rule="learned", ex="2026-11-16", xpx=110.0)]}
+    old = {"retired": "2026-12-09", "note": "old", "accounts": {"llm-1d": {"rule": "llm", "hold": 1, "equity": 25100.0}}}
+    r = NA.build(st, b, "2026-11-18", prior={"retired": old})
+    ret = r["retired"]
+    assert ret["retired"] == "2026-12-09" and ret["accounts"]["llm-1d"] == old["accounts"]["llm-1d"]      # the first batch is kept as is
+    lr = ret["accounts"]["learned"]
+    assert lr["retired"] == "2026-12-16" and lr["rule"] == "learned" and lr["hold"] is None and lr["n_closed"] == 1 and lr["equity"] > 25000
+    assert "2026-12-09" in ret["note"] and "2026-12-16" in ret["note"] and "learned" not in r["accounts"]
+    st["trades"].append(tr("AAA", rule="learned", sig="2026-11-13", entry="2026-11-16", epx=110.0, ex="2026-11-17", xpx=55.0))
+    r2 = NA.build(st, b, "2026-11-18", prior=r)
+    assert r2["retired"] == ret                                                                          # frozen once present
+
+
 def test_new_accounts_start_on_their_first_run_and_keep_it():
     b = bars(AAA={"2026-11-13": (100, 100)})
     st = {"started": "2026-11-12", "shocks": [], "trades": []}
     r = NA.build(st, b, "2026-11-16")
-    assert r["starts"]["momentum-1d"] == "2026-11-12" and r["starts"]["learned"] == r["starts"]["llm_mem-5d"] == "2026-11-16"
-    assert [c["date"] for c in r["accounts"]["learned"]["calendar"]] == ["2026-11-16"]
+    assert r["starts"]["momentum-1d"] == "2026-11-12" and r["starts"]["llm_mem-5d"] == "2026-11-16"
+    assert [c["date"] for c in r["accounts"]["llm_mem-5d"]["calendar"]] == ["2026-11-16"]
     assert len(r["accounts"]["momentum-1d"]["calendar"]) == 3
     r2 = NA.build(st, b, "2026-11-18", prior=r)
-    assert r2["starts"]["learned"] == "2026-11-16" and [c["date"] for c in r2["accounts"]["learned"]["calendar"]] == ["2026-11-16", "2026-11-17", "2026-11-18"]
+    assert r2["starts"]["llm_mem-5d"] == "2026-11-16" and [c["date"] for c in r2["accounts"]["llm_mem-5d"]["calendar"]] == ["2026-11-16", "2026-11-17", "2026-11-18"]
 
 
 def test_slim_news_impact_and_retired_pass_through():
@@ -203,4 +218,4 @@ def test_report_all_accounts_lists_only_active_news_accounts():
     import report
     na = NA.build({"started": "2026-11-12", "shocks": [], "trades": []}, bars(), "2026-11-18")
     t = report.all_table([("Intraday", 25000.0, 0.0, 25000.0)], [*[report.shadow_row(na, "2026-11-18", k) for k in report.NEWS_ACTIVE], None])
-    assert "momentum-1d" in t and "llm_mem-5d" in t and "learned" in t and "reversal" not in t and "momentum-5d" not in t
+    assert "momentum-1d" in t and "llm_mem-5d" in t and "reversal" not in t and "momentum-5d" not in t
