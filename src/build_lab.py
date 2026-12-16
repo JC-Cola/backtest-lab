@@ -442,6 +442,27 @@ def slim_noise_shadow(d, max_daily=90, max_trades=20):
             "intraday_account": d.get("intraday_account"), "tracks": tracks}
 
 
+def slim_regime_shadow(d, max_closed=150, max_rows=40, max_cal=120):
+    """The regime shadows (agent_memory/regime_shadow.json) for the page: per account no engine state, the trade list capped (every open
+    position, the newest `max_closed`), the ledger / calendar capped, and the replay blocks without their equity series. None when missing."""
+    if not isinstance(d, dict) or not d.get("accounts"):
+        return None
+    accs = {}
+    for k, acc in d["accounts"].items():
+        if not isinstance(acc, dict):
+            continue
+        a = {f: v for f, v in acc.items() if f not in ("_engine", "history", "pending")}
+        tr = a.get("trades") or []
+        a["trades"] = [t for t in tr if t.get("status") == "open"] + [t for t in tr if t.get("status") != "open"][:max_closed]
+        a["calendar"] = (a.get("calendar") or [])[-max_cal:]
+        bh = dict(a.get("balance_history") or {})
+        bh["rows"] = (bh.get("rows") or [])[:max_rows]
+        a["balance_history"] = bh
+        accs[k] = a
+    rp = {k: {f: v for f, v in r.items() if f != "equity_month_end"} for k, r in (d.get("replay") or {}).items() if isinstance(r, dict)}
+    return {**{k: d.get(k) for k in ("label", "go_live", "asof", "built", "execution")}, "accounts": accs, "replay": rp}
+
+
 def slim_qlib_backtest(q):
     """The small 'Backtest' box for qlib: test-years numbers at 0.10%/side from results/qlib15.json (no daily series or weights)."""
     try:
@@ -482,8 +503,9 @@ def main():
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": _snapshot("system_ta.json"),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": slim_finrl(_snapshot("finrl_shadow.json")),
-                       "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16; its state file is kept,
+                       "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")),
+                       "regime_shadow": slim_regime_shadow(_snapshot("regime_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
                        "adjustments": adjustments.load(), "generated": results_meta["generated"]},
                       separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "report" / "lab_template.html").read_text().replace("/*LAB*/", blob)

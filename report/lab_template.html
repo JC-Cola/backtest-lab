@@ -1597,6 +1597,17 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       kv(kvb, [["Today", `${susd(day)} (${spct(day / (A.last_equity || A.equity))})`, day > 0 ? "ok" : day < 0 ? "bad" : ""], ["Since start", `${susd(tot)} (${spct(tot / A.start_equity)})`, tot > 0 ? "ok" : tot < 0 ? "bad" : ""],
         ["Open positions", String(A.n_open)], ["Sells", String(A.n_closed)]]);
       c.append(Object.assign(document.createElement("span"), { className: "big", textContent: usd(A.equity, 2) }), kvb); $("cmp-cards").append(c); }
+    if (D.regime_shadow) Object.entries(D.regime_shadow.accounts || {}).forEach(([k, A]) => {  // regime shadows (regime-etf, regime-crypto): simulated, no orders
+      const c = document.createElement("div"), kvb = document.createElement("div"), tot = A.equity - A.start_equity, R = ((D.regime_shadow.replay || {})[k]) || null;
+      c.className = "cmp-card"; c.style.setProperty("--c", "var(--muted)"); kvb.className = "kv";
+      c.append(Object.assign(document.createElement("h3"), { textContent: A.name || k }), Object.assign(document.createElement("span"), { className: "sub", textContent: (A.label || "shadow · simulated $25k, no orders") + " · live from " + A.started }));
+      const ps = (A.positions || []).map(p => `${p.symbol} ${p.side} ${usd(p.value < 0 ? -p.value : p.value, 0)} (${spct(p.pl_pct / 100)})`).join(", ") || "none";
+      const rr = R && R.costs_1x ? [R.costs_1x.strategy.full, R.costs_1x.buy_and_hold.full] : null;
+      kv(kvb, [["Regime today", Object.entries(A.regime || {}).map(([s, v]) => `${s} ${v.label || "warming up"}`).join(" · ")], ["Why", A.regime_line || "—"],
+        ["Since start", `${susd(tot)} (${spct(tot / A.start_equity)})`, tot > 0 ? "ok" : tot < 0 ? "bad" : ""], ["Open positions", ps], ["Trades (closed)", String(A.n_closed)],
+        ...(A.halted ? [["Halted", A.halt_reason || "drawdown brake", "bad"]] : []),
+        ...(rr ? [["Replay (backtest, " + R.first_bar + " to " + R.last_bar + ")", `${spct(rr[0].total_return)} · Sharpe ${f2(rr[0].sharpe)} · max DD ${spct(rr[0].max_drawdown)} vs buy-and-hold ${spct(rr[1].total_return)} (max DD ${spct(rr[1].max_drawdown)})`]] : [])]);
+      c.append(Object.assign(document.createElement("span"), { className: "big", textContent: usd(A.equity, 2) }), kvb); $("cmp-cards").append(c); });
     if (D.noise_shadow) { const Z = D.noise_shadow, c = document.createElement("div"), kvb = document.createElement("div"), ia = Z.intraday_account;  // Noise band shadows: three simulated tracks, same fills
       c.className = "cmp-card"; c.style.setProperty("--c", "var(--muted)"); kvb.className = "kv";
       c.append(Object.assign(document.createElement("h3"), { textContent: "Noise band shadows" }), Object.assign(document.createElement("span"), { className: "sub", textContent: (Z.label || "shadow · simulated, no orders") + " · live_sim = live 14-day sigma, same fills" }));
@@ -1938,6 +1949,15 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
         const keep = ["started", "start_equity", "equity", "return", "position", "last", "day"], tracks = {};
         Object.entries(z.tracks).forEach(([k, v]) => { if (isObj(v)) { tracks[k] = {}; keep.forEach(x => tracks[k][x] = v[x]); } });
         D.noise_shadow = { label: z.label, asof: z.asof, rule: z.rule, order: z.tracks_order || Object.keys(tracks), intraday_account: z.intraday_account, tracks };
+        if (lfilter === "compare" && curTab !== "research") renderCompare();
+      }
+    } catch (e) {}
+    try {
+      const g = await shadowFile("regime_shadow.json");
+      if (g && isObj(g.accounts) && (!D.regime_shadow || String(g.asof || "") >= String(D.regime_shadow.asof || ""))) {
+        const accs = {}; Object.entries(g.accounts).forEach(([k, v]) => { if (isObj(v)) { const a = { ...v }; delete a._engine; delete a.history; delete a.pending; accs[k] = a; } });
+        const rp = {}; Object.entries(g.replay || {}).forEach(([k, v]) => { if (isObj(v)) { rp[k] = { ...v }; delete rp[k].equity_month_end; } });
+        D.regime_shadow = { label: g.label, go_live: g.go_live, asof: g.asof, built: g.built, accounts: accs, replay: rp };
         if (lfilter === "compare" && curTab !== "research") renderCompare();
       }
     } catch (e) {}

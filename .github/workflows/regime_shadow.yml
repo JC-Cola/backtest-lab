@@ -1,0 +1,44 @@
+name: regime_shadow
+# Regime shadow accounts: two simulated $25,000 books (regime-etf on SPY/QQQ, regime-crypto on BTC/ETH). NO ORDERS are placed anywhere:
+# only read-only Alpaca daily-bar market data is fetched. Daily after the US close; crypto trades every day, the ETF account simply has no new
+# bar on weekends / holidays. GitHub may drop a scheduled run; regime_shadow.py is idempotent and catches up every missed bar next time.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 22 * * *"
+
+concurrency:
+  group: backtest-lab-regime-shadow
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  regime_shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Step every completed bar (no orders)
+        env:
+          ALPACA_INTRADAY_API_KEY: ${{ secrets.ALPACA_INTRADAY_API_KEY }}
+          ALPACA_INTRADAY_SECRET_KEY: ${{ secrets.ALPACA_INTRADAY_SECRET_KEY }}
+        run: cd src && python regime_shadow.py
+      - name: Commit the state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- agent_memory/regime_shadow.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Regime shadow $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
