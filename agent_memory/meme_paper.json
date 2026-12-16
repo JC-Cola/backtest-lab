@@ -28,20 +28,20 @@
   },
   "skips": {
    "cancel_complete": 1,
-   "curve_anomaly": 4903,
+   "curve_anomaly": 4970,
    "duplicate_create": 41,
-   "mayhem_mode": 20288,
-   "skip_low_sol": 260,
-   "skip_too_late": 110
+   "mayhem_mode": 20394,
+   "skip_low_sol": 261,
+   "skip_too_late": 111
   },
   "counters": {
-   "candidates": 2788,
+   "candidates": 2790,
    "entries": 334,
    "exits": 334,
    "feed_late": 12,
    "rpc_blind_s": 32,
-   "rug_passed": 705,
-   "tokens_seen": 61369
+   "rug_passed": 707,
+   "tokens_seen": 61635
   }
  },
  "internal": {
@@ -810,9 +810,147 @@
   [
    1797397583,
    11.66204
+  ],
+  [
+   1797397643,
+   11.66204
+  ],
+  [
+   1797397704,
+   11.66204
+  ],
+  [
+   1797397764,
+   11.66204
+  ],
+  [
+   1797397824,
+   11.66204
+  ],
+  [
+   1797397884,
+   11.66204
+  ],
+  [
+   1797397944,
+   11.66204
+  ],
+  [
+   1797398004,
+   11.66204
+  ],
+  [
+   1797398064,
+   11.66204
+  ],
+  [
+   1797398124,
+   11.66204
+  ],
+  [
+   1797398184,
+   11.66204
+  ],
+  [
+   1797398244,
+   11.66204
+  ],
+  [
+   1797398304,
+   11.66204
+  ],
+  [
+   1797398364,
+   11.66204
+  ],
+  [
+   1797398424,
+   11.66204
+  ],
+  [
+   1797398484,
+   11.66204
+  ],
+  [
+   1797398544,
+   11.66204
+  ],
+  [
+   1797398605,
+   11.66204
+  ],
+  [
+   1797398665,
+   11.66204
+  ],
+  [
+   1797398725,
+   11.66204
+  ],
+  [
+   1797398785,
+   11.66204
+  ],
+  [
+   1797398845,
+   11.66204
+  ],
+  [
+   1797398905,
+   11.66204
+  ],
+  [
+   1797398965,
+   11.66204
+  ],
+  [
+   1797399025,
+   11.66204
+  ],
+  [
+   1797399085,
+   11.66204
+  ],
+  [
+   1797399145,
+   11.66204
+  ],
+  [
+   1797399205,
+   11.66204
+  ],
+  [
+   1797399265,
+   11.66204
+  ],
+  [
+   1797399325,
+   11.66204
+  ],
+  [
+   1797399385,
+   11.66204
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "WILLOW",
+   "mint": "36ki2EceGe4UXxNC4YtRA34GYtzcjzK1SXQQTjdjpump",
+   "reason": "skip_low_sol",
+   "at": "2026-12-16T05:09:02Z",
+   "note": "skipped \u00b7 not enough SOL in the coin",
+   "after_5m_pct": -15.0
+  },
+  {
+   "kind": "reject",
+   "symbol": "cheems",
+   "mint": "2LL9pFH1G8BqyM4MQjEjV21pGKpNBD3EA9ckyxc8pump",
+   "reason": "skip_too_late",
+   "at": "2026-12-16T05:08:26Z",
+   "note": "skipped \u00b7 price already climbed too far",
+   "after_5m_pct": 76.5
+  },
   {
    "kind": "reject",
    "symbol": "ESLINT",
@@ -1067,24 +1205,6 @@
    "at": "2026-12-16T04:26:43Z",
    "note": "skipped \u00b7 creator history of rugged tokens",
    "after_5m_pct": -65.0
-  },
-  {
-   "kind": "reject",
-   "symbol": "Fomofamily",
-   "mint": "CnjMXzMzFDUj74KiGA9nCenuveHmmTJwzv1NtMV5JwTC",
-   "reason": "risk:creator history of rugged tokens",
-   "at": "2026-12-16T04:25:05Z",
-   "note": "skipped \u00b7 creator history of rugged tokens",
-   "after_5m_pct": -64.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "tom",
-   "mint": "7uYsTA8vWdBmSzAhbQJTSzHCfETFnu1cHwyPbxc6pump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-16T04:24:35Z",
-   "note": "skipped \u00b7 dev held 1%",
-   "after_5m_pct": -55.7
   }
  ],
  "xbuzz_daily": {
@@ -1092,5 +1212,5 @@
  },
  "positions": {},
  "started_at": "2026-12-12T19:07:41Z",
- "updated_at": "2026-12-16T05:07:23Z"
+ "updated_at": "2026-12-16T05:37:05Z"
 }
