@@ -1,8 +1,8 @@
 {
  "version": 0,
- "updated_at": "2026-12-15T18:24:58Z",
+ "updated_at": "2026-12-16T00:00:55Z",
  "params": {},
- "status": "kept v0 (baseline): best candidate failed held-out (+1.84 vs +1.80)",
+ "status": "proposed mult 2\u21922.24x, maxMult 4\u21923x, realSOL 2\u21924.38, maxAge 600\u2192300s, dev 0.01\u21927.51%, TP 100\u219276%, SL \u221240\u2192\u221250% (held-out -1.00 vs -2.16 SOL, 49 trades); not applied, now testing on new sessions",
  "history": [
   {
    "version": 0,
@@ -31,5 +31,26 @@
    "prospective_cur": -1.525832,
    "prospective_new": -2.585086
   }
- ]
+ ],
+ "proposal": {
+  "params": {
+   "min_mcap_multiple": 2.237,
+   "max_mcap_multiple": 3.0,
+   "min_real_sol": 4.375,
+   "candidate_min_age_s": 30.0,
+   "candidate_max_age_s": 300.0,
+   "max_creator_pct": 7.51,
+   "max_top10_pct_ex_curve": 30.0,
+   "take_profit_pct": 76.25,
+   "stop_loss_pct": -50.0,
+   "time_stop_min": 1.0
+  },
+  "proposed_at": 1797379268.510444,
+  "proposed_at_iso": "2026-12-16T00:00:55Z",
+  "changes": "mult 2\u21922.24x, maxMult 4\u21923x, realSOL 2\u21924.38, maxAge 600\u2192300s, dev 0.01\u21927.51%, TP 100\u219276%, SL \u221240\u2192\u221250%",
+  "train_pnl": 12.347205,
+  "holdout_pnl": -0.997713,
+  "holdout_trades": 49,
+  "prev_holdout_pnl": -2.162465
+ }
 }
