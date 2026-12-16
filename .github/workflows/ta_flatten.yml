@@ -29,9 +29,25 @@ jobs:
           c = ta_broker.client_from_env()
           if c is None:
               raise SystemExit("no TradingAgents paper keys")
+          import time
+          from alpaca.trading.requests import GetOrdersRequest
+          from alpaca.trading.enums import QueryOrderStatus
+          def open_orders():
+              return c.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, nested=True))
+          def show():
+              return [(o.symbol, o.side.value, o.qty, o.type.value, o.status.value) for o in open_orders()]
+          print("open orders at start:", show())
+          c.cancel_orders()                                   # every open order, the earlier close orders included
+          for _ in range(30):                                 # wait until the cancels have settled
+              if not open_orders():
+                  break
+              time.sleep(2)
+          else:
+              raise SystemExit(f"orders still open after cancel: {show()}")
           before = [(p.symbol, p.qty) for p in c.get_all_positions()]
           print("positions before:", before)
-          res = c.close_all_positions(cancel_orders=True)
+          res = c.close_all_positions(cancel_orders=False)     # exactly one market close order per position
           print("close requests sent:", len(res))
-          print("open orders now:", [(o.symbol, o.side, o.qty, o.status) for o in c.get_orders()])
+          time.sleep(5)
+          print("open orders now:", show())
           PY
