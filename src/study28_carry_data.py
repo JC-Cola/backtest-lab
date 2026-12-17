@@ -22,7 +22,11 @@ URL = {"spot": BASE + "/spot/monthly/klines/{s}/1d/{s}-1d-{m}.zip",
 
 def get(sess, url):
     for a in range(4):
-        r = sess.get(url, timeout=30)
+        try:
+            r = sess.get(url, timeout=90)
+        except requests.RequestException:
+            time.sleep(30 * (a + 1))  # server is slow or throttling: back off, don't push harder
+            continue
         if r.status_code == 200:
             with zipfile.ZipFile(io.BytesIO(r.content)) as z:
                 return z.read(z.namelist()[0]).decode()
@@ -55,7 +59,7 @@ def fetch(coin, months):
             txt = get(sess, u.format(s=s, m=m))
             if txt:
                 parts[k].append(parse_funding(txt) if k == "funding" else parse_klines(txt))
-            time.sleep(0.05)
+            time.sleep(1.0)  # polite pacing
     df = pd.DataFrame({k: pd.concat(v) if v else pd.Series(dtype=float) for k, v in parts.items()})
     df = df[~df.index.duplicated()].sort_index()
     df.index.name = "date"

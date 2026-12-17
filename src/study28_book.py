@@ -345,6 +345,37 @@ def sleeve_bab(px, days):
     return _run_stock_book(S, days, wt, 21, 253)
 
 
+def _z(x, elig):
+    v = np.where(elig, x, np.nan)
+    mu, sd = np.nanmean(v), np.nanstd(v)
+    return np.clip((v - mu) / (sd + 1e-12), -3, 3)
+
+
+def sleeve_statarb(px, days):
+    """Multi-signal stat arb on S&P 500 members, every 5 days: equal-weight average of cross-sectional z-scores of
+    (1) -21-day residual return / residual vol (Blitz et al. 2013), (2) residual momentum t-252..t-21 / residual vol
+    (Blitz, Huij & Martens 2011), (3) -max daily return over 21 days (Bali, Cakici & Whitelaw 2011), (4) -beta
+    (Frazzini & Pedersen 2014). Long the top decile, short the bottom decile, $1 each side."""
+    S = _stocks(days)
+    adj, M, R, mkt = S["adj"], S["M"], S["R"], S["mkt"]
+
+    def wt(t):
+        Rh, mh = R[t - 251:t + 1], mkt[t - 251:t + 1]
+        ok = np.isfinite(Rh).sum(axis=0) >= 200
+        Rf = np.where(np.isfinite(Rh), Rh, 0.0)
+        mc = mh - mh.mean()
+        beta = (Rf * mc[:, None]).sum(axis=0) / (mc ** 2).sum()
+        res = Rf - beta[None, :] * mh[:, None]
+        rsd = res.std(axis=0) + 1e-12
+        rev = -res[-21:].sum(axis=0) / (rsd * math.sqrt(21))
+        rmom = res[:-21].sum(axis=0) / (rsd * math.sqrt(231))
+        mx = -Rf[-21:].max(axis=0)
+        elig = ok & M[t] & np.isfinite(adj[t])
+        score = np.nanmean(np.vstack([_z(rev, elig), _z(rmom, elig), _z(mx, elig), _z(-beta, elig)]), axis=0)
+        return _decile_ls(score, elig, low_long=False)
+    return _run_stock_book(S, days, wt, 5, 253)
+
+
 def sleeve_noise(days, end):
     import intraday
     import intraday_data
@@ -372,7 +403,9 @@ def sharpe(r):
 def summarize(r):
     r = r.dropna()
     eq = (1 + r).cumprod()
-    return {"sharpe": sharpe(r), "ann_ret_pct": round(float(r.mean() * 252 * 100), 2),
+    m = (1 + r).resample("ME").prod() - 1
+    msh = round(float(m.mean() / m.std() * math.sqrt(12)), 3) if len(m) > 2 and m.std() > 0 else None
+    return {"sharpe": sharpe(r), "monthly_sharpe": msh, "ann_ret_pct": round(float(r.mean() * 252 * 100), 2),
             "ann_vol_pct": round(float(r.std() * math.sqrt(252) * 100), 2),
             "max_dd_pct": round(float((eq / eq.cummax() - 1).min() * 100), 2),
             "start": str(r.index.min().date()), "days": int(len(r))}
