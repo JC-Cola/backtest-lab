@@ -453,6 +453,18 @@ def slim_momentum_paper(d, max_orders=60):
             "skips": [s for s in d.get("skips") or [] if s.get("date") == last][:20], "positions": d.get("positions") or []}
 
 
+def slim_crypto_paper(d, max_orders=60, max_hist=120):
+    """Crypto momentum on the Intraday account (agent_memory/crypto_mom_paper.json): per-coin signal, target, holding and unrealized
+    P&L, the newest orders and a short equity history (whole account); None without the file."""
+    if not isinstance(d, dict) or d.get("equity") is None:
+        return None
+    t, n, h, pl = d.get("targets") or {}, d.get("notes") or {}, d.get("held") or {}, d.get("held_pl") or {}
+    coins = [{"coin": c, "target": t.get(c, 0.0), "note": n.get(c, ""), "held": h.get(c, 0.0), "pl": pl.get(c, 0.0)} for c in sorted(set(t) | set(h))]
+    return {"label": d.get("label"), "started": d.get("started"), "start_equity": d.get("start_equity"), "equity": d.get("equity"),
+            "last_run": d.get("last_run"), "coins": coins, "orders": (d.get("orders") or [])[-max_orders:][::-1],
+            "equity_history": (d.get("equity_history") or [])[-max_hist:]}
+
+
 def slim_finrl(d, max_closed=150, max_rows=40):
     """The FinRL shadow account (agent_memory/finrl_shadow.json) for the page: no internal book / model list, the trade list capped (every open
     position, the newest `max_closed` sells), the ledger capped, and the replay without its daily equity series. None when the file is missing."""
@@ -548,7 +560,7 @@ def main():
                        "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
                        "system_ta": slim_ta(_snapshot("system_ta.json")),
                        "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "momentum_paper": slim_momentum_paper(_snapshot("momentum_paper.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16 (state file kept, not shown)
+                       "news_account": slim_news_account(_snapshot("news_account.json")), "momentum_paper": slim_momentum_paper(_snapshot("momentum_paper.json")), "crypto_paper": slim_crypto_paper(_snapshot("crypto_mom_paper.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16 (state file kept, not shown)
                        "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")),
                        "regime_shadow": slim_regime_shadow(_snapshot("regime_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
                        "adjustments": adjustments.load(), "generated": results_meta["generated"],

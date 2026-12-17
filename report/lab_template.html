@@ -382,6 +382,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     <div class="tvwrap"><table class="tvtab" id="strat-tab"></table></div>
     <p class="note" id="strat-note"></p>
   </div>
+  <div class="panel" id="cryptopaper" hidden><div class="ph"><span class="cap">Crypto momentum, paper orders</span><span class="r" id="cryptopaper-r"></span></div><div class="tvwrap"><table class="tvtab" id="cryptopaper-tab"></table></div><p class="note" id="cryptopaper-note"></p></div>
   <div class="acct-tables">
     <div class="panel tw"><table><thead><tr><th>Holding</th><th id="ac-th2">Which strategies hold it</th><th class="n">Quantity</th><th class="n">Bought at</th><th class="n">Now</th><th class="n">Profit / loss</th></tr></thead><tbody id="ac-pos"></tbody></table></div>
     <div class="panel tw"><table><thead><tr><th id="ac-th-ord">Recent orders</th><th class="n">Quantity</th><th class="n">Filled at</th><th>Status</th></tr></thead><tbody id="ac-ord"></tbody></table></div>
@@ -1321,7 +1322,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       tile("Max drawdown", spct(B.max_dd), "", "neg"), tile("Coin-flip p", String(B.coin_flip_p), "random swaps, 1,000 trials"));
     box.append(h, g, Object.assign(document.createElement("p"), { className: "note", textContent: `Honest note: test IC ≈ ${B.test_ic.toFixed(3)} — little stock-picking signal; likely a volatility/style tilt; survivorship-biased universe.` }));
   }
-  const ACCT_NOTE = { intraday: "Intraday is one paper account that hosts several strategies (listed above, one row each); today only Noise band is live. Orders are placed on the hourly checks and the account is flat by 15:56. The strategy filter limits the order and balance-history lists; the P&L calendar always shows the whole account. The panel refreshes every time the run works.",
+  const ACCT_NOTE = { intraday: "Intraday is one paper account that hosts two live strategies: Noise band on SPY and QQQ (orders on the hourly checks, flat by 15:56) and, from 2026-12-18, crypto momentum on BTC, ETH and SOL (held overnight, up to half the account, traded once a day at 00:15 UTC). Both run here because the FTMO funded account can trade both. The balance and P&L calendar are the whole account. The strategy filter limits the order and balance-history lists; the P&L calendar always shows the whole account. The panel refreshes every time the run works.",
     qlib: "qlib ranks stocks with Microsoft's qlib model and trades its own Alpaca paper account. Paper money; it does not use the rankings below.",
     ta: "TradingAgents lets AI analysts decide after the close and can hold overnight. Since 2026-12-16 it is a shadow: its ratings become simulated positions in a $25,000 ledger (entry at the next open, 20% or 10% of the account per ticker, shorts allowed) and no order is sent. It does not use the rankings below." };
   function renderAcct() {
@@ -1333,6 +1334,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     $("ac-badge").textContent = AC.shadow ? "● simulated, not traded" : "● paper money, not real";
     $("ac-th2").textContent = f === "ta" ? "Latest call" : f === "qlib" ? "Signal" : "Which strategies hold it";
     $("ac-note").textContent = ACCT_NOTE[f];
+    renderCryptoPaper(f);
     const simRows = !!(AC.shadow && A && A.mode !== "paper");  // a shadow ledger has simulated trades, no orders
     $("ac-th-ord").textContent = simRows ? "Recent simulated trades" : "Recent orders";
     const td = (t, c, sub) => { const e = document.createElement("td"); e.className = c || ""; e.append(t); if (sub) e.appendChild(Object.assign(document.createElement("small"), { textContent: sub })); return e; };
@@ -1445,6 +1447,17 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     for (const [d, rule, hold, p] of closed) { const k = rule + " " + hold + "d", a = acc[k] || (acc[k] = { s: 0, n: 0 }); a.s += p; a.n++; const L = out[k] || (out[k] = []);
       if (L.length && L[L.length - 1][0] === d) L.pop(); L.push([d, a.s / a.n, a.n]); }
     return out;
+  }
+  function renderCryptoPaper(f) {  // crypto momentum on the Intraday account (crypto_mom_paper.json): per-coin signal, target, holding, unrealized P&L, last run's orders
+    const C = D.crypto_paper, box = $("cryptopaper"); box.hidden = !C || f !== "intraday"; if (box.hidden) return;
+    const run = (C.last_run || "").slice(0, 10), last = C.orders.length ? C.orders[0].date : null, tod = C.orders.filter(o => o.date === last);
+    $("cryptopaper-r").textContent = `real paper money · since ${C.started} · last run ${run || "—"}`;
+    const rows = C.coins.map(c => [c.coin.replace("/USD", ""), c.note || "—", (c.target * 100).toFixed(1) + "% of account", usd(c.held, 0), { t: susd(c.pl), c: cls(c.pl) }]);
+    const tot = C.coins.reduce((a, c) => a + (c.pl || 0), 0), held = C.coins.reduce((a, c) => a + (c.held || 0), 0);
+    rows.push(["All coins", "", (C.coins.reduce((a, c) => a + c.target, 0) * 100).toFixed(1) + "% of account", usd(held, 0), { t: susd(tot), c: cls(tot) }]);
+    ntable("cryptopaper-tab", ["Coin", "28-day signal", "Target", "Held", "Unrealized P&L"], rows, 99);
+    $("cryptopaper-note").textContent = "Last orders: " + (tod.length ? tod.map(o => `${o.side} ${o.coin.replace("/USD", "")} ${o.notional != null ? usd(o.notional, 0) : o.qty}${/^error/.test(o.status || "") ? " (failed)" : ""}`).join(", ") + ` (${last})` : "none yet")
+      + ". Rule: hold a coin while it is above its price 28 days ago, sized by its volatility (Study 28, held-out Sharpe 1.39).";
   }
   function renderMomPaper() {  // real PAPER orders for the momentum-1d rule (momentum_paper.json): equity, P&L since start, the last run's orders
     const M = D.momentum_paper, box = $("mompaper"); box.hidden = !M; if (!M) return;

@@ -107,5 +107,16 @@ def test_run_sends_and_state_roundtrip():
 
 def test_noise_band_positions_ignored():
     cl = FakeClient(positions=[NS(symbol="SPY", market_value="9000", qty="15", asset_class="us_equity")])
-    val, qty = C.positions(cl)
-    assert val == {} and qty == {}
+    val, qty, pl = C.positions(cl)
+    assert val == {} and qty == {} and pl == {}
+
+
+def test_slim_crypto_paper():
+    import build_lab
+    assert build_lab.slim_crypto_paper(None) is None
+    d = {"label": "x", "started": "2026-12-16", "start_equity": 26000, "equity": 26100, "equity_history": [["2026-12-16", 26000]] * 200,
+         "targets": {"BTC/USD": 0.1}, "notes": {"BTC/USD": "long"}, "held": {"BTC/USD": 2600}, "held_pl": {"BTC/USD": 12.5},
+         "last_run": "2026-12-17T00:15:00+00:00", "orders": [{"date": f"2026-12-{i:02d}"} for i in range(1, 29)] * 3}
+    s = build_lab.slim_crypto_paper(d)
+    assert len(s["orders"]) == 60 and s["orders"][0]["date"] == "2026-12-28" and len(s["equity_history"]) == 120
+    assert s["coins"] == [{"coin": "BTC/USD", "target": 0.1, "note": "long", "held": 2600, "pl": 12.5}]

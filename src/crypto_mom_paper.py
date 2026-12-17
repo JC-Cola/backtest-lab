@@ -122,13 +122,15 @@ def fetch_hourly(coins, now):
 
 
 def positions(client):
-    val, qty = {}, {}
+    """({coin: market value $}, {coin: qty}, {coin: unrealized P&L $}) for crypto positions only."""
+    val, qty, pl = {}, {}, {}
     for p in client.get_all_positions():
         if "crypto" not in str(getattr(p, "asset_class", "crypto")).lower():
             continue  # SPY / QQQ belong to the noise band
         sym = p.symbol if "/" in p.symbol else p.symbol[:-3] + "/" + p.symbol[-3:]
         val[sym], qty[sym] = float(p.market_value), float(p.qty)
-    return val, qty
+        pl[sym] = float(getattr(p, "unrealized_pl", 0) or 0)
+    return val, qty, pl
 
 
 def send(client, orders, day):
@@ -167,13 +169,13 @@ def run(client, now, hourly_fn=fetch_hourly, dry_run=False):
         prices[c] = closes[-1]
         targets[c], notes[c] = coin_weight(closes)
     equity = float(client.get_account().equity)
-    held_val, held_q = positions(client)
+    held_val, held_q, held_pl = positions(client)
     for c in held_val:
         prices.setdefault(c, held_val[c] / held_q[c] if held_q.get(c) else 0.0)
     plan = plan_orders(targets, held_val, held_q, equity, prices)
     day = str(day)
     rows = [{"date": day, **o, "status": "planned"} for o in plan] if dry_run else send(client, plan, day)
-    return {"day": day, "equity": equity, "targets": targets, "notes": notes, "held": held_val, "orders": rows}
+    return {"day": day, "equity": equity, "targets": targets, "notes": notes, "held": held_val, "held_pl": held_pl, "orders": rows}
 
 
 def update_state(prev, res, now):
@@ -182,7 +184,8 @@ def update_state(prev, res, now):
     hist = [h for h in prev.get("equity_history", []) if h[0] != res["day"]] + [[res["day"], round(res["equity"], 2)]]
     return {"label": LABEL, "started": prev.get("started") or res["day"], "start_equity": prev.get("start_equity") or round(res["equity"], 2),
             "equity": round(res["equity"], 2), "equity_history": hist[-KEEP:], "targets": res["targets"], "notes": res["notes"],
-            "held": {k: round(v, 2) for k, v in res["held"].items()}, "last_run": now.isoformat(timespec="seconds"),
+            "held": {k: round(v, 2) for k, v in res["held"].items()},
+            "held_pl": {k: round(v, 2) for k, v in (res.get("held_pl") or {}).items()}, "last_run": now.isoformat(timespec="seconds"),
             "orders": orders[-KEEP:]}
 
 
