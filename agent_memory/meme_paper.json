@@ -18,29 +18,29 @@
   "max_drawdown_pct": 2.866,
   "equity_peak": 17.407412,
   "rejects": {
-   "cold_market": 5,
-   "creator_holds_gt_limit": 61,
-   "overextended": 42,
-   "risk:copycat token": 5,
-   "rugcheck_error": 17,
+   "cold_market": 6,
+   "creator_holds_gt_limit": 69,
+   "overextended": 47,
+   "risk:copycat token": 6,
+   "rugcheck_error": 29,
    "rugcheck_incomplete": 51,
    "top10_holders_gt_limit": 10
   },
   "skips": {
-   "curve_anomaly": 203,
+   "curve_anomaly": 224,
    "duplicate_create": 4,
-   "mayhem_mode": 2588,
-   "skip_cold_market": 5,
-   "skip_low_sol": 12,
+   "mayhem_mode": 2880,
+   "skip_cold_market": 6,
+   "skip_low_sol": 15,
    "skip_too_late": 7
   },
   "counters": {
-   "candidates": 213,
+   "candidates": 243,
    "entries": 3,
    "exits": 3,
    "feed_late": 1,
-   "rug_passed": 27,
-   "tokens_seen": 5002
+   "rug_passed": 31,
+   "tokens_seen": 5483
   }
  },
  "internal": {
@@ -747,278 +747,398 @@
   [
    1797534951,
    17.051739
+  ],
+  [
+   1797535011,
+   17.051739
+  ],
+  [
+   1797535072,
+   17.051739
+  ],
+  [
+   1797535132,
+   17.051739
+  ],
+  [
+   1797535192,
+   17.051739
+  ],
+  [
+   1797535252,
+   17.051739
+  ],
+  [
+   1797535312,
+   17.051739
+  ],
+  [
+   1797535372,
+   17.051739
+  ],
+  [
+   1797535432,
+   17.051739
+  ],
+  [
+   1797535492,
+   17.051739
+  ],
+  [
+   1797535552,
+   17.051739
+  ],
+  [
+   1797535612,
+   17.051739
+  ],
+  [
+   1797535672,
+   17.051739
+  ],
+  [
+   1797535732,
+   17.051739
+  ],
+  [
+   1797535792,
+   17.051739
+  ],
+  [
+   1797535852,
+   17.051739
+  ],
+  [
+   1797535913,
+   17.051739
+  ],
+  [
+   1797535973,
+   17.051739
+  ],
+  [
+   1797536033,
+   17.051739
+  ],
+  [
+   1797536093,
+   17.051739
+  ],
+  [
+   1797536153,
+   17.051739
+  ],
+  [
+   1797536213,
+   17.051739
+  ],
+  [
+   1797536273,
+   17.051739
+  ],
+  [
+   1797536333,
+   17.051739
+  ],
+  [
+   1797536393,
+   17.051739
+  ],
+  [
+   1797536453,
+   17.051739
+  ],
+  [
+   1797536513,
+   17.051739
+  ],
+  [
+   1797536573,
+   17.051739
+  ],
+  [
+   1797536633,
+   17.051739
+  ],
+  [
+   1797536693,
+   17.051739
+  ],
+  [
+   1797536753,
+   17.051739
   ]
  ],
  "recent": [
   {
    "kind": "reject",
-   "symbol": "PUMPBULL",
-   "mint": "9sQop14oE8paaguopMB4vpFW6tepojXTSmKnABRmpump",
-   "reason": "overextended",
-   "at": "2026-12-17T19:15:36Z",
-   "note": "skipped \u00b7 already past the max multiple",
+   "symbol": "SPONGEBOB",
+   "mint": "GPcqJ9hY4B2C6yGnHVe642A2T4pHqonayzxxQJoqpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:44:16Z",
+   "note": "skipped \u00b7 dev held 1%",
    "after_5m_pct": null
   },
   {
    "kind": "reject",
-   "symbol": "PUMPBULL",
-   "mint": "2wsWBbAWx5AD4CmoFXQdztgn3BdZ33kJpd8YFZSYpump",
-   "reason": "overextended",
-   "at": "2026-12-17T19:14:06Z",
-   "note": "skipped \u00b7 already past the max multiple",
+   "symbol": "SEXTOYS",
+   "mint": "9pnvRS3YaoCBtxUZDfBD44RgwmJ5yoQPwr7qnQJxpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:43:44Z",
+   "note": "skipped \u00b7 dev held 4%",
    "after_5m_pct": null
   },
   {
    "kind": "reject",
-   "symbol": "Pina",
-   "mint": "GLK7wXgV9kDKEPd1uYEAstQnuLEF8aDnLDseHz6Zpump",
+   "symbol": "thruds",
+   "mint": "BRypAV1xzr9vccEMDu17jDVBpwceyYRxU3uhyntGpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:41:37Z",
+   "note": "skipped \u00b7 dev held 12%",
+   "after_5m_pct": 140.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "thruds",
+   "mint": "A5obgzSKJpcwDpYvYRT7RnZp9tswUqwAtqkQkDN6pump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:40:35Z",
+   "note": "skipped \u00b7 dev held 14%",
+   "after_5m_pct": -81.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "Vanish",
+   "mint": "FGAV336W7JybSnkB278vL4bBuCBmm5sC7RPQb6Y4pump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:39:00Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -75.9
+  },
+  {
+   "kind": "reject",
+   "symbol": "Anthropic",
+   "mint": "5SCFXFszC7jFQHQzY2qvAWx25xe3TYt1wK1B8joBmoQt",
    "reason": "overextended",
-   "at": "2026-12-17T19:11:52Z",
+   "at": "2026-12-17T19:36:55Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": null
+   "after_5m_pct": 1.0
   },
   {
    "kind": "reject",
-   "symbol": "Pina",
-   "mint": "FX9Ar3nRntwSH9LfEmyCxnA6PcEqgd9NozQMaBZwpump",
+   "symbol": "FLOCK",
+   "mint": "CCNMjJWmnHGzitSpS9T2ZLfwWDZZ4ZDYnymEFiTDpump",
+   "reason": "skip_low_sol",
+   "at": "2026-12-17T19:36:41Z",
+   "note": "skipped \u00b7 not enough SOL in the coin",
+   "after_5m_pct": 23.1
+  },
+  {
+   "kind": "reject",
+   "symbol": "victory",
+   "mint": "BJNeBBennGoGzxv2e6AccudtbLybLLAu7TKxLt63pump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:35:37Z",
+   "note": "skipped \u00b7 dev held 7%",
+   "after_5m_pct": -22.1
+  },
+  {
+   "kind": "reject",
+   "symbol": "SC",
+   "mint": "HzrY6bStMDYhq1QcDSJwnodsjeu9Na7s5ZdTv8pqpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:33:39Z",
+   "note": "skipped \u00b7 dev held 2%",
+   "after_5m_pct": 126.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "Louddr",
+   "mint": "6r3FB4Z7NQSxGkMuacfA8b7vVquXBSRX2jVNqYbGpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-17T19:32:09Z",
+   "note": "skipped \u00b7 dev held 3%",
+   "after_5m_pct": -14.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "Anthropic",
+   "mint": "Dipjqm94pu87cJPmtEr2Hnk8ZmBxJeBkgXn5URGx3VKh",
+   "reason": "risk:copycat token",
+   "at": "2026-12-17T19:31:47Z",
+   "note": "skipped \u00b7 copycat token",
+   "after_5m_pct": -63.7
+  },
+  {
+   "kind": "reject",
+   "symbol": "Anthropic",
+   "mint": "ASxSUFF4mXT7Hmj6J55TCapXBEnkQJMAiyRPPkhXGLYP",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:29:27Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -64.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "SSP",
+   "mint": "EmgoJecEJppdF9o3zMtGBj6njUbLcsT5VeoRn22Mpump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:29:13Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": 122.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "NEMOCHONKS",
+   "mint": "BHGrTfZR5tyuVhxDcqrcCFvsVmwstW9BT5qchRYApump",
    "reason": "overextended",
-   "at": "2026-12-17T19:09:58Z",
+   "at": "2026-12-17T19:29:12Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -81.3
+   "after_5m_pct": 8.9
   },
   {
    "kind": "reject",
-   "symbol": "Pina",
-   "mint": "2FGEcJXJ1oxTgfdPpQYACJqxxtmfENKc3vrfkwbipump",
-   "reason": "overextended",
-   "at": "2026-12-17T19:08:08Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -78.7
-  },
-  {
-   "kind": "reject",
-   "symbol": "REELBUG",
-   "mint": "2WMUWCpYa8X5975hquT2eKjWGxaCLSGsLkBb1wVUpump",
+   "symbol": "Anthropic",
+   "mint": "45mfwVVaydMZ32Y2W3LownXiHnVXRNvi5cGTaYkmBhNC",
    "reason": "rugcheck_error",
-   "at": "2026-12-17T19:03:50Z",
+   "at": "2026-12-17T19:28:25Z",
    "note": "skipped \u00b7 RugCheck unavailable",
-   "after_5m_pct": -53.9
-  },
-  {
-   "kind": "reject",
-   "symbol": "cludfler",
-   "mint": "J2mYakN8mwMCdNL5pz4ibtzWcgdcmbufghgt7fNhpump",
-   "reason": "rugcheck_error",
-   "at": "2026-12-17T19:03:48Z",
-   "note": "skipped \u00b7 RugCheck unavailable",
-   "after_5m_pct": 131.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "Metric",
-   "mint": "5x1y911dLiEVhi6gbLG8bkBGudEZQ83h7yPFpXQWpump",
-   "reason": "rugcheck_error",
-   "at": "2026-12-17T19:02:24Z",
-   "note": "skipped \u00b7 RugCheck unavailable",
-   "after_5m_pct": -63.5
-  },
-  {
-   "kind": "reject",
-   "symbol": "cludfler",
-   "mint": "MvK9cLjeV2ZKb21sYsccGyA5Qsq1t87443uH7cepump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T19:01:51Z",
-   "note": "skipped \u00b7 dev held 11%",
-   "after_5m_pct": -82.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "PQC",
-   "mint": "6hpeX8fLti53UY1WVupo9Hi4SDUdBAwaSfEnx2gtpump",
-   "reason": "overextended",
-   "at": "2026-12-17T18:58:18Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": 26.5
-  },
-  {
-   "kind": "reject",
-   "symbol": "Cheeks",
-   "mint": "u82LboB7kVgiqhQR6wZGJcTn29JS19s24seiGMipump",
-   "reason": "rugcheck_error",
-   "at": "2026-12-17T18:57:36Z",
-   "note": "skipped \u00b7 RugCheck unavailable",
-   "after_5m_pct": -47.0
-  },
-  {
-   "kind": "reject",
-   "symbol": "PERPETCHY",
-   "mint": "78XtwxfPoyJv3wEHbqJ2YXiVhCLSTVct98kwc7ELpump",
-   "reason": "rugcheck_error",
-   "at": "2026-12-17T18:56:42Z",
-   "note": "skipped \u00b7 RugCheck unavailable",
-   "after_5m_pct": 44.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "PQC",
-   "mint": "4ea1rW7CTy6yyfx77J4fYzGLmMhUwhtqjcQTd64hpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:55:57Z",
-   "note": "skipped \u00b7 dev held 18%",
-   "after_5m_pct": -86.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "vik",
-   "mint": "3wRrZx8Gd4BPaY23k5Faw5WRSBwRMRaYKXCbjRiwpf3a",
-   "reason": "skip_cold_market",
-   "at": "2026-12-17T18:54:15Z",
-   "note": "skipped \u00b7 market not hot",
-   "after_5m_pct": -60.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "HELL",
-   "mint": "EStfaAwEwiFr7FodxezFNFk4nN72YUBJJoxNNC1Dpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:48:56Z",
-   "note": "skipped \u00b7 dev held 25%",
-   "after_5m_pct": -87.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "GG",
-   "mint": "zEWV1NLr5AsypL8zugR7AqUFpTExii9UGmzKp8opump",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T18:45:10Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": -43.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "House",
-   "mint": "FizT4WWQkdPRWivsqZu9XUPpJNwbpVLB8qCVvMYxpump",
-   "reason": "overextended",
-   "at": "2026-12-17T18:44:35Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -73.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "TikTok US",
-   "mint": "Ec2UF9qpV2fQEyoehptWoRaUqVkTov8KoCVaHZGvKw3i",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:43:58Z",
-   "note": "skipped \u00b7 dev held 43%",
-   "after_5m_pct": 0.6
-  },
-  {
-   "kind": "reject",
-   "symbol": "Gemini",
-   "mint": "7AgzSRKneJfvtGquDQLvsipLb9XBB8qJYgMtNuD3PvYH",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:43:44Z",
-   "note": "skipped \u00b7 dev held 43%",
-   "after_5m_pct": -0.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "Coca-Cola",
-   "mint": "EK2es7dTDtrpr2684ghwqsXCC87ay8Po6ggxF3bEgnaP",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:43:22Z",
-   "note": "skipped \u00b7 dev held 43%",
-   "after_5m_pct": 397.0
-  },
-  {
-   "kind": "reject",
-   "symbol": "Claude AI",
-   "mint": "Za1HMi9t1MY6BbpJz3cyh85PUGhS868Hf5ktAYyNGxQ",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:43:07Z",
-   "note": "skipped \u00b7 dev held 43%",
-   "after_5m_pct": 0.3
-  },
-  {
-   "kind": "reject",
-   "symbol": "Gemini",
-   "mint": "8p839jNFqUR3Q2AUBSJ4cHqLTMLoVroeppsAyxVM9Nqe",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:41:56Z",
-   "note": "skipped \u00b7 dev held 43%",
    "after_5m_pct": -64.5
   },
   {
    "kind": "reject",
-   "symbol": "Gemini",
-   "mint": "6Rj9XhgrvqskeZEZF5FQxURP6FePXoNdZpQgGG43Kp9J",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:40:50Z",
-   "note": "skipped \u00b7 dev held 36%",
-   "after_5m_pct": -56.4
+   "symbol": "NEMOCHONKS",
+   "mint": "zAX2UnpxraJDkjvqsi87gUv3dzA9PdtDXufnQcTpump",
+   "reason": "overextended",
+   "at": "2026-12-17T19:28:02Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -90.2
   },
   {
    "kind": "reject",
-   "symbol": "SmolSwarm",
-   "mint": "5XH2DDeynigwpAcTTuNG2xQj72dJGHdBvmMaePcDpump",
+   "symbol": "NEMOCHONKS",
+   "mint": "Ekez1v6XyC32FcfZ5GCsbZ1d4sJrwTbNpre2JzCHpump",
+   "reason": "overextended",
+   "at": "2026-12-17T19:27:08Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -90.0
+  },
+  {
+   "kind": "reject",
+   "symbol": "SSP",
+   "mint": "DhkmdPAwGF8EpjZowHWEAg5odNgMMHzHuSzcr5Qopump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:26:39Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -85.1
+  },
+  {
+   "kind": "reject",
+   "symbol": "Poopball",
+   "mint": "FdERYPzb4woQKie8SCfoXHtTHQzaERwmDcZffSrHpump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:25:43Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": 59.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "GYRO",
+   "mint": "J2mfirATGrFM6hjN6beL7kv262NhvZkyDJqLMhHxpump",
+   "reason": "skip_cold_market",
+   "at": "2026-12-17T19:25:33Z",
+   "note": "skipped \u00b7 market not hot",
+   "after_5m_pct": 7.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "SSP",
+   "mint": "EmVQ1RK8tS91dJQrhjWpPG4FBX9435HqRGRZotoYpump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:25:07Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -82.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "victory",
+   "mint": "EFMoknBck4CjbbfKwp6rquiMrf6ZJZMvwVu6PFGdpump",
    "reason": "skip_low_sol",
-   "at": "2026-12-17T18:40:08Z",
+   "at": "2026-12-17T19:24:39Z",
    "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -58.3
+   "after_5m_pct": -65.7
   },
   {
    "kind": "reject",
-   "symbol": "JUSTPAD",
-   "mint": "1QzKe6qedqmf2s6LXfKBcDhQ8RArLRRfLpJMvEH6PAD",
-   "reason": "top10_holders_gt_limit",
-   "at": "2026-12-17T18:38:22Z",
-   "note": "skipped \u00b7 top10 held 35%",
-   "after_5m_pct": 115.8
+   "symbol": "SSP",
+   "mint": "6ZAzqvanLg9gXud3Umz5ajbmgZHPY1dXB9nvgNGgpump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:22:45Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -83.6
   },
   {
    "kind": "reject",
-   "symbol": "Gemini",
-   "mint": "EVhs2mZLFvkRkygukNGiS7A8Ki8NDh2yFPUWPhxMtFhe",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:37:56Z",
-   "note": "skipped \u00b7 dev held 34%",
-   "after_5m_pct": -54.0
+   "symbol": "PUMPGPT",
+   "mint": "EYTfFVM3KQJ8bevVCscv73dkPN3XbpP4eGgE89dnpump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:20:17Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -59.2
   },
   {
    "kind": "reject",
-   "symbol": "EX.IO",
-   "mint": "E8Gz1CrMkBRoTXDQJeFFSA6Y8ZHM3bqFj1jPCoGTpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:36:28Z",
-   "note": "skipped \u00b7 dev held 8%",
-   "after_5m_pct": -56.3
+   "symbol": "ChatGPT",
+   "mint": "DZUnTJAr63mA6pFWrnm1qffdi5CWuDUGGsXUwsSePZZn",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:18:59Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": 437.3
   },
   {
    "kind": "reject",
-   "symbol": "Gemini",
-   "mint": "6kLBktTnUce2CwcpXVAtebSksyJUoQ1gCRCVZJybzzAm",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:35:14Z",
-   "note": "skipped \u00b7 dev held 43%",
-   "after_5m_pct": -64.9
+   "symbol": "Anthropic",
+   "mint": "5taT1sNunm3r6NNZDje87nAdDAAiZj8TizaKeKfwFiBW",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:18:41Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -64.1
   },
   {
    "kind": "reject",
-   "symbol": "Gemini",
-   "mint": "F4Gk9rQRRxCVvvESLTve1dB8WBwSc4ktcK6ExeN7FLYU",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:32:56Z",
-   "note": "skipped \u00b7 dev held 36%",
-   "after_5m_pct": -56.4
+   "symbol": "AssCoin",
+   "mint": "EWPYS9eQDhtJo6L9mgq5jWWc4vwhkvkdgddWjsGhpump",
+   "reason": "skip_low_sol",
+   "at": "2026-12-17T19:18:19Z",
+   "note": "skipped \u00b7 not enough SOL in the coin",
+   "after_5m_pct": 40.4
   },
   {
    "kind": "reject",
-   "symbol": "MEMECOINS",
-   "mint": "GC9k5zPdXXh8r41VopWncWvrBW5itvV6y7B6U2YDpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-17T18:31:30Z",
-   "note": "skipped \u00b7 dev held 18%",
-   "after_5m_pct": 136.5
+   "symbol": "ASSCOIN",
+   "mint": "JhoLk113KHWZugxXgLd4aKSzyRzBnafQCWzqJpCpump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:17:19Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -69.9
+  },
+  {
+   "kind": "reject",
+   "symbol": "PUMPBULL",
+   "mint": "3uWqR8wsLvv4wAYDXmDcumLArFYrojFNvqF33uvcpump",
+   "reason": "overextended",
+   "at": "2026-12-17T19:17:06Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 35.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "GYRO",
+   "mint": "vUa6Qv6XABTvyzU6AwEYPbZ4bz9h14yuMRJAfX1pump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T19:16:55Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": -57.3
   }
  ],
  "xbuzz_daily": {
@@ -1026,5 +1146,5 @@
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-17T19:16:51Z"
+ "updated_at": "2026-12-17T19:46:53Z"
 }
