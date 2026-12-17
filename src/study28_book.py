@@ -160,12 +160,13 @@ def sleeve_carry(px, days):
 COINS = ["BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "LTC", "LINK", "DOT", "AVAX", "BCH"]
 # data.binance.vision throttled the download on 2026-12-17 after 4 coins; the book uses those 4 (fixed before any
 # carry12/cmom12 result was seen). cxmom needs >= 8 coins, so it is left out of the book.
+FROZEN_COINS = ["BTC", "ETH", "SOL", "BNB"]  # the coins the book was frozen with (d8b5e14f); later downloads stay out
 CARRY2_COST = 15e-4  # per unit change of a hedged pair: spot leg 10 bp + perp leg 5 bp
 
 
 def binance_panel():
     d = CACHE / "binance"
-    frames = {c: pd.read_csv(d / f"{c}.csv", parse_dates=["date"]).set_index("date") for c in COINS if (d / f"{c}.csv").exists()}
+    frames = {c: pd.read_csv(d / f"{c}.csv", parse_dates=["date"]).set_index("date") for c in FROZEN_COINS}
     cols = {k: pd.DataFrame({c: f[k] for c, f in frames.items()}).asfreq("D") for k in ("spot", "perp", "funding")}
     return cols["spot"], cols["perp"], cols["funding"]
 
