@@ -67,8 +67,31 @@ def fetch(coin, months):
     print(coin, len(df), df.dropna().index.min(), df.index.max(), flush=True)
 
 
+def fetch_early_spot(coin, months):
+    """Study 30: spot daily closes before the perp era (2018-01 to 2019-08), to <SYM>_early.csv (date, spot)."""
+    s = coin + "USDT"
+    sess = requests.Session()
+    parts = []
+    for m in months:
+        txt = get(sess, URL["spot"].format(s=s, m=m))
+        if txt:
+            parts.append(parse_klines(txt))
+        time.sleep(1.0)  # polite pacing
+    sp = pd.concat(parts) if parts else pd.Series(dtype=float)
+    df = pd.DataFrame({"spot": sp[~sp.index.duplicated()].sort_index()})
+    df.index.name = "date"
+    df.to_csv(OUT / f"{coin}_early.csv")
+    print(coin, "early", len(df), flush=True)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:2] == ["--early"]:
+        early = [p.strftime("%Y-%m") for p in pd.period_range("2018-01", "2019-08", freq="M")]
+        for c in sys.argv[2:] or COINS[:8]:
+            if not (OUT / f"{c}_early.csv").exists():
+                fetch_early_spot(c, early)
+        sys.exit(0)
     months = [p.strftime("%Y-%m") for p in pd.period_range("2019-09", "2026-11", freq="M")]
     for c in sys.argv[1:] or COINS:
         if not (OUT / f"{c}.csv").exists():

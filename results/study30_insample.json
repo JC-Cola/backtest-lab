@@ -1,0 +1,63 @@
+{
+  "generated": "2026-12-17T16:35:48",
+  "rules": {
+    "xsmom": {
+      "start": "2018-01-23",
+      "sharpe": 1.383,
+      "sharpe_2x": 1.26,
+      "monthly_sharpe": 1.47,
+      "ann_ret_pct": 47.2,
+      "ann_vol_pct": 34.12,
+      "max_dd_pct": -24.12,
+      "turnover_per_year": 40.8,
+      "per_year": {
+        "2018": 1.308,
+        "2019": 1.147,
+        "2020": 1.663
+      },
+      "random_p": 0.003,
+      "passes": true
+    },
+    "xsfund": {
+      "start": "2020-01-14",
+      "sharpe": -0.842,
+      "sharpe_2x": -1.005,
+      "monthly_sharpe": -1.155,
+      "ann_ret_pct": -24.34,
+      "ann_vol_pct": 28.91,
+      "max_dd_pct": -33.2,
+      "turnover_per_year": 15.15,
+      "per_year": {
+        "2020": -0.842
+      },
+      "random_p": 0.6893,
+      "passes": false
+    }
+  },
+  "weekly_corr": {
+    "xsmom": {
+      "xsmom": 1.0,
+      "xsfund": 0.1,
+      "cmom12": -0.24,
+      "carry12": -0.12
+    },
+    "xsfund": {
+      "xsmom": 0.1,
+      "xsfund": 1.0,
+      "cmom12": 0.14,
+      "carry12": 0.02
+    },
+    "cmom12": {
+      "xsmom": -0.24,
+      "xsfund": 0.14,
+      "cmom12": 1.0,
+      "carry12": 0.33
+    },
+    "carry12": {
+      "xsmom": -0.12,
+      "xsfund": 0.02,
+      "cmom12": 0.33,
+      "carry12": 1.0
+    }
+  }
+}
