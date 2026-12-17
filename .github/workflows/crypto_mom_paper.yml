@@ -1,0 +1,54 @@
+name: crypto_mom_paper
+# Crypto momentum (Study 28 sleeve cmom12) with real PAPER orders on the INTRADAY Alpaca paper account, next to the noise band
+# (FTMO lists BTCUSD / ETHUSD / SOLUSD, so both can run on one funded account). Daily just after the 00:00 UTC close, when the
+# noise band is flat. Idempotent: a re-run the same UTC day re-sends nothing already accepted. GitHub may delay or drop a
+# scheduled run; the next run catches up.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the plan only"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "15 0 * * *"
+
+concurrency:
+  group: backtest-lab-crypto-mom-paper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  crypto_mom_paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Trade (paper)
+        env:
+          ALPACA_INTRADAY_API_KEY: ${{ secrets.ALPACA_INTRADAY_API_KEY }}
+          ALPACA_INTRADAY_SECRET_KEY: ${{ secrets.ALPACA_INTRADAY_SECRET_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: cd src && python crypto_mom_paper.py $([ "$DRY_RUN" = "true" ] && echo --dry-run)
+      - name: Commit the state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test -f agent_memory/crypto_mom_paper.json || exit 0
+          git add -- agent_memory/crypto_mom_paper.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Crypto momentum paper $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

@@ -11,7 +11,9 @@ def leftovers(trading):
     """(positions {symbol: qty}, open orders [text]) of the account."""
     from alpaca.trading.enums import QueryOrderStatus
     from alpaca.trading.requests import GetOrdersRequest
-    pos = {p.symbol: int(float(p.qty)) for p in trading.get_all_positions() if float(p.qty)}
+    # crypto momentum (crypto_mom_paper.py) holds crypto overnight on this account by design: not a leftover
+    pos = {p.symbol: int(float(p.qty)) for p in trading.get_all_positions()
+           if float(p.qty) and "crypto" not in str(getattr(p, "asset_class", "")).lower()}
     orders = [f"{str(o.side).split('.')[-1].lower()} {o.qty} {o.symbol}"
               for o in trading.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN))]
     return pos, orders

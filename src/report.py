@@ -132,6 +132,11 @@ def day_pl(acct):
     return None if e is None or not le else e - le
 
 
+def is_crypto(sym):
+    """Crypto pairs on the intraday account (crypto momentum holds them overnight): BTC/USD or BTCUSD style."""
+    return sym.replace("/", "") in {"BTCUSD", "ETHUSD", "SOLUSD"}
+
+
 def qty_text(x):
     return num(x, 4).rstrip("0").rstrip(".") if x not in (None, "") else ""
 
@@ -245,6 +250,8 @@ def problems(day, accts, noise_rows):
                                for r in rows):
                         out.append(f"intraday: no {h}:00 check logged for {sym}")
     for p in accts.get("intraday", {}).get("positions", []):
+        if is_crypto(p.get("symbol", "")):
+            continue  # crypto momentum holds overnight on this account by design (crypto_mom_paper.py)
         out.append(f"intraday: still holding {p['qty']:g} {p['symbol']} at report time (should be flat after the close)")
     return out
 
