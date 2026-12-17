@@ -1,0 +1,43 @@
+name: meme_grad
+# WATCH-ONLY: record what graduated pump.fun coins do for 6 h after migration (PumpPortal migrations + DexScreener).
+# No trading, no keys, no secrets. Separate machine from the bot. Each run writes one new data/meme/grad/<run start>.jsonl.gz
+# at its end; open coins carry over via the small agent_memory/grad_open.json. One commit per run, at the end, of only
+# data/meme/grad, agent_memory/grad_open.json and agent_memory/grad_status.json (keeps git history small).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+concurrency:
+  group: backtest-lab-meme-grad
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install websockets
+      - name: Record graduated coins
+        run: python scripts/meme_grad.py --minutes 345
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/meme/grad agent_memory/grad_open.json agent_memory/grad_status.json; do
+            [ -e "$f" ] && git add -- "$f"
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "meme grad $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          exit 1

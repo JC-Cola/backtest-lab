@@ -105,5 +105,18 @@
     "min_interval_s": 65,
     "max_per_day": 28,
     "max_queue": 5
+  },
+  "grad": {
+    "_doc": "WATCH-ONLY recorder for graduated (migrated) coins: scripts/meme_grad.py + workflow meme_grad. No trading, no keys, never used by the bot. DexScreener samples every sample_s for track_hours after migration.",
+    "sample_s": 60,
+    "track_hours": 6,
+    "max_tracked": 600,
+    "batch": 30,
+    "max_requests_per_min": 60,
+    "give_up_no_data_min": 60,
+    "status_every_s": 300,
+    "out_dir": "data/meme/grad",
+    "open": "agent_memory/grad_open.json",
+    "status": "agent_memory/grad_status.json"
   }
 }
