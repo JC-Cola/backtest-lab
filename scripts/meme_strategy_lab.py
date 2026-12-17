@@ -283,9 +283,9 @@ def main(argv=None):
         print(f"\n=== WATCH-ONLY CHECKS on {checks['trades']} real paper trades since {checks['since']} ===")
         for r in checks["rows"]:
             print(f"{r['label']:44} would keep {r['keep']}   would skip {r['skip']}")
-    fast = fastwatch.score_files(a.trades, a.fast)
+    fast = fastwatch.score_files(a.trades, a.fast, "live" if CFG["strategy"].get("exit_prices") == "helius" else "watch")
     if fast:
-        print(f"\n=== WATCH-ONLY FASTER PRICE CHECKS (same trades) === all {fast['all']}   stop-losses {fast['stops']}   unscored {fast['unscored']}")
+        print(f"\n=== FASTER PRICE CHECKS, mode {fast['mode']} (same trades; live = slow checks, fast = ~1 s Helius) === all {fast['all']}   stop-losses {fast['stops']}   unscored {fast['unscored']}")
     if a.summary:
         tmp = a.summary + ".tmp"
         with open(tmp, "w") as f:

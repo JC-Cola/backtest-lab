@@ -836,12 +836,15 @@ function renderFast(f) {
   const box = $("fst"); f = f && typeof f === "object" && f.all && isNum(f.all.n) ? f : null;
   box.hidden = !f; if (!f || !sig(box, JSON.stringify(f))) return;
   const p = $("fstS"), ul = $("fstL"), goal = isNum(f.goal) ? f.goal : 30, pct = (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%"; p.textContent = ""; ul.textContent = "";
-  p.append("Would checking prices every second have sold better? Ember still ", el("b", "", "trades on its normal checks"), ". Judge this after " + goal + " stop-losses.");
+  const flip = f.mode === "live";     // Ember now sells on every-second prices; the rows say what the old checks would have done
+  if (flip) p.append("Ember now ", el("b", "", "sells on prices checked every second"), ". Would its old, slower checks have done better? Judge this after " + goal + " stop-losses.");
+  else p.append("Would checking prices every second have sold better? Ember still ", el("b", "", "trades on its normal checks"), ". Judge this after " + goal + " stop-losses.");
   [["Stop-losses", f.stops], ["All trades", f.all]].forEach(([name, s]) => {
     const li = el("li", ""); li.append(el("span", "ln", name));
     if (!s || !s.n || !isNum(s.fast) || !isNum(s.live)) li.append(el("span", "lv few", "waiting for trades"));
     else li.append(el("span", "lv " + (!(f.stops && f.stops.n >= goal) ? "few" : s.diff < 0 ? "dn" : "up"), pct(s.diff) + " difference"),
-      el("span", "ls", s.n + (s.n === 1 ? " trade. " : " trades. ") + "Ember averaged " + pct(s.live) + ", faster checks " + pct(s.fast) + "."));
+      el("span", "ls", s.n + (s.n === 1 ? " trade. " : " trades. ") + (flip ? "Ember averaged " + pct(s.fast) + ", old checks would have " + pct(s.live) + "."
+        : "Ember averaged " + pct(s.live) + ", faster checks " + pct(s.fast) + ".")));
     ul.append(li);
   });
 }

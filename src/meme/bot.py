@@ -12,17 +12,16 @@ import sys
 import time
 from pathlib import Path
 
-from . import holders, learned, live, rugcheck, strategy
-from .broker import (PaperBroker, Ledger, TRADE_COLS, append_csv, iso, load_state, quote_sell_pool, reconcile_trades,
-                     save_state)
-from .chain import ChainClient, Curve, RpcError, dex_pool, is_sane
+from . import exits, holders, learned, live, rugcheck, strategy
+from .broker import PaperBroker, Ledger, append_csv, iso, load_state, reconcile_trades, save_state
+from .chain import ChainClient, Curve, RpcError, is_sane
 from .common import (ROOT, Shadow, Tok, effective_cutoff_min, log, position_size_sol, read_lab, resolve_paths,  # noqa: F401 (re-exported)
                      start_bankroll_sol)
 from .feed import run_feed
 from .health import HealthMixin
 from .fastwatch import FastWatch
 from .rescale import rescale_account
-from .xbuzz import XBuzz, trade_fields
+from .xbuzz import XBuzz
 from .recorder import Recorder
 from .snapshot import LiveState, build_snapshot
 
@@ -70,7 +69,7 @@ class Bot(HealthMixin):
                                   iso(self.end), log, self.on_stop_request, stop_after_s,
                                   str(Path(paths["state"]).with_name("last_snapshot.json")))
         self.xb = XBuzz(cfg.get("xbuzz", {}), self.ledger.xbuzz_daily, self.on_xbuzz, log)    # shadow only
-        self.fast = FastWatch(cfg.get("fast", {}), self.scfg, self.fcfg, paths.get("fast", ""), paths.get("fast_usage", ""), log)   # watch-only
+        self.fast = FastWatch(cfg.get("fast", {}), self.scfg, self.fcfg, paths.get("fast", ""), paths.get("fast_usage", ""), log)   # Helius exits or watch-only
 
     def on_xbuzz(self, mint: str, res: dict) -> None:
         self.live.x_result(mint, res)
@@ -158,6 +157,7 @@ class Bot(HealthMixin):
         for sh in list(self.shadows.values()):
             self.scan_shadow(sh, curves.get(sh.tok.curve_key), now)
         self.rec.sample_all(curves, now)
+        self.fast.feed_slow(curves, now)       # Helius exits on: what these slower reads would have sold (meme_fast.csv)
 
     def scan_token(self, tok: Tok, c: Curve | None, now: float) -> None:
         if c is None:
@@ -339,6 +339,8 @@ class Bot(HealthMixin):
         if not c.complete:
             pos.last_price = c.price
         pos.peak_price = max(pos.peak_price, pos.entry_price, pos.last_price)
+        if self.fast.owns(pos.mint, now):      # fresh ~1 s Helius reads decide this exit; this loop is the fallback
+            return
         pnl = strategy.pnl_pct(pos.last_price, pos.entry_price)
         why = strategy.exit_reason(pnl, held, c.complete, self.scfg, strategy.pnl_pct(pos.peak_price, pos.entry_price))
         if why:
@@ -351,7 +353,7 @@ class Bot(HealthMixin):
         pos.closing = True
         if latency:
             await asyncio.sleep(self.fcfg["latency_s"])
-        c, fill = None, None
+        c = None
         for _ in range(3):
             try:
                 c = (await self.chain.get_curves([pos.curve_key])).get(pos.curve_key)
@@ -363,23 +365,7 @@ class Bot(HealthMixin):
             pos.closing = False
             self.ledger.bump("skips", "exit_delayed_rpc")
             return
-        if c is not None and not c.complete:
-            fill = self.broker.sell(c, pos.tokens, phantom_sol=pos.net_in)
-        if fill is None and c is not None and c.complete:
-            pool = await dex_pool(self.cfg["dexscreener"], mint)
-            if pool:
-                fill = quote_sell_pool(pool[0], pool[1], pos.tokens, self.fcfg)
-        if fill is None:      # unverified mark: account gone / graduated with no pool data / forced at shutdown
-            ref = pos.last_price * (1.0 - self.scfg["graduate_haircut_pct"] / 100.0)
-            fill = self.broker.sell(None, pos.tokens, ref, "haircut")
-        trade = self.ledger.close(mint, fill, reason, time.time())
-        trade.update(trade_fields(self.xb.results.get(mint)))
-        self.save()
-        append_csv(self.paths["trades"], TRADE_COLS, trade)
-        self.live.sold(trade, time.time())
-        self.ledger.add_equity_point(time.time(), self.ledger.liq_equity())
-        self.ledger.bump("counters", "exits")
-        log(f"SELL {trade['symbol']} {mint[:6]} {reason} [{fill.mode}] pnl={trade['pnl_sol']:+.4f} SOL ({trade['pnl_pct']:+.1f}%) held={trade['hold_s']:.0f}s cash={self.ledger.cash:.4f}")
+        await exits.settle(self, pos, c, reason, "slow")
 
     # ---- housekeeping ---------------------------------------------------------------------------------------
     def save(self) -> None:
@@ -417,7 +403,7 @@ class Bot(HealthMixin):
             f"{(self.end - self.start) / 60:.1f} min, entry cutoff in {(self.cutoff - self.start) / 60:.1f} min")
         feed_t = asyncio.create_task(run_feed(self.cfg["feed"], self.on_create, self.stop, log))
         bg = [asyncio.create_task(c) for c in (self.poll_loop(), self.rug_worker(), self.housekeeping(), self.xb.run(),
-                                                self.fast.run(lambda: self.ledger.positions))]
+                                                self.fast.run(lambda: self.ledger.positions, self.helius_exit))]
         log("xbuzz: " + (f"on ({self.xb.used_today(time.time())}/{self.xb.cfg['max_per_day']} searches used today)"
                          if self.xb.enabled else "off (no XFLUX_API_KEY)"))
         self.pub.t0 = time.monotonic()
@@ -473,6 +459,9 @@ class Bot(HealthMixin):
                     telegram.send(self.summary())
                 except Exception as e:
                     log(f"telegram skipped: {type(e).__name__}")
+
+    def helius_exit(self, pos, c: Curve, reason: str) -> None:
+        self.spawn(exits.settle(self, pos, c, reason, "helius"))
 
     def on_signal(self) -> None:
         log("signal received: saving state and exiting (open positions are kept)")

@@ -564,6 +564,7 @@ def test_live_scan_tracks_peak_and_fires_trailing_stop():
     b = meme_bot.Bot.__new__(meme_bot.Bot)
     b.scfg = {"stop_loss_pct": -40.0, "take_profit_pct": 100.0, "time_stop_min": 1, "trailing_stop_pct": 25.0}
     b.broker, b.missing, fired = broker.PaperBroker(F), {}, []
+    b.fast = type("NoHelius", (), {"owns": lambda self, m, t: False})()
     b.close_position = lambda mint, why: why
     b.spawn = fired.append
     at = lambda m: chain.Curve(30.0 * 1073000000.0 / (30.0 * m ** 0.5), 30.0 * m ** 0.5, 5e8, 30.0 * m ** 0.5 - 30.0, 1e9, False, False)

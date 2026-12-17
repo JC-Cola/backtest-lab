@@ -1,5 +1,5 @@
 {
-  "_note": "PAPER ONLY. No keys, no signing, no real orders. Strategy v8 (2026-12-17): v7 plus hot-market-only (buy only when, of this session's coins that reached 2x and whose first ten minutes ended in the last 30 min, more than 41% reached 4x; not enough coins yet = no buy). v7 (2026-12-13): v5 plus, when buying, at least 22 SOL in the coin and a price under 2.5x launch. Buy at 2-4x only if the dev holds nothing; TP +100, SL -40, 25% trailing stop, 60s max hold.",
+  "_note": "PAPER ONLY. No keys, no signing, no real orders. v8 + Helius exits (2026-12-17): sells decided on ~1 s Helius prices, slow loop as fallback. Strategy v8 (2026-12-17): v7 plus hot-market-only (buy only when, of this session's coins that reached 2x and whose first ten minutes ended in the last 30 min, more than 41% reached 4x; not enough coins yet = no buy). v7 (2026-12-13): v5 plus, when buying, at least 22 SOL in the coin and a price under 2.5x launch. Buy at 2-4x only if the dev holds nothing; TP +100, SL -40, 25% trailing stop, 60s max hold.",
   "feed": {
     "ws_url": "wss://pumpportal.fun/api/data",
     "reconnect_min_s": 1.0,
@@ -53,6 +53,7 @@
     "trailing_stop_pct": 25.0,
     "time_stop_min": 1,
     "exit_poll_s": 2.0,
+    "exit_prices": "helius",
     "graduate_haircut_pct": 30.0
   },
   "account": {
@@ -97,7 +98,7 @@
     "timeout_s": 5.0
   },
   "fast": {
-    "_doc": "WATCH-ONLY faster price checks on open trades via Helius (env HELIUS_API_KEY; off without it). Never affects a trade. Free plan: 1M requests/month, 10/s.",
+    "_doc": "~1 s price reads on open trades via Helius (env HELIUS_API_KEY; off without it), one batched getMultipleAccounts per second for all open positions. strategy.exit_prices = helius: these reads decide the paper sells (slow loop takes over after MAX_GAP_S without reads); otherwise watch-only. Free plan: 1M requests/month, 10/s.",
     "enabled": true,
     "base_url": "https://mainnet.helius-rpc.com",
     "interval_s": 1.0,

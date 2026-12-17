@@ -15,7 +15,8 @@ from .chain import Curve
 
 TRADE_COLS = ["mint", "symbol", "opened_at", "closed_at", "hold_s", "tokens", "entry_price", "exit_price", "cost_sol",
               "proceeds_sol", "pnl_sol", "pnl_pct", "reason", "exit_mode", "entry_mcap_mult",
-              "x_posts", "x_authors", "x_posts_10m", "x_status", "fill_verified"]   # X buzz shadow columns (see xbuzz.py)
+              "x_posts", "x_authors", "x_posts_10m", "x_status", "fill_verified",   # X buzz shadow columns (see xbuzz.py)
+              "exit_source"]      # which prices decided the sell: "slow" (bot price loop) or "helius" (~1 s reads); empty on old rows
 
 
 @dataclass

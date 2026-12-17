@@ -125,6 +125,7 @@ def test_score_pairs_the_same_trades():
     assert d["all"]["n"] == 3 and d["unscored"] == 2
 
 
-def test_bot_only_hands_it_a_read_of_positions():
+def test_bot_wiring_is_small():
     src = (Path(__file__).resolve().parent.parent / "src" / "meme" / "bot.py").read_text()
-    assert src.count("self.fast") == 2 and "self.fast.run(lambda: self.ledger.positions)" in src
+    assert src.count("self.fast") == 4 and "self.fast.run(lambda: self.ledger.positions, self.helius_exit)" in src
+    assert "self.fast.owns(pos.mint, now)" in src and "self.fast.feed_slow(curves, now)" in src
