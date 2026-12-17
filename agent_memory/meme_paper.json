@@ -18,17 +18,17 @@
   "max_drawdown_pct": 0.0,
   "equity_peak": 17.407412,
   "rejects": {
-   "overextended": 3,
+   "overextended": 6,
    "rugcheck_error": 2,
-   "rugcheck_incomplete": 13
+   "rugcheck_incomplete": 30
   },
   "skips": {
-   "curve_anomaly": 8,
-   "mayhem_mode": 354
+   "curve_anomaly": 21,
+   "mayhem_mode": 470
   },
   "counters": {
-   "candidates": 18,
-   "tokens_seen": 492
+   "candidates": 38,
+   "tokens_seen": 925
   }
  },
  "internal": {
@@ -147,9 +147,309 @@
   [
    1797517085,
    17.407412
+  ],
+  [
+   1797517145,
+   17.407412
+  ],
+  [
+   1797517205,
+   17.407412
+  ],
+  [
+   1797517266,
+   17.407412
+  ],
+  [
+   1797517326,
+   17.407412
+  ],
+  [
+   1797517386,
+   17.407412
+  ],
+  [
+   1797517446,
+   17.407412
+  ],
+  [
+   1797517506,
+   17.407412
+  ],
+  [
+   1797517566,
+   17.407412
+  ],
+  [
+   1797517626,
+   17.407412
+  ],
+  [
+   1797517686,
+   17.407412
+  ],
+  [
+   1797517746,
+   17.407412
+  ],
+  [
+   1797517806,
+   17.407412
+  ],
+  [
+   1797517866,
+   17.407412
+  ],
+  [
+   1797517926,
+   17.407412
+  ],
+  [
+   1797517986,
+   17.407412
+  ],
+  [
+   1797518046,
+   17.407412
+  ],
+  [
+   1797518106,
+   17.407412
+  ],
+  [
+   1797518166,
+   17.407412
+  ],
+  [
+   1797518226,
+   17.407412
+  ],
+  [
+   1797518286,
+   17.407412
+  ],
+  [
+   1797518346,
+   17.407412
+  ],
+  [
+   1797518407,
+   17.407412
+  ],
+  [
+   1797518467,
+   17.407412
+  ],
+  [
+   1797518527,
+   17.407412
+  ],
+  [
+   1797518587,
+   17.407412
+  ],
+  [
+   1797518647,
+   17.407412
+  ],
+  [
+   1797518707,
+   17.407412
+  ],
+  [
+   1797518767,
+   17.407412
+  ],
+  [
+   1797518827,
+   17.407412
+  ],
+  [
+   1797518887,
+   17.407412
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "Lattice",
+   "mint": "6XGhsvNLgwsau1FWtvzeWSF8FTCCCkZWTfiN4RL3st3R",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:48:22Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "Truffle",
+   "mint": "BDokGyUhJdHRHpMJaPZGHPNdgPYCyxuPdYEa931fpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:47:14Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "HCLAUS",
+   "mint": "Cnjzt3QmhDNhtBcfnDp8FgzTvsGNYe4phCHSadb7pump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:46:18Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "MEME INC",
+   "mint": "B1BC47U2pZwfdhEt7q8jNvLLFuP1x7PHBhf9rspGpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:45:50Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "SLOP",
+   "mint": "BMwsM6zQR4Wwpruas1GEYcAcsxPpvzDYJfjt6pnopump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:41:44Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -43.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "Netaninu",
+   "mint": "9L7GLpQvCAMPk5sYnoSiQmrTzxQLCqzpXcKSgbCmpump",
+   "reason": "overextended",
+   "at": "2026-12-17T14:40:35Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 13.9
+  },
+  {
+   "kind": "reject",
+   "symbol": "BUN",
+   "mint": "AWW6QWzSkxXGQ4LmNmZNSw356FsgTTYosexWY89Ppump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:38:58Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -47.1
+  },
+  {
+   "kind": "reject",
+   "symbol": "LUMIO",
+   "mint": "52WmCgPEAmww3E4tzxgBa3tzZv1APtoXeFQYgdBKpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:37:38Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -56.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "Sigil",
+   "mint": "GYaShSP59SyaSrZfZsGVeN7cRSeQzj72B4i7RvWR5WRh",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:35:36Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -80.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "SHUKHOV",
+   "mint": "CQ6QA3mbA73yxs7uB9Bt3fhjxdaprexdCa16EcBbpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:34:26Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -51.7
+  },
+  {
+   "kind": "reject",
+   "symbol": "PEPE",
+   "mint": "4YAnQBMgGC8exjXoLQQB4xVsHKLSWjhtW6hAirVmpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:33:32Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -75.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "MOLBIO",
+   "mint": "6TS4t3KtND2suJS2TMV4Y5PwVFpWXZXtxk8rcrgZpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:32:34Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -48.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "AIHUB",
+   "mint": "6pYbgZMmrZecjv3fjS9ev3bsLR4MVqPkYAK8caNNpump",
+   "reason": "overextended",
+   "at": "2026-12-17T14:32:07Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -26.9
+  },
+  {
+   "kind": "reject",
+   "symbol": "ANIMEPAD",
+   "mint": "G6nRB6SG1xoZfZWNAYngxBUkzLda17AbCSeByC6DERtX",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:31:20Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": 50.1
+  },
+  {
+   "kind": "reject",
+   "symbol": "SHIB",
+   "mint": "Bx1ZrrqsJSN3FU6KtaFyTjEWHnu9fkFSNcnxhxFNpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:30:42Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -46.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "DKR",
+   "mint": "Dp7CZi2xfQkmatqxSC4XyjGhWdg4T5du4AR245m8pump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:29:18Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": 33.2
+  },
+  {
+   "kind": "reject",
+   "symbol": "PEPE",
+   "mint": "69NNXU7K379TLRAXARfDku9uXnEwbF1jkUc4FCaRpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:29:04Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -48.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "nipples",
+   "mint": "F1iV64DRDSsnQhLjp1zpSizXAkKqrxKHT5V1fX8Vpump",
+   "reason": "overextended",
+   "at": "2026-12-17T14:20:13Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": -73.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "AI",
+   "mint": "8y4rWWe2qTJqx3jhfGDbMThrr5TwZE5fwnHvChBzpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:20:09Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -70.4
+  },
+  {
+   "kind": "reject",
+   "symbol": "nipples",
+   "mint": "J7zkofrCbyrBN5pCb6V55wVMgPUGbyBz86dnjcbpump",
+   "reason": "rugcheck_incomplete",
+   "at": "2026-12-17T14:19:29Z",
+   "note": "skipped \u00b7 RugCheck data incomplete",
+   "after_5m_pct": -77.7
+  },
   {
    "kind": "reject",
    "symbol": "HOLDMAS",
@@ -157,7 +457,7 @@
    "reason": "rugcheck_incomplete",
    "at": "2026-12-17T14:17:37Z",
    "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": null
+   "after_5m_pct": 36.1
   },
   {
    "kind": "reject",
@@ -166,7 +466,7 @@
    "reason": "rugcheck_error",
    "at": "2026-12-17T14:16:25Z",
    "note": "skipped \u00b7 RugCheck unavailable",
-   "after_5m_pct": null
+   "after_5m_pct": -62.4
   },
   {
    "kind": "reject",
@@ -175,7 +475,7 @@
    "reason": "overextended",
    "at": "2026-12-17T14:15:21Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": null
+   "after_5m_pct": -78.6
   },
   {
    "kind": "reject",
@@ -184,7 +484,7 @@
    "reason": "rugcheck_incomplete",
    "at": "2026-12-17T14:14:51Z",
    "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": null
+   "after_5m_pct": -19.4
   },
   {
    "kind": "reject",
@@ -193,7 +493,7 @@
    "reason": "rugcheck_incomplete",
    "at": "2026-12-17T14:14:13Z",
    "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": null
+   "after_5m_pct": -53.2
   },
   {
    "kind": "reject",
@@ -239,78 +539,6 @@
    "at": "2026-12-17T14:06:11Z",
    "note": "skipped \u00b7 RugCheck data incomplete",
    "after_5m_pct": -29.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "WARS",
-   "mint": "G9BeMzxrZnvseC4VGnUjWWeLUsNrUQPUmXgSHH2epump",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T14:05:37Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": -11.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "BNI",
-   "mint": "7cLxF8AqnfYNK4XNmyWrSHom81a8C2K7oEzbkfa2pump",
-   "reason": "overextended",
-   "at": "2026-12-17T14:05:24Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -71.3
-  },
-  {
-   "kind": "reject",
-   "symbol": "VIRTUNE",
-   "mint": "AiXbfgcyuh5HXGuSRm1SLDYafVuoPEqcJP2mauqPpump",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T14:04:55Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": -55.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "GITHUB",
-   "mint": "7dbxcXvTfSQ3yVCQKtto6kXzJSUwbP3U3jFBXa59pump",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T14:02:05Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": -70.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "NVIDIA",
-   "mint": "CxB8yedJpafb4ntodqrUYN8pif5c1EwiqckTKPF4PJNm",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T13:57:39Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": 341.9
-  },
-  {
-   "kind": "reject",
-   "symbol": "PURPLE",
-   "mint": "2xWpYasnctUfSsfrmiRYm4onGp4DADRpjqZa7s2Rpump",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T13:57:27Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": 20.0
-  },
-  {
-   "kind": "reject",
-   "symbol": "Famelack",
-   "mint": "3AuX7VPuTeZC22bRgCBApoTgh9cMHJdgmo1uEE9oshE6",
-   "reason": "rugcheck_error",
-   "at": "2026-12-17T13:56:37Z",
-   "note": "skipped \u00b7 RugCheck unavailable",
-   "after_5m_pct": -31.9
-  },
-  {
-   "kind": "reject",
-   "symbol": "STP",
-   "mint": "HrMAyvWyTmSALFdKKx3XNELMEDLrCmyfFB1VUsReNzGd",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T13:55:09Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": -65.1
   }
  ],
  "xbuzz_daily": {
@@ -318,5 +546,5 @@
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-17T14:19:05Z"
+ "updated_at": "2026-12-17T14:49:07Z"
 }
