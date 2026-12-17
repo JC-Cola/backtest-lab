@@ -1594,7 +1594,7 @@ The negative 1.0 percent alpha over the five-day window aligns with our neutral 
 
 <!-- ENTRY_END -->
 
-[2026-12-08 | SPY | Hold | pending]
+[2026-12-08 | SPY | Hold | -3.9% | +0.0% | 5d | resolved:2026-12-16]
 
 DECISION:
 **Rating**: Hold
@@ -1607,9 +1607,12 @@ DECISION:
 
 **Time Horizon**: 1-3 months
 
+REFLECTION:
+The five-day alpha of plus zero percent alongside a raw return of minus 3.9 percent indicates a flat relative performance during a broader market drawdown, though this window is far too short to judge a multi-month thesis. This brief period supports the defensive stance and the warning regarding elevated whipsaw risk driven by high volatility below the key moving averages. Future analyses should incorporate tighter short-term volatility stops when initiating neutral holds in corrective regimes.
+
 <!-- ENTRY_END -->
 
-[2026-12-08 | QQQ | Overweight | pending]
+[2026-12-08 | QQQ | Overweight | -2.3% | +1.7% | 5d | resolved:2026-12-16]
 
 DECISION:
 **Rating**: Overweight
@@ -1622,9 +1625,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +1.7% despite a -2.3% raw return demonstrates relative outperformance against a falling market, though this short window is insufficient to judge a 3-to-6-month tactical thesis. This initial resilience supports the view that mega-cap valuation support could act as a viable floor during broader market drawdowns. Future analyses should explicitly incorporate short-term beta sensitivity to better time phased entries when initiating positions in structural downtrends.
+
 <!-- ENTRY_END -->
 
-[2026-12-08 | NVDA | Overweight | pending]
+[2026-12-08 | NVDA | Overweight | -7.2% | -3.2% | 5d | resolved:2026-12-16]
 
 DECISION:
 **Rating**: Overweight
@@ -1637,9 +1643,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of -3.2% and raw decline of -7.2% show an immediate continuation of downside momentum, though this window is far too short to judge a 3-6 month thesis. This initial drop undercuts the argument for a near-term statistical exhaustion point, validating the historical risk of catching falling knives in high-beta downtrends. Future analyses must require a confirmed daily reversal candle rather than relying purely on oversold RSI and Bollinger Band alignments to time entries.
+
 <!-- ENTRY_END -->
 
-[2026-12-08 | JKHY | Hold | pending]
+[2026-12-08 | JKHY | Hold | -8.4% | -4.5% | 5d | resolved:2026-12-16]
 
 DECISION:
 **Rating**: Hold
@@ -1652,9 +1661,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of minus 4.5 percent validates the immediate directional call to pause capital allocation, though this short window remains insufficient to judge the broader three to six month thesis. This sharp pullback directly supports the institutional distribution argument and the decision to avoid catching a falling knife ahead of the 200-day moving average. Future analyses must incorporate downside velocity metrics more aggressively to time entries closer to ultimate support levels rather than initial technical breakdowns.
+
 <!-- ENTRY_END -->
 
-[2026-12-08 | FTNT | Overweight | pending]
+[2026-12-08 | FTNT | Overweight | -1.0% | +3.0% | 5d | resolved:2026-12-16]
 
 DECISION:
 **Rating**: Overweight
@@ -1666,6 +1678,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of plus 3.0 percent outperformed the broader market despite a negative raw return of 1.0 percent, though this ultra-short window remains far too brief to judge a three-to-six-month thesis. This relative resilience validates the tactical decision to scale into the position rather than deploying full capital into a technically overextended asset. Future analyses should prioritize explicit volatility-adjusted entry thresholds when scaling into overbought names.
 
 <!-- ENTRY_END -->
 
@@ -2114,6 +2129,81 @@ DECISION:
 **Investment Thesis**: The investment case is anchored in the fundamental transformation of the business, specifically the divestiture of non-core assets generating $2.2 billion in cash, which fuels a $1.7 billion share buyback program. This capital allocation strategy establishes a firm valuation floor and signals management's confidence, outweighing near-term noise regarding revenue timing shifts. While the conservative analyst correctly notes the stock's positioning below the 200-day moving average, the neutral and aggressive arguments regarding the underlying $706.8 million in free cash flow and the successful volume-backed breakout above the 10-day EMA ($55.48) present a stronger case for immediate entry. This thesis would be invalidated if the stock fails to hold the $51.30 support level, indicating that the restructuring catalyst is insufficient to overcome the broader technical downtrend.
 
 **Price Target**: 56.79
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-17 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position size and avoid new capital deployment. Monitor the 200-day SMA at $733.66 as the key trigger for potential trend reversal, while using the recent support floor of $688.57 as a strict defensive stop-loss level. The current 3-6 month outlook requires patience until the structural overhead resistance is decisively cleared.
+
+**Investment Thesis**: The decision to 'Hold' is based on the neutral analyst's assessment, which correctly identifies that the current market environment for SPY is caught between conflicting technical forces. While the aggressive camp correctly notes a mean-reversion move reclaiming the 10-period EMA ($710.35) and Bollinger middle band, this is insufficient to negate the structural damage confirmed by the index trading below the 50-day SMA ($742.93) and 200-day SMA ($733.66). The high Average True Range of $13.65 indicates significant volatility, which justifies avoiding new, unhedged capital allocation until the index provides confirmation of a regime change by clearing these major averages. The negative MACD reading further supports the conservative view that this is likely a relief bounce rather than a new bull cycle. This stance will shift to 'Overweight' if SPY achieves a sustained close above the 200-day SMA, or to 'Underweight' if the support at $688.57 fails.
+
+**Price Target**: 733.66
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-17 | QQQ | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position sizing with no new capital deployment while QQQ trades between the 10-day EMA support ($646.30) and the 200-day SMA resistance ($686.00). Wait for a decisive daily close above $686.00 to shift to an Overweight stance, or a breach below $646.30 to trim exposure and mitigate volatility risk.
+
+**Investment Thesis**: The debate highlights a technical standoff where short-term momentum is capped by significant structural overhead. While the aggressive case notes the reclamation of the 10-day EMA ($646.30) and upcoming passive inflows from Anthropic's index inclusion, these positives are neutralized by the conservative and neutral concerns regarding persistent AI capex fatigue and the lack of a rate-cut tailwind in 2026. The index remains trapped beneath both the 50-day ($679.53) and 200-day ($686.00) SMAs, which historically act as institutional sell zones. Given the high ATR of $18.02, initiating new positions or aggressively increasing exposure before these major resistance levels are cleared introduces unacceptable whipsaw risk. This 'Hold' stance will be reassessed if QQQ demonstrates the strength to sustain a breakout above the 200-day SMA, confirming renewed institutional accumulation.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-17 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a 2.5% core position in NVDA, utilizing a tiered entry strategy to mitigate high ATR volatility rather than an aggressive full-sized deployment. Maintain a firm stop-loss below the 119.22 technical floor. Scaling into full exposure is contingent on the price reclaiming intermediate resistance levels, ensuring structural price stabilization precedes further conviction.
+
+**Investment Thesis**: The investment thesis reconciles NVDA's compelling fundamental valuation—specifically its forward P/E of 8.29 and immense cash flow—with the cautionary reality of persistent institutional distribution and regulatory headwinds. While the fundamental case is strong, historical portfolio performance confirms that entering high-beta assets during structural downtrends, even at perceived RSI exhaustion points, carries a high risk of immediate negative alpha. Adopting the neutral analyst's recommendation to scale in with a 2.5% position allows us to participate in the volume-backed 119.22 support bounce while insulating the portfolio from the volatility associated with failing moving averages. This thesis is invalidated if the price decisively breaks the 119.22 floor, indicating that systemic selling pressure has overwhelmed the valuation-based support.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-17 | TKO | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position with a neutral stance due to conflicting signals between strong momentum and extended valuations. Avoid adding new capital at the $210.54 level, and manage downside risk with a stop-loss anchored near the $176.90 level to account for current volatility.
+
+**Investment Thesis**: The bullish case for TKO is supported by robust fundamentals, including an $832 million free cash flow, healthy operating margins, and technical strength with the price remaining above critical moving averages and an RSI of 58.27. However, these factors are currently offset by a prohibitive forward P/E approaching 48 and consistent insider selling, which suggests the market is pricing in significant future growth while ignoring near-term headline risks such as the denied F1 acquisition. We maintain a 'Hold' as the stock lacks a compelling entry edge at current levels, choosing to wait for a deeper consolidation toward the $190 range or improved risk-adjusted valuation metrics before scaling further. We will reconsider the thesis if the price breaks below the $176.90 support level, signaling a fundamental momentum shift.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-17 | HOOD | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a long position at 2.5% of the portfolio to balance fundamental value against elevated technical volatility. Scale into the remaining 2.5% only upon a confirmed breakout above the 50-day moving average ($81.88). Utilize a stop-loss at $67.88 to protect against the significant downside risks associated with the stock's current sub-trend positioning.
+
+**Investment Thesis**: The investment thesis is anchored in the disconnect between HOOD's fundamental growth profile and its current market valuation. The PEG ratio of 0.34, coupled with triple-digit revenue and income growth, suggests the equity is significantly undervalued despite macro headwinds. While the conservative and neutral analysts rightfully point to the 50 and 200 SMA overhead resistance as significant hurdles, the aggressive case is bolstered by concrete institutional catalysts, including Director Meyer Malka’s $15 million insider purchase and the firm's expanding financial infrastructure. The decision to rate as Overweight rather than Buy reflects a compromise between the aggressive bull case and the conservative warnings regarding volatility; a full 5% allocation is deemed too risky given the high debt-to-equity ratio and crypto-cycle sensitivity. A breakout above the 50-day moving average ($81.88) would serve as the primary signal to increase conviction and scale to a full position.
+
+**Price Target**: 87.0
 
 **Time Horizon**: 3-6 months
 

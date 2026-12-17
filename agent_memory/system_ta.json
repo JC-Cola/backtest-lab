@@ -1661,6 +1661,116 @@
    "rationale": "dropped off tonight's watchlist: position closed at the next open",
    "horizon": null,
    "source": "rotation"
+  },
+  {
+   "id": "2026-12-17|SPY",
+   "date": "2026-12-17",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position size and avoid new capital deployment. Monitor the 200-day SMA at $733.66 as the key trigger for potential trend reversal, while using the recent support floor of $688.57 as a strict defensive stop-loss level. The current 3-6 month outlook requires patience until the structural overhead resistance is decisively cleared.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-17|QQQ",
+   "date": "2026-12-17",
+   "symbol": "QQQ",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position sizing with no new capital deployment while QQQ trades between the 10-day EMA support ($646.30) and the 200-day SMA resistance ($686.00). Wait for a decisive daily close above $686.00 to shift to an Overweight stance, or a breach below $646.30 to trim exposure and mitigate volatility risk.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-17|NVDA",
+   "date": "2026-12-17",
+   "symbol": "NVDA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a 2.5% core position in NVDA, utilizing a tiered entry strategy to mitigate high ATR volatility rather than an aggressive full-sized deployment. Maintain a firm stop-loss below the 119.22 technical floor. Scaling into full exposure is contingent on the price reclaiming intermediate resistance levels, ensuring structural price stabilization precedes further conviction.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-17|TKO",
+   "date": "2026-12-17",
+   "symbol": "TKO",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position with a neutral stance due to conflicting signals between strong momentum and extended valuations. Avoid adding new capital at the $210.54 level, and manage downside risk with a stop-loss anchored near the $176.90 level to account for current volatility.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-17|HOOD",
+   "date": "2026-12-17",
+   "symbol": "HOOD",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a long position at 2.5% of the portfolio to balance fundamental value against elevated technical volatility. Scale into the remaining 2.5% only upon a confirmed breakout above the 50-day moving average ($81.88). Utilize a stop-loss at $67.88 to protect against the significant downside risks associated with the stock's current sub-trend positioning.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-17|BMY",
+   "date": "2026-12-17",
+   "symbol": "BMY",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-17|CRWD",
+   "date": "2026-12-17",
+   "symbol": "CRWD",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-17|NBIS",
+   "date": "2026-12-17",
+   "symbol": "NBIS",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-17|PANW",
+   "date": "2026-12-17",
+   "symbol": "PANW",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-17|TSLA",
+   "date": "2026-12-17",
+   "symbol": "TSLA",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-17|UNH",
+   "date": "2026-12-17",
+   "symbol": "UNH",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
   }
  ],
  "runs": [
@@ -1979,50 +2089,62 @@
    },
    "calls": 89,
    "seconds": 454
+  },
+  {
+   "date": "2026-12-17",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Hold",
+    "NVDA": "Overweight",
+    "TKO": "Hold",
+    "HOOD": "Overweight"
+   },
+   "calls": 91,
+   "seconds": 445
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-16"
+  "last_ok": "2026-12-17"
  },
  "shadow": {
-  "equity": 24936.19,
+  "equity": 25532.87,
   "positions": [
-   {
-    "symbol": "BMY",
-    "side": "short",
-    "qty": -45.0798,
-    "avg_price": 54.2092,
-    "price": 53.42,
-    "value": -2408.16,
-    "pl": 35.57,
-    "pl_pct": 0.01456,
-    "entry_date": "2026-12-15",
-    "rating": "Underweight",
-    "rationale": "Maintain a defensive, reduced exposure position of 0.5x standard allocation. Avoid initiating aggressive new short positions at current technical exhaustion levels, as excessive volatility risks a mean-reversion squeeze, but do not add to long exposure due to fundamental pipeline impairments."
-   },
    {
     "symbol": "CRWD",
     "side": "long",
     "qty": 11.0194,
     "avg_price": 230.9362,
-    "price": 235.05,
-    "value": 2590.11,
-    "pl": 45.33,
-    "pl_pct": 0.01781,
+    "price": 241.13,
+    "value": 2657.11,
+    "pl": 112.33,
+    "pl_pct": 0.04414,
     "entry_date": "2026-12-01",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5% to 0.75% portfolio allocation at current levels (~$235.24). Place a firm stop-loss at $204.0 to account for volatility, and scale into the full position only upon a confirmed breakout above the 50 SMA resistance at $244.63."
+   },
+   {
+    "symbol": "JBL",
+    "side": "long",
+    "qty": 8.5584,
+    "avg_price": 291.4233,
+    "price": 308.16,
+    "value": 2637.36,
+    "pl": 143.24,
+    "pl_pct": 0.05743,
+    "entry_date": "2026-12-17",
+    "rating": "Overweight",
+    "rationale": "Initiate an Overweight position in JBL by layering capital to manage high ATR volatility and technical overextension. Deploy 50% of the target allocation at current levels and utilize limit orders to scale into the remaining 50% on pullbacks toward the $260-$270 support zone."
    },
    {
     "symbol": "NBIS",
     "side": "long",
     "qty": 20.951,
     "avg_price": 123.4797,
-    "price": 93.345,
-    "value": 1955.67,
-    "pl": -631.35,
-    "pl_pct": -0.24405,
+    "price": 102.3,
+    "value": 2143.29,
+    "pl": -443.74,
+    "pl_pct": -0.17152,
     "entry_date": "2026-11-13",
     "rating": "Overweight",
     "rationale": "Initiate a 0.5x position in NBIS at current levels near $128.64 to capture the oversold bounce. Limit downside with a stop-loss at $110.00, acknowledging the high Average True Range, and look to scale to a full 1.0x position only if the stock sustains support above $118.94. Monitor quarterly CapEx efficiency as the primary indicator for long-term thesis viability."
@@ -2032,10 +2154,10 @@
     "side": "long",
     "qty": 19.5908,
     "avg_price": 130.7161,
-    "price": 123.06,
-    "value": 2410.84,
-    "pl": -149.99,
-    "pl_pct": -0.05857,
+    "price": 137.785,
+    "value": 2699.32,
+    "pl": 138.48,
+    "pl_pct": 0.05408,
     "entry_date": "2026-12-08",
     "rating": "Overweight",
     "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -2045,10 +2167,10 @@
     "side": "long",
     "qty": 7.0696,
     "avg_price": 355.7261,
-    "price": 455.165,
-    "value": 3217.83,
-    "pl": 702.99,
-    "pl_pct": 0.27954,
+    "price": 465.83,
+    "value": 3293.23,
+    "pl": 778.39,
+    "pl_pct": 0.30952,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a long position in PANW with a 0.5% to 0.75% portfolio allocation, utilizing the current market price near $339.92. Manage risk by placing a tight stop-loss near the recent swing lows around $309-$311 rather than the distant 200 SMA, ensuring disciplined exposure while the stock works to reclaim the 50-day moving average."
@@ -2058,10 +2180,10 @@
     "side": "short",
     "qty": -3.9464,
     "avg_price": 633.6632,
-    "price": 639.02,
-    "value": -2521.83,
-    "pl": -21.14,
-    "pl_pct": -0.00845,
+    "price": 667.54,
+    "value": -2634.38,
+    "pl": -133.69,
+    "pl_pct": -0.05346,
     "entry_date": "2026-12-11",
     "rating": "Underweight",
     "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -2071,23 +2193,36 @@
     "side": "short",
     "qty": -3.4864,
     "avg_price": 707.4885,
-    "price": 696.11,
-    "value": -2426.92,
-    "pl": 39.67,
-    "pl_pct": 0.01608,
+    "price": 719.07,
+    "value": -2506.97,
+    "pl": -40.38,
+    "pl_pct": -0.01637,
     "entry_date": "2026-12-14",
     "rating": "Underweight",
     "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
+   },
+   {
+    "symbol": "TRMB",
+    "side": "long",
+    "qty": 44.8372,
+    "avg_price": 55.6261,
+    "price": 56.39,
+    "value": 2528.37,
+    "pl": 34.25,
+    "pl_pct": 0.01373,
+    "entry_date": "2026-12-17",
+    "rating": "Overweight",
+    "rationale": "Initiate an overweight position on TRMB given the combination of robust free cash flow, significant buybacks, and a pivot toward a higher-margin software model. Enter near $55.00 with a stop-loss at $51.30 to manage volatility, sizing the position at 1.5x standard allocation to capitalize on the structural value realization."
    },
    {
     "symbol": "TSLA",
     "side": "short",
     "qty": -7.1162,
     "avg_price": 359.718,
-    "price": 363.5,
-    "value": -2586.74,
-    "pl": -26.91,
-    "pl_pct": -0.01051,
+    "price": 375.86,
+    "value": -2674.69,
+    "pl": -114.87,
+    "pl_pct": -0.04487,
     "entry_date": "2026-12-08",
     "rating": "Underweight",
     "rationale": "Reduce current TSLA exposure by 25-50% to mitigate risks associated with the recent structural breakdown. Tighten risk management by placing a stop-loss just below the $368.12 level. Avoid new capital commitments until the stock demonstrates a confirmed base and regains key moving averages."
@@ -2097,10 +2232,10 @@
     "side": "long",
     "qty": 7.1163,
     "avg_price": 353.3907,
-    "price": 338.96,
-    "value": 2412.14,
-    "pl": -102.69,
-    "pl_pct": -0.04083,
+    "price": 349.03,
+    "value": 2483.8,
+    "pl": -31.03,
+    "pl_pct": -0.01234,
     "entry_date": "2026-11-19",
     "rating": "Overweight",
     "rationale": "Initiate a staggered long position in UNH to capture fundamental value during this liquidity-driven dislocation. Deploy half of the target 5% allocation at current levels (~$349) and reserve the remainder for accumulation upon signs of price consolidation or if the stock probes support at $325. Maintain a firm stop-loss below $325 to manage exposure to the ongoing technical breakdown and regulatory volatility."
@@ -2109,45 +2244,51 @@
   "pending": [
    {
     "symbol": "BMY",
-    "signal_date": "2026-12-16",
+    "signal_date": "2026-12-17",
     "rating": "Exit",
     "target": 0.0
    },
    {
-    "symbol": "HBAN",
-    "signal_date": "2026-12-16",
+    "symbol": "CRWD",
+    "signal_date": "2026-12-17",
     "rating": "Exit",
     "target": 0.0
    },
    {
-    "symbol": "JBL",
-    "signal_date": "2026-12-16",
+    "symbol": "HOOD",
+    "signal_date": "2026-12-17",
     "rating": "Overweight",
     "target": 0.1
+   },
+   {
+    "symbol": "NBIS",
+    "signal_date": "2026-12-17",
+    "rating": "Exit",
+    "target": 0.0
    },
    {
     "symbol": "NVDA",
-    "signal_date": "2026-12-16",
+    "signal_date": "2026-12-17",
     "rating": "Overweight",
     "target": 0.1
    },
    {
-    "symbol": "QQQ",
-    "signal_date": "2026-12-16",
-    "rating": "Underweight",
-    "target": -0.1
-   },
-   {
-    "symbol": "SHOP",
-    "signal_date": "2026-12-16",
+    "symbol": "PANW",
+    "signal_date": "2026-12-17",
     "rating": "Exit",
     "target": 0.0
    },
    {
-    "symbol": "TRMB",
-    "signal_date": "2026-12-16",
-    "rating": "Overweight",
-    "target": 0.1
+    "symbol": "TSLA",
+    "signal_date": "2026-12-17",
+    "rating": "Exit",
+    "target": 0.0
+   },
+   {
+    "symbol": "UNH",
+    "signal_date": "2026-12-17",
+    "rating": "Exit",
+    "target": 0.0
    }
   ],
   "trades": [
@@ -2870,6 +3011,21 @@
     "rationale": "Initiate an Overweight position by scaling in with 0.5x to 1x of standard allocation, avoiding a full commitment at current breakout levels to manage entry risk. Use a trailing stop-loss near $141.80 to mitigate volatility exposure while capturing momentum from the recent $2 trillion GMV milestone.",
     "exit_reason": "exit",
     "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "BMY",
+    "side": "short",
+    "qty": 45.0798,
+    "entry_date": "2026-12-15",
+    "entry_px": 54.2092,
+    "exit_date": "2026-12-17",
+    "exit_px": 53.1906,
+    "pnl": 45.43,
+    "pnl_pct": 1.859,
+    "rating": "Underweight",
+    "rationale": "Maintain a defensive, reduced exposure position of 0.5x standard allocation. Avoid initiating aggressive new short positions at current technical exhaustion levels, as excessive volatility risks a mean-reversion squeeze, but do not add to long exposure due to fundamental pipeline impairments.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
    }
   ],
   "calendar": [
@@ -3028,16 +3184,22 @@
     "pl": 320.25,
     "pct": 1.301,
     "equity": 24936.19
+   },
+   {
+    "date": "2026-12-17",
+    "pl": 596.68,
+    "pct": 2.393,
+    "equity": 25532.87
    }
   ],
   "stats": {
-   "total_pct": -0.255,
+   "total_pct": 2.131,
    "max_dd_pct": -9.002,
-   "sharpe": 0.107,
-   "trades": 48,
-   "win_rate": 0.375,
-   "days": 26,
-   "equity": 24936.19
+   "sharpe": 0.71,
+   "trades": 49,
+   "win_rate": 0.388,
+   "days": 27,
+   "equity": 25532.87
   }
  },
  "orders_log": [
@@ -3765,47 +3927,47 @@
    "status": "accepted"
   }
  ],
- "generated": "2026-12-16T22:39:19+00:00",
+ "generated": "2026-12-17T22:38:58+00:00",
  "start_equity": 25000.0,
- "equity": 24936.19,
- "cash": 22293.24,
+ "equity": 25532.87,
+ "cash": 14906.44,
  "last_equity": 23118.33,
  "positions": [
-  {
-   "symbol": "BMY",
-   "side": "short",
-   "qty": -45.0798,
-   "avg_price": 54.2092,
-   "price": 53.42,
-   "value": -2408.16,
-   "pl": 35.57,
-   "pl_pct": 0.01456,
-   "entry_date": "2026-12-15",
-   "rating": "Underweight",
-   "rationale": "Maintain a defensive, reduced exposure position of 0.5x standard allocation. Avoid initiating aggressive new short positions at current technical exhaustion levels, as excessive volatility risks a mean-reversion squeeze, but do not add to long exposure due to fundamental pipeline impairments."
-  },
   {
    "symbol": "CRWD",
    "side": "long",
    "qty": 11.0194,
    "avg_price": 230.9362,
-   "price": 235.05,
-   "value": 2590.11,
-   "pl": 45.33,
-   "pl_pct": 0.01781,
+   "price": 241.13,
+   "value": 2657.11,
+   "pl": 112.33,
+   "pl_pct": 0.04414,
    "entry_date": "2026-12-01",
    "rating": "Overweight",
    "rationale": "Initiate a 0.5% to 0.75% portfolio allocation at current levels (~$235.24). Place a firm stop-loss at $204.0 to account for volatility, and scale into the full position only upon a confirmed breakout above the 50 SMA resistance at $244.63."
+  },
+  {
+   "symbol": "JBL",
+   "side": "long",
+   "qty": 8.5584,
+   "avg_price": 291.4233,
+   "price": 308.16,
+   "value": 2637.36,
+   "pl": 143.24,
+   "pl_pct": 0.05743,
+   "entry_date": "2026-12-17",
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position in JBL by layering capital to manage high ATR volatility and technical overextension. Deploy 50% of the target allocation at current levels and utilize limit orders to scale into the remaining 50% on pullbacks toward the $260-$270 support zone."
   },
   {
    "symbol": "NBIS",
    "side": "long",
    "qty": 20.951,
    "avg_price": 123.4797,
-   "price": 93.345,
-   "value": 1955.67,
-   "pl": -631.35,
-   "pl_pct": -0.24405,
+   "price": 102.3,
+   "value": 2143.29,
+   "pl": -443.74,
+   "pl_pct": -0.17152,
    "entry_date": "2026-11-13",
    "rating": "Overweight",
    "rationale": "Initiate a 0.5x position in NBIS at current levels near $128.64 to capture the oversold bounce. Limit downside with a stop-loss at $110.00, acknowledging the high Average True Range, and look to scale to a full 1.0x position only if the stock sustains support above $118.94. Monitor quarterly CapEx efficiency as the primary indicator for long-term thesis viability."
@@ -3815,10 +3977,10 @@
    "side": "long",
    "qty": 19.5908,
    "avg_price": 130.7161,
-   "price": 123.06,
-   "value": 2410.84,
-   "pl": -149.99,
-   "pl_pct": -0.05857,
+   "price": 137.785,
+   "value": 2699.32,
+   "pl": 138.48,
+   "pl_pct": 0.05408,
    "entry_date": "2026-12-08",
    "rating": "Overweight",
    "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -3828,10 +3990,10 @@
    "side": "long",
    "qty": 7.0696,
    "avg_price": 355.7261,
-   "price": 455.165,
-   "value": 3217.83,
-   "pl": 702.99,
-   "pl_pct": 0.27954,
+   "price": 465.83,
+   "value": 3293.23,
+   "pl": 778.39,
+   "pl_pct": 0.30952,
    "entry_date": "2026-11-19",
    "rating": "Overweight",
    "rationale": "Initiate a long position in PANW with a 0.5% to 0.75% portfolio allocation, utilizing the current market price near $339.92. Manage risk by placing a tight stop-loss near the recent swing lows around $309-$311 rather than the distant 200 SMA, ensuring disciplined exposure while the stock works to reclaim the 50-day moving average."
@@ -3841,10 +4003,10 @@
    "side": "short",
    "qty": -3.9464,
    "avg_price": 633.6632,
-   "price": 639.02,
-   "value": -2521.83,
-   "pl": -21.14,
-   "pl_pct": -0.00845,
+   "price": 667.54,
+   "value": -2634.38,
+   "pl": -133.69,
+   "pl_pct": -0.05346,
    "entry_date": "2026-12-11",
    "rating": "Underweight",
    "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -3854,23 +4016,36 @@
    "side": "short",
    "qty": -3.4864,
    "avg_price": 707.4885,
-   "price": 696.11,
-   "value": -2426.92,
-   "pl": 39.67,
-   "pl_pct": 0.01608,
+   "price": 719.07,
+   "value": -2506.97,
+   "pl": -40.38,
+   "pl_pct": -0.01637,
    "entry_date": "2026-12-14",
    "rating": "Underweight",
    "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
+  },
+  {
+   "symbol": "TRMB",
+   "side": "long",
+   "qty": 44.8372,
+   "avg_price": 55.6261,
+   "price": 56.39,
+   "value": 2528.37,
+   "pl": 34.25,
+   "pl_pct": 0.01373,
+   "entry_date": "2026-12-17",
+   "rating": "Overweight",
+   "rationale": "Initiate an overweight position on TRMB given the combination of robust free cash flow, significant buybacks, and a pivot toward a higher-margin software model. Enter near $55.00 with a stop-loss at $51.30 to manage volatility, sizing the position at 1.5x standard allocation to capitalize on the structural value realization."
   },
   {
    "symbol": "TSLA",
    "side": "short",
    "qty": -7.1162,
    "avg_price": 359.718,
-   "price": 363.5,
-   "value": -2586.74,
-   "pl": -26.91,
-   "pl_pct": -0.01051,
+   "price": 375.86,
+   "value": -2674.69,
+   "pl": -114.87,
+   "pl_pct": -0.04487,
    "entry_date": "2026-12-08",
    "rating": "Underweight",
    "rationale": "Reduce current TSLA exposure by 25-50% to mitigate risks associated with the recent structural breakdown. Tighten risk management by placing a stop-loss just below the $368.12 level. Avoid new capital commitments until the stock demonstrates a confirmed base and regains key moving averages."
@@ -3880,10 +4055,10 @@
    "side": "long",
    "qty": 7.1163,
    "avg_price": 353.3907,
-   "price": 338.96,
-   "value": 2412.14,
-   "pl": -102.69,
-   "pl_pct": -0.04083,
+   "price": 349.03,
+   "value": 2483.8,
+   "pl": -31.03,
+   "pl_pct": -0.01234,
    "entry_date": "2026-11-19",
    "rating": "Overweight",
    "rationale": "Initiate a staggered long position in UNH to capture fundamental value during this liquidity-driven dislocation. Deploy half of the target 5% allocation at current levels (~$349) and reserve the remainder for accumulation upon signs of price consolidation or if the stock probes support at $325. Maintain a firm stop-loss below $325 to manage exposure to the ongoing technical breakdown and regulatory volatility."
@@ -4197,6 +4372,12 @@
    "pl": 320.25,
    "pct": 1.301,
    "equity": 24936.19
+  },
+  {
+   "date": "2026-12-17",
+   "pl": 596.68,
+   "pct": 2.393,
+   "equity": 25532.87
   }
  ],
  "history": {
@@ -6092,6 +6273,13 @@
  "balance_history": {
   "rows": [
    {
+    "time": "2026-12-17 09:30:00",
+    "balance_before": 25046.98,
+    "balance_after": 25092.41,
+    "realized_pnl": 45.43,
+    "action": "Close short position for symbol BMY at price 53.1906 for 45.0798 units. Position AVG Price was 54.2092"
+   },
+   {
     "time": "2026-12-16 09:30:00",
     "balance_before": 24939.17,
     "balance_after": 25046.98,
@@ -6428,9 +6616,9 @@
     "action": "Close short position for symbol NVDA at price 151.0202 for 14.3703 units. Position AVG Price was 173.9352"
    }
   ],
-  "realized": 46.98,
-  "unrealized": -108.52,
-  "equity": 24936.19,
+  "realized": 92.41,
+  "unrealized": 442.98,
+  "equity": 25532.87,
   "start_balance": 25000.0
  },
  "mode": "shadow",
@@ -7154,50 +7342,71 @@
    "rationale": "Initiate an Overweight position by scaling in with 0.5x to 1x of standard allocation, avoiding a full commitment at current breakout levels to manage entry risk. Use a trailing stop-loss near $141.80 to mitigate volatility exposure while capturing momentum from the recent $2 trillion GMV milestone.",
    "exit_reason": "exit",
    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "BMY",
+   "side": "short",
+   "qty": 45.0798,
+   "entry_date": "2026-12-15",
+   "entry_px": 54.2092,
+   "exit_date": "2026-12-17",
+   "exit_px": 53.1906,
+   "pnl": 45.43,
+   "pnl_pct": 1.859,
+   "rating": "Underweight",
+   "rationale": "Maintain a defensive, reduced exposure position of 0.5x standard allocation. Avoid initiating aggressive new short positions at current technical exhaustion levels, as excessive volatility risks a mean-reversion squeeze, but do not add to long exposure due to fundamental pipeline impairments.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   }
  ],
  "pending": [
   {
    "symbol": "BMY",
-   "signal_date": "2026-12-16",
+   "signal_date": "2026-12-17",
    "rating": "Exit",
    "target": 0.0
   },
   {
-   "symbol": "HBAN",
-   "signal_date": "2026-12-16",
+   "symbol": "CRWD",
+   "signal_date": "2026-12-17",
    "rating": "Exit",
    "target": 0.0
   },
   {
-   "symbol": "JBL",
-   "signal_date": "2026-12-16",
+   "symbol": "HOOD",
+   "signal_date": "2026-12-17",
    "rating": "Overweight",
    "target": 0.1
+  },
+  {
+   "symbol": "NBIS",
+   "signal_date": "2026-12-17",
+   "rating": "Exit",
+   "target": 0.0
   },
   {
    "symbol": "NVDA",
-   "signal_date": "2026-12-16",
+   "signal_date": "2026-12-17",
    "rating": "Overweight",
    "target": 0.1
   },
   {
-   "symbol": "QQQ",
-   "signal_date": "2026-12-16",
-   "rating": "Underweight",
-   "target": -0.1
-  },
-  {
-   "symbol": "SHOP",
-   "signal_date": "2026-12-16",
+   "symbol": "PANW",
+   "signal_date": "2026-12-17",
    "rating": "Exit",
    "target": 0.0
   },
   {
-   "symbol": "TRMB",
-   "signal_date": "2026-12-16",
-   "rating": "Overweight",
-   "target": 0.1
+   "symbol": "TSLA",
+   "signal_date": "2026-12-17",
+   "rating": "Exit",
+   "target": 0.0
+  },
+  {
+   "symbol": "UNH",
+   "signal_date": "2026-12-17",
+   "rating": "Exit",
+   "target": 0.0
   }
  ],
  "plans": {
@@ -8160,12 +8369,12 @@
  ],
  "earnings_skips": [],
  "stats": {
-  "total_pct": -0.255,
+  "total_pct": 2.131,
   "max_dd_pct": -9.002,
-  "sharpe": 0.107,
-  "trades": 48,
-  "win_rate": 0.375,
-  "days": 26,
-  "equity": 24936.19
+  "sharpe": 0.71,
+  "trades": 49,
+  "win_rate": 0.388,
+  "days": 27,
+  "equity": 25532.87
  }
 }
