@@ -133,7 +133,7 @@ class Recorder:
                         "creator_pct": m.get("creator_pct"), "top10_pct": m.get("top10_pct"), "rc_score": m.get("rc_score"),
                         "mint_auth": m.get("mint_auth"), "freeze_auth": m.get("freeze_auth"), "rugged": m.get("rugged"),
                         "fatal_risks": list(m.get("fatal_risks") or []),
-                        "feed_lag_s": m.get("feed_lag_s")})
+                        "feed_lag_s": m.get("feed_lag_s"), "holders_from": m.get("holders_from")})
 
     def xbuzz(self, mint: str, res: dict) -> None:
         """X buzz shadow result for a bought token: stored as a candidate feature for later tuning (not used to filter)."""

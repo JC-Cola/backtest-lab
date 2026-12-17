@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import learned, live, rugcheck, strategy
+from . import holders, learned, live, rugcheck, strategy
 from .broker import (PaperBroker, Ledger, TRADE_COLS, append_csv, iso, load_state, quote_sell_pool, reconcile_trades,
                      save_state)
 from .chain import ChainClient, Curve, RpcError, dex_pool, is_sane
@@ -37,6 +37,7 @@ class Bot(HealthMixin):
         self.scfg, self.fcfg, self.acfg = cfg["strategy"], cfg["fill"], cfg["account"]
         self.chain = ChainClient(cfg["chain"])
         self.rc = rugcheck.RugCheckClient(cfg["rugcheck"])
+        self.holders = holders.HolderClient(cfg.get("holders", {}), log)     # read-only; fills holders RugCheck lacks
         self.broker = PaperBroker(self.fcfg)
         rescale_account(paths["state"], paths["trades"], self.acfg.get("start_bankroll_usd"), log)
         self.ledger: Ledger = load_state(paths["state"], start_bankroll_sol(self.acfg, paths["state"]))
@@ -255,7 +256,7 @@ class Bot(HealthMixin):
             if lag is not None and time.time() - (tok.created_at - lag) > self.scfg["candidate_max_age_s"] + 5:
                 self.finish_verdict(mint, False, "stale_feed", {"feed_lag_s": round(lag, 1)})   # older than it looked
                 continue
-            report = await self.rc.report(mint)
+            report = await self.holders.fill(await self.rc.report(mint), tok)
             ok, reason, metrics = rugcheck.evaluate(report, {tok.creator}, tok.curve_key, self.cfg["rugcheck"])
             metrics["feed_lag_s"] = round(lag, 1) if lag is not None else None
             self.finish_verdict(mint, ok, reason, metrics)

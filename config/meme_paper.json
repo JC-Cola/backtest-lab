@@ -90,6 +90,12 @@
     "_doc": "Tuner proposals are applied only after beating current settings on sessions recorded after the proposal. auto_promote=false: even then it waits for approval (set true to apply automatically).",
     "auto_promote": false
   },
+  "holders": {
+    "_doc": "READ-ONLY holder data from Helius (env HELIUS_API_KEY; off without it) when RugCheck answers with an empty holder list. Same rug rules apply.",
+    "enabled": true,
+    "base_url": "https://mainnet.helius-rpc.com",
+    "timeout_s": 5.0
+  },
   "fast": {
     "_doc": "WATCH-ONLY faster price checks on open trades via Helius (env HELIUS_API_KEY; off without it). Never affects a trade. Free plan: 1M requests/month, 10/s.",
     "enabled": true,

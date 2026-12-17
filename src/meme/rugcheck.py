@@ -73,7 +73,7 @@ def evaluate(report, creators: set[str], curve_key: str, cfg: dict) -> tuple[boo
     bad = (missing or not isinstance(raw, list) or any(not isinstance(h, dict) for h in raw) or not holders or any(p is None or not 0.0 <= p <= 100.0 for p in pcts) or not supply or supply <= 0 or cbal is None
            or cbal < 0)
     if bad:
-        return False, "rugcheck_incomplete", {"missing": missing}
+        return False, "rugcheck_incomplete", {"missing": missing, "holders_from": report.get("holders_from", "rugcheck")}
     creators = {c for c in creators if c} | ({report["creator"]} if report.get("creator") else set())
     creator_pct = sum(p for h, p in zip(holders, pcts) if h.get("owner") in creators)
     creator_pct = max(creator_pct, cbal / supply * 100.0)
@@ -84,7 +84,8 @@ def evaluate(report, creators: set[str], curve_key: str, cfg: dict) -> tuple[boo
     m = {"creator_pct": round(creator_pct, 3), "top10_pct": round(sum(top10), 3),
          "rc_score": report.get("score_normalised"), "n_holders": report.get("totalHolders"),
          "mint_auth": bool(report.get("mintAuthority")), "freeze_auth": bool(report.get("freezeAuthority")),
-         "rugged": bool(report.get("rugged")), "fatal_risks": fatal}      # raw facts, so replay can re-judge them
+         "rugged": bool(report.get("rugged")), "fatal_risks": fatal,      # raw facts, so replay can re-judge them
+         "holders_from": report.get("holders_from", "rugcheck")}
     if report.get("rugged"):
         return False, "rugged", m
     if fatal:
