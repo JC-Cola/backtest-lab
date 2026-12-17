@@ -152,6 +152,8 @@ class Ledger:
     recent: list = field(default_factory=list)         # dashboard "Done" list (newest first, <= 30), spans sessions
     start_usd: float = 500.0                           # dollar size the account was built with (see rescale.py)
     xbuzz_daily: dict = field(default_factory=dict)    # X Flux searches used per UTC day {"YYYY-MM-DD": n}
+    reset_at: str = ""                                 # when the account was last reset to a fresh start (old state archived)
+    trades_before_reset: int = 0                       # rows of the trade log that predate that reset (kept as history)
 
     def bump(self, bucket: str, key: str, n: int = 1) -> None:
         d = getattr(self, bucket)
@@ -230,7 +232,8 @@ class Ledger:
                              "total_pnl": self.total_pnl, "n_trades": self.n_trades, "sessions": self.sessions,
                              "best_pnl": self.best_pnl, "worst_pnl": self.worst_pnl, "event_seq": self.event_seq,
                              "n_unverified": self.n_unverified, "unverified_pnl": self.unverified_pnl,
-                             "max_unobserved_s": self.max_unobserved_s},
+                             "max_unobserved_s": self.max_unobserved_s, "reset_at": self.reset_at,
+                             "trades_before_reset": self.trades_before_reset},
                 "equity_curve": self.equity_curve,
                 "recent": self.recent[:30],
                 "xbuzz_daily": self.xbuzz_daily,
@@ -247,6 +250,7 @@ class Ledger:
         led.sessions = it.get("sessions", 0)
         led.n_unverified, led.unverified_pnl = it.get("n_unverified", 0), it.get("unverified_pnl", 0.0)
         led.max_unobserved_s = it.get("max_unobserved_s", 0.0)
+        led.reset_at, led.trades_before_reset = it.get("reset_at", ""), int(it.get("trades_before_reset", 0))
         led.best_pnl, led.worst_pnl, led.event_seq = it.get("best_pnl"), it.get("worst_pnl"), it.get("event_seq", 0)
         led.equity_curve = [[int(p[0]), float(p[1])] for p in (d.get("equity_curve") or []) if isinstance(p, (list, tuple)) and len(p) == 2]
         led.equity_peak, led.max_dd_sol, led.max_dd_pct = st.get("equity_peak", 0.0), st.get("max_drawdown_sol", 0.0), st.get("max_drawdown_pct", 0.0)
@@ -318,20 +322,22 @@ def load_state(path: str, start_bankroll: float) -> Ledger:
 
 def reconcile_trades(path: str, ledger: Ledger, log) -> None:
     """The ledger is the source of truth. A trade row written just before a crash (ledger not yet saved) would make
-    the CSV show a trade the account never booked: trim such extra rows on start and say so."""
+    the CSV show a trade the account never booked: trim such extra rows on start and say so. Rows from before an account
+    reset (trades_before_reset) are history and always kept."""
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         return
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
-    if len(rows) <= ledger.n_trades:
+    booked = ledger.trades_before_reset + ledger.n_trades
+    if len(rows) <= booked:
         return
     with open(path, newline="") as f:
         cols = next(csv.reader(f), [])
-    extra = rows[ledger.n_trades:]
+    extra = rows[booked:]
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
-        w.writerows(rows[:ledger.n_trades])
+        w.writerows(rows[:booked])
     log(f"reconcile: dropped {len(extra)} trade row(s) the saved ledger never booked: "
         + ", ".join(r.get("symbol", "?") for r in extra))
 

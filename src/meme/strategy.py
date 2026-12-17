@@ -1,6 +1,8 @@
 """Pure strategy rules (no I/O). All thresholds come from the config dicts passed in."""
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
+
 
 def mcap_multiple(price: float, creation_price: float) -> float:
     """Current price relative to the price at token creation (== market-cap multiple, supply is fixed)."""
@@ -54,6 +56,43 @@ def enough_sol(real_sol: float, cfg: dict) -> bool:
 def early_enough(price: float, creation_price: float, cfg: dict) -> bool:
     """Checked once, when the buy would go out: the price must still be under this multiple of the launch price."""
     return mcap_multiple(price, creation_price) < cfg.get("max_mult_at_buy", 1e9)
+
+
+# v8 "only buy in a hot market". Same definition and fixed thresholds as the watch-only meme.watch.hot_market (picked 2026-12-13,
+# scored on v7 live trades before it became a rule); a test keeps the two in step. Do not tune them on live results.
+HOT_SHARE, HOT_WINDOW_S, HOT_MIN_COINS, SETTLE_S = 0.41, 1800.0, 8, 600.0
+
+
+def settled_max_mult(samples: list, creation_price: float, settle_s: float = SETTLE_S) -> float:
+    """Highest price / launch price over a coin's first settle_s seconds, from recorder sample rows [t_rel, vsol, vtok, rsol,
+    complete] (graduated samples skipped, as in replay). Later samples never count, so the value is final once settle_s has passed."""
+    if creation_price <= 0:
+        return 0.0
+    return max((s[1] / s[2] / creation_price for s in samples if s[0] <= settle_s and not s[4] and s[2] > 0), default=0.0)
+
+
+class HotMarket:
+    """coins: (created_at, settled_max_mult). hot(now): of the coins that reached 2x and whose first ten minutes ended in the last
+    half hour (now - HOT_WINDOW_S <= created + SETTLE_S <= now), did more than HOT_SHARE reach 4x? None with fewer than
+    HOT_MIN_COINS such coins. Only coins whose ten minutes are over by `now` count, so there is no look-ahead."""
+
+    def __init__(self, coins):
+        rows = sorted((c + SETTLE_S, m >= 4) for c, m in coins if m >= 2)
+        self.t = [r[0] for r in rows]
+        self.cum = [0]
+        for _, x in rows:
+            self.cum.append(self.cum[-1] + x)
+
+    def hot(self, now: float) -> bool | None:
+        lo, hi = bisect_left(self.t, now - HOT_WINDOW_S), bisect_right(self.t, now)
+        if hi - lo < HOT_MIN_COINS:
+            return None
+        return (self.cum[hi] - self.cum[lo]) / (hi - lo) > HOT_SHARE
+
+
+def market_ok(hot: bool | None, cfg: dict) -> bool:
+    """Checked once, when the buy would go out: with hot_market_only, buy only when hot() is True (None = not enough data = skip)."""
+    return hot is True or not cfg.get("hot_market_only", False)
 
 
 def can_enter(cash: float, n_open: int, already_open: bool, size: float, priority_fee: float, max_open: int) -> str | None:

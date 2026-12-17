@@ -70,7 +70,7 @@ def load_sets(tracks_dir: str) -> tuple[list, dict]:
         info["watch_s"] = max(info["watch_s"], float(head.get("watch_seconds") or 0))
         info["track_s"] = max(info["track_s"], float(head.get("track_seconds") or 0))
         info["n_tracks"] += len(tracks)
-        for p in replay.prepare([t for t in tracks if t.get("cand")], head):
+        for p in replay.prepare([t for t in tracks if t.get("cand")], head, context=tracks):
             if p.has_metrics:
                 pts.append(p)
             else:

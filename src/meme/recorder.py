@@ -15,6 +15,8 @@ import os
 import time
 from dataclasses import dataclass, field
 
+from .strategy import settled_max_mult
+
 FORMAT = 1
 
 
@@ -55,6 +57,7 @@ class Recorder:
                        "cutoff": round(cutoff, 3), "watch_seconds": self.watch_s, "track_seconds": self.track_s, **(meta or {})}
         self.active: dict[str, Track] = {}
         self.done: list[str] = []           # finished tracks, already serialised (compact in memory)
+        self.settled: list[tuple[float, float]] = []   # finished tracks as (created_at, max multiple in their first ten minutes)
         self.n_done = self.n_cand = self.n_samples = self.n_skipped_cap = 0
         self.last_flush = time.time()
         self.log = log
@@ -103,6 +106,7 @@ class Recorder:
         if tr is None or len(tr.samples) < 2:
             return
         self.done.append(json.dumps(tr.to_dict(), separators=(",", ":")))
+        self.settled.append((tr.created_at, settled_max_mult(tr.samples, tr.creation_price)))
         self.n_done += 1
 
     def candidate(self, tok, now: float, age: float, mult: float, real_sol: float) -> None:
@@ -141,6 +145,12 @@ class Recorder:
         tr = self.active.get(mint)
         if tr is not None and tr.cand is not None:
             tr.cand["outcome"], tr.cand["entered"] = outcome, outcome == "entered"
+
+    def coins(self) -> list[tuple[float, float]]:
+        """Every coin this session's file will hold (finished + in-progress tracks with 2+ samples, as replay.prepare keeps them) as
+        (created_at, max multiple in its first ten minutes): the live input of strategy.HotMarket, same as replay builds from the file."""
+        return self.settled + [(tr.created_at, settled_max_mult(tr.samples, tr.creation_price)) for tr in self.active.values()
+                               if len(tr.samples) >= 2]
 
     # ---- persistence ----------------------------------------------------------------------------------------
     def due(self, now: float) -> bool:

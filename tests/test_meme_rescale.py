@@ -67,3 +67,22 @@ def test_saved_trades_and_balance_still_agree_after_resize(tmp_path):
     assert led.cash == pytest.approx(old["account"]["cash"] * k) and led.n_trades == old["internal"]["n_trades"]
     rows = list(csv.DictReader(open(t)))[:led.n_trades]
     assert sum(float(r["pnl_sol"]) for r in rows) == pytest.approx(led.total_pnl, abs=0.01)
+
+
+def test_reset_keeps_old_trade_rows_as_history(tmp_path):
+    """After a reset (n_trades back to 0) the trade log's older rows are history: reconcile must not trim them."""
+    path, s = str(tmp_path / "trades.csv"), str(tmp_path / "s.json")
+    for i in range(4):
+        broker.append_csv(path, ["symbol", "pnl_sol"], {"symbol": f"T{i}", "pnl_sol": i})
+    led = broker.Ledger(8.0, 8.0)
+    led.trades_before_reset, led.reset_at = 3, "2026-12-17T00:00:00Z"
+    broker.save_state(s, led)
+    back = broker.load_state(s, 1.0)
+    assert (back.trades_before_reset, back.reset_at, back.n_trades, back.cash) == (3, "2026-12-17T00:00:00Z", 0, 8.0)
+    msgs = []
+    broker.reconcile_trades(path, back, msgs.append)                  # one row the ledger never booked (T3): trimmed
+    assert [r["symbol"] for r in csv.DictReader(open(path))] == ["T0", "T1", "T2"] and "T3" in msgs[0]
+    back.n_trades = 1
+    broker.append_csv(path, ["symbol", "pnl_sol"], {"symbol": "N0", "pnl_sol": 1})
+    broker.reconcile_trades(path, back, msgs.append)
+    assert [r["symbol"] for r in csv.DictReader(open(path))] == ["T0", "T1", "T2", "N0"] and len(msgs) == 1

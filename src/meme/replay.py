@@ -26,7 +26,7 @@ SESSION_END_TOL_S = 15.0        # a track that ends within this of the session e
 class PTrack:
     """A track prepared for fast replay (columns instead of sample rows)."""
     __slots__ = ("mint", "symbol", "created", "cp", "ts", "px", "vs", "vt", "rs", "cmp", "cand", "cutoff", "end", "maxmult",
-                 "rug_delay", "has_metrics", "verdict_t", "truncated", "creator")
+                 "rug_delay", "has_metrics", "verdict_t", "truncated", "creator", "hot")
 
     def __init__(self, t: dict, session: dict):
         s = t["samples"]
@@ -48,10 +48,19 @@ class PTrack:
         self.truncated = bool(t.get("truncated"))
         self.creator = t.get("creator") or ""
         self.rug_delay = max(vt - t0, 0.0) if vt is not None and t0 is not None else DEFAULT_RUG_DELAY_S
+        self.hot = None                 # strategy.HotMarket of this track's session (set by prepare)
 
 
-def prepare(tracks: list[dict], session: dict) -> list[PTrack]:
-    return [PTrack(t, session) for t in tracks if len(t.get("samples") or []) >= 2 and float(t.get("creation_price") or 0) > 0]
+def prepare(tracks: list[dict], session: dict, context: list[dict] | None = None) -> list[PTrack]:
+    """`tracks` from ONE session file. `context` = all of that session's tracks when `tracks` is only a subset (e.g. candidates):
+    the hot-market rule looks at every coin the live bot recorded in the session, as the live bot does (Recorder.coins)."""
+    keep = lambda t: len(t.get("samples") or []) >= 2 and float(t.get("creation_price") or 0) > 0
+    hot = strategy.HotMarket((float(t["created_at"]), strategy.settled_max_mult(t["samples"], float(t["creation_price"])))
+                             for t in (tracks if context is None else context) if keep(t))
+    out = [PTrack(t, session) for t in tracks if keep(t)]
+    for p in out:
+        p.hot = hot
+    return out
 
 
 def curve_at(p: PTrack, i: int, ccfg: dict) -> Curve:
@@ -150,6 +159,9 @@ def simulate(ptracks: list[PTrack], params: dict, cfg: dict, bankroll_sol: float
             continue
         if not strategy.early_enough(p.px[k], p.cp, scfg):
             skips["too_late"] = skips.get("too_late", 0) + 1
+            continue
+        if not strategy.market_ok(p.hot.hot(p.created + d_rel) if p.hot else None, scfg):
+            skips["cold_market"] = skips.get("cold_market", 0) + 1
             continue
         plans.append((p.created + d_rel, d_rel, i, p))
     plans.sort(key=lambda x: x[0])

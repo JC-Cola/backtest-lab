@@ -285,6 +285,9 @@ class Bot(HealthMixin):
             return self.set_outcome(tok.mint, "skip_low_sol")
         if not strategy.early_enough(sh.last_price if sh else 1e9, tok.creation_price, self.scfg):
             return self.set_outcome(tok.mint, "skip_too_late")
+        if not strategy.market_ok(strategy.HotMarket(self.rec.coins()).hot(time.time()), self.scfg):
+            self.ledger.bump("rejects", "cold_market")             # shown on the dashboard's "Why tokens were skipped"
+            return self.set_outcome(tok.mint, "skip_cold_market")
         n_open = len(self.ledger.positions) + self.pending_entries
         cash = self.ledger.cash - self.pending_entries * (size + prio)
         why = strategy.can_enter(cash, n_open, tok.mint in self.ledger.positions, size, prio, self.acfg["max_open"])
