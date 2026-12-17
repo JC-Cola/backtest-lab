@@ -1,0 +1,398 @@
+{
+  "mode": "in-sample (2016-02 to 2020-12 for the book)",
+  "sleeves": {
+    "tsmom": {
+      "1x_full": {
+        "sharpe": 0.434,
+        "ann_ret_pct": 8.89,
+        "ann_vol_pct": 20.5,
+        "max_dd_pct": -47.17,
+        "start": "2005-01-03",
+        "days": 4028
+      },
+      "1x_window_sharpe": -0.074,
+      "2x_window_sharpe": -0.09
+    },
+    "sector": {
+      "1x_full": {
+        "sharpe": -0.027,
+        "ann_ret_pct": -0.43,
+        "ann_vol_pct": 16.05,
+        "max_dd_pct": -45.38,
+        "start": "2005-01-03",
+        "days": 4028
+      },
+      "1x_window_sharpe": -0.007,
+      "2x_window_sharpe": -0.019
+    },
+    "vix": {
+      "1x_full": {
+        "sharpe": 0.579,
+        "ann_ret_pct": 6.4,
+        "ann_vol_pct": 11.06,
+        "max_dd_pct": -18.23,
+        "start": "2011-01-04",
+        "days": 2516
+      },
+      "1x_window_sharpe": 0.471,
+      "2x_window_sharpe": 0.465
+    },
+    "tom": {
+      "1x_full": {
+        "sharpe": 0.298,
+        "ann_ret_pct": 2.38,
+        "ann_vol_pct": 7.96,
+        "max_dd_pct": -18.52,
+        "start": "2005-01-03",
+        "days": 4028
+      },
+      "1x_window_sharpe": 0.521,
+      "2x_window_sharpe": 0.456
+    },
+    "fomc": {
+      "1x_full": {
+        "sharpe": 0.649,
+        "ann_ret_pct": 2.27,
+        "ann_vol_pct": 3.5,
+        "max_dd_pct": -5.08,
+        "start": "2005-01-03",
+        "days": 4028
+      },
+      "1x_window_sharpe": 0.138,
+      "2x_window_sharpe": -0.003
+    },
+    "cmom": {
+      "1x_full": {
+        "sharpe": 1.927,
+        "ann_ret_pct": 24.22,
+        "ann_vol_pct": 12.57,
+        "max_dd_pct": -17.64,
+        "start": "2014-12-16",
+        "days": 1522
+      },
+      "1x_window_sharpe": 1.916,
+      "2x_window_sharpe": 1.86
+    },
+    "carry": {
+      "1x_full": {
+        "sharpe": 8.548,
+        "ann_ret_pct": 12.84,
+        "ann_vol_pct": 1.5,
+        "max_dd_pct": -0.6,
+        "start": "2020-01-06",
+        "days": 251
+      },
+      "1x_window_sharpe": 8.548,
+      "2x_window_sharpe": 5.627
+    },
+    "carry12": {
+      "1x_full": {
+        "sharpe": 6.672,
+        "ann_ret_pct": 17.62,
+        "ann_vol_pct": 2.64,
+        "max_dd_pct": -1.9,
+        "start": "2020-01-06",
+        "days": 251
+      },
+      "1x_window_sharpe": 6.672,
+      "2x_window_sharpe": 5.059
+    },
+    "cmom12": {
+      "1x_full": {
+        "sharpe": 2.439,
+        "ann_ret_pct": 32.9,
+        "ann_vol_pct": 13.49,
+        "max_dd_pct": -6.54,
+        "start": "2019-12-02",
+        "days": 274
+      },
+      "1x_window_sharpe": 2.439,
+      "2x_window_sharpe": 2.383
+    },
+    "strev": {
+      "1x_full": {
+        "sharpe": 0.46,
+        "ann_ret_pct": 10.21,
+        "ann_vol_pct": 22.2,
+        "max_dd_pct": -38.45,
+        "start": "2017-01-17",
+        "days": 998
+      },
+      "1x_window_sharpe": 0.46,
+      "2x_window_sharpe": 0.351
+    },
+    "xsmom": {
+      "1x_full": {
+        "sharpe": -0.238,
+        "ann_ret_pct": -7.18,
+        "ann_vol_pct": 30.2,
+        "max_dd_pct": -55.5,
+        "start": "2017-01-05",
+        "days": 1005
+      },
+      "1x_window_sharpe": -0.238,
+      "2x_window_sharpe": -0.263
+    },
+    "bab": {
+      "1x_full": {
+        "sharpe": 0.189,
+        "ann_ret_pct": 5.81,
+        "ann_vol_pct": 30.73,
+        "max_dd_pct": -43.8,
+        "start": "2017-01-05",
+        "days": 1005
+      },
+      "1x_window_sharpe": 0.189,
+      "2x_window_sharpe": 0.173
+    },
+    "noise": {
+      "1x_full": {
+        "sharpe": 0.717,
+        "ann_ret_pct": 4.61,
+        "ann_vol_pct": 6.43,
+        "max_dd_pct": -6.53,
+        "start": "2016-01-26",
+        "days": 1244
+      },
+      "1x_window_sharpe": 0.698,
+      "2x_window_sharpe": 0.189
+    }
+  },
+  "corr": {
+    "tsmom": {
+      "tsmom": 1.0,
+      "sector": 0.29,
+      "vix": 0.23,
+      "tom": 0.09,
+      "fomc": 0.02,
+      "cmom": 0.04,
+      "carry": -0.04,
+      "carry12": -0.22,
+      "cmom12": 0.08,
+      "strev": 0.11,
+      "xsmom": 0.21,
+      "bab": 0.13,
+      "noise": -0.08
+    },
+    "sector": {
+      "tsmom": 0.29,
+      "sector": 1.0,
+      "vix": 0.01,
+      "tom": 0.04,
+      "fomc": -0.04,
+      "cmom": 0.01,
+      "carry": 0.02,
+      "carry12": 0.02,
+      "cmom12": -0.0,
+      "strev": -0.38,
+      "xsmom": 0.79,
+      "bab": 0.47,
+      "noise": -0.05
+    },
+    "vix": {
+      "tsmom": 0.23,
+      "sector": 0.01,
+      "vix": 1.0,
+      "tom": 0.24,
+      "fomc": 0.08,
+      "cmom": 0.03,
+      "carry": -0.05,
+      "carry12": -0.08,
+      "cmom12": 0.16,
+      "strev": 0.02,
+      "xsmom": -0.05,
+      "bab": -0.18,
+      "noise": -0.17
+    },
+    "tom": {
+      "tsmom": 0.09,
+      "sector": 0.04,
+      "vix": 0.24,
+      "tom": 1.0,
+      "fomc": 0.03,
+      "cmom": 0.04,
+      "carry": 0.05,
+      "carry12": 0.05,
+      "cmom12": 0.1,
+      "strev": 0.05,
+      "xsmom": 0.0,
+      "bab": 0.02,
+      "noise": -0.1
+    },
+    "fomc": {
+      "tsmom": 0.02,
+      "sector": -0.04,
+      "vix": 0.08,
+      "tom": 0.03,
+      "fomc": 1.0,
+      "cmom": 0.07,
+      "carry": 0.01,
+      "carry12": 0.02,
+      "cmom12": 0.12,
+      "strev": 0.04,
+      "xsmom": -0.08,
+      "bab": -0.1,
+      "noise": 0.04
+    },
+    "cmom": {
+      "tsmom": 0.04,
+      "sector": 0.01,
+      "vix": 0.03,
+      "tom": 0.04,
+      "fomc": 0.07,
+      "cmom": 1.0,
+      "carry": 0.22,
+      "carry12": -0.03,
+      "cmom12": 0.94,
+      "strev": 0.0,
+      "xsmom": -0.0,
+      "bab": 0.01,
+      "noise": -0.05
+    },
+    "carry": {
+      "tsmom": -0.04,
+      "sector": 0.02,
+      "vix": -0.05,
+      "tom": 0.05,
+      "fomc": 0.01,
+      "cmom": 0.22,
+      "carry": 1.0,
+      "carry12": 0.78,
+      "cmom12": 0.25,
+      "strev": -0.13,
+      "xsmom": -0.01,
+      "bab": 0.01,
+      "noise": -0.01
+    },
+    "carry12": {
+      "tsmom": -0.22,
+      "sector": 0.02,
+      "vix": -0.08,
+      "tom": 0.05,
+      "fomc": 0.02,
+      "cmom": -0.03,
+      "carry": 0.78,
+      "carry12": 1.0,
+      "cmom12": 0.02,
+      "strev": -0.14,
+      "xsmom": 0.01,
+      "bab": -0.01,
+      "noise": -0.05
+    },
+    "cmom12": {
+      "tsmom": 0.08,
+      "sector": -0.0,
+      "vix": 0.16,
+      "tom": 0.1,
+      "fomc": 0.12,
+      "cmom": 0.94,
+      "carry": 0.25,
+      "carry12": 0.02,
+      "cmom12": 1.0,
+      "strev": 0.01,
+      "xsmom": -0.0,
+      "bab": 0.04,
+      "noise": -0.18
+    },
+    "strev": {
+      "tsmom": 0.11,
+      "sector": -0.38,
+      "vix": 0.02,
+      "tom": 0.05,
+      "fomc": 0.04,
+      "cmom": 0.0,
+      "carry": -0.13,
+      "carry12": -0.14,
+      "cmom12": 0.01,
+      "strev": 1.0,
+      "xsmom": -0.3,
+      "bab": -0.33,
+      "noise": 0.02
+    },
+    "xsmom": {
+      "tsmom": 0.21,
+      "sector": 0.79,
+      "vix": -0.05,
+      "tom": 0.0,
+      "fomc": -0.08,
+      "cmom": -0.0,
+      "carry": -0.01,
+      "carry12": 0.01,
+      "cmom12": -0.0,
+      "strev": -0.3,
+      "xsmom": 1.0,
+      "bab": 0.64,
+      "noise": -0.01
+    },
+    "bab": {
+      "tsmom": 0.13,
+      "sector": 0.47,
+      "vix": -0.18,
+      "tom": 0.02,
+      "fomc": -0.1,
+      "cmom": 0.01,
+      "carry": 0.01,
+      "carry12": -0.01,
+      "cmom12": 0.04,
+      "strev": -0.33,
+      "xsmom": 0.64,
+      "bab": 1.0,
+      "noise": 0.04
+    },
+    "noise": {
+      "tsmom": -0.08,
+      "sector": -0.05,
+      "vix": -0.17,
+      "tom": -0.1,
+      "fomc": 0.04,
+      "cmom": -0.05,
+      "carry": -0.01,
+      "carry12": -0.05,
+      "cmom12": -0.18,
+      "strev": 0.02,
+      "xsmom": -0.01,
+      "bab": 0.04,
+      "noise": 1.0
+    }
+  },
+  "weights": {
+    "tsmom": 0.0158,
+    "vix": 0.0391,
+    "tom": 0.0279,
+    "fomc": 0.1385,
+    "cmom12": 0.1106,
+    "carry12": 0.5649,
+    "strev": 0.0155,
+    "bab": 0.0046,
+    "noise": 0.0832
+  },
+  "book": {
+    "book_1x": {
+      "sharpe": 1.74,
+      "ann_ret_pct": 4.6,
+      "ann_vol_pct": 2.65,
+      "max_dd_pct": -2.26,
+      "start": "2016-02-01",
+      "days": 1240
+    },
+    "book_2x_sharpe": 1.21,
+    "plain_risk_parity_1x_sharpe": 1.31,
+    "crypto_live_2020_1x_sharpe": 6.503,
+    "no_crypto_1x": {
+      "sharpe": 0.897,
+      "ann_ret_pct": 2.65,
+      "ann_vol_pct": 2.95,
+      "max_dd_pct": -3.14,
+      "start": "2016-02-01",
+      "days": 1240
+    },
+    "no_crypto_2x_sharpe": 0.508,
+    "per_year_sharpe": {
+      "2016": -0.375,
+      "2017": 2.163,
+      "2018": 0.145,
+      "2019": 0.909,
+      "2020": 6.503
+    }
+  }
+}

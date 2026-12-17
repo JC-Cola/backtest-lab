@@ -1,0 +1,71 @@
+"""Study 28 data: Binance daily spot and USD-M perp closes plus funding for a fixed coin list (data.binance.vision,
+public monthly files). Cached under ~/backtest-lab/data/study28/binance/<SYM>.csv with columns
+date, spot, perp, funding (funding = sum of that UTC day's 8-hourly rates)."""
+from __future__ import annotations
+
+import io
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+OUT = Path.home() / "backtest-lab" / "data" / "study28" / "binance"
+COINS = ["BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "LTC", "LINK", "DOT", "AVAX", "BCH"]
+BASE = "https://data.binance.vision/data"
+URL = {"spot": BASE + "/spot/monthly/klines/{s}/1d/{s}-1d-{m}.zip",
+       "perp": BASE + "/futures/um/monthly/klines/{s}/1d/{s}-1d-{m}.zip",
+       "funding": BASE + "/futures/um/monthly/fundingRate/{s}/{s}-fundingRate-{m}.zip"}
+
+
+def get(sess, url):
+    for a in range(4):
+        r = sess.get(url, timeout=30)
+        if r.status_code == 200:
+            with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+                return z.read(z.namelist()[0]).decode()
+        if r.status_code == 404:
+            return None
+        time.sleep(2 * (a + 1))
+    return None
+
+
+def parse_klines(txt):
+    rows = [l.split(",") for l in txt.strip().splitlines() if l and l[0].isdigit()]
+    t = pd.to_numeric(pd.Series([r[0] for r in rows]))
+    unit = "us" if t.iloc[0] > 1e14 else "ms"
+    return pd.Series([float(r[4]) for r in rows], index=pd.to_datetime(t, unit=unit).dt.normalize().values)
+
+
+def parse_funding(txt):
+    rows = [l.split(",") for l in txt.strip().splitlines() if l and l[0].isdigit()]
+    t = pd.to_datetime(pd.to_numeric(pd.Series([r[0] for r in rows])), unit="ms")
+    s = pd.Series([float(r[2]) for r in rows], index=t.values)
+    return s.groupby(s.index.normalize()).sum()
+
+
+def fetch(coin, months):
+    s = coin + "USDT"
+    sess = requests.Session()
+    parts = {k: [] for k in URL}
+    for m in months:
+        for k, u in URL.items():
+            txt = get(sess, u.format(s=s, m=m))
+            if txt:
+                parts[k].append(parse_funding(txt) if k == "funding" else parse_klines(txt))
+            time.sleep(0.05)
+    df = pd.DataFrame({k: pd.concat(v) if v else pd.Series(dtype=float) for k, v in parts.items()})
+    df = df[~df.index.duplicated()].sort_index()
+    df.index.name = "date"
+    df.to_csv(OUT / f"{coin}.csv")
+    print(coin, len(df), df.dropna().index.min(), df.index.max(), flush=True)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    months = [p.strftime("%Y-%m") for p in pd.period_range("2019-09", "2026-11", freq="M")]
+    for c in sys.argv[1:] or COINS:
+        if not (OUT / f"{c}.csv").exists():
+            fetch(c, months)
