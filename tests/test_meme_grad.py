@@ -10,7 +10,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
-from meme import grad  # noqa: E402
+from meme import grad, grad_live  # noqa: E402
 
 # Real message captured from wss://pumpportal.fun/api/data after {"method": "subscribeMigration"} (2026-12-16).
 MIG = {"signature": "5jM1wmxq4EwxH2N86kGGP3auJM5UwjimW367bJ69cfKJ5W3UiFTTn5rzbWMr2MeEThwS7c5qUGUkxeLhY3jWGM8y",
@@ -275,7 +275,158 @@ def test_bot_does_not_import_grad():
         elif isinstance(node, ast.Import):
             names.update(a.name for a in node.names)
     assert not any(n == "grad" or n.endswith(".grad") for n in names)
-    src = ast.parse(open(os.path.join(root, "grad.py")).read())
-    mods = {n.module for n in ast.walk(src) if isinstance(n, ast.ImportFrom)} | \
-           {a.name for n in ast.walk(src) if isinstance(n, ast.Import) for a in n.names}
-    assert not mods & {"meme", "bot", "chain", "feed", "broker"} and None not in mods   # nothing the bot runs
+    for fn in ("grad.py", "grad_live.py"):
+        src = ast.parse(open(os.path.join(root, fn)).read())
+        mods = {n.module for n in ast.walk(src) if isinstance(n, ast.ImportFrom)} | \
+               {a.name for n in ast.walk(src) if isinstance(n, ast.Import) for a in n.names}
+        assert not mods & {"meme", "bot", "chain", "feed", "broker", "live"} and None not in mods   # nothing the bot runs
+        assert mods & {"grad", "grad_live", "meme.grad", "meme.grad_live"} <= {"grad_live"}
+
+
+# ---- live status ----------------------------------------------------------------------------------------------------
+LIVE_ENV = {"BACKTEST_LIVE_URL": "https://x.test", "BACKTEST_LIVE_KEY": "k", "BACKTEST_LIVE_TOKEN": "t"}
+
+
+def test_snapshot_shape_and_size(tmp_path):
+    tr = tracker(tmp_path, run_start=0.0)
+    for i in range(600):
+        tr.add(mig(mint(i), float(i)))
+    for k in range(360):
+        price = f"{0.000000468 * (1 + k / 100):.9f}"
+        tr.apply([pair(mint(i), price=price) for i in range(600)], [mint(i) for i in range(600)], 600.0 + 60.0 * k)
+    tr.recorded_before = 7
+    now = 600.0 + 60 * 359
+    snap = tr.snapshot(now, 6 * 3600.0)
+    assert len(json.dumps(snap, separators=(",", ":"))) < 200_000
+    assert snap["v"] == 1 and snap["run"] == "1970-01-01T0000Z" and snap["started_at"] == "1970-01-01T00:00:00Z"
+    assert snap["ends_at"] == "1970-01-01T06:00:00Z" and snap["recorded_before"] == 7
+    assert snap["counts"] == {"open": 600, "migrations_seen": 600, "tracked": 600, "finished": 0, "samples": 216000,
+                              "requests": 0, "dex_errors": 0, "resumed": 0, "skipped_cap": 0}
+    assert snap["ended"] == {} and snap["last_hour"] == 0          # all 600 received more than an hour before `now`
+    assert len(snap["coins"]) == 40 and [c["mint"] for c in snap["coins"][:2]] == [mint(599), mint(598)]
+    c = snap["coins"][0]
+    assert set(c) == {"mint", "symbol", "age_s", "pu", "mult", "liq", "mc", "v5", "b5", "s5", "pc5", "pc1h", "dex", "n"}
+    assert c["age_s"] == int(now - 599) and c["pu"] == 2.546e-05 and c["mult"] == 1.0 and c["n"] == 360
+    assert c["liq"] == 8980.66 and c["mc"] == 25464 and c["b5"] == 588 and c["s5"] == 414 and c["pc1h"] == 20.5
+    assert c["dex"] == "pumpswap" and c["symbol"] == "whale" and len(snap["movers"]) == 5
+    tr = tracker(tmp_path)
+    tr.add(mig(mint(900), 1000.0))                                  # open, never sampled
+    (v,) = tr.snapshot(1000.0, 0.0)["coins"]
+    assert v["pu"] is None and v["mult"] is None and v["liq"] is None and v["dex"] == "" and v["n"] == 0
+
+
+def test_mult_and_first_pu_survive_state_round_trip(tmp_path):
+    tr = tracker(tmp_path, run_start=0.0)
+    tr.add(mig(mint(1), 0.0))
+    tr.add(mig(mint(2), 0.0))
+    p = pair(mint(1))
+    tr.apply([{**p, "priceUsd": "0"}], [mint(1)], 30.0)            # non-positive price: not the first price
+    assert tr.active[mint(1)].first_pu is None
+    for k, usd in enumerate(("0.00002", "0.00003", "0.00004")):
+        tr.apply([{**p, "priceUsd": usd}, {**pair(mint(2)), "priceUsd": "0.00001"}], [mint(1), mint(2)], 60.0 * (k + 1))
+    snap = tr.snapshot(200.0, 0.0)
+    m1 = next(c for c in snap["coins"] if c["mint"] == mint(1))
+    assert tr.active[mint(1)].first_pu == 2e-05 and m1["mult"] == 2.0 and m1["n"] == 4
+    assert [c["mint"] for c in snap["movers"]] == [mint(1), mint(2)]
+    tr.close(200.0)
+    tr2 = tracker(tmp_path, run_start=300.0)
+    tr2.load_open(300.0)
+    assert tr2.active[mint(1)].first_pu == 2e-05
+    tr2.apply([{**p, "priceUsd": "0.00005"}], [mint(1)], 360.0)
+    m1 = next(c for c in tr2.snapshot(360.0, 0.0)["coins"] if c["mint"] == mint(1))
+    assert m1["mult"] == 2.5 and m1["n"] == 1
+    assert tr2.snapshot(360.0, 0.0)["movers"] == []                # fewer than 3 samples this run
+
+
+def test_old_open_state_without_first_pu_loads(tmp_path):
+    old = {"mint": mint(1), "migrated_at": 0.0, "symbol": "x", "signature": "s", "pool": "p", "pair": ["d", "a"], "last_t": 60.0}
+    (tmp_path / "open.json").write_text(json.dumps({"saved_at": 1.0, "run": "r", "coins": [old, {**old, "mint": mint(2), "first_pu": "junk"}]}))
+    tr = tracker(tmp_path)
+    assert tr.load_open(100.0) == 2
+    assert tr.active[mint(1)].first_pu is None and tr.active[mint(2)].first_pu is None
+    tr.apply([pair(mint(1))], [mint(1)], 120.0)
+    assert tr.active[mint(1)].first_pu == 2.546e-05
+
+
+def test_last_hour_counts_receipts_and_recorded_before(tmp_path):
+    tr = tracker(tmp_path)
+    for i, at in enumerate((0.0, 100.0, 3000.0, 3650.0, 3650.0)):  # the last is a duplicate: still a received migration
+        tr.add(mig(mint(min(i, 3)), at))
+    assert tr.snapshot(3650.0, 0.0)["last_hour"] == 4
+    assert tr.snapshot(3700.0, 0.0)["last_hour"] == 3
+    assert tr.snapshot(7300.0, 0.0)["last_hour"] == 0 and len(tr.received) == 0
+    assert tr.count_before() == 0
+    d = tmp_path / "grad"
+    grad.write_lines(str(d / "2026-12-17T0000Z.jsonl.gz"), [tr.active[mint(1)].line("A", "continues")] * 3)
+    grad.write_lines(str(d / "2026-12-17T0600Z.jsonl.gz"), [tr.active[mint(2)].line("B", "done")] * 2)
+    data = open(d / "2026-12-17T0600Z.jsonl.gz", "rb").read()
+    open(d / "2026-12-17T1200Z.jsonl.gz", "wb").write(data[:len(data) - 4])      # truncated: tolerant reader
+    assert tr.count_before() == 2 and tr.snapshot(0.0, 0.0)["recorded_before"] == 2   # distinct coins
+
+
+def test_push_is_noop_without_env(tmp_path, monkeypatch):
+    for v in grad_live.VARS:
+        monkeypatch.delenv(v, raising=False)
+    calls = []
+    monkeypatch.setattr(grad_live.urllib.request, "urlopen", lambda *a, **k: calls.append(a))
+    tr = tracker(tmp_path)
+    assert grad_live.put("running", {}, None, None) is False
+    assert asyncio.run(grad_live.push(tr, "idle", 0.0, 0.0)) is False
+    asyncio.run(asyncio.wait_for(grad_live.publish_loop(tr, 0.0, asyncio.Event(), 0.01), 1.0))   # returns at once
+    assert calls == []
+
+
+def test_push_posts_snapshot_and_swallows_http_errors(tmp_path, monkeypatch, capsys):
+    for k, v in LIVE_ENV.items():
+        monkeypatch.setenv(k, v)
+    sent = []
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b'{"ok":true}'
+
+    def ok(req, timeout):
+        sent.append((req.full_url, dict(req.header_items()), json.loads(req.data), timeout))
+        return Resp()
+    monkeypatch.setattr(grad_live.urllib.request, "urlopen", ok)
+    tr = tracker(tmp_path, run_start=0.0)
+    tr.add(mig(mint(1), 0.0))
+    assert asyncio.run(grad_live.push(tr, "running", 60.0, 3600.0)) is True
+    url, headers, body, timeout = sent[0]
+    assert url == "https://x.test/rest/v1/rpc/grad_put" and headers["Apikey"] == "k" and timeout == 5
+    assert body["p_token"] == "t" and body["p_status"] == "running" and body["p_snapshot"]["counts"]["open"] == 1
+    assert body["p_started_at"] == "1970-01-01T00:00:00Z" and body["p_ends_at"] == "1970-01-01T01:00:00Z"
+
+    def boom(req, timeout):
+        raise grad_live.urllib.error.HTTPError(req.full_url, 500, "err", {}, None)
+    monkeypatch.setattr(grad_live.urllib.request, "urlopen", boom)
+    grad_live._last_warn[0] = None
+    logs = []
+    assert asyncio.run(grad_live.push(tr, "idle", 60.0, 3600.0, logs.append)) is False
+    assert asyncio.run(grad_live.push(tr, "idle", 60.0, 3600.0, logs.append)) is False
+    assert logs == ["grad live: grad_put failed (HTTPError500)"]   # at most once a minute, no secrets
+    tr.snapshot = lambda *a: 1 / 0                                  # even a broken snapshot never raises
+    assert asyncio.run(grad_live.push(tr, "idle", 60.0, 3600.0, logs.append)) is False
+    assert not any(s in "".join(logs) + capsys.readouterr().out for s in ("x.test", "=k", "t\"", "k\""))
+
+
+def test_publish_loop_pushes_running_until_stop(tmp_path, monkeypatch):
+    for k, v in LIVE_ENV.items():
+        monkeypatch.setenv(k, v)
+    statuses = []
+    monkeypatch.setattr(grad_live, "put", lambda status, *a, **k: statuses.append(status) or True)
+
+    async def go():
+        stop = asyncio.Event()
+        task = asyncio.create_task(grad_live.publish_loop(tracker(tmp_path), 0.0, stop, 1.0))
+        await asyncio.sleep(0.05)
+        stop.set()
+        await asyncio.wait_for(task, 1.0)
+    asyncio.run(go())
+    assert statuses == ["running"]

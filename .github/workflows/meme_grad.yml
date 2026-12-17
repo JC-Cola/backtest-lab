@@ -1,6 +1,6 @@
 name: meme_grad
 # WATCH-ONLY: record what graduated pump.fun coins do for 6 h after migration (PumpPortal migrations + DexScreener).
-# No trading, no keys, no secrets. Separate machine from the bot. Each run writes one new data/meme/grad/<run start>.jsonl.gz
+# No trading, no wallet keys. Only secrets: BACKTEST_LIVE_* for the live status push (rpc grad_put; skipped without them). Separate machine from the bot. Each run writes one new data/meme/grad/<run start>.jsonl.gz
 # at its end; open coins carry over via the small agent_memory/grad_open.json. One commit per run, at the end, of only
 # data/meme/grad, agent_memory/grad_open.json and agent_memory/grad_status.json (keeps git history small).
 on:
@@ -28,6 +28,10 @@ jobs:
           python-version: "3.12"
       - run: pip install websockets
       - name: Record graduated coins
+        env:
+          BACKTEST_LIVE_URL: ${{ secrets.BACKTEST_LIVE_URL }}
+          BACKTEST_LIVE_KEY: ${{ secrets.BACKTEST_LIVE_KEY }}
+          BACKTEST_LIVE_TOKEN: ${{ secrets.BACKTEST_LIVE_TOKEN }}
         run: python scripts/meme_grad.py --minutes 345
       - name: Commit results
         if: always()

@@ -12,6 +12,7 @@ Output: one file per run, data/meme/grad/<run start UTC, e.g. 2026-12-17T0000Z>.
 samples (this run's only) follow COLS (t = seconds since migration); "pairs" lists the pair on the first sample and whenever
 it changes. "continues" = still open at run end; the next run carries on. merge_coins() joins a coin's lines across files.
 agent_memory/grad_open.json keeps only the small state needed to continue (no samples).
+Live status: Tracker.snapshot() (pure, small) is pushed every live_every_s by grad_live.py (rpc grad_put; no-op without env).
 """
 from __future__ import annotations
 
@@ -22,6 +23,7 @@ import gzip
 import json
 import os
 import random
+import re
 import time
 import urllib.request
 import zlib
@@ -29,6 +31,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 COLS = ["t", "pn", "pu", "liq", "mc", "v5", "v1h", "b5", "s5", "b1h", "s1h", "pc5", "pc1h"]
+MINT_RE = re.compile(rb'"mint":"([^"]+)"')
 B58 = set("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz")
 
 
@@ -252,19 +255,22 @@ class Coin:
     last_t: float | None = None                     # t of the last sample ever (None = never had pair data)
     samples: list = field(default_factory=list)     # this run only
     pairs: list = field(default_factory=list)       # this run only
+    first_pu: float | None = None                   # first positive USD price ever seen (carried across runs)
 
     def state(self) -> dict:
         """Small resume state for grad_open.json (no samples)."""
         return {"mint": self.mint, "migrated_at": round(self.migrated_at, 3), "symbol": self.symbol,
-                "signature": self.signature, "pool": self.pool, "pair": self.pair, "last_t": self.last_t}
+                "signature": self.signature, "pool": self.pool, "pair": self.pair, "last_t": self.last_t,
+                "first_pu": self.first_pu}
 
     @classmethod
     def from_state(cls, d: dict) -> "Coin":
         pair = d.get("pair")
         last_t = d.get("last_t")
+        fp = _f(d.get("first_pu"))                  # optional: older grad_open.json files have no first_pu
         return cls(str(d["mint"]), float(d["migrated_at"]), str(d.get("symbol") or ""), str(d.get("signature") or ""),
                    str(d.get("pool") or ""), [str(x) for x in pair][:2] if isinstance(pair, list) else [],
-                   float(last_t) if last_t is not None else None)
+                   float(last_t) if last_t is not None else None, first_pu=fp if fp and fp > 0 else None)
 
     def line(self, run: str, ended: str) -> str:
         return json.dumps({"kind": "grad", "run": run, "mint": self.mint, "symbol": self.symbol,
@@ -292,10 +298,14 @@ class Tracker:
         self.n = {"migrations_seen": 0, "tracked": 0, "finished": 0, "skipped_cap": 0, "dex_errors": 0,
                   "requests": 0, "samples": 0, "resumed": 0}
         self.ended = collections.Counter()
+        self.received: collections.deque[float] = collections.deque()   # migration receipt times, last hour only
+        self.recorded_before = 0                     # distinct coins in older run files (count_before(), once at startup)
 
     def add(self, mig: dict) -> bool:
         """Start tracking a parsed migration; False for duplicates or when over the cap."""
         self.n["migrations_seen"] += 1
+        self.received.append(float(mig["migrated_at"]))
+        self._prune(self.received[-1])
         mint = mig["mint"]
         if mint in self.active or mint in self.recent:
             return False
@@ -333,8 +343,11 @@ class Tracker:
             if p is None:
                 continue
             t = round(now - c.migrated_at, 1)
-            c.samples.append(extract_sample(p, t))
+            row = extract_sample(p, t)
+            c.samples.append(row)
             c.last_t = t
+            if c.first_pu is None and row[2] is not None and row[2] > 0:
+                c.first_pu = row[2]
             self.n["samples"] += 1
             if not c.symbol:
                 c.symbol = str((p.get("baseToken") or {}).get("symbol") or "")[:20]
@@ -404,15 +417,64 @@ class Tracker:
     def write_status(self, now: float, final: bool = False) -> None:
         write_json_atomic(self.status_path, self.status(now, final))
 
+    # ---- live status (pure; pushed by grad_live.py) ---------------------------------------------------------------
+    def _prune(self, now: float) -> None:
+        while self.received and now - self.received[0] >= 3600.0:
+            self.received.popleft()
+
+    def count_before(self) -> int:
+        """Distinct coins in the run files already in out_dir (a coin spanning runs counts once). Once, at startup."""
+        mints: set = set()
+        for p in glob.glob(os.path.join(self.out_dir, "*.jsonl.gz")):
+            try:
+                with gzip.open(p, "rb") as f:
+                    for line in f:
+                        m = MINT_RE.search(line, 0, 300) if line.startswith(b'{"kind":"grad"') else None
+                        if m:
+                            mints.add(m.group(1).decode("ascii", "replace"))
+            except (OSError, EOFError, zlib.error):
+                mints.update(d.get("mint") for d in read_grad(p) if d.get("mint"))   # truncated or corrupt
+        self.recorded_before = len(mints)
+        return self.recorded_before
+
+    def _coin_view(self, c: Coin, now: float) -> dict:
+        last = c.samples[-1] if c.samples else None
+        pu = last[2] if last else None
+        mult = round(pu / c.first_pu, 3) if pu and c.first_pu else None
+        v = {"mint": c.mint, "symbol": c.symbol, "age_s": int(now - c.migrated_at), "pu": pu, "mult": mult}
+        for k in ("liq", "mc", "v5", "b5", "s5", "pc5", "pc1h"):
+            v[k] = last[COLS.index(k)] if last else None
+        v.update(dex=c.pair[0] if c.pair else "", n=len(c.samples))
+        return v
+
+    def snapshot(self, now: float, ends_at: float) -> dict:
+        """Small live view (well under 200 KB): counts, last-hour migrations, the 40 newest open coins, top 5 movers."""
+        self._prune(now)
+        views = [self._coin_view(c, now) for c in sorted(self.active.values(), key=lambda c: c.migrated_at, reverse=True)]
+        movers = sorted((v for v in views if v["mult"] is not None and v["n"] >= 3), key=lambda v: v["mult"], reverse=True)
+        return {"v": 1, "at": _iso(now), "run": self.run, "started_at": _iso(self.run_start), "ends_at": _iso(ends_at),
+                "counts": {"open": len(self.active), **{k: self.n[k] for k in ("migrations_seen", "tracked", "finished",
+                           "samples", "requests", "dex_errors", "resumed", "skipped_cap")}},
+                "ended": dict(self.ended), "last_hour": sum(1 for t in self.received if t <= now),
+                "recorded_before": self.recorded_before, "coins": views[:40], "movers": movers[:5]}
+
+
+def _iso(ts: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts))
+
 
 async def run(cfg: dict, minutes: float, paths: dict, stop: asyncio.Event, log=print, resume: bool = True) -> Tracker:
-    """Record migrations for `minutes` (or until `stop`), then write the run file, the resume state and the status."""
+    """Record migrations for `minutes` (or until `stop`), then write the run file, the resume state and the status.
+    Live status goes to Supabase every live_every_s ("running") and once at the end ("idle"); a no-op without env vars."""
+    from .grad_live import publish_loop, push      # watch-only publisher; imports nothing the bot runs
     g = cfg["grad"]
     t0 = time.time()
     tr = Tracker(g, cfg["dexscreener"], paths["out_dir"], paths["open"], paths["status"], log, run_start=t0)
     log(f"grad: resumed {tr.load_open(t0)} open coins ({tr.n['finished']} finished during the gap)")
-    feed = asyncio.create_task(run_migrations(cfg["feed"], tr.add, stop, log))
+    log(f"grad: {tr.count_before()} coins in earlier run files")
     end, last_status = t0 + minutes * 60, 0.0
+    feed = asyncio.create_task(run_migrations(cfg["feed"], tr.add, stop, log))
+    pub = asyncio.create_task(publish_loop(tr, end, stop, float(g.get("live_every_s", 30)), log))
     try:
         while not stop.is_set() and time.time() < end:
             start = time.time()
@@ -428,12 +490,14 @@ async def run(cfg: dict, minutes: float, paths: dict, stop: asyncio.Event, log=p
                 pass
     finally:
         stop.set()
-        feed.cancel()
-        try:
-            await feed
-        except (asyncio.CancelledError, Exception):
-            pass
+        for task in (feed, pub):
+            task.cancel()
+            try:
+                await task
+            except (asyncio.CancelledError, Exception):
+                pass
         path = tr.close(time.time(), resume)
         tr.write_status(time.time(), final=True)
         log(f"grad: wrote {path or 'no run file (nothing recorded)'}")
+        await push(tr, "idle", time.time(), end, log)
     return tr
