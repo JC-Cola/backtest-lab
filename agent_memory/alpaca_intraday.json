@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-17T20:32:11+00:00",
+ "generated": "2026-12-17T20:57:27+00:00",
  "start_equity": 25000.0,
- "equity": 26350.85,
+ "equity": 26366.28,
  "cash": 772.56,
  "last_equity": 26075.78,
  "positions": [
@@ -9,22 +9,42 @@
    "symbol": "QQQ",
    "qty": 19.0,
    "avg_price": 657.917368,
-   "price": 665.9108,
-   "value": 12652.3052,
-   "pl": 151.875208,
-   "pl_pct": 0.01215
+   "price": 666.78,
+   "value": 12668.82,
+   "pl": 168.390008,
+   "pl_pct": 0.01347
   },
   {
    "symbol": "SPY",
    "qty": 18.0,
    "avg_price": 711.266111,
-   "price": 718.11,
-   "value": 12925.98,
-   "pl": 123.190002,
-   "pl_pct": 0.00962
+   "price": 718.05,
+   "value": 12924.9,
+   "pl": 122.110002,
+   "pl_pct": 0.00954
   }
  ],
  "orders": [
+  {
+   "date": "2026-12-17T20:57+00:00",
+   "symbol": "QQQ",
+   "side": "sell",
+   "qty": 19.0,
+   "status": "new",
+   "price": null,
+   "id": "a7c393e5-2a62-4865-b6b0-5a4cba85ae39",
+   "cid": "noise-QQQ-day-20261217205727116661"
+  },
+  {
+   "date": "2026-12-17T20:57+00:00",
+   "symbol": "SPY",
+   "side": "sell",
+   "qty": 18.0,
+   "status": "new",
+   "price": null,
+   "id": "d4399a10-974e-4dc9-a4e0-9c6ee5610241",
+   "cid": "noise-SPY-day-20261217205727035798"
+  },
   {
    "date": "2026-12-17T15:02+00:00",
    "symbol": "QQQ",
@@ -154,26 +174,6 @@
    "price": 640.404,
    "id": "2f6095ed-4155-4d4d-a394-e24278c980f4",
    "cid": "noise-QQQ-day-20261211200223947284"
-  },
-  {
-   "date": "2026-12-11T20:02+00:00",
-   "symbol": "SPY",
-   "side": "sell",
-   "qty": 18.0,
-   "status": "filled",
-   "price": 706.66,
-   "id": "2f62bf24-3dc3-4b02-a8ad-572109353ab1",
-   "cid": "noise-SPY-day-20261211200222688014"
-  },
-  {
-   "date": "2026-12-11T16:02+00:00",
-   "symbol": "QQQ",
-   "side": "buy",
-   "qty": 20.0,
-   "status": "filled",
-   "price": 639.995,
-   "id": "ec69826d-20ab-4ada-9981-dd269975cc5b",
-   "cid": "noise-QQQ-day-20261211160207481641"
   }
  ],
  "strategies_by_symbol": {
@@ -195,6 +195,8 @@
   ]
  },
  "order_cids": {
+  "a7c393e5-2a62-4865-b6b0-5a4cba85ae39": "noise-QQQ-day-20261217205727116661",
+  "d4399a10-974e-4dc9-a4e0-9c6ee5610241": "noise-SPY-day-20261217205727035798",
   "519b634e-4f1c-4b3d-9f44-4be89d98c361": "noise-QQQ-day-20261217150219038179",
   "1e785650-8e1c-483e-ad0b-8fa73c91d66c": "noise-SPY-day-20261217150217789425",
   "805bd243-0f9a-4e79-b545-bd5002ac4d67": "noise-SPY-day-20261216205711872344",
@@ -459,9 +461,9 @@
   },
   {
    "date": "2026-12-17",
-   "pl": 275.07,
-   "pct": 1.055,
-   "equity": 26350.85
+   "pl": 290.5,
+   "pct": 1.114,
+   "equity": 26366.28
   }
  ],
  "history": {
@@ -1021,6 +1023,26 @@
    [
     1797539400,
     26369.46
+   ],
+   [
+    1797539700,
+    26339.15
+   ],
+   [
+    1797540000,
+    26323.56
+   ],
+   [
+    1797540300,
+    26326.25
+   ],
+   [
+    1797540600,
+    26318.58
+   ],
+   [
+    1797540900,
+    26325.0
    ]
   ],
   "1W": [
@@ -1555,6 +1577,10 @@
    [
     1797539400,
     26369.46
+   ],
+   [
+    1797540300,
+    26326.25
    ]
   ],
   "1M": [
@@ -2261,13 +2287,21 @@
     26075.78
    ],
    [
-    1797539532,
-    26350.85
+    1797541048,
+    26366.28
    ]
   ]
  },
  "balance_history": {
   "rows": [
+   {
+    "time": "2026-12-17 15:57:27",
+    "balance_before": 26085.43,
+    "balance_after": 26254.01,
+    "realized_pnl": 168.58,
+    "action": "Close long position for symbol QQQ at price 666.79 for 19 units. Position AVG Price was 657.91736842",
+    "order_id": "a7c393e5-2a62-4865-b6b0-5a4cba85ae39"
+   },
    {
     "time": "2026-12-16 15:57:12",
     "balance_before": 26068.0,
@@ -2933,11 +2967,11 @@
     "order_id": "7d46f0c3-a02d-433e-a7d3-791597c57c26"
    }
   ],
-  "realized": 1085.43,
-  "unrealized": 275.07,
-  "equity": 26350.85,
-  "available": 13561.7,
-  "margin": 12789.14,
+  "realized": 1254.01,
+  "unrealized": 290.5,
+  "equity": 26366.28,
+  "available": 13569.42,
+  "margin": 12796.86,
   "start_balance": 25000.0
  }
 }
