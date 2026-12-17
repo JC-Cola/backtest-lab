@@ -18,17 +18,17 @@
   "max_drawdown_pct": 0.0,
   "equity_peak": 17.407412,
   "rejects": {
-   "overextended": 8,
-   "rugcheck_error": 3,
+   "overextended": 9,
+   "rugcheck_error": 4,
    "rugcheck_incomplete": 41
   },
   "skips": {
-   "curve_anomaly": 33,
-   "mayhem_mode": 524
+   "curve_anomaly": 36,
+   "mayhem_mode": 554
   },
   "counters": {
-   "candidates": 52,
-   "tokens_seen": 1132
+   "candidates": 54,
+   "tokens_seen": 1198
   }
  },
  "internal": {
@@ -37,7 +37,7 @@
   "gross_loss": 0.0,
   "total_pnl": 0.0,
   "n_trades": 0,
-  "sessions": 1,
+  "sessions": 2,
   "best_pnl": null,
   "worst_pnl": null,
   "event_seq": 735,
@@ -339,9 +339,51 @@
   [
    1797519968,
    17.407412
+  ],
+  [
+   1797520149,
+   17.407412
+  ],
+  [
+   1797520209,
+   17.407412
+  ],
+  [
+   1797520269,
+   17.407412
+  ],
+  [
+   1797520330,
+   17.407412
+  ],
+  [
+   1797520390,
+   17.407412
+  ],
+  [
+   1797520450,
+   17.407412
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "CATFISH",
+   "mint": "Dji457fj3BJ4zmYQshoyugdQDBvUvnLxewudwvjPpump",
+   "reason": "rugcheck_error",
+   "at": "2026-12-17T15:12:47Z",
+   "note": "skipped \u00b7 RugCheck unavailable",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "BACK",
+   "mint": "6znn7ZD6s46hrb5WjmTRFSWDUuPFY6B83SCbsk3npump",
+   "reason": "overextended",
+   "at": "2026-12-17T15:10:18Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": null
+  },
   {
    "kind": "reject",
    "symbol": "TikTok US",
@@ -593,24 +635,6 @@
    "at": "2026-12-17T14:31:20Z",
    "note": "skipped \u00b7 RugCheck data incomplete",
    "after_5m_pct": 50.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "SHIB",
-   "mint": "Bx1ZrrqsJSN3FU6KtaFyTjEWHnu9fkFSNcnxhxFNpump",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T14:30:42Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": -46.2
-  },
-  {
-   "kind": "reject",
-   "symbol": "DKR",
-   "mint": "Dp7CZi2xfQkmatqxSC4XyjGhWdg4T5du4AR245m8pump",
-   "reason": "rugcheck_incomplete",
-   "at": "2026-12-17T14:29:18Z",
-   "note": "skipped \u00b7 RugCheck data incomplete",
-   "after_5m_pct": 33.2
   }
  ],
  "xbuzz_daily": {
@@ -618,5 +642,5 @@
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-17T15:06:43Z"
+ "updated_at": "2026-12-17T15:14:13Z"
 }
