@@ -1,26 +1,18 @@
 {
- "at": "2026-12-18T21:07:20Z",
- "launches": 45126,
- "candidates": 3597,
+ "at": "2026-12-18T21:32:10Z",
+ "launches": 45238,
+ "candidates": 3604,
  "tested": 744,
  "profitable_both": 0,
  "current": {
-  "name": "buy at 2-4x, dev holds nothing, 22+ SOL in the coin, under 2.5x when buying, hot market only | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-  "n": 81,
-  "win": 41,
-  "exp_pct": 8.91,
-  "h1_usd": 580.68,
-  "h2_usd": -219.84
+  "name": "buy at 2-4x, dev holds nothing, under 100x when buying | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
+  "n": 1115,
+  "win": 34,
+  "exp_pct": -7.1,
+  "h1_usd": -1039.32,
+  "h2_usd": -2917.78
  },
  "top": [
-  {
-   "name": "buy at 2-4x, dev holds nothing, 22+ SOL in the coin, under 2.5x when buying, hot market only | TP +100 \u00b7 SL -40 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 81,
-   "win": 41,
-   "exp_pct": 8.91,
-   "h1_usd": 580.68,
-   "h2_usd": -219.84
-  },
   {
    "name": "buy at 2-4x, dev holds nothing, 22+ SOL in the coin, under 2.5x when buying | TP +100 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
    "n": 258,
@@ -34,37 +26,45 @@
    "n": 545,
    "win": 30,
    "exp_pct": -3.9,
-   "h1_usd": 77.56,
-   "h2_usd": -1139.49
+   "h1_usd": 84.04,
+   "h2_usd": -1145.98
+  },
+  {
+   "name": "buy at 2-4x, dev holds nothing, under 100x when buying | TP +30 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
+   "n": 1115,
+   "win": 30,
+   "exp_pct": -5.88,
+   "h1_usd": -1086.6,
+   "h2_usd": -2194.01
   },
   {
    "name": "buy at 2-4x, dev holds nothing | TP +30 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 1114,
+   "n": 1115,
    "win": 30,
-   "exp_pct": -5.89,
-   "h1_usd": -1107.19,
-   "h2_usd": -2172.28
+   "exp_pct": -5.88,
+   "h1_usd": -1086.6,
+   "h2_usd": -2194.01
   },
   {
    "name": "buy at 2-3x, dev holds nothing | TP +30 \u00b7 SL -15 \u00b7 max 60s \u00b7 trail 25%",
-   "n": 944,
+   "n": 945,
    "win": 29,
-   "exp_pct": -6.07,
+   "exp_pct": -6.06,
    "h1_usd": -896.29,
-   "h2_usd": -1967.52
+   "h2_usd": -1968.66
   }
  ],
  "checks": {
   "since": "2026-12-13T21:36:00Z",
-  "trades": 155,
+  "trades": 156,
   "rows": [
    {
     "key": "early",
     "label": "Price under 2.5x launch when buying",
     "keep": {
-     "n": 147,
-     "win": 33,
-     "avg": -8.83
+     "n": 148,
+     "win": 32,
+     "avg": -8.79
     },
     "skip": {
      "n": 2,
@@ -90,9 +90,9 @@
     "key": "hot",
     "label": "Hot market in the last 30 minutes",
     "keep": {
-     "n": 63,
-     "win": 35,
-     "avg": -3.03
+     "n": 64,
+     "win": 34,
+     "avg": -3.02
     },
     "skip": {
      "n": 88,
@@ -107,11 +107,11 @@
   "mode": "live",
   "unscored": 0,
   "all": {
-   "n": 8,
-   "live": -16.6,
-   "fast": -14.4,
-   "diff": 2.3,
-   "se": 2.8
+   "n": 9,
+   "live": -15.0,
+   "fast": -13.0,
+   "diff": 2.0,
+   "se": 2.4
   },
   "stops": {
    "n": 1,
