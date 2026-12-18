@@ -1,5 +1,5 @@
 {
-  "_note": "PAPER ONLY. No keys, no signing, no real orders. v8 + Helius exits (2026-12-17): sells decided on ~1 s Helius prices, slow loop as fallback. Strategy v8 (2026-12-17): v7 plus hot-market-only (buy only when, of this session's coins that reached 2x and whose first ten minutes ended in the last 30 min, more than 41% reached 4x; not enough coins yet = no buy). v7 (2026-12-13): v5 plus, when buying, at least 22 SOL in the coin and a price under 2.5x launch. Buy at 2-4x only if the dev holds nothing; TP +100, SL -40, 25% trailing stop, 60s max hold.",
+  "_note": "PAPER ONLY. No keys, no signing, no real orders. Back to v5 buy rules (2026-12-18, Josh): v6-v8 filters off (min_sol_at_buy 0, max_mult_at_buy 100, hot_market_only false) to see if v5 first session was a fluke. v8 + Helius exits (2026-12-17): sells decided on ~1 s Helius prices, slow loop as fallback. Strategy v8 (2026-12-17): v7 plus hot-market-only (buy only when, of this session's coins that reached 2x and whose first ten minutes ended in the last 30 min, more than 41% reached 4x; not enough coins yet = no buy). v7 (2026-12-13): v5 plus, when buying, at least 22 SOL in the coin and a price under 2.5x launch. Buy at 2-4x only if the dev holds nothing; TP +100, SL -40, 25% trailing stop, 60s max hold.",
   "feed": {
     "ws_url": "wss://pumpportal.fun/api/data",
     "reconnect_min_s": 1.0,
@@ -45,9 +45,9 @@
     "min_mcap_multiple": 2.0,
     "max_mcap_multiple": 4.0,
     "min_real_sol": 2.0,
-    "min_sol_at_buy": 22.0,
-    "max_mult_at_buy": 2.5,
-    "hot_market_only": true,
+    "min_sol_at_buy": 0.0,
+    "max_mult_at_buy": 100.0,
+    "hot_market_only": false,
     "take_profit_pct": 100.0,
     "stop_loss_pct": -40.0,
     "trailing_stop_pct": 25.0,

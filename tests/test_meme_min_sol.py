@@ -12,7 +12,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from meme import bot, chain, learned, recorder, replay, strategy, watch  # noqa: E402
 from meme.common import Shadow, Tok  # noqa: E402
 
+LIVE_CFG = json.loads((ROOT / "config" / "meme_paper.json").read_text())
 CFG = json.loads((ROOT / "config" / "meme_paper.json").read_text())
+CFG["strategy"].update({"min_sol_at_buy": 22.0, "max_mult_at_buy": 2.5, "hot_market_only": True})   # the v8 filters these tests exercise
 
 
 def curve(sol):
@@ -152,7 +154,7 @@ def test_live_hot_market_agrees_with_watch():
     assert seen == {True, False, None}
 
 
-def test_config_is_v8():
-    s = CFG["strategy"]
-    assert (s["min_sol_at_buy"], s["max_mult_at_buy"], s["hot_market_only"]) == (22.0, 2.5, True)
-    assert "v8" in CFG["_note"] and "hot-market-only" in CFG["_note"]
+def test_config_is_v5_buy_rules():
+    s = LIVE_CFG["strategy"]
+    assert (s["min_sol_at_buy"], s["max_mult_at_buy"], s["hot_market_only"]) == (0.0, 100.0, False)
+    assert s["exit_prices"] == "helius" and "Back to v5" in LIVE_CFG["_note"]
