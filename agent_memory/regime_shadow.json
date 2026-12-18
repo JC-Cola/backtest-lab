@@ -1991,9 +1991,9 @@
  "kind": "regime-shadow",
  "go_live": "2026-12-17",
  "started": "2026-12-17",
- "asof": null,
+ "asof": "2026-12-17",
  "start_equity": 25000.0,
- "built": "2026-12-17T02:49:29+00:00",
+ "built": "2026-12-18T01:46:48+00:00",
  "execution": "decide on the close of bar t, fill at the open of bar t+1",
  "accounts": {
   "regime-etf": {
@@ -2014,24 +2014,51 @@
     "SPY": {
      "label": "free_fall",
      "raw": "free_fall",
-     "why": "free_fall: vol at 96th percentile, ADX 34, close 696.15 vs SMA50 744.09 / SMA200 733.47",
-     "asof": "2026-12-16"
+     "why": "free_fall: vol at 97th percentile, ADX 33, close 719.14 vs SMA50 742.93 / SMA200 733.66",
+     "asof": "2026-12-17"
     },
     "QQQ": {
      "label": "free_fall",
      "raw": "free_fall",
-     "why": "free_fall: vol at 95th percentile, ADX 24, close 638.94 vs SMA50 681.33 / SMA200 685.70",
-     "asof": "2026-12-16"
+     "why": "free_fall: vol at 97th percentile, ADX 23, close 667.39 vs SMA50 679.53 / SMA200 686.00",
+     "asof": "2026-12-17"
     }
    },
-   "regime_line": "SPY free_fall: vol at 96th percentile, ADX 34, close 696.15 vs SMA50 744.09 / SMA200 733.47 | QQQ free_fall: vol at 95th percentile, ADX 24, close 638.94 vs SMA50 681.33 / SMA200 685.70",
+   "regime_line": "SPY free_fall: vol at 97th percentile, ADX 33, close 719.14 vs SMA50 742.93 / SMA200 733.66 | QQQ free_fall: vol at 97th percentile, ADX 23, close 667.39 vs SMA50 679.53 / SMA200 686.00",
    "positions": [],
-   "calendar": [],
+   "calendar": [
+    {
+     "date": "2026-12-17",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25000.0
+    }
+   ],
    "history": {
-    "ALL": [],
-    "1M": [],
-    "1W": [],
-    "1D": []
+    "ALL": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ],
+    "1M": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ],
+    "1W": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ],
+    "1D": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ]
    },
    "balance_history": {
     "rows": [],
@@ -2053,25 +2080,40 @@
    "reset_halt": false,
    "pending": {},
    "total_fees": 0.0,
-   "asof": null,
-   "generated": null,
+   "asof": "2026-12-17",
+   "generated": "2026-12-17T21:00:00+00:00",
    "_engine": {
     "cash": 25000.0,
     "peak": 25000.0,
     "prev_equity": 25000.0,
     "halted": false,
     "halt_reason": null,
-    "last_date": null,
+    "last_date": "2026-12-17",
     "pos": {},
     "pending": {},
-    "last_px": {},
+    "last_px": {
+     "SPY": 719.14,
+     "QQQ": 667.39
+    },
     "closed": [],
-    "equity_hist": [],
-    "regime_days": {},
+    "equity_hist": [
+     [
+      "2026-12-17",
+      25000.0
+     ]
+    ],
+    "regime_days": {
+     "SPY": {
+      "free_fall": 1
+     },
+     "QQQ": {
+      "free_fall": 1
+     }
+    },
     "fees": 0.0,
     "cost_mult": 1.0,
     "halted_days": 0,
-    "days": 0
+    "days": 1
    }
   },
   "regime-crypto": {
@@ -2092,24 +2134,51 @@
     "BTC/USD": {
      "label": "free_fall",
      "raw": "free_fall",
-     "why": "free_fall: vol at 98th percentile, ADX 49, close 43982.45 vs SMA50 62196.81 / SMA200 69269.56",
-     "asof": "2026-12-16"
+     "why": "free_fall: vol at 100th percentile, ADX 48, close 44770.00 vs SMA50 61467.13 / SMA200 69125.45",
+     "asof": "2026-12-17"
     },
     "ETH/USD": {
      "label": "free_fall",
      "raw": "free_fall",
-     "why": "free_fall: vol at 94th percentile, ADX 44, close 1358.87 vs SMA50 1798.62 / SMA200 2046.32",
-     "asof": "2026-12-16"
+     "why": "free_fall: vol at 100th percentile, ADX 43, close 1435.41 vs SMA50 1780.19 / SMA200 2043.48",
+     "asof": "2026-12-17"
     }
    },
-   "regime_line": "BTC/USD free_fall: vol at 98th percentile, ADX 49, close 43982.45 vs SMA50 62196.81 / SMA200 69269.56 | ETH/USD free_fall: vol at 94th percentile, ADX 44, close 1358.87 vs SMA50 1798.62 / SMA200 2046.32",
+   "regime_line": "BTC/USD free_fall: vol at 100th percentile, ADX 48, close 44770.00 vs SMA50 61467.13 / SMA200 69125.45 | ETH/USD free_fall: vol at 100th percentile, ADX 43, close 1435.41 vs SMA50 1780.19 / SMA200 2043.48",
    "positions": [],
-   "calendar": [],
+   "calendar": [
+    {
+     "date": "2026-12-17",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25000.0
+    }
+   ],
    "history": {
-    "ALL": [],
-    "1M": [],
-    "1W": [],
-    "1D": []
+    "ALL": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ],
+    "1M": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ],
+    "1W": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ],
+    "1D": [
+     [
+      1797541200,
+      25000.0
+     ]
+    ]
    },
    "balance_history": {
     "rows": [],
@@ -2131,25 +2200,40 @@
    "reset_halt": false,
    "pending": {},
    "total_fees": 0.0,
-   "asof": null,
-   "generated": null,
+   "asof": "2026-12-17",
+   "generated": "2026-12-17T21:00:00+00:00",
    "_engine": {
     "cash": 25000.0,
     "peak": 25000.0,
     "prev_equity": 25000.0,
     "halted": false,
     "halt_reason": null,
-    "last_date": null,
+    "last_date": "2026-12-17",
     "pos": {},
     "pending": {},
-    "last_px": {},
+    "last_px": {
+     "BTC/USD": 44770.005,
+     "ETH/USD": 1435.41
+    },
     "closed": [],
-    "equity_hist": [],
-    "regime_days": {},
+    "equity_hist": [
+     [
+      "2026-12-17",
+      25000.0
+     ]
+    ],
+    "regime_days": {
+     "BTC/USD": {
+      "free_fall": 1
+     },
+     "ETH/USD": {
+      "free_fall": 1
+     }
+    },
     "fees": 0.0,
     "cost_mult": 1.0,
     "halted_days": 0,
-    "days": 0
+    "days": 1
    }
   }
  }
