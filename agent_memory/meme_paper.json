@@ -1,21 +1,21 @@
 {
  "account": {
   "start_bankroll_sol": 17.407412,
-  "cash": 16.56165210248511,
+  "cash": 16.477090980192152,
   "start_usd": 1000.0
  },
  "stats": {
-  "equity": 16.561652,
-  "spot_equity": 16.561652,
-  "cash": 16.561652,
-  "trades": 5,
+  "equity": 16.477091,
+  "spot_equity": 16.477091,
+  "cash": 16.477091,
+  "trades": 6,
   "wins": 1,
-  "win_rate": 0.2,
-  "total_pnl_sol": -0.84576,
+  "win_rate": 0.1667,
+  "total_pnl_sol": -0.930321,
   "avg_win_sol": 0.068677,
-  "avg_loss_sol": -0.228609,
-  "max_drawdown_sol": 0.84576,
-  "max_drawdown_pct": 4.859,
+  "avg_loss_sol": -0.1998,
+  "max_drawdown_sol": 0.930321,
+  "max_drawdown_pct": 5.344,
   "equity_peak": 17.407412,
   "rejects": {
    "cold_market": 25,
@@ -27,32 +27,32 @@
    "top10_holders_gt_limit": 71
   },
   "skips": {
-   "curve_anomaly": 717,
+   "curve_anomaly": 1156,
    "duplicate_create": 20,
-   "mayhem_mode": 9645,
+   "mayhem_mode": 9841,
    "skip_cold_market": 25,
    "skip_low_sol": 75,
    "skip_too_late": 40
   },
   "counters": {
-   "candidates": 697,
-   "entries": 5,
-   "exits": 5,
+   "candidates": 698,
+   "entries": 6,
+   "exits": 6,
    "feed_late": 1,
-   "rug_passed": 145,
-   "tokens_seen": 16722
+   "rug_passed": 146,
+   "tokens_seen": 17461
   }
  },
  "internal": {
   "n_wins": 1,
   "gross_win": 0.06867698291713509,
-  "gross_loss": 0.9144368804320306,
-  "total_pnl": -0.8457598975148956,
-  "n_trades": 5,
+  "gross_loss": 0.9989980027249883,
+  "total_pnl": -0.9303210198078532,
+  "n_trades": 6,
   "sessions": 6,
   "best_pnl": 0.06867698291713509,
   "worst_pnl": -0.2804513147551687,
-  "event_seq": 745,
+  "event_seq": 747,
   "n_unverified": 0,
   "unverified_pnl": 0.0,
   "max_unobserved_s": 0.0,
@@ -831,9 +831,143 @@
   [
    1797582026,
    16.561652
+  ],
+  [
+   1797582086,
+   16.561652
+  ],
+  [
+   1797582146,
+   16.561652
+  ],
+  [
+   1797582206,
+   16.561652
+  ],
+  [
+   1797582266,
+   16.561652
+  ],
+  [
+   1797582326,
+   16.561652
+  ],
+  [
+   1797582386,
+   16.561652
+  ],
+  [
+   1797582446,
+   16.386171
+  ],
+  [
+   1797582474,
+   16.477091
+  ],
+  [
+   1797582506,
+   16.477091
+  ],
+  [
+   1797582566,
+   16.477091
+  ],
+  [
+   1797582626,
+   16.477091
+  ],
+  [
+   1797582686,
+   16.477091
+  ],
+  [
+   1797582747,
+   16.477091
+  ],
+  [
+   1797582807,
+   16.477091
+  ],
+  [
+   1797582867,
+   16.477091
+  ],
+  [
+   1797582927,
+   16.477091
+  ],
+  [
+   1797582987,
+   16.477091
+  ],
+  [
+   1797583047,
+   16.477091
+  ],
+  [
+   1797583107,
+   16.477091
+  ],
+  [
+   1797583167,
+   16.477091
+  ],
+  [
+   1797583227,
+   16.477091
+  ],
+  [
+   1797583287,
+   16.477091
+  ],
+  [
+   1797583347,
+   16.477091
+  ],
+  [
+   1797583408,
+   16.477091
+  ],
+  [
+   1797583468,
+   16.477091
+  ],
+  [
+   1797583528,
+   16.477091
+  ],
+  [
+   1797583588,
+   16.477091
+  ],
+  [
+   1797583648,
+   16.477091
+  ],
+  [
+   1797583708,
+   16.477091
+  ],
+  [
+   1797583768,
+   16.477091
+  ],
+  [
+   1797583828,
+   16.477091
   ]
  ],
  "recent": [
+  {
+   "kind": "trade",
+   "symbol": "Starvex",
+   "mint": "SEneaSNM2u68yRtaLUb9H529v6bgHhHPMunRuP1pump",
+   "pnl_sol": -0.084561,
+   "pnl_pct": -9.71,
+   "reason": "time_stop",
+   "at": "2026-12-18T08:27:54Z",
+   "note": "bought \u00b7 sold -10%"
+  },
   {
    "kind": "reject",
    "symbol": "XingXing",
@@ -841,7 +975,7 @@
    "reason": "overextended",
    "at": "2026-12-18T08:21:17Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": null
+   "after_5m_pct": 72.8
   },
   {
    "kind": "reject",
@@ -850,7 +984,7 @@
    "reason": "creator_holds_gt_limit",
    "at": "2026-12-18T08:19:12Z",
    "note": "skipped \u00b7 dev held 0.5%",
-   "after_5m_pct": null
+   "after_5m_pct": -51.3
   },
   {
    "kind": "reject",
@@ -859,7 +993,7 @@
    "reason": "skip_too_late",
    "at": "2026-12-18T08:17:38Z",
    "note": "skipped \u00b7 price already climbed too far",
-   "after_5m_pct": null
+   "after_5m_pct": 11.4
   },
   {
    "kind": "reject",
@@ -1094,21 +1228,12 @@
    "at": "2026-12-18T07:22:43Z",
    "note": "skipped \u00b7 already past the max multiple",
    "after_5m_pct": 1.6
-  },
-  {
-   "kind": "reject",
-   "symbol": "BOOMER",
-   "mint": "BPf1wTdU4s5Jqzpw71tt9ZonGEZxTVVZDCXtYX8Rpump",
-   "reason": "skip_low_sol",
-   "at": "2026-12-18T07:21:46Z",
-   "note": "skipped \u00b7 not enough SOL in the coin",
-   "after_5m_pct": -52.7
   }
  ],
  "xbuzz_daily": {
-  "2026-12-18": 1
+  "2026-12-18": 2
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-18T08:21:26Z"
+ "updated_at": "2026-12-18T08:51:08Z"
 }
