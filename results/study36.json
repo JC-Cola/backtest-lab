@@ -1,0 +1,72 @@
+{
+ "generated": "2026-12-18 15:08 UTC",
+ "prereg": "BacktestVault/Studies/Study 36 - FTMO guard on the Intraday book.md",
+ "guard": {
+  "daily_of_initial": 0.04,
+  "overall_floor": 0.91,
+  "slippage": 0.0025
+ },
+ "calendar": [
+  "2019-09-01",
+  "2026-11-03"
+ ],
+ "guarded": {
+  "chosen_size": 3,
+  "search_P60_by_size": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.2757009345794392,
+   "4": 0.1985981308411215,
+   "6": 0.11682242990654206
+  },
+  "held": {
+   "attempts": 2070,
+   "P30": 0.03429951690821256,
+   "P60": 0.14154589371980678,
+   "P120": 0.2603864734299517,
+   "P250": 0.32318840579710145,
+   "median_days": 66.0,
+   "fail_daily": 0.23768115942028986,
+   "fail_max": 0.08792270531400966,
+   "unfinished": 0.03188405797101449,
+   "stopped_91": 0.31932367149758456
+  },
+  "held_guard_events": {
+   "daily": 1956,
+   "overall": 661
+  }
+ },
+ "baseline_study35_corrected": {
+  "chosen_size": 3,
+  "search_P60_by_size": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.2897196261682243,
+   "4": 0.2850467289719626,
+   "6": 0.1705607476635514
+  },
+  "held": {
+   "attempts": 2070,
+   "P30": 0.0391304347826087,
+   "P60": 0.14202898550724638,
+   "P120": 0.2599033816425121,
+   "P250": 0.3111111111111111,
+   "median_days": 65.0,
+   "fail_daily": 0.3821256038647343,
+   "fail_max": 0.257487922705314,
+   "unfinished": 0.04927536231884058,
+   "stopped_91": 0.0
+  },
+  "held_guard_events": {
+   "daily_stop": 1757,
+   "kill": 392
+  }
+ },
+ "pass_bar": {
+  "guarded_P60": 0.14154589371980678,
+  "baseline_P60": 0.14202898550724638,
+  "P60_ge_20": false,
+  "gain_ge_3pts_vs_14.2": false,
+  "met": false
+ }
+}
