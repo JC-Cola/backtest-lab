@@ -13,8 +13,8 @@ def test_template_has_account_switch_by_repo_name_and_compare():
     t = TPL.read_text()
     nav = t.split('id="lfilter"')[1].split("</nav>")[0]
     for needle in ('data-f="intraday"', 'data-f="qlib"', 'data-f="ta"', 'data-f="news_shadow"', 'data-f="compare"', "<b>Intraday</b>", "<b>qlib</b>",
-                   "<b>TradingAgents</b>", "<b>News trader (shadow)</b>", "ours · hourly strategies on SPY+QQQ",
-                   "AI analysts decide after the close, holds overnight", "Compare"):
+                   "<b>News momentum-1d</b>", "<b>News trader (shadow research)</b>", "ours · Noise band on SPY+QQQ, crypto momentum on BTC/ETH/SOL",
+                   "ex-TradingAgents account, since 2026-12-17", "simulated $25k accounts, nothing traded", "Compare"):
         assert needle in nav
     assert "dts_shadow" not in t and "pelosi_shadow" not in t and nav.index('data-f="ta"') < nav.index('data-f="news_shadow"') < nav.index('data-f="compare"')
     assert not re.search(r"System [ABC]\b|Ours ·", t)   # no "System whatever" labels anywhere on the page
@@ -26,16 +26,21 @@ def test_template_has_account_switch_by_repo_name_and_compare():
     assert 'if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f' in t   # the old System B value now opens qlib; retired shadows (FinRL too) fall back to Intraday
     # FinRL retired 2026-12-16: no switch button, no view, never fetched live
     assert 'data-f="finrl"' not in t and 'id="view-finrl"' not in t and "renderFinrl" not in t and 'shadowFile("finrl_shadow.json")' not in t
-    # TradingAgents is a shadow since 2026-12-16: labelled so, no live Alpaca key (its old paper account runs the momentum-1d paper twin)
-    assert "shadow, no orders since 2026-12-16" in nav and 'f: "ta", key: null' in t and 'snap: "system_ta", shadow: true' in t
+    # 2026-12-18: the "ta" switch value is the live News momentum-1d account (Alpaca 'ta', ex-TradingAgents); TradingAgents is off the page
+    assert "<b>TradingAgents</b>" not in nav and 'f: "ta", key: "ta"' in t and 'snap: "mom_account"' in t and 'snap: "system_ta"' not in t
+    assert "Latest AI decision per ticker" not in t and "D.system_ta" not in t
+    code = re.sub(r"(?m)(^|\s)//\s.*$", "", t)                                       # JS comments are not visible text
+    assert not re.findall(r"(?<!ex-)TradingAgents", code)                                 # visible text: only "ex-TradingAgents account"
+    news = t.split('id="view-news"')[1].split("</main>")[0]
+    assert 'id="mompaper"' not in news and 'id="mompaper"' in t.split('id="acct"')[1].split("</section>")[0]   # the momentum orders panel lives in the account view
     assert "Paper money; it has its own account" not in t and "all four accounts" not in t
 
 
 def test_template_reads_system_snapshots_and_shows_decisions():
     t = TPL.read_text()
-    for needle in ('snap: "alpaca_intraday"', 'snap: "system_qlib"', 'snap: "system_ta"', "Latest AI decision per ticker",
+    for needle in ('snap: "alpaca_intraday"', 'snap: "system_qlib"', 'snap: "mom_account"',
                    "Latest qlib picks", "report_cards", "Report card", "D.news_shadow", "Latest shocks",
-                   "first rebalance tonight at 17:00 New York", "little stock-picking signal"):
+                   "No qlib snapshot in this build.", "little stock-picking signal"):
         assert needle in t
     assert not re.search(r"D\.alpaca\b(?!_)", t)
     assert "alpaca_live('dts')" in t   # 'dts' is qlib's account
@@ -44,7 +49,7 @@ def test_template_reads_system_snapshots_and_shows_decisions():
 def test_build_lab_embeds_accounts_and_report_cards(tmp_path):
     import build_lab
     src = (ROOT / "src" / "build_lab.py").read_text()
-    for needle in ('"system_qlib"', '"system_ta"', '"report_cards"', "system_qlib.json", "system_ta.json", '"news_shadow"', "news_shadow.json", "qlib15.json"):
+    for needle in ('"system_qlib"', '"system_ta": None', '"mom_account"', "momentum_paper.json", '"report_cards"', "system_qlib.json", '"news_shadow"', "news_shadow.json", "qlib15.json"):
         assert needle in src
     for gone in ('"alpaca": alpaca', "build_crypto9(", "build_crypto10(", "alpaca_account.json", "mix_portfolio("):
         assert gone not in src

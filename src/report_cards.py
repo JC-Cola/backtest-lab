@@ -1,9 +1,12 @@
-"""Report cards (quantstats) for every account: Intraday, qlib, TradingAgents.
+"""Report cards (quantstats) for every account: Intraday, qlib, TradingAgents (shadow ledger), News momentum-1d.
 
     python report_cards.py            # all accounts: agent_memory/report_cards.json + reports/cards/<account>.html
 
 Daily returns come from each account's snapshot (agent_memory/*.json, `calendar` = equity at every close; falls back to
-the daily `history.ALL` points), starting from the account's start equity. qlib also gets a second card from the daily
+the daily `history.ALL` points), starting from the account's start equity, with the manual corrections of
+config/adjustments.json added (adjustments.cum_on, by Alpaca account key: intraday -> 'id', qlib -> 'dts', momentum -> 'ta').
+News momentum-1d (agent_memory/momentum_paper.json, the ex-TradingAgents Alpaca account) counts only the days after its
+`started` date: that day's close is its start balance. qlib also gets a second card from the daily
 returns in results/qlib15.json when that file exists. The benchmark is SPY (daily closes from data.load).
 A series shorter than MIN_DAYS gets no metrics and no tear sheet ("not enough history yet (N days)"): quantstats
 errors or gives meaningless numbers on a handful of points. Read-only: no Alpaca keys, no orders, never raises.
@@ -30,7 +33,10 @@ NY = ZoneInfo("America/New_York")
 # (key, label, snapshot file). Keys match the Strategy Lab's switch values.
 ACCOUNTS = [("intraday", "Intraday", "alpaca_intraday.json"),
             ("qlib", "qlib", "system_qlib.json"),
-            ("ta", "TradingAgents", "system_ta.json")]
+            ("ta", "TradingAgents", "system_ta.json"),
+            ("momentum", "News momentum-1d", "momentum_paper.json")]
+ALPACA_KEY = {"intraday": "id", "qlib": "dts", "momentum": "ta"}   # card key -> config/adjustments.json account (TradingAgents is a simulated ledger: none)
+SINCE_STARTED = {"momentum"}                                        # cards that count from the snapshot's `started` date
 QLIB_BACKTEST = ("qlib_bt", "qlib backtest", ROOT / "results" / "qlib15.json")
 METRICS = ("cagr", "sharpe", "sortino", "max_dd", "win_days", "best_day", "worst_day", "vol", "beta")
 
@@ -67,16 +73,26 @@ def returns_from_equity(points, start_equity):
     return eq.pct_change().dropna().rename("returns")
 
 
-def snapshot_returns(snap):
-    """Daily return series of an account snapshot, or an empty series when it has no daily equity yet."""
+def snapshot_returns(snap, acct=None, since=None, adj_path=None):
+    """Daily return series of an account snapshot, or an empty series when it has no daily equity yet.
+    acct: Alpaca account key whose config/adjustments.json corrections are added to every equity on or after their date.
+    since: YYYY-MM-DD; only calendar days from then on count, and when that day is in the calendar its close is the start balance."""
     if not isinstance(snap, dict):
         return pd.Series(dtype=float)
+    import adjustments
+    adj = (lambda d: adjustments.cum_on(acct, str(d), adj_path)) if acct else (lambda d: 0.0)
     start = snap.get("start_equity") or 25000.0
-    cal = [(c["date"], c["equity"]) for c in snap.get("calendar") or [] if isinstance(c, dict) and c.get("date") and c.get("equity")]
+    cal = [(c["date"], c["equity"] + adj(c["date"])) for c in snap.get("calendar") or []
+           if isinstance(c, dict) and c.get("date") and c.get("equity") and (not since or str(c["date"]) >= since)]
+    if since and cal and str(cal[0][0]) == since:
+        start, cal = cal[0][1], cal[1:]
+        return returns_from_equity(cal, start) if cal else pd.Series(dtype=float)
     if cal:
         return returns_from_equity(cal, start)
+    if since:
+        return pd.Series(dtype=float)
     allp = ((snap.get("history") or {}).get("ALL")) or []   # [[unix ts, equity]], daily points
-    pts = [(datetime.fromtimestamp(t, timezone.utc).astimezone(NY).date(), e) for t, e in allp if e]
+    pts = [(d, e + adj(d)) for d, e in ((datetime.fromtimestamp(t, timezone.utc).astimezone(NY).date(), e) for t, e in allp if e)]
     if len(pts) >= 2:   # the first point is the start balance, not a trading day
         return returns_from_equity(pts[1:], pts[0][1])
     return pd.Series(dtype=float)
@@ -162,7 +178,9 @@ def build(mem=MEM, card_dir=CARD_DIR, benchmark="load", qlib_bt=QLIB_BACKTEST):
     bench = spy_returns() if isinstance(benchmark, str) else benchmark
     accounts = {}
     for key, label, fname in ACCOUNTS:
-        card = compute(snapshot_returns(_read(Path(mem) / fname)), bench, Path(card_dir) / f"{key}.html", label)
+        snap = _read(Path(mem) / fname)
+        since = (snap or {}).get("started") if key in SINCE_STARTED and isinstance(snap, dict) else None
+        card = compute(snapshot_returns(snap, ALPACA_KEY.get(key), since), bench, Path(card_dir) / f"{key}.html", label)
         accounts[key] = {"name": label, **card}
     if qlib_bt and Path(qlib_bt[2]).exists():
         card = compute(file_returns(qlib_bt[2]), bench, Path(card_dir) / f"{qlib_bt[0]}.html", qlib_bt[1])

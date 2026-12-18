@@ -148,3 +148,32 @@ def test_state_keeps_start_equity_and_replaces_rerun_rows():
     s1 = MP.update_state(None, res)
     s2 = MP.update_state(s1, dict(res, equity=105.0))
     assert s2["start_equity"] == 101.0 and s2["equity"] == 105.0 and len(s2["orders"]) == 1 and s2["started"] == "2026-12-17"
+
+
+def test_slim_mom_account():
+    """momentum_paper.json -> the live "News momentum-1d" account snapshot the lab page expects (like alpaca_intraday / system_qlib)."""
+    import build_lab
+    assert build_lab.slim_mom_account(None) is None and build_lab.slim_mom_account({"started": "2026-12-17"}) is None
+    cal = [{"date": "2026-12-15", "pl": 5.0, "pct": 0.02, "equity": 23300.0}, {"date": "2026-12-16", "pl": -54.18, "pct": -0.23, "equity": 23245.82},
+           {"date": "2026-12-17", "pl": 0.0, "pct": 0.0, "equity": 23245.82}, {"date": "2026-12-18", "pl": 100.0, "pct": 0.43, "equity": 23345.82}]
+    d = {"label": "momentum-1d · real paper orders", "started": "2026-12-17", "start_equity": 23245.82, "equity": 23345.82,
+         "last_run": {"asof": "2026-12-18", "at": "2026-12-18T21:51:48+00:00", "n_orders": 2},
+         "orders": [{"date": "2026-12-17", "symbol": "APO", "side": "buy", "qty": 13.0, "purpose": "open", "status": "accepted"}] * 70
+                   + [{"date": "2026-12-18", "symbol": "APO", "side": "sell", "qty": 13.0, "purpose": "close", "status": "accepted"}],
+         "skips": [{"date": "2026-12-17", "symbol": "OLD"}, {"date": "2026-12-18", "symbol": "XYZ", "reason": "0 shares"}],
+         "calendar": cal, "positions": [{"symbol": "APO", "qty": 13.0, "avg_price": 100.0, "price": 102.0, "value": 1326.0, "pl": 26.0, "pl_pct": 0.02},
+                                        {"symbol": "TSLA", "qty": -2.0, "avg_price": 400.0, "price": 405.0, "value": -810.0, "pl": -10.0, "pl_pct": -0.0125}]}
+    s = build_lab.slim_mom_account(d)
+    for k in ("generated", "start_equity", "equity", "cash", "last_equity", "positions", "orders", "calendar", "history", "balance_history"):
+        assert k in s                                                                     # the live-account shape the page reads
+    assert s["generated"] == "2026-12-18T21:51:48+00:00" and s["since"] == "2026-12-17" and s["mode"] == "paper"
+    assert [c["date"] for c in s["calendar"]] == ["2026-12-17", "2026-12-18"]               # the TradingAgents-era days are dropped
+    assert s["last_equity"] == 23245.82 and s["cash"] == round(23345.82 - 516.0, 2)          # previous close; equity - market value
+    assert [p[1] for p in s["history"]["ALL"]] == [23245.82, 23345.82] and s["history"]["1D"] == s["history"]["ALL"][-2:]
+    assert len(s["orders"]) == 60 and s["orders"][0] == {"date": "2026-12-18", "symbol": "APO", "side": "sell", "qty": 13.0, "status": "accepted",
+                                                         "price": None, "purpose": "close"}   # newest first
+    assert s["skips"] == [{"date": "2026-12-18", "symbol": "XYZ", "reason": "0 shares"}]      # the last run's skips only
+    bh = s["balance_history"]
+    assert bh["rows"] == [] and bh["start_balance"] == 23245.82 and bh["unrealized"] == 16.0 and bh["realized"] == 84.0 and bh["available"] == s["cash"]
+    first = build_lab.slim_mom_account({**d, "equity": 23245.82, "last_run": {"asof": "2026-12-17", "at": "x"}, "calendar": cal[:3], "positions": []})
+    assert first["last_equity"] == 23245.82 and first["balance_history"]["realized"] == 0.0   # the first night: nothing gained yet

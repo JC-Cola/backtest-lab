@@ -41,7 +41,15 @@ def nominal_exit(s: dict, t: dict, D) -> np.ndarray:
 
 def anatomy(quick: bool) -> dict:
     sims = 3000 if quick else 20000
-    I.N_SIMS = sims
+    saved = I.N_SIMS
+    try:
+        I.N_SIMS = sims
+        return _anatomy(sims, quick)
+    finally:
+        I.N_SIMS = saved
+
+
+def _anatomy(sims: int, quick: bool) -> dict:
     mk = {k: P.Market(k) for k in ("SPY", "QQQ")}
     rows = []
     for t0 in journal(set(SPENT)):
@@ -165,8 +173,12 @@ def cost_check() -> list[dict]:
     thf = S.thresholds(cf, slice(0, n))
     thf[(30, "ret_open")] = np.full(101, -1e18)
     tf = S.trades(base | {"exit": {"type": "hold", "n": 30}}, Df, cf, thf)
-    I.N_SIMS = 200
-    vals = I.coin_vals(Df, tf, 3)
+    saved = I.N_SIMS   # module-wide setting: restored so later callers (and tests in the same process) see the default
+    try:
+        I.N_SIMS = 200
+        vals = I.coin_vals(Df, tf, 3)
+    finally:
+        I.N_SIMS = saved
     add("coin-flip random traders pay the same 2c per trade as the strategy (flat prices)", float(tf["ret"].sum()), float(vals.mean()), 1e-12)
     # look-ahead: bars >= m of day d (and only those) must not change features at decision m
     d0 = 50

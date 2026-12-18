@@ -72,15 +72,37 @@ def test_build_and_briefing_lines(tmp_path):
     qb[2].write_text(json.dumps({"daily_returns": {str(d.date()): 0.001 * (1 if i % 2 else -1) for i, d in enumerate(pd.bdate_range("2026-01-05", periods=30))}}))
     out = rc.build(mem, tmp_path / "cards", benchmark=None, qlib_bt=qb)
     a = out["accounts"]
-    assert list(a) == ["intraday", "qlib", "ta", "qlib_bt"]
+    assert list(a) == ["intraday", "qlib", "ta", "momentum", "qlib_bt"]
     assert a["intraday"]["ok"] and a["qlib_bt"]["ok"] and not a["ta"]["ok"] and a["qlib"]["note"].startswith("not enough history")
     assert a["ta"]["name"] == "TradingAgents" and "dts_shadow" not in a and "pelosi_shadow" not in a
+    assert a["momentum"]["name"] == "News momentum-1d" and a["momentum"]["days"] == 0                 # no momentum_paper.json here
     p = tmp_path / "report_cards.json"
     p.write_text(json.dumps(out))
     lines = rc.briefing_lines(p)
-    assert len(lines) == 3 and lines[0].startswith("Intraday: Sharpe ") and " · max DD " in lines[0] and lines[0].endswith("10 days")
+    assert len(lines) == 4 and lines[0].startswith("Intraday: Sharpe ") and " · max DD " in lines[0] and lines[0].endswith("10 days")
     assert lines[1] == "qlib: not enough history yet (0 days)" and lines[2] == "TradingAgents: not enough history yet (3 days)"
+    assert lines[3] == "News momentum-1d: not enough history yet (0 days)"
     assert rc.briefing_lines(tmp_path / "missing.json") == []
+
+
+def test_snapshot_returns_apply_adjustments_and_since(tmp_path):
+    adj = tmp_path / "adj.json"
+    adj.write_text(json.dumps([{"account": "dts", "date": "2026-11-04", "symbol": "X", "usd": 250.0}]))
+    snap = {"start_equity": 25000.0, "calendar": [{"date": "2026-11-03", "equity": 25000.0}, {"date": "2026-11-04", "equity": 24750.0},
+                                                  {"date": "2026-11-05", "equity": 25000.0}]}
+    raw = rc.snapshot_returns(snap)
+    fixed = rc.snapshot_returns(snap, "dts", adj_path=adj)
+    assert abs(raw.iloc[1] - (24750 / 25000 - 1)) < 1e-12 and abs(fixed.iloc[1]) < 1e-12              # the correction undoes the bookkeeping drop
+    assert abs(fixed.iloc[2] - (25250 / 25000 - 1)) < 1e-12 and rc.snapshot_returns(snap, "id", adj_path=adj).equals(raw)
+    mom = {"started": "2026-11-04", "start_equity": 24750.0, "calendar": snap["calendar"]}
+    r = rc.snapshot_returns(mom, since="2026-11-04")                                                  # the takeover day's close is the start
+    assert len(r) == 1 and abs(r.iloc[0] - (25000 / 24750 - 1)) < 1e-12
+    assert rc.snapshot_returns({**mom, "calendar": snap["calendar"][:2]}, since="2026-11-04").empty
+    mem = tmp_path / "mem"
+    mem.mkdir()
+    (mem / "momentum_paper.json").write_text(json.dumps({**cal(8, d0="2026-12-17"), "started": "2026-12-17"}))
+    out = rc.build(mem, tmp_path / "cards", benchmark=None, qlib_bt=None)
+    assert out["accounts"]["momentum"]["ok"] and out["accounts"]["momentum"]["days"] == 7
 
 
 def test_main_never_raises(monkeypatch, tmp_path):

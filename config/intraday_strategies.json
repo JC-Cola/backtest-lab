@@ -7,5 +7,14 @@
     "since": "2026-11-04",
     "order_prefix": "noise-",
     "describe": "Noise-band breakout: checks SPY and QQQ each hour, goes long above the upper band and short below the lower band, and is flat at the close."
+  },
+  {
+    "id": "crypto_mom",
+    "name": "Crypto momentum",
+    "symbols": ["BTC/USD", "ETH/USD", "SOL/USD"],
+    "status": "live",
+    "since": "2026-12-18",
+    "order_prefix": "cmom-",
+    "describe": "Holds BTC, ETH and SOL while each is above its close 28 days ago, vol-sized, at most half the account; traded once a day shortly after 00:15 UTC."
   }
 ]

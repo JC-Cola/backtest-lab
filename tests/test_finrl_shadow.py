@@ -11,7 +11,6 @@ import pandas as pd
 import pytest
 
 import finrl_shadow as FS
-import news_account as NA
 
 TICS = ["AAA", "BBB", "CCC"]
 
@@ -223,25 +222,6 @@ def test_calendar_reconciles_and_trades_sum_to_realized(feat, tmp_path, monkeypa
     assert acc["total_fees"] == pytest.approx(book.fees * FS.SCALE, abs=0.01)
 
 
-def test_state_shape_matches_news_account(feat, tmp_path, monkeypatch):
-    st = FS.run(feat, "2026-12-09", fresh_state(monkeypatch), tmp_path, FakeBackend())
-    news = json.loads((Path(__file__).resolve().parent.parent / "agent_memory" / "news_account.json").read_text())
-    ref = next(iter(news["accounts"].values()))
-    acc = st["accounts"]["finrl-sac"]
-    assert set(ref) <= set(acc)                                      # every key the Lab reads on a simulated account
-    assert {"label", "started", "asof", "start_equity", "built", "accounts"} <= set(st) and set(news) <= set(st)
-    for k in ("calendar", "history", "balance_history"):
-        assert type(acc[k]) is type(ref[k])
-    assert set(ref["calendar"][0]) == set(acc["calendar"][0])
-    assert set(ref["history"]) == set(acc["history"])
-    assert set(ref["balance_history"]) == set(acc["balance_history"])
-    assert set(ref["trades"][0]) == set(acc["trades"][0])
-    assert set(ref["positions"][0]) <= set(acc["positions"][0])
-    assert acc["label"] == NA.LABEL and acc["mode"] == "shadow" and acc["start_equity"] == 25000.0
-    assert {"trained_through", "retrained_at", "algo", "seed", "model_sha256"} <= set(acc["model"])
-    json.dumps(st)                                                  # serialisable
-
-
 def test_zero_days_state_and_resume_is_idempotent(feat, tmp_path, monkeypatch):
     st = FS.run(feat[feat["date"] <= "2026-11-30"], "2026-11-30", fresh_state(monkeypatch), tmp_path, be := FakeBackend())
     acc = st["accounts"]["finrl-sac"]
@@ -298,18 +278,7 @@ def test_apply_actions_matches_finrl_env():
         assert book.value(nxt) == pytest.approx(env.asset_memory[-1], rel=1e-9)
 
 
-# ------------------------------------------------------------------ Lab page data and the daily report row
-def test_slim_finrl_for_the_lab(feat, tmp_path, monkeypatch):
-    import build_lab
-    st = FS.run(feat, "2026-12-09", fresh_state(monkeypatch), tmp_path, FakeBackend())
-    st["replay"] = {"label": "WALK-FORWARD REPLAY", "equity": {"dates": ["x"]}, "same_close_fills": {"equity": [1], "full": {}}, "months": []}
-    out = build_lab.slim_finrl(st)
-    assert "_book" not in out and "models" not in out and "equity" not in out["replay"] and "equity" not in out["replay"]["same_close_fills"]
-    a = out["accounts"]["finrl-sac"]
-    assert a["generated"] and a["calendar"] == st["accounts"]["finrl-sac"]["calendar"] and out["replay"]["label"].startswith("WALK-FORWARD")
-    assert build_lab.slim_finrl(None) is None and build_lab.slim_finrl({"accounts": {}}) is None
-
-
+# ------------------------------------------------------------------ the daily report row
 def test_report_row_is_outside_the_total(feat, tmp_path, monkeypatch):
     import report
     st = FS.run(feat, "2026-12-09", fresh_state(monkeypatch), tmp_path, FakeBackend())

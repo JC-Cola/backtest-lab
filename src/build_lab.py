@@ -1,6 +1,8 @@
-"""Builds report/lab.html (the Strategy Lab dashboard): the intraday research plus the snapshots of the two live paper
-accounts (Intraday, qlib), the TradingAgents shadow (no orders since 2026-12-16) and the News trader shadow test. Long-term data is no longer built or embedded. BOOK/LAB_DAILY/build_market stay
-defined because briefing_inputs and candidates still use them. Every number on the page is net of costs."""
+"""Builds report/lab.html (the Strategy Lab dashboard): the intraday research plus the snapshots of the three live paper
+accounts (Intraday with Noise band + crypto momentum, qlib, News momentum-1d on the ex-TradingAgents account), the News trader
+shadow research, the Noise band and regime shadows, and the report cards. TradingAgents (a shadow since 2026-12-16) and FinRL are
+off the page. Long-term data is no longer built or embedded. BOOK/LAB_DAILY/build_market stay defined because briefing_inputs and
+candidates still use them. Every number on the page is net of costs."""
 from __future__ import annotations
 
 import json
@@ -100,7 +102,7 @@ def _plain_params(code, combos):
     return out
 
 
-# Daily strategies kept in the lab: the ones behind the three open Alpaca positions (SPY, QQQ, BTC).
+# Daily strategies still defined for briefing_inputs.intraday_backtest (its equal-weight daily mix); the lab page itself no longer shows them.
 LAB_DAILY = {"MR-IBS", "TS-VOL", "MR-WR", "CAL-JAN", "TS-TREND"}
 
 INTRA = {
@@ -443,14 +445,36 @@ def slim_ta(d):
     return d
 
 
-def slim_momentum_paper(d, max_orders=60):
-    """The momentum-1d paper twin (agent_memory/momentum_paper.json): equity, P&L since start, the newest orders and last skips; None without the file."""
+def slim_mom_account(d, max_orders=60):
+    """The live "News momentum-1d" account for the page (Alpaca paper account 'ta', ex-TradingAgents; agent_memory/momentum_paper.json),
+    in the shape the page expects of a live account snapshot (like alpaca_intraday / system_qlib): generated, start_equity, equity, cash,
+    last_equity, positions, orders, calendar, history, balance_history. Only the days since the rule took the account over (`started`,
+    2026-12-17) are kept: before that the same account was TradingAgents. Orders carry their date only (the state file has no time) and
+    the order's purpose (open / close / resize / close-flip). cash = equity - market value of the positions; realized = total P&L since
+    the start - unrealized (no closed-trade rows: those only come from the live fills). None without the file."""
     if not isinstance(d, dict) or d.get("equity") is None:
         return None
-    last = (d.get("last_run") or {}).get("asof")
-    return {"label": d.get("label"), "started": d.get("started"), "start_equity": d.get("start_equity"), "equity": d.get("equity"),
-            "last_run": d.get("last_run"), "orders": (d.get("orders") or [])[-max_orders:][::-1],
-            "skips": [s for s in d.get("skips") or [] if s.get("date") == last][:20], "positions": d.get("positions") or []}
+    since = str(d.get("started") or "")
+    equity = float(d["equity"])
+    start = float(d.get("start_equity") or equity)
+    lr = d.get("last_run") or {}
+    asof = str(lr.get("asof") or since)
+    cal = [{"date": c["date"], "pl": c.get("pl"), "pct": c.get("pct"), "equity": c["equity"]} for c in d.get("calendar") or []
+           if isinstance(c, dict) and c.get("equity") is not None and str(c.get("date") or "") >= since]
+    before = [c for c in cal if c["date"] < asof]
+    pos = [p for p in d.get("positions") or [] if isinstance(p, dict)]
+    unreal = round(sum(p.get("pl") or 0 for p in pos), 2)
+    cash = round(equity - sum(p.get("value") or 0 for p in pos), 2)
+    hist = [[_ny_close_epoch(c["date"]), c["equity"]] for c in cal]
+    orders = [{"date": o.get("date"), "symbol": o.get("symbol"), "side": o.get("side"), "qty": o.get("qty"), "status": o.get("status"),
+               "price": None, "purpose": o.get("purpose")} for o in (d.get("orders") or [])[-max_orders:][::-1] if isinstance(o, dict)]
+    return {"label": d.get("label"), "since": since, "mode": "paper", "source": "momentum_paper.json",
+            "generated": lr.get("at") or (since + "T21:00:00+00:00"), "last_run": lr,
+            "start_equity": start, "equity": equity, "cash": cash, "last_equity": before[-1]["equity"] if before else start,
+            "positions": pos, "orders": orders, "skips": [s for s in d.get("skips") or [] if isinstance(s, dict) and s.get("date") == asof][:20],
+            "calendar": cal, "history": {"ALL": hist, "1M": hist[-23:], "1W": hist[-6:], "1D": hist[-2:]},
+            "balance_history": {"rows": [], "start_balance": start, "realized": round(equity - start - unreal, 2), "equity": equity,
+                                "unrealized": unreal, "available": cash, "margin": None}}
 
 
 def slim_crypto_paper(d, max_orders=60, max_hist=120):
@@ -463,27 +487,6 @@ def slim_crypto_paper(d, max_orders=60, max_hist=120):
     return {"label": d.get("label"), "started": d.get("started"), "start_equity": d.get("start_equity"), "equity": d.get("equity"),
             "last_run": d.get("last_run"), "coins": coins, "orders": (d.get("orders") or [])[-max_orders:][::-1],
             "equity_history": (d.get("equity_history") or [])[-max_hist:]}
-
-
-def slim_finrl(d, max_closed=150, max_rows=40):
-    """The FinRL shadow account (agent_memory/finrl_shadow.json) for the page: no internal book / model list, the trade list capped (every open
-    position, the newest `max_closed` sells), the ledger capped, and the replay without its daily equity series. None when the file is missing."""
-    acc = ((d or {}).get("accounts") or {}).get("finrl-sac") if isinstance(d, dict) else None
-    if not acc:
-        return None
-    a = dict(acc, generated=acc.get("generated") or d.get("built"))
-    tr = a.get("trades") or []
-    a["trades"] = [t for t in tr if t.get("status") == "open"] + [t for t in tr if t.get("status") != "open"][:max_closed]
-    bh = dict(a.get("balance_history") or {})
-    bh["rows"] = (bh.get("rows") or [])[:max_rows]
-    a["balance_history"] = bh
-    rp = dict(d["replay"]) if isinstance(d.get("replay"), dict) else None
-    if rp:
-        rp.pop("equity", None)
-        if isinstance(rp.get("same_close_fills"), dict):
-            rp["same_close_fills"] = {k: v for k, v in rp["same_close_fills"].items() if k != "equity"}
-    keep = ("label", "started", "asof", "start_equity", "built", "algo", "seed", "steps", "cost_per_side", "execution", "rule", "scale")
-    return {**{k: d.get(k) for k in keep}, "accounts": {"finrl-sac": a}, "replay": rp}
 
 
 def slim_noise_shadow(d, max_daily=90, max_trades=20):
@@ -554,15 +557,24 @@ def main():
     rank_book(book)  # number the shown strategies 1..n again (the hidden losers left gaps in the book's #ranks)
     qp = ROOT / "results" / "qlib15.json"
     qbt = slim_qlib_backtest(json.loads(qp.read_text())) if qp.exists() else None
+    # the account / shadow snapshots (agent_memory/*.json, slimmed); a missing one is embedded as null and the page shows its empty state
+    snaps = {"alpaca_intraday": _snapshot("alpaca_intraday.json"),
+             "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
+             "mom_account": slim_mom_account(_snapshot("momentum_paper.json")),   # the live "News momentum-1d" account (Alpaca 'ta')
+             "crypto_paper": slim_crypto_paper(_snapshot("crypto_mom_paper.json")),
+             "news_shadow": slim_news(_snapshot("news_shadow.json")),
+             "news_account": slim_news_account(_snapshot("news_account.json")),
+             "news_impact": slim_news_impact(_snapshot("news_impact.json")),
+             "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")),
+             "regime_shadow": slim_regime_shadow(_snapshot("regime_shadow.json")),
+             "report_cards": report_cards()}
+    for k, v in snaps.items():
+        if v is None:
+            print(f"warning: no {k} snapshot in this build (missing or unreadable file); the page shows its empty state")
+    # TradingAgents retired from the page 2026-12-18 (its shadow keeps running; slim_ta(_snapshot("system_ta.json")) if it comes back).
+    # FinRL retired 2026-12-16 (state file kept, not shown).
     blob = json.dumps({"portfolios": portfolios, "hidden": hidden, "book": book, "markets": markets, **lab_research.page_data(),
-                       "alpaca_intraday": _snapshot("alpaca_intraday.json"),
-                       "intraday_strategies": intraday_strategies.load_registry(),
-                       "system_qlib": slim_qlib(_snapshot("system_qlib.json")),
-                       "system_ta": slim_ta(_snapshot("system_ta.json")),
-                       "news_shadow": slim_news(_snapshot("news_shadow.json")),
-                       "news_account": slim_news_account(_snapshot("news_account.json")), "momentum_paper": slim_momentum_paper(_snapshot("momentum_paper.json")), "crypto_paper": slim_crypto_paper(_snapshot("crypto_mom_paper.json")), "news_impact": slim_news_impact(_snapshot("news_impact.json")), "finrl_shadow": None,   # FinRL retired 2026-12-16 (state file kept, not shown)
-                       "noise_shadow": slim_noise_shadow(_snapshot("noise_shadow.json")),
-                       "regime_shadow": slim_regime_shadow(_snapshot("regime_shadow.json")), "qlib_backtest": qbt, "report_cards": report_cards(),
+                       "intraday_strategies": intraday_strategies.load_registry(), **snaps, "system_ta": None, "qlib_backtest": qbt,
                        "adjustments": adjustments.load(), "generated": results_meta["generated"],
                        "built": datetime.now(timezone.utc).isoformat(timespec="minutes")},
                       separators=(",", ":")).replace("</", "<\\/")

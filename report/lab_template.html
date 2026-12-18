@@ -364,10 +364,10 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 </header>
 
 <nav class="mainsw" id="lfilter" aria-label="Which account to show">
-  <button data-f="intraday" aria-pressed="true"><b>Intraday</b><small>ours · hourly strategies on SPY+QQQ</small></button>
+  <button data-f="intraday" aria-pressed="true"><b>Intraday</b><small>ours · Noise band on SPY+QQQ, crypto momentum on BTC/ETH/SOL</small></button>
   <button data-f="qlib" aria-pressed="false"><b>qlib</b><small>Microsoft qlib model, daily stock picks</small></button>
-  <button data-f="ta" aria-pressed="false"><b>TradingAgents</b><small>AI analysts decide after the close, holds overnight · shadow, no orders since 2026-12-16</small></button>
-  <button data-f="news_shadow" aria-pressed="false"><b>News trader (shadow)</b><small>trades big news moves on paper, not traded</small></button>
+  <button data-f="ta" aria-pressed="false"><b>News momentum-1d</b><small>real paper orders on the news momentum rule · ex-TradingAgents account, since 2026-12-17</small></button>
+  <button data-f="news_shadow" aria-pressed="false"><b>News trader (shadow research)</b><small>simulated $25k accounts, nothing traded · the live momentum-1d rule has its own tab</small></button>
   <button data-f="compare" aria-pressed="false"><b>Compare</b><small>all accounts side by side</small></button>
 </nav>
 <nav class="mainsw" id="nvar" aria-label="Which News trader variant to show" hidden></nav>
@@ -383,6 +383,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     <p class="note" id="strat-note"></p>
   </div>
   <div class="panel" id="cryptopaper" hidden><div class="ph"><span class="cap">Crypto momentum, paper orders</span><span class="r" id="cryptopaper-r"></span></div><div class="tvwrap"><table class="tvtab" id="cryptopaper-tab"></table></div><p class="note" id="cryptopaper-note"></p></div>
+  <div class="panel" id="mompaper" hidden><div class="ph"><span class="cap">momentum-1d, last night's run</span><span class="r" id="mompaper-r"></span></div><div class="tvwrap"><table class="tvtab" id="mompaper-tab"></table></div><p class="note" id="mompaper-note"></p></div>
   <div class="acct-tables">
     <div class="panel tw"><table><thead><tr><th>Holding</th><th id="ac-th2">Which strategies hold it</th><th class="n">Quantity</th><th class="n">Bought at</th><th class="n">Now</th><th class="n">Profit / loss</th></tr></thead><tbody id="ac-pos"></tbody></table></div>
     <div class="panel tw"><table><thead><tr><th id="ac-th-ord">Recent orders</th><th class="n">Quantity</th><th class="n">Filled at</th><th>Status</th></tr></thead><tbody id="ac-ord"></tbody></table></div>
@@ -496,13 +497,13 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
 </main>
 
 <main id="view-news" class="calview" hidden>
-  <h2>News trader (shadow)</h2>
+  <h2>News trader (shadow research)</h2>
+  <p class="note">Research only: simulated $25k accounts and shadow trades, nothing here is traded. The momentum-1d rule trades real paper orders in its own tab, News momentum-1d.</p>
   <span class="cap" id="news-sum-cap"></span>
   <div class="cal-sum" id="news-sum"></div>
   <span class="cap">All rules pooled · the shadow log (every rule and hold, retired ones included)</span>
   <div class="cal-sum" id="news-sum-all"></div>
   <p class="note" id="news-note"></p>
-  <div class="panel" id="mompaper" hidden><div class="ph"><span class="cap">momentum-1d, paper orders</span><span class="r" id="mompaper-r"></span></div><div class="tvwrap"><table class="tvtab" id="mompaper-tab"></table></div></div>
   <div class="panel bh"><div class="bh-head"><div><span class="cap">Running average return per trade, by rule and holding time</span></div><div class="cmp-key" id="news-key"></div></div><div class="bh-plot" id="news-plot"></div></div>
   <div class="panel" id="news-impact-panel" hidden><div class="ph"><span class="cap">What news does</span><span class="r" id="news-impact-r"></span></div><div class="tvwrap"><table class="tvtab" id="news-impact"></table></div></div>
   <div class="panel"><div class="ph"><span class="cap">Results by rule and holding time (closed trades)</span></div><div class="tvwrap"><table class="tvtab" id="news-rules"></table></div></div>
@@ -529,7 +530,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   </section>
   <section id="cmp-b" class="calview" style="padding:0" hidden>
     <div class="panel tvwrap"><table class="tvtab" id="cmp-days"></table></div><p class="note" id="cmp-days-note"></p>
-    <p class="note">Each account's profit or loss per trading day (equity change since the previous close). Intraday started 2026-11-03; qlib and TradingAgents later. TradingAgents is a simulated shadow ledger since 2026-12-16 (no orders). The News trader accounts are in their own view (P&amp;L calendar tab).</p>
+    <p class="note">Each account's profit or loss per trading day (equity change since the previous close). Intraday started 2026-11-04, qlib later; News momentum-1d counts from 2026-12-17, when the momentum-1d rule took over the ex-TradingAgents paper account. The simulated News trader accounts are in their own view (P&amp;L calendar tab).</p>
   </section>
   <section id="cmp-c" class="calview" style="padding:0" hidden><div class="cmp-bars" id="cmp-bars"></div></section>
 </main>
@@ -925,7 +926,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       $(st).replaceChildren(tile("Agent trials", R.trials, "all sessions"), tile("Scored", R.scored, "passed the data checks"),
         tile("Rejected", R.rejected, "coverage, trades, look-ahead"), tile("Held-out shots", R.holdout_shots, R.holdout_pass + " passed"));
       $(ideas).replaceChildren(...R.top.map(t => { const tr = document.createElement("tr");
-        [[t.desc, ""], [f2(t.now), "n"], [f2(t.found), "n"], [t.folds.map(f2).join(" · "), "n"]].forEach(([v, c]) => tr.appendChild(Object.assign(document.createElement("td"), { textContent: v, className: c })));
+        [[t.desc, ""], [t.now == null ? "—" : Number(t.now).toFixed(4), "n"], [t.found == null ? "—" : Number(t.found).toFixed(4), "n"], [t.folds.map(f2).join(" · "), "n"]].forEach(([v, c]) => tr.appendChild(Object.assign(document.createElement("td"), { textContent: v, className: c })));
         return tr; }));
     };
     tile4(D.research_intraday, "ri-stats", "ri-ideas");
@@ -983,18 +984,21 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     return [stats(c.r.slice(a).map(v => v ?? 0), mk.ann), stats(mk.bench.slice(a).map(v => v ?? 0), mk.ann)];
   }
   const mname = { "SPY-1m": "S&P 500 fund · intraday", "QQQ-1m": "Nasdaq 100 fund · intraday" };
-  // The accounts. `f` is the switch value (and the localStorage value), `key` the server account id. The server's 'dts' account belongs to qlib.
-  // The News trader (shadow) is not an equity account: it has its own view (renderNews) and is never in ACC.
+  // The accounts. `f` is the switch value (and the localStorage value), `key` the server account id, `rc` the report-card key. The server's 'dts' account belongs to qlib.
+  // The News trader (shadow research) is not an equity account: it has its own view (renderNews) and is never in ACC.
   const ACC = [
-    { f: "intraday", key: "id", nm: "Intraday", short: "Intraday", sub: "ours · hourly strategies on SPY+QQQ", color: "--accent", snap: "alpaca_intraday" },
-    { f: "qlib", key: "dts", nm: "qlib", short: "qlib", sub: "Microsoft qlib model, daily stock picks", color: "--amber", snap: "system_qlib" },
-    // TradingAgents: a SHADOW since 2026-12-16 (no orders). No live key: its old Alpaca paper account now runs the momentum-1d paper twin.
-    { f: "ta", key: null, nm: "TradingAgents", short: "TradingAgents", sub: "AI analysts decide after the close, holds overnight · shadow, no orders since 2026-12-16", color: "--agent", snap: "system_ta", shadow: true }];
+    { f: "intraday", key: "id", nm: "Intraday", short: "Intraday", sub: "ours · Noise band on SPY+QQQ, crypto momentum on BTC/ETH/SOL", color: "--accent", snap: "alpaca_intraday", rc: "intraday" },
+    { f: "qlib", key: "dts", nm: "qlib", short: "qlib", sub: "Microsoft qlib model, daily stock picks", color: "--amber", snap: "system_qlib", rc: "qlib" },
+    // News momentum-1d: the momentum-1d news rule with real paper orders on Alpaca account 'ta' (ex-TradingAgents) since 2026-12-17. The switch value stays "ta" so an old
+    // saved choice opens it; `since` drops the account's TradingAgents-era days. Its report card is not built yet (report_cards.json's "ta" card is TradingAgents').
+    // TradingAgents itself (a shadow since 2026-12-16) was retired from the page 2026-12-18; its shadow keeps running in the backend.
+    { f: "ta", key: "ta", nm: "News momentum-1d", short: "Momentum-1d", sub: "real paper orders on the news momentum rule · ex-TradingAgents account, since 2026-12-17", color: "--agent", snap: "mom_account", rc: "momentum", since: "2026-12-17" }];
   const ACCF = Object.fromEntries(ACC.map(a => [a.f, a]));
-  let lfilter = "intraday";  // "intraday" | "qlib" | "ta" | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows (FinRL retired 2026-12-16) and anything unknown open on Intraday
+  const MOM = D.mom_account || null;  // the embedded momentum-1d snapshot: last run, its orders and skips (live polling later replaces D.mom_account's orders with Alpaca's own)
+  let lfilter = "intraday";  // "intraday" | "qlib" | "ta" (News momentum-1d) | "news_shadow" | "compare". The old "dts" value now means qlib; "longterm", the retired shadows (FinRL retired 2026-12-16) and anything unknown open on Intraday
   try { let f = localStorage.getItem("lab-lfilter"); if (f === "dts") f = "qlib"; if (f === "compare" || f === "news_shadow" || ACCF[f]) lfilter = f; } catch (e) {}
   // The three ACTIVE simulated $25k News trader accounts (news_account.json; retired ones are a one-line note): registered as offline-only accounts (no live key) so the calendar / balance code is shared.
-  const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-1d", "llm-5d", "llm_mem-5d"], NNAME = { "momentum-1d": "momentum-1d", "llm-5d": "llm-5d", "learned": "learned", "llm_mem-5d": "LLM + memory" };
+  const NA = D.news_account && D.news_account.accounts ? D.news_account : null, NVARS = ["momentum-1d", "llm-5d", "llm_mem-5d"], NNAME = { "momentum-1d": "momentum-1d", "llm-5d": "LLM 5-day", "llm_mem-5d": "LLM + memory" };
   const NLABEL = "shadow · simulated $25k, no orders";
   if (NA) for (const v of Object.keys(NA.accounts)) D["news_acct_" + v] = NA.accounts[v];
   let newsVar = "momentum-1d"; try { const v = localStorage.getItem("lab-newsvar"); if (NA && NA.accounts[v] && NVARS.includes(v)) newsVar = v; } catch (e) {}  // a retired variant falls back
@@ -1222,13 +1226,13 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   }
   function canonOf(a) {  // the canonical daily series of one ACC entry: live Alpaca daily closes when fetched, else the embedded snapshot (offline fallback)
     const A = D[a.snap]; if (!A) return null;
-    const dl = a.key && DAILY[a.key];
-    if (dl) { const bars = barsFromHistory(dl.h).map(b => b.eq > 0 ? Object.assign(b, { eq: r2(b.eq + adjCum(a.key, b.date)) }) : b);  // raw Alpaca closes + corrections
+    const dl = a.key && DAILY[a.key], keep = b => !a.since || b.date >= a.since;  // `since`: the account's days before it got its current system are left out
+    if (dl) { const bars = barsFromHistory(dl.h).filter(keep).map(b => b.eq > 0 ? Object.assign(b, { eq: r2(b.eq + adjCum(a.key, b.date)) }) : b);  // raw Alpaca closes + corrections
       const eqNow = A.live ? A.equity : (dl.eq > 0 ? r2(dl.eq + adjCum(a.key, nyDate(Date.now()))) : dl.eq);  // A.equity is already adjusted
-      const S = canonSeries(bars, { equityNow: eqNow, nowMs: Date.now(), start: dl.base || A.start_equity });
+      const S = canonSeries(bars, { equityNow: eqNow, nowMs: Date.now(), start: (a.since ? A.start_equity : dl.base) || A.start_equity });
       S.source = "live"; S.asOf = dl.at; S.fetched = dl.fetched; return S; }
-    const B = a.key ? (EMB[a.key] || A) : A, cal = barsFromCalendar(B.calendar);
-    const hist = ((B.history || {}).ALL || []).map(([ts, eq]) => ({ date: nyDate(ts * 1000), eq }));
+    const B = a.key ? (EMB[a.key] || A) : A, cal = barsFromCalendar(B.calendar).filter(keep);
+    const hist = ((B.history || {}).ALL || []).map(([ts, eq]) => ({ date: nyDate(ts * 1000), eq })).filter(keep);
     const S = canonSeries(cal.length ? cal : hist, { equityNow: B.equity, nowMs: Date.parse(B.generated), start: B.start_equity });
     S.source = "snapshot"; S.asOf = B.generated; return S;
   }
@@ -1285,26 +1289,14 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   const short = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
   const spct = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(2) + "%";
   const ratingCls = r => /^(buy|overweight)/i.test(r || "") ? "buy" : /^(sell|underweight)/i.test(r || "") ? "sell" : "";
-  function renderSysInfo(f, A) {  // what is specific to qlib / TradingAgents, under the holdings tables
+  function renderSysInfo(f, A) {  // what is specific to qlib, under the holdings tables
     const box = $("sysinfo"); box.replaceChildren(); box.hidden = true;
     const head = (t, r) => { const h = document.createElement("div"); h.className = "ph"; h.append(Object.assign(document.createElement("span"), { className: "cap", textContent: t }), Object.assign(document.createElement("span"), { className: "r", textContent: r || "" })); return h; };
     const line = t => Object.assign(document.createElement("p"), { className: "sline", textContent: t });
     const rowOf = (sym, tag, text, sub) => { const d = document.createElement("div");
       const tx = document.createElement("span"); tx.className = "tx"; tx.append(text); if (sub) tx.appendChild(Object.assign(document.createElement("small"), { textContent: sub }));
       d.append(Object.assign(document.createElement("b"), { className: "sym", textContent: sym }), Object.assign(document.createElement("span"), { className: "rt " + ratingCls(tag), textContent: tag }), tx); return d; };
-    if (f === "ta") {
-      const latest = {};
-      for (const d of A.decisions || []) { const c = latest[d.symbol]; if (!c || d.date > c.date) latest[d.symbol] = d; }
-      const rows = Object.values(latest).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : a.symbol < b.symbol ? -1 : 1);
-      if (!rows.length) return;
-      box.hidden = false; box.append(head("Latest AI decision per ticker", rows.length + " tickers"));
-      // paper snapshot: queued orders {side, qty}; shadow ledger: decisions that fill at the next open {rating, target}
-      const pend = (A.pending || []).map(o => o.side ? `${o.symbol} ${o.side} ${o.qty}` : `${o.symbol} ${o.target === 0 ? "exit" : (o.target > 0 ? "long " : "short ") + Math.round(Math.abs(o.target) * 100) + "%"}`).join(" · ");
-      if (pend) box.append(line((A.mode === "paper" ? "Waiting to fill: " : "Fills at the next open (simulated): ") + pend));
-      const list = document.createElement("div"); list.className = "dec";
-      rows.forEach(d => list.append(rowOf(d.symbol, d.rating || "—", "“" + short(d.rationale, 150) + "”", d.date + (d.horizon ? " · horizon " + d.horizon : ""))));
-      box.append(list);
-    } else if (f === "qlib" && (A.picks || []).length) {
+    if (f === "qlib" && (A.picks || []).length) {
       const P = A.picks.slice().sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9)).slice(0, 10);
       box.hidden = false; box.append(head("Latest qlib picks", "top " + P.length + " by model score"));
       const list = document.createElement("div"); list.className = "dec";
@@ -1322,9 +1314,9 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       tile("Max drawdown", spct(B.max_dd), "", "neg"), tile("Coin-flip p", String(B.coin_flip_p), "random swaps, 1,000 trials"));
     box.append(h, g, Object.assign(document.createElement("p"), { className: "note", textContent: `Honest note: test IC ≈ ${B.test_ic.toFixed(3)} — little stock-picking signal; likely a volatility/style tilt; survivorship-biased universe.` }));
   }
-  const ACCT_NOTE = { intraday: "Intraday is one paper account that hosts two live strategies: Noise band on SPY and QQQ (orders on the hourly checks, flat by 15:56) and, from 2026-12-18, crypto momentum on BTC, ETH and SOL (held overnight, up to half the account, traded once a day at 00:15 UTC). Both run here because the FTMO funded account can trade both. The balance and P&L calendar are the whole account. The strategy filter limits the order and balance-history lists; the P&L calendar always shows the whole account. The panel refreshes every time the run works.",
-    qlib: "qlib ranks stocks with Microsoft's qlib model and trades its own Alpaca paper account. Paper money; it does not use the rankings below.",
-    ta: "TradingAgents lets AI analysts decide after the close and can hold overnight. Since 2026-12-16 it is a shadow: its ratings become simulated positions in a $25,000 ledger (entry at the next open, 20% or 10% of the account per ticker, shorts allowed) and no order is sent. It does not use the rankings below." };
+  const ACCT_NOTE = { intraday: "Intraday is one paper account that hosts two live strategies: Noise band on SPY and QQQ (orders on the hourly checks, flat by 15:56) and, from 2026-12-18, crypto momentum on BTC, ETH and SOL (held overnight, up to half the account, traded once a day, shortly after 00:15 UTC). Both run here because the FTMO funded account can trade both. The balance and P&L calendar are the whole account. The strategy filter limits the order and balance-history lists; the P&L calendar always shows the whole account. The panel refreshes every time the run works.",
+    qlib: "qlib ranks stocks with Microsoft's qlib model and trades its own Alpaca paper account. Paper money.",
+    ta: "News momentum-1d trades the News trader's momentum rule with real orders on an Alpaca paper account (the ex-TradingAgents account, taken over 2026-12-17). After each close it takes the day's news shocks (a stock moving at least 2x its usual daily swing on a day with news), buys the ones that jumped and shorts the ones that fell (shorts only when easy to borrow), splits the account equally over them with at most 20% each, and queues market orders for the next open; everything held from the night before is closed, so each trade lasts one day. Paper money. Balance, P&L and calendar count from 2026-12-17, when the rule took the account over. It does not use the rankings below." };
   function renderAcct() {
     const box = $("acct"), f = lfilter;
     if (f === "compare" || f === "news_shadow") { box.hidden = true; return; }
@@ -1332,16 +1324,16 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     box.hidden = curTab !== "backtest" || (f === "intraday" && !A);
     $("ac-title").textContent = (AC.shadow ? "Shadow ledger: " : "Live paper trading: ") + AC.nm;
     $("ac-badge").textContent = AC.shadow ? "● simulated, not traded" : "● paper money, not real";
-    $("ac-th2").textContent = f === "ta" ? "Latest call" : f === "qlib" ? "Signal" : "Which strategies hold it";
+    $("ac-th2").textContent = f === "ta" ? "Rule" : f === "qlib" ? "Signal" : "Which strategies hold it";
     $("ac-note").textContent = ACCT_NOTE[f];
-    renderCryptoPaper(f);
+    renderCryptoPaper(f); renderMomPaper(f);
     const simRows = !!(AC.shadow && A && A.mode !== "paper");  // a shadow ledger has simulated trades, no orders
     $("ac-th-ord").textContent = simRows ? "Recent simulated trades" : "Recent orders";
     const td = (t, c, sub) => { const e = document.createElement("td"); e.className = c || ""; e.append(t); if (sub) e.appendChild(Object.assign(document.createElement("small"), { textContent: sub })); return e; };
     if (!A) {
       $("strat").hidden = true;
-      $("ac-upd").textContent = f === "qlib" ? "No data yet — first rebalance tonight at 17:00 New York" : "no snapshot yet"; $("ac-stats").replaceChildren(); $("sysinfo").hidden = true; renderQbt(f); renderRcard(f);
-      for (const id of ["ac-pos", "ac-ord"]) { const tr = document.createElement("tr"); tr.append(td(f === "qlib" ? "No data yet — first rebalance tonight at 17:00 New York" : "No data yet.")); $(id).replaceChildren(tr); }
+      $("ac-upd").textContent = f === "qlib" ? "No qlib snapshot in this build." : "no snapshot yet"; $("ac-stats").replaceChildren(); $("sysinfo").hidden = true; renderQbt(f); renderRcard(f);
+      for (const id of ["ac-pos", "ac-ord"]) { const tr = document.createElement("tr"); tr.append(td(f === "qlib" ? "No qlib snapshot in this build." : "No data yet.")); $(id).replaceChildren(tr); }
       return;
     }
     const mins = Math.round((Date.now() - Date.parse(A.generated)) / 60000);
@@ -1356,10 +1348,10 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       tile("Profit / loss so far", susd(tot), spct(tot / A.start_equity), cls(tot)),
       tile("Since last close", susd(day), spct(day / (A.last_equity || A.equity)), cls(day)),
       tile("Invested", usd(invested), usd(A.cash) + " in cash" + (positions.some(p => p.value < 0) ? " · long + short" : "")));
-    const names = { SPY: "S&P 500 fund", QQQ: "Nasdaq 100 fund", GLD: "Gold fund", IWM: "Small caps", BTCUSD: "Bitcoin" };
+    const names = { SPY: "S&P 500 fund", QQQ: "Nasdaq 100 fund", GLD: "Gold fund", IWM: "Small caps", BTCUSD: "Bitcoin", ETHUSD: "Ether", SOLUSD: "Solana" };
     const rows = positions.map(p => { const tr = document.createElement("tr");
-      const by = f === "intraday" ? ((A.strategies_by_symbol || {})[p.symbol] || []).filter(x => x.position > 0).map(x => x.name).join(", ") || "—" : f === "ta" ? p.rating || "—" : f === "qlib" ? "qlib model" : "—";
-      tr.append(td(p.symbol, "", names[p.symbol] || ""), td(by, "", f === "ta" && p.rationale ? short(p.rationale, 60) : ""), td(Math.abs(p.qty) < 1 ? p.qty.toFixed(4) : String(+Number(p.qty).toFixed(4)), "n"),
+      const by = f === "intraday" ? ((A.strategies_by_symbol || {})[p.symbol] || []).filter(x => x.position > 0).map(x => x.name).join(", ") || (stratMatch(null, p.symbol) || {}).name || "—" : f === "ta" ? "momentum-1d" : f === "qlib" ? "qlib model" : "—";
+      tr.append(td(p.symbol, "", names[p.symbol] || ""), td(by, "", f === "ta" ? "news shock, held one day" : ""), td(Math.abs(p.qty) < 1 ? p.qty.toFixed(4) : String(+Number(p.qty).toFixed(4)), "n"),
         td(usd(p.avg_price, 2), "n"), td(usd(p.price, 2), "n"), td(susd(p.pl), "n " + cls(p.pl), spct(p.pl_pct)));
       return tr; });
     if (!rows.length) { const tr = document.createElement("tr"); tr.append(td(f === "intraday" ? "No positions: every strategy is in cash right now." : "No open positions right now.")); rows.push(tr); }
@@ -1370,7 +1362,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const orows = simRows ? (A.trades || []).slice().sort((a, b) => String(b.exit_date).localeCompare(String(a.exit_date))).slice(0, 8).map(t => { const tr = document.createElement("tr");
       tr.append(td(`Closed ${t.side} ${t.symbol}`, "", `${t.entry_date} → ${t.exit_date} · ${susd(t.pnl)} (${spct(t.pnl_pct / 100)})`), td(String(t.qty), "n"), td(t.exit_px != null ? usd(t.exit_px, 2) : "—", "n"), td("simulated"));
       return tr; }) : olist.slice(0, 8).map(o => { const tr = document.createElement("tr");
-      tr.append(td(`${o.side === "buy" ? "Bought" : "Sold"} ${o.symbol}`, "", o.date.slice(0, 16).replace("T", " ") + " UTC"), td(o.qty < 1 ? o.qty.toFixed(4) : String(o.qty), "n"),
+      tr.append(td(`${o.side === "buy" ? "Bought" : "Sold"} ${o.symbol}`, "", (String(o.date).length > 10 ? o.date.slice(0, 16).replace("T", " ") + " UTC" : o.date) + (o.purpose ? " · " + o.purpose : "")), td(o.qty < 1 ? o.qty.toFixed(4) : String(o.qty), "n"),
         td(o.price ? usd(o.price, 2) : "—", "n"), td(String(o.status || "").replace(/_/g, " ")));
       return tr; });
     if (!orows.length) { const tr = document.createElement("tr"); tr.append(td(simRows ? "No simulated trades closed yet." : sfActive() && sfilter !== "all" ? "No recent orders for this strategy." : "No orders yet.")); orows.push(tr); }
@@ -1400,12 +1392,12 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   function renderRcard(f) {
     const box = $("rcard"), AC = ACCF[f]; box.replaceChildren(); box.hidden = true;
     if (!AC) return;
-    const cards = (RC && RC.accounts) || {}, c = cards[f], bt = f === "qlib" ? cards.qlib_bt : null;
+    const cards = (RC && RC.accounts) || {}, c = cards[AC.rc], bt = f === "qlib" ? cards.qlib_bt : null;
     if (!RC && !c) return;
     box.hidden = false;
     const win = x => x && x.days ? `${x.days} trading day${x.days === 1 ? "" : "s"} · ${x.start} to ${x.end}` : "";
     box.append(rcGrid(c, "Report card · " + AC.nm, win(c)));
-    if (bt) box.append(rcGrid(bt, "Report card · qlib backtest (qlib15)", win(bt)));
+    if (bt) box.append(rcGrid(bt, "Report card · qlib backtest (qlib15, daily returns at 0.05% cost a side)", win(bt)));
     box.append(Object.assign(document.createElement("p"), { className: "note", textContent: "Made with quantstats from the account's daily equity, benchmark SPY. With only a few days the annualised figures (CAGR, Sharpe, volatility) swing wildly; read them as a first look."
       + (AC.shadow && (D[AC.snap] || {}).mode !== "paper" ? " This is the simulated ledger." : "") }));
   }
@@ -1414,11 +1406,11 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const th = document.createElement("tr"); th.append(Object.assign(document.createElement("th"), { textContent: "Metric" }),
       ...ACC.map(a => Object.assign(document.createElement("th"), { className: "r", textContent: a.nm })));
     const days = document.createElement("tr"); days.append(Object.assign(document.createElement("td"), { className: "t", textContent: "Trading days" }),
-      ...ACC.map(a => { const c = cards[a.f], td = document.createElement("td"); td.className = "r"; td.textContent = c ? String(c.days) : "—"; return td; }));
+      ...ACC.map(a => { const c = cards[a.rc], td = document.createElement("td"); td.className = "r"; td.textContent = c ? String(c.days) : "—"; return td; }));
     const rows = RCM.map(([lab, k, fn]) => { const tr = document.createElement("tr"); tr.append(Object.assign(document.createElement("td"), { className: "t", textContent: lab }),
-      ...ACC.map(a => { const c = cards[a.f], td = document.createElement("td"), v = c && c.ok && c.metrics ? c.metrics[k] : null;
+      ...ACC.map(a => { const c = cards[a.rc], td = document.createElement("td"), v = c && c.ok && c.metrics ? c.metrics[k] : null;
         td.className = "r " + (v == null ? "" : rcTone(k, v)); td.textContent = rcFmt(c, k, fn); return td; })); return tr; });
-    const notYet = ACC.filter(a => !(cards[a.f] && cards[a.f].ok)).map(a => `${a.nm}: ${cards[a.f] ? cards[a.f].note : "report card not built yet"}`);
+    const notYet = ACC.filter(a => !(cards[a.rc] && cards[a.rc].ok)).map(a => `${a.nm}: ${cards[a.rc] ? cards[a.rc].note : "report card not built yet"}`);
     t.replaceChildren(Object.assign(document.createElement("thead"), {}), Object.assign(document.createElement("tbody"), {}));
     t.firstChild.append(th); t.lastChild.append(days, ...rows);
     $("cmp-rc-note").textContent = (notYet.length ? notYet.join(" · ") + ". " : "") + "Annualised figures swing wildly over a few days.";
@@ -1449,7 +1441,8 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     return out;
   }
   function renderCryptoPaper(f) {  // crypto momentum on the Intraday account (crypto_mom_paper.json): per-coin signal, target, holding, unrealized P&L, last run's orders
-    const C = D.crypto_paper, box = $("cryptopaper"); box.hidden = !C || f !== "intraday"; if (box.hidden) return;
+    const C = D.crypto_paper, box = $("cryptopaper"); box.hidden = f !== "intraday"; if (box.hidden) return;
+    if (!C) { $("cryptopaper-r").textContent = ""; $("cryptopaper-tab").replaceChildren(); $("cryptopaper-note").textContent = "No crypto snapshot in this build."; return; }
     const run = (C.last_run || "").slice(0, 10), last = C.orders.length ? C.orders[0].date : null, tod = C.orders.filter(o => o.date === last);
     $("cryptopaper-r").textContent = `real paper money · since ${C.started} · last run ${run || "—"}`;
     const rows = C.coins.map(c => [c.coin.replace("/USD", ""), c.note || "—", (c.target * 100).toFixed(1) + "% of account", usd(c.held, 0), { t: susd(c.pl), c: cls(c.pl) }]);
@@ -1459,15 +1452,16 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     $("cryptopaper-note").textContent = "Last orders: " + (tod.length ? tod.map(o => `${o.side} ${o.coin.replace("/USD", "")} ${o.notional != null ? usd(o.notional, 0) : o.qty}${/^error/.test(o.status || "") ? " (failed)" : ""}`).join(", ") + ` (${last})` : "none yet")
       + ". Rule: hold a coin while it is above its price 28 days ago, sized by its volatility (Study 28, held-out Sharpe 1.39).";
   }
-  function renderMomPaper() {  // real PAPER orders for the momentum-1d rule (momentum_paper.json): equity, P&L since start, the last run's orders
-    const M = D.momentum_paper, box = $("mompaper"); box.hidden = !M; if (!M) return;
-    const pl = M.equity - M.start_equity, lr = M.last_run || {}, tod = M.orders.filter(o => o.date === lr.asof);
-    $("mompaper-r").textContent = `real paper money · since ${M.started} · last run ${lr.asof || "—"}`;
-    ntable("mompaper-tab", ["Equity", "P&L since start", "Orders last run", "Skipped"], [[usd(M.equity, 0), { t: susd(pl) + " (" + (M.start_equity ? (pl / M.start_equity * 100).toFixed(2) : "0.00") + "%)", c: cls(pl) },
-      tod.length ? tod.map(o => `${o.side} ${o.qty} ${o.symbol}${/^error/.test(o.status || "") ? " (failed)" : ""}`).join(", ") : "none", M.skips.length ? M.skips.map(s => s.symbol).join(", ") : "none"]], 99);
+  function renderMomPaper(f) {  // News momentum-1d account only: last night's run of the rule (momentum_paper.json via build_lab.slim_mom_account): orders sent and skips
+    const M = MOM, box = $("mompaper"); box.hidden = f !== "ta" || !M; if (box.hidden) return;
+    const lr = M.last_run || {}, tod = (M.orders || []).filter(o => o.date === lr.asof), sk = M.skips || [];
+    $("mompaper-r").textContent = `real paper orders · since ${M.since || "—"} · last run ${lr.asof || "—"}` + (lr.at ? " (" + String(lr.at).replace("T", " ").slice(0, 16) + " UTC)" : "");
+    ntable("mompaper-tab", ["Signals of", "Orders sent", "Skipped"], [[lr.asof || "—",
+      tod.length ? tod.map(o => `${o.side} ${o.qty} ${o.symbol}${o.purpose && o.purpose !== "open" ? " (" + o.purpose + ")" : ""}${/^error/.test(o.status || "") ? " (failed)" : ""}`).join(", ") : "none",
+      sk.length ? sk.map(x => x.symbol + (x.reason ? " (" + x.reason + ")" : "")).join(", ") : "none"]], 99);
+    $("mompaper-note").textContent = "Orders are market day orders sent after the close; they fill at the next open. The same rule's simulated $25k account is in the News trader (shadow research) tab.";
   }
   function renderNews() {
-    renderMomPaper();
     const N = D.news_shadow, sum = $("news-sum");
     const cell = (l, v, s, c) => { const d = document.createElement("div"); d.append(Object.assign(document.createElement("span"), { className: "cap", textContent: l }),
       Object.assign(document.createElement("span"), { className: "v " + (c || ""), textContent: v }), Object.assign(document.createElement("small"), { textContent: s })); return d; };
@@ -1487,7 +1481,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
       ntable("news-impact", ["Catalyst", "Events 1d", "1d follow-through", "1d hit rate", "Events 5d", "5d follow-through", "5d hit rate"],
         NI.rows.map(r => [r.catalyst.replace(/_/g, " "), r.n1, { t: r.s1 == null ? null : npct(r.s1 * 100), c: r.s1 == null ? "" : cls(r.s1) }, r.hit1 == null ? null : pct(r.hit1, 0),
           r.n5, { t: r.s5 == null ? null : npct(r.s5 * 100), c: r.s5 == null ? "" : cls(r.s5) }, r.hit5 == null ? null : pct(r.hit5, 0)]), 1); }
-    $("news-note").textContent = "Shadow test, nothing is traded. A shock is a stock that moves at least 2x its usual daily swing on a day with news. Each shock opens hypothetical trades at the next open: momentum follows the move, reversal fades it, llm follows the AI reviewer (skips when unclear), each held 1 or 5 days, 0.05% cost a side. Learned trades only the kinds of news whose past follow-through (shrunk toward the average) clears costs; LLM + memory is the AI reviewer shown that history (5 days). "
+    $("news-note").textContent = "Shadow research, nothing is traded. A shock is a stock that moves at least 2x its usual daily swing on a day with news. Each shock opens hypothetical trades at the next open, 0.05% cost a side. The live simulated accounts are momentum-1d (follows the move, held 1 day), LLM 5-day (follows the AI reviewer, skips when unclear, held 5 days) and LLM + memory (the AI reviewer shown how past news of the same kind played out, held 5 days). Retired rules, still in the pooled log: reversal (fades the move), learned (only the kinds of news whose past follow-through cleared costs), llm held 1 day and momentum held 5 days. "
       + (NA ? "The chart and tables below are plain percentages per trade, every rule pooled by rule and hold (each trade counts the same). For a dollar view, pick a variant above, then the P&L calendar and Balance history tabs: " + NLABEL + "." : "The chart shows the running average return per trade (each trade counts the same).");
     // chart
     const run = newsRunning(N.closed), labs = Object.keys(run).sort(), plot = $("news-plot");
@@ -1674,7 +1668,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const posOk = Array.isArray(d.positions);
     if (posOk) A.positions = d.positions.map(p => ({ symbol: p.symbol, qty: num(p.qty) ?? 0, avg_price: num(p.avg_entry_price) ?? 0, price: num(p.current_price) ?? 0,
       value: num(p.market_value) ?? 0, pl: num(p.unrealized_pl) ?? 0, pl_pct: num(p.unrealized_plpc) ?? 0 })); else partial.push("positions");
-    if (posOk) { const pb = {}; for (const q of base.positions || []) pb[q.symbol] = q;  // TradingAgents' rating + rationale come from its snapshot
+    if (posOk) { const pb = {}; for (const q of base.positions || []) pb[q.symbol] = q;  // a rating + rationale kept in the snapshot's positions (none of the live accounts has one today)
       A.positions.forEach(p => { const q = pb[p.symbol]; if (q && q.rating != null) { p.rating = q.rating; p.rationale = q.rationale; } }); }
     if (Array.isArray(d.orders)) A.orders = d.orders.map(o => { const t = Date.parse(o.submitted_at || o.created_at);
       return { date: (isFinite(t) ? new Date(t).toISOString().slice(0, 16) : String(o.submitted_at || "").slice(0, 16)) + "+00:00", symbol: o.symbol, side: o.side,
@@ -1689,7 +1683,7 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const bh0 = base.balance_history, bh = { rows: [], realized: 0, start_balance: (bh0 && bh0.start_balance) ?? base.start_equity ?? 25000 };
     if (bh0) Object.assign(bh, bh0);
     if (Array.isArray(d.fills)) {
-      const fills = d.fills.filter(a => a && a.symbol && a.side && a.transaction_time).map(a => ({ id: a.id, time: a.transaction_time, symbol: a.symbol, side: a.side, qty: a.qty, price: a.price, order_id: a.order_id }));
+      const fills = d.fills.filter(a => a && a.symbol && a.side && a.transaction_time && (!base.since || String(a.transaction_time) >= base.since)).map(a => ({ id: a.id, time: a.transaction_time, symbol: a.symbol, side: a.side, qty: a.qty, price: a.price, order_id: a.order_id }));
       // activities come newest-first, 100 per page: under 100 means the whole history, so the ledger is rebuilt exactly. At 100+ only the
       // recent window is known, so fills since the snapshot are walked on top of the snapshot's ledger, seeded with its open positions.
       if (fills.length < 100 || !bh0 || !Array.isArray(bh0.rows)) { const L = ledgerFromFills(fills, bh.start_balance); bh.rows = L.rows; bh.realized = L.realized; }
@@ -1772,14 +1766,14 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   }
   for (const a of ACC) if (a.key && D[a.snap]) D[a.snap] = adjAcct(a.key, D[a.snap]);  // the embedded snapshot, adjusted once
   const EMB = Object.fromEntries(ACC.filter(a => a.key).map(a => [a.key, D[a.snap]]));  // the snapshot embedded at publish time (offline fallback only)
-  const DAILY = {}, DAILY_Q = { id: "select private.alpaca_daily('id') as d", dts: "select private.alpaca_daily('dts') as d" };  // cache per account (filled once on load, then every 5 min)
+  const DAILY = {}, DAILY_Q = { id: "select private.alpaca_daily('id') as d", dts: "select private.alpaca_daily('dts') as d", ta: "select private.alpaca_daily('ta') as d" };  // cache per account (filled once on load, then every 5 min)
   renderResearch(); applyViews();
   // ---------------------------------------------------------------- live account data (Supabase execute_sql via the mcp capability)
-  // Read-only: the only statement ever sent is `select private.alpaca_live('<account>')` for the accounts 'id' (Intraday) and 'dts' (qlib's account); TradingAgents
-  // (a shadow since 2026-12-16; its old 'ta' paper account now runs the momentum-1d paper twin) and the News trader have none; the server holds the Alpaca keys, the page holds none.
+  // Read-only: the only statements ever sent are `select private.alpaca_live('<account>')` / `alpaca_daily('<account>')` for the accounts 'id' (Intraday), 'dts' (qlib's
+  // account) and 'ta' (News momentum-1d, the ex-TradingAgents paper account); the News trader (shadow research) has none; the server holds the Alpaca keys, the page holds none.
 
   const LIVE_SERVER = "Supabase", LIVE_TOOL = "execute_sql", LIVE_PROJECT = "tumnfmmnelsfswyowdqh";
-  const LIVE_Q = { id: "select private.alpaca_live('id') as d", dts: "select private.alpaca_live('dts') as d" };
+  const LIVE_Q = { id: "select private.alpaca_live('id') as d", dts: "select private.alpaca_live('dts') as d", ta: "select private.alpaca_live('ta') as d" };
   const BLANK = { start_equity: 25000, equity: 0, cash: 0, last_equity: 0, generated: "1970-01-01T00:00:00+00:00", positions: [], orders: [], calendar: [], history: {}, strategies_by_symbol: {} };
   const LIVEACC = ACC.filter(a => a.key), BYKEY = Object.fromEntries(LIVEACC.map(a => [a.key, a]));
   const SNAP = Object.fromEntries(LIVEACC.map(a => [a.key, RAWSNAP[a.snap]])), LIVE = Object.fromEntries(LIVEACC.map(a => [a.key, null])), SIG = {}, liveBusy = {};
@@ -1875,9 +1869,8 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   }
   function liveBadge() {
     const b = $("live-badge"), keys = liveAcctKeys(), multi = keys.length > 1;
-    if (!keys.length) { const T = D.system_ta;  // the shadows: nothing live to poll
-      b.textContent = lfilter === "ta" ? "TradingAgents · shadow since 2026-12-16, nothing is traded · " + (!T || !T.generated ? "no snapshot yet" : (T.mode === "paper" ? "last paper-account snapshot from " : "shadow ledger from ") + T.generated.replace("T", " ").slice(0, 16) + " UTC")
-        : "News trader · hypothetical trades from the nightly run, nothing is traded"; b.className = ""; return; }
+    if (!keys.length) {  // the News trader (shadow research): nothing live to poll
+      b.textContent = "News trader (shadow research) · hypothetical trades from the nightly run, nothing is traded"; b.className = ""; return; }
     const ago = ms => { const sec = Math.max(0, Math.round((Date.now() - ms) / 1000)); return sec < 60 ? sec + "s ago" : sec < 3600 ? Math.round(sec / 60) + "m ago" : Math.round(sec / 3600) + "h ago"; };
     const one = key => {  // [long text, class, short text] for one account
       const s = LIVE[key], A = SNAP[key], snap = A ? "snapshot from " + A.generated.replace("T", " ").slice(0, 16) + " UTC" : "no snapshot yet";
@@ -1930,8 +1923,9 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   window.addEventListener("resize", () => { clearTimeout(rh.t); rh.t = setTimeout(rh, 150); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", rh);
   new MutationObserver(rh).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", renderAll);
-  new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  const renderAllIfShown = () => { if (!$("view-backtest").hidden) renderAll(); };  // the strategy charts exist only on the visible Backtest view
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAllIfShown, 150); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", renderAllIfShown);
+  new MutationObserver(renderAllIfShown).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 })();
 </script>
