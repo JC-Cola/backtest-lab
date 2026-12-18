@@ -1684,7 +1684,7 @@ The 5-day alpha of plus 3.0 percent outperformed the broader market despite a ne
 
 <!-- ENTRY_END -->
 
-[2026-12-09 | SPY | Hold | pending]
+[2026-12-09 | SPY | Hold | +2.2% | +0.0% | 5d | resolved:2026-12-17]
 
 DECISION:
 **Rating**: Hold
@@ -1697,9 +1697,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +0.0% demonstrates flat relative performance that is far too short to judge a multi-month macro thesis, despite a +2.2% raw gain driven by short-term momentum. This outcome validates the hold rating and the decision to avoid new capital deployment below the 200-day SMA, as the index merely drifted upward without institutional volume confirmation. Future analyses must incorporate stricter short-term momentum triggers to distinguish between sustainable breakouts and routine mean-reversion bounces within a standoff range.
+
 <!-- ENTRY_END -->
 
-[2026-12-09 | QQQ | Hold | pending]
+[2026-12-09 | QQQ | Hold | +5.5% | +3.3% | 5d | resolved:2026-12-17]
 
 DECISION:
 **Rating**: Hold
@@ -1712,9 +1715,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 3.3 percent shows a short-term bounce, though this window is far too brief to judge a three-to-six-month structural thesis. This sharp upward deviation validates the tactical warning about high-volatility whipsaws within the broader range, even as the macro overhang remains unresolved. Future analyses of range-bound consolidation must explicitly incorporate the velocity of mean-reversion bounces to avoid premature defensiveness during high ATR regimes.
+
 <!-- ENTRY_END -->
 
-[2026-12-09 | NVDA | Overweight | pending]
+[2026-12-09 | NVDA | Overweight | +9.7% | +7.5% | 5d | resolved:2026-12-17]
 
 DECISION:
 **Rating**: Overweight
@@ -1727,9 +1733,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 7.5 percent validates the immediate directional call, though this 5-day window is far too short to judge a 3 to 6 month valuation thesis. This rapid bounce supports the argument that extreme valuation compression provided a near-term price floor despite ongoing technical downtrends. A key lesson for the next analysis is to incorporate shorter-term momentum oscillators to better time entries in high-beta names rather than relying solely on fundamental value floors.
+
 <!-- ENTRY_END -->
 
-[2026-12-09 | SNPS | Overweight | pending]
+[2026-12-09 | SNPS | Overweight | +7.2% | +5.0% | 5d | resolved:2026-12-17]
 
 DECISION:
 **Rating**: Overweight
@@ -1742,9 +1751,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 5.0 percent confirms the immediate directional call, though this window is far too short to judge the multi-month thesis on AI-driven custom silicon demand. This rapid gain validates the decision to scale in near the 50 SMA rather than chasing the upper Bollinger Band, as the valuation buffer proved effective against near-term volatility. Future analyses of high-ATR assets should incorporate this staged accumulation framework as a standard protocol to optimize entry prices without sacrificing momentum.
+
 <!-- ENTRY_END -->
 
-[2026-12-09 | NTRS | Underweight | pending]
+[2026-12-09 | NTRS | Underweight | -1.1% | -3.3% | 5d | resolved:2026-12-17]
 
 DECISION:
 **Rating**: Underweight
@@ -1756,6 +1768,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of -3.3% confirms the immediate downside momentum, though this short window is largely noise against our 3-6 month horizon. This minor pullback supports the thesis that high volatility and broken moving averages would pressure the stock in the near term before any fundamental re-rating. Future analyses should weigh short-term technical distribution even more heavily to time partial trims before momentum fully breaks down.
 
 <!-- ENTRY_END -->
 
@@ -2206,6 +2221,81 @@ DECISION:
 **Price Target**: 87.0
 
 **Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-18 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain a neutral stance until SPY decisively resolves the congestion between the $727.39 current price and the major overhead resistance at the 200 SMA and 50 SMA. Avoid aggressive positioning; wait for a confirmed close above $742.00 to initiate longs, or a failure to hold support to justify reducing exposure.
+
+**Investment Thesis**: The market remains in a classic standoff between short-term liquidity-driven momentum and structural macroeconomic headwinds. While the Aggressive analyst correctly identifies a technical recovery—notably the MACD crossover and RSI reset—the Conservative analyst offers a more grounded assessment of the overhead resistance ($733.92 200 SMA and $741.99 50 SMA) and the fundamental pressure from rising yields and zero rate cut expectations. The evidence is too balanced to pick a direction: the liquidity catalyst for a year-end rally is speculative, while the technical damage to the index is confirmed by its position below major moving averages. We adopt a Hold rating to avoid 'whipsaw' risk in a high-volatility environment (ATR $13.66), prioritizing capital preservation until the index either clears the 50 SMA (validating the liquidity thesis) or breaks definitively lower (validating the macro-bearish thesis).
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-18 | QQQ | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current exposure with no new capital deployment. Await a decisive daily close above the 200-day SMA ($686.35) on high volume to confirm an upside breakout, or a breach of support to trigger defensive trimming. The current position remains a high-volatility, range-bound wait-and-see.
+
+**Investment Thesis**: The evidence remains balanced as QQQ is pinned directly under critical overhead resistance: the 50-day SMA ($678.13) and 200-day SMA ($686.35). While the aggressive analyst correctly notes that momentum indicators (RSI 56.17, MACD histogram 4.26) and potential index rebalancing flows suggest underlying strength, the conservative analyst rightfully highlights the extreme ATR ($17.74) and fading afternoon price action as evidence of institutional distribution rather than a clear breakout. Acting now carries significant 'whipsaw' risk given the potential for the price to reverse at the current resistance levels. We require a confirmed technical breach above the 200-day SMA before committing capital, as this will validate that buying pressure has overcome institutional distribution. Conversely, if price action continues to fade, we maintain our current holdings but prepare to trim to preserve capital against further volatility.
+
+**Price Target**: 686.35
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-18 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a phased, moderate position in NVDA to balance compelling valuation against significant technical volatility. Deploy 2.5% of the portfolio initially at current levels, reserving the remaining 2.5% for deployment upon a confirmed reclaim of the 50-day moving average. Maintain a disciplined stop-loss at $122.35 to mitigate risks associated with the high $9.43 ATR.
+
+**Investment Thesis**: The investment thesis is driven by the stark valuation anomaly identified by the aggressive analyst—a forward P/E of 8.50 and PEG of 0.15—which represents a significant mispricing of a company with $226B in TTM net income. While the aggressive bull case is compelling, the conservative analyst correctly identifies that the stock remains in a corrective channel below key moving averages, including the 200-day SMA. Lessons from recent NVDA trades confirm that attempting to catch falling knives during institutional distribution phases frequently results in immediate negative alpha. By adopting the neutral analyst's balanced approach, we capture the upside of the current relief rally off the 10-day EMA while respecting the technical friction of a high ATR and macro regulatory headwinds. This thesis is invalidated if the price decisively breaks the $122.35 support level, signaling a failure of the valuation floor and a continuation of the technical breakdown.
+
+**Price Target**: 150.0
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-18 | DRI | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a long position in DRI at a 0.5x standard allocation to participate in emerging digital revenue growth while mitigating volatility risk. Target tactical entries in the $237-$238 range, using a stop loss at $227.00 to protect against downside mean-reversion.
+
+**Investment Thesis**: The investment case is anchored by a fundamental shift in Darden's business model through the new exclusive Uber Eats partnership, which serves as a long-awaited catalyst for digital revenue expansion. While the conservative analyst correctly highlights margin pressure from unexpected produce costs and high leverage, these metrics are standard for a scaled restaurant operator and are currently offset by strong top-line momentum, evidenced by a 6% year-over-year revenue increase to $3.29 billion. Institutional volume and management's confidence—reflected in raised full-year guidance—outweigh the transient cost-related margin compression. The strategy of a 0.5x initial allocation strikes the necessary balance between capturing breakout momentum and maintaining risk discipline against the stock's high $7.00 ATR. Failure to maintain margin stability or evidence that the Uber Eats integration is diluting restaurant-level profitability would invalidate the bullish thesis.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-18 | NKE | Underweight | pending]
+
+DECISION:
+**Rating**: Underweight
+
+**Executive Summary**: Reduce existing exposure by 25% immediately to manage capital risk during the current structural downturn. Establish a stop-loss at 34.50 to provide room for potential mean reversion while preventing further capital erosion. Maintain this underweight posture until NKE demonstrates tangible stabilization in revenue and recovers key moving averages.
+
+**Investment Thesis**: The bearish thesis prevails due to the combination of severe fundamental deterioration and technical weakness. NKE is currently suffering from a clear structural decline, evidenced by an 11% revenue drop and a 32% decline in Greater China, which the aggressive and neutral analysts rightly identify as deep-seated rot rather than temporary headwinds. While the conservative analyst correctly notes the dividend yield and balance sheet strength, these factors act only as a buffer and do not offset the momentum of a stock trading at 13-year lows and failing to hold major moving averages. By adopting the neutral analyst's balanced approach, we acknowledge that while the stock is technically oversold and potentially prone to a short-covering bounce, ignoring the structural loss of market share is imprudent. The decision to trim 25% of the position avoids the 'dead capital' trap identified by the aggressive analyst while allowing the remaining position to navigate near-term volatility without forced capitulation at the absolute low. A shift to a more bullish stance would require clear evidence of a reversal in revenue trends and NKE reclaiming the 50-day moving average.
+
+**Price Target**: not provided
+
+**Time Horizon**: 12-24 months
 
 <!-- ENTRY_END -->
 
