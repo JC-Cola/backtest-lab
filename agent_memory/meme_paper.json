@@ -19,7 +19,7 @@
   "equity_peak": 17.407412,
   "rejects": {
    "cold_market": 13,
-   "creator_holds_gt_limit": 188,
+   "creator_holds_gt_limit": 190,
    "overextended": 94,
    "risk:copycat token": 21,
    "rugcheck_error": 30,
@@ -27,20 +27,20 @@
    "top10_holders_gt_limit": 56
   },
   "skips": {
-   "curve_anomaly": 596,
+   "curve_anomaly": 606,
    "duplicate_create": 16,
-   "mayhem_mode": 6875,
+   "mayhem_mode": 7208,
    "skip_cold_market": 13,
-   "skip_low_sol": 52,
+   "skip_low_sol": 53,
    "skip_too_late": 26
   },
   "counters": {
-   "candidates": 539,
+   "candidates": 543,
    "entries": 5,
    "exits": 5,
    "feed_late": 1,
-   "rug_passed": 96,
-   "tokens_seen": 12664
+   "rug_passed": 97,
+   "tokens_seen": 13107
   }
  },
  "internal": {
@@ -49,7 +49,7 @@
   "gross_loss": 0.9144368804320306,
   "total_pnl": -0.8457598975148956,
   "n_trades": 5,
-  "sessions": 5,
+  "sessions": 6,
   "best_pnl": 0.06867698291713509,
   "worst_pnl": -0.2804513147551687,
   "event_seq": 745,
@@ -831,9 +831,136 @@
   [
    1797563632,
    16.561652
+  ],
+  [
+   1797564068,
+   16.561652
+  ],
+  [
+   1797564128,
+   16.561652
+  ],
+  [
+   1797564188,
+   16.561652
+  ],
+  [
+   1797564248,
+   16.561652
+  ],
+  [
+   1797564308,
+   16.561652
+  ],
+  [
+   1797564368,
+   16.561652
+  ],
+  [
+   1797564428,
+   16.561652
+  ],
+  [
+   1797564488,
+   16.561652
+  ],
+  [
+   1797564548,
+   16.561652
+  ],
+  [
+   1797564608,
+   16.561652
+  ],
+  [
+   1797564668,
+   16.561652
+  ],
+  [
+   1797564728,
+   16.561652
+  ],
+  [
+   1797564788,
+   16.561652
+  ],
+  [
+   1797564848,
+   16.561652
+  ],
+  [
+   1797564908,
+   16.561652
+  ],
+  [
+   1797564968,
+   16.561652
+  ],
+  [
+   1797565029,
+   16.561652
+  ],
+  [
+   1797565089,
+   16.561652
+  ],
+  [
+   1797565149,
+   16.561652
+  ],
+  [
+   1797565209,
+   16.561652
+  ],
+  [
+   1797565269,
+   16.561652
+  ],
+  [
+   1797565329,
+   16.561652
+  ],
+  [
+   1797565389,
+   16.561652
+  ],
+  [
+   1797565449,
+   16.561652
+  ],
+  [
+   1797565509,
+   16.561652
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "LOVE",
+   "mint": "J1jdmHhD6wWrqQAAJ11B84zgoZ7YwfPA5JeP4faLpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-18T03:35:41Z",
+   "note": "skipped \u00b7 dev held 2%",
+   "after_5m_pct": -52.5
+  },
+  {
+   "kind": "reject",
+   "symbol": "Clawdrey",
+   "mint": "5ksZ6r2aGtbBfGeHnHPSQvR4mX75dSceMEDJRAJ47fwR",
+   "reason": "skip_low_sol",
+   "at": "2026-12-18T03:35:25Z",
+   "note": "skipped \u00b7 not enough SOL in the coin",
+   "after_5m_pct": -38.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "DREAM",
+   "mint": "3TLRPyZhWrjfJLDToedVUudVbmWvoxJr3qMnbNXwpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-18T03:30:39Z",
+   "note": "skipped \u00b7 dev held 0.5%",
+   "after_5m_pct": -64.1
+  },
   {
    "kind": "reject",
    "symbol": "Claude",
@@ -1076,33 +1203,6 @@
    "at": "2026-12-18T02:06:14Z",
    "note": "skipped \u00b7 price already climbed too far",
    "after_5m_pct": 101.9
-  },
-  {
-   "kind": "reject",
-   "symbol": "Anthropic",
-   "mint": "CoXytaYGHNznha7JBC4jJ8iheppnRXcJzbDzJfjfpump",
-   "reason": "risk:copycat token",
-   "at": "2026-12-18T02:01:56Z",
-   "note": "skipped \u00b7 copycat token",
-   "after_5m_pct": -56.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "uglies",
-   "mint": "z2WRB2YPdu6ajgfs4w4WCoeJX6FMNgcsmDKduS1pump",
-   "reason": "top10_holders_gt_limit",
-   "at": "2026-12-18T02:01:12Z",
-   "note": "skipped \u00b7 top10 held 33%",
-   "after_5m_pct": -70.4
-  },
-  {
-   "kind": "reject",
-   "symbol": "Scooter",
-   "mint": "3nMK8PZbH25nTHeYNzzysimQuFDcaivd4ZiW4vcKpump",
-   "reason": "overextended",
-   "at": "2026-12-18T01:55:01Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -2.0
   }
  ],
  "xbuzz_daily": {
@@ -1110,5 +1210,5 @@
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-18T03:14:32Z"
+ "updated_at": "2026-12-18T03:46:09Z"
 }
