@@ -1,30 +1,31 @@
 {
- "generated": "2026-12-18T20:32:31+00:00",
+ "generated": "2026-12-18T20:57:17+00:00",
  "start_equity": 25000.0,
- "equity": 26463.64,
- "cash": 536.75,
+ "equity": 26482.57,
+ "cash": 26482.57,
  "last_equity": 26365.75,
- "positions": [
+ "positions": [],
+ "orders": [
   {
+   "date": "2026-12-18T20:57+00:00",
    "symbol": "QQQ",
+   "side": "sell",
    "qty": 19.0,
-   "avg_price": 672.530526,
-   "price": 676.13,
-   "value": 12846.47,
-   "pl": 68.390006,
-   "pl_pct": 0.00535
+   "status": "filled",
+   "price": 677.24,
+   "id": "352ccb52-5314-4f43-973d-1add378c2679",
+   "cid": "noise-QQQ-day-20261218205712600600"
   },
   {
+   "date": "2026-12-18T20:57+00:00",
    "symbol": "SPY",
+   "side": "sell",
    "qty": 18.0,
-   "avg_price": 725.051111,
-   "price": 726.69,
-   "value": 13080.42,
-   "pl": 29.500002,
-   "pl_pct": 0.00226
-  }
- ],
- "orders": [
+   "status": "filled",
+   "price": 726.57,
+   "id": "fc23302c-9354-46e4-9a95-dfdaf52e0db1",
+   "cid": "noise-SPY-day-20261218205712510372"
+  },
   {
    "date": "2026-12-18T16:02+00:00",
    "symbol": "QQQ",
@@ -154,26 +155,6 @@
    "price": 703.13,
    "id": "304b0f57-3cac-4ff7-a2e3-30afb8e2d2d1",
    "cid": "noise-SPY-day-20261214190215437955"
-  },
-  {
-   "date": "2026-12-14T18:02+00:00",
-   "symbol": "SPY",
-   "side": "sell",
-   "qty": 18.0,
-   "status": "filled",
-   "price": 700.28,
-   "id": "a68cb1d4-82df-45c1-af03-b94604b2515e",
-   "cid": "noise-SPY-day-20261214180209347392"
-  },
-  {
-   "date": "2026-12-14T16:02+00:00",
-   "symbol": "QQQ",
-   "side": "sell",
-   "qty": 20.0,
-   "status": "filled",
-   "price": 644.883499,
-   "id": "7f69f170-8212-4f73-bb61-0f4e29c16e3c",
-   "cid": "noise-QQQ-day-20261214160212201110"
   }
  ],
  "strategies_by_symbol": {
@@ -195,6 +176,8 @@
   ]
  },
  "order_cids": {
+  "352ccb52-5314-4f43-973d-1add378c2679": "noise-QQQ-day-20261218205712600600",
+  "fc23302c-9354-46e4-9a95-dfdaf52e0db1": "noise-SPY-day-20261218205712510372",
   "d466b3f2-c1cf-41b9-8601-2eca67736930": "noise-QQQ-day-20261218160225484097",
   "1721350d-06b9-48ee-a2d1-ce7171ef2d22": "noise-SPY-day-20261218160224397872",
   "a7c393e5-2a62-4865-b6b0-5a4cba85ae39": "noise-QQQ-day-20261217205727116661",
@@ -469,9 +452,9 @@
   },
   {
    "date": "2026-12-18",
-   "pl": 97.89,
-   "pct": 0.371,
-   "equity": 26463.64
+   "pl": 116.82,
+   "pct": 0.443,
+   "equity": 26482.57
   }
  ],
  "history": {
@@ -1031,6 +1014,26 @@
    [
     1797625800,
     26463.39
+   ],
+   [
+    1797626100,
+    26474.05
+   ],
+   [
+    1797626400,
+    26476.87
+   ],
+   [
+    1797626700,
+    26471.66
+   ],
+   [
+    1797627000,
+    26462.06
+   ],
+   [
+    1797627300,
+    26485.91
    ]
   ],
   "1W": [
@@ -1673,6 +1676,10 @@
    [
     1797625800,
     26463.39
+   ],
+   [
+    1797626700,
+    26471.66
    ]
   ],
   "1M": [
@@ -2383,13 +2390,29 @@
     26365.75
    ],
    [
-    1797625951,
-    26463.64
+    1797627438,
+    26482.57
    ]
   ]
  },
  "balance_history": {
   "rows": [
+   {
+    "time": "2026-12-18 15:57:15",
+    "balance_before": 26465.42,
+    "balance_after": 26492.76,
+    "realized_pnl": 27.34,
+    "action": "Close long position for symbol SPY at price 726.57 for 18 units. Position AVG Price was 725.05111111",
+    "order_id": "fc23302c-9354-46e4-9a95-dfdaf52e0db1"
+   },
+   {
+    "time": "2026-12-18 15:57:15",
+    "balance_before": 26375.94,
+    "balance_after": 26465.42,
+    "realized_pnl": 89.48,
+    "action": "Close long position for symbol QQQ at price 677.24 for 19 units. Position AVG Price was 672.53052632",
+    "order_id": "352ccb52-5314-4f43-973d-1add378c2679"
+   },
    {
     "time": "2026-12-17 15:57:28",
     "balance_before": 26254.01,
@@ -3071,11 +3094,11 @@
     "order_id": "7d46f0c3-a02d-433e-a7d3-791597c57c26"
    }
   ],
-  "realized": 1375.94,
-  "unrealized": 97.89,
-  "equity": 26463.64,
-  "available": 13500.19,
-  "margin": 12963.45,
+  "realized": 1492.76,
+  "unrealized": 0,
+  "equity": 26482.57,
+  "available": 26424.16,
+  "margin": 0.0,
   "start_balance": 25000.0
  }
 }
