@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-18. 313538 trials in total: 308999 scored, 4539 rejected, 8 sent to the held-out test, 0 passed it.
+Updated 2026-12-18. 313567 trials in total: 309026 scored, 4541 rejected, 8 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -11,9 +11,9 @@ Updated 2026-12-18. 313538 trials in total: 308999 scored, 4539 rejected, 8 sent
 - robustness 3.41 | folds [3.873, 3.537, 1.398] | 2x costs [3.753, 3.412, 1.293] | 327 trades | deflated reward now 0.000 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and rv_5d < p80; hold to the close; stop 200 bp, target 1.5R
 - robustness 3.41 | folds [3.873, 3.537, 1.398] | 2x costs [3.753, 3.412, 1.293] | 327 trades | deflated reward now 0.000 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and rv_5d < p80; hold 240 min; stop 200 bp, target 1.5R
 - robustness 3.41 | folds [3.732, 3.542, 1.571] | 2x costs [3.603, 3.41, 1.46] | 377 trades | deflated reward now 0.000 | BE at 13:00: short when prev_day_ibs < p80 and ret_30 < p95 and rv_5d < p80; hold to the close; stop 200 bp, target 1.5R
+- robustness 3.41 | folds [3.732, 3.542, 1.571] | 2x costs [3.603, 3.41, 1.46] | 377 trades | deflated reward now 0.000 | BE at 13:00: short when prev_day_ibs < p80 and ret_30 < p95 and rv_5d < p80; hold 240 min; stop 200 bp, target 1.5R
 - robustness 3.39 | folds [4.0, 3.515, 2.417] | 2x costs [3.883, 3.392, 2.299] | 378 trades | deflated reward now 0.001 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold 240 min; stop 200 bp, target 2R
 - robustness 3.39 | folds [4.0, 3.515, 2.417] | 2x costs [3.883, 3.392, 2.299] | 378 trades | deflated reward now 0.001 | BE at 13:00: short when consol_30 < p80 and prev_day_ibs < p80 and range_pos < p95; hold to the close; stop 200 bp, target 2R
-- robustness 3.37 | folds [3.498, 3.53, 1.709] | 2x costs [3.368, 3.399, 1.596] | 376 trades | deflated reward now 0.000 | BE at 13:00: short when prev_day_ibs < p80 and range_pos < p95 and rv_5d < p80; hold to the close; stop 200 bp, target 1.5R
 
 ## Features that tend to help (learned weights, 1 = average)
 
@@ -36,7 +36,7 @@ Updated 2026-12-18. 313538 trials in total: 308999 scored, 4539 rejected, 8 sent
 
 ## Why ideas were rejected
 
-- too few trades: 3990
+- too few trades: 3992
 - risk review: 489
 - invalid spec: 33
 - coverage 0% < 70%; pre-check, not evaluated: 22
@@ -56,7 +56,7 @@ Updated 2026-12-18. 313538 trials in total: 308999 scored, 4539 rejected, 8 sent
 
 ## Last session
 
-1 rounds x 10 ideas with the evolution proposer in 22s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (5 of 5 this month). Strategies passing the held-out test (BH across all 8 shots ever): 0.
+1 rounds x 10 ideas with the evolution proposer in 30s. Best deflated reward went from 0.000 to 0.000. Held-out shots this session: 0 (5 of 5 this month). Strategies passing the held-out test (BH across all 8 shots ever): 0.
 
 ## Held-out budget
 
