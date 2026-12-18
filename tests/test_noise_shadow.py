@@ -200,3 +200,23 @@ def test_no_order_endpoints_referenced():
     mods = [n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)] + [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names]
     assert not [m for m in mods if "alpaca.trading" in m]
     assert not [n for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "L" and n.attr in {"submit", "clients", "act_check", "act_flatten"}]
+
+
+def test_wait_for_fills_waits_until_closing_orders_are_done():
+    """The 15:56 snapshot waits for the SPY/QQQ closes to fill; other symbols' open orders (crypto) do not hold it up."""
+    seq = [[SimpleNamespace(symbol="SPY"), SimpleNamespace(symbol="BTCUSD")], [SimpleNamespace(symbol="BTCUSD")]]
+    calls = []
+
+    class T:
+        def get_orders(self, req):
+            calls.append(1)
+            return seq[min(len(calls) - 1, len(seq) - 1)]
+    assert L.wait_for_fills(T(), timeout=5, every=0) is True
+    assert len(calls) == 2
+
+
+def test_wait_for_fills_gives_up_after_timeout():
+    class T:
+        def get_orders(self, req):
+            return [SimpleNamespace(symbol="QQQ")]
+    assert L.wait_for_fills(T(), timeout=0, every=0) is False

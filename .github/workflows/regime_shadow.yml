@@ -2,6 +2,7 @@ name: regime_shadow
 # Regime shadow accounts: two simulated $25,000 books (regime-etf on SPY/QQQ, regime-crypto on BTC/ETH). NO ORDERS are placed anywhere:
 # only read-only Alpaca daily-bar market data is fetched. Daily after the US close; crypto trades every day, the ETF account simply has no new
 # bar on weekends / holidays. GitHub may drop a scheduled run; regime_shadow.py is idempotent and catches up every missed bar next time.
+# Timer: Supabase pg_cron job bl-regime-shadow dispatches it at 22:40 UTC; the GitHub cron below stays as a late backup.
 on:
   workflow_dispatch:
   schedule:

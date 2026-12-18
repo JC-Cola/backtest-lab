@@ -1,0 +1,47 @@
+name: lab_page
+# Rebuilds the Strategy Lab page (report/lab.html) after the evening jobs have all written their state: nightly (21:45 UTC,
+# which also builds the page), qlib (22:00), the regime shadow (22:40) and crypto momentum (00:15). Before this job the page
+# was only built inside nightly, so those later jobs showed up a day late (crypto momentum's card was missing on its first day).
+# Page only: no keys, no orders, no research. Restores the newest `data-` cache that nightly saves (never saves one itself).
+# Timer: Supabase pg_cron job bl-lab-page (01:00 UTC daily); GitHub's own cron dropped runs.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: backtest-lab-lab-page
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  lab_page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-none
+          restore-keys: |
+            data-
+      - name: Build the Strategy Lab page
+        run: cd src && python -c "import build_lab; build_lab.main()"
+      - name: Commit the page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- report/lab.html
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Lab page $(date -u '+%F %H:%M') UTC"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs --autostash -q && git push -q && exit 0
+            sleep 5
+          done
+          exit 1

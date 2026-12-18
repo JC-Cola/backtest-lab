@@ -393,6 +393,25 @@ def rearm(trading, now):
     log({"time_ny": now.strftime("%Y-%m-%d %H:%M:%S"), "event": "rearm", "note": f"kill switch cleared; peak reset to {equity:.2f}"})
 
 
+def wait_for_fills(trading, timeout=90, every=5):
+    """After the closing orders: wait (at most `timeout` s) until no SPY/QQQ order is still open, so the page snapshot
+    shows the account flat instead of the closes as 'new'. Read-only; never raises (the snapshot is taken either way)."""
+    from alpaca.trading.enums import QueryOrderStatus
+    from alpaca.trading.requests import GetOrdersRequest
+    end = time.time() + timeout
+    while True:
+        try:
+            if not [o for o in trading.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN)) if o.symbol in SYMBOLS]:
+                return True
+        except Exception as e:
+            print(f"fill wait failed: {e}", flush=True)
+            return False
+        if time.time() >= end:
+            print("closing orders still open after the wait; snapshot taken anyway", flush=True)
+            return False
+        time.sleep(every)
+
+
 def snapshot(trading):
     """The intraday account's state for the Strategy Lab page."""
     import alpaca_paper
@@ -436,7 +455,8 @@ def main():
             return
         states = {sym: load_state(now.date(), sym) for sym in SYMBOLS}
         held = held_qty(trading)
-        for act in plan_once(now, pts, states, held):
+        acts = plan_once(now, pts, states, held)
+        for act in acts:
             sym = act["sym"]
             try:  # one symbol failing must not stop the other one
                 if act["kind"] == "safety":
@@ -450,6 +470,8 @@ def main():
             except Exception as e:
                 print(f"{sym} {act['kind']} failed: {e}", flush=True)
                 failed.append(sym)
+        if any(act["kind"] in ("flatten_market", "safety") for act in acts):
+            wait_for_fills(trading)   # the 15:56 closes: snapshot once they have filled
         snapshot(trading)
         if failed:
             raise SystemExit(f"failed: {', '.join(failed)}")

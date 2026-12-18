@@ -2,7 +2,8 @@ name: crypto_mom_paper
 # Crypto momentum (Study 28 sleeve cmom12) with real PAPER orders on the INTRADAY Alpaca paper account, next to the noise band
 # (FTMO lists BTCUSD / ETHUSD / SOLUSD, so both can run on one funded account). Daily just after the 00:00 UTC close, when the
 # noise band is flat. Idempotent: a re-run the same UTC day re-sends nothing already accepted. GitHub may delay or drop a
-# scheduled run; the next run catches up.
+# scheduled run; the next run catches up. Timer: Supabase pg_cron job bl-crypto-mom dispatches it at 00:15 UTC; the GitHub cron below
+# stays as a late backup (harmless: a second run the same day re-sends nothing).
 on:
   workflow_dispatch:
     inputs:
