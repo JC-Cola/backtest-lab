@@ -1,8 +1,8 @@
 {
  "version": 0,
- "updated_at": "2026-12-18T21:05:31Z",
+ "updated_at": "2026-12-19T02:48:44Z",
  "params": {},
- "status": "testing proposal (mult 2\u21922.24x, maxMult 4\u21923x, realSOL 2\u21924.38, maxAge 600\u2192300s, dev 0.01\u21927.51%, TP 100\u219276%, SL \u221240\u2192\u221250%) on new sessions: 12/20 trades",
+ "status": "dropped proposal (mult 2\u21922.24x, maxMult 4\u21923x, realSOL 2\u21924.38, maxAge 600\u2192300s, dev 0.01\u21927.51%, TP 100\u219276%, SL \u221240\u2192\u221250%): -16.66 vs -16.54 SOL on new sessions",
  "history": [
   {
    "version": 0,
@@ -57,27 +57,33 @@
    },
    "prospective_cur": -2.862034,
    "prospective_new": -3.137865
-  }
- ],
- "proposal": {
-  "params": {
-   "min_mcap_multiple": 2.237,
-   "max_mcap_multiple": 3.0,
-   "min_real_sol": 4.375,
-   "candidate_min_age_s": 30.0,
-   "candidate_max_age_s": 300.0,
-   "max_creator_pct": 7.51,
-   "max_top10_pct_ex_curve": 30.0,
-   "take_profit_pct": 76.25,
-   "stop_loss_pct": -50.0,
-   "time_stop_min": 1.0
   },
-  "proposed_at": 1797458951.6853013,
-  "proposed_at_iso": "2026-12-16T22:08:56Z",
-  "changes": "mult 2\u21922.24x, maxMult 4\u21923x, realSOL 2\u21924.38, maxAge 600\u2192300s, dev 0.01\u21927.51%, TP 100\u219276%, SL \u221240\u2192\u221250%",
-  "train_pnl": 14.632769,
-  "holdout_pnl": -5.82193,
-  "holdout_trades": 54,
-  "prev_holdout_pnl": -8.087297
- }
+  {
+   "version": 0,
+   "at": "2026-12-19T02:48:44Z",
+   "rejected_proposal": {
+    "params": {
+     "min_mcap_multiple": 2.237,
+     "max_mcap_multiple": 3.0,
+     "min_real_sol": 4.375,
+     "candidate_min_age_s": 30.0,
+     "candidate_max_age_s": 300.0,
+     "max_creator_pct": 7.51,
+     "max_top10_pct_ex_curve": 30.0,
+     "take_profit_pct": 76.25,
+     "stop_loss_pct": -50.0,
+     "time_stop_min": 1.0
+    },
+    "proposed_at": 1797458951.6853013,
+    "proposed_at_iso": "2026-12-16T22:08:56Z",
+    "changes": "mult 2\u21922.24x, maxMult 4\u21923x, realSOL 2\u21924.38, maxAge 600\u2192300s, dev 0.01\u21927.51%, TP 100\u219276%, SL \u221240\u2192\u221250%",
+    "train_pnl": 14.632769,
+    "holdout_pnl": -5.82193,
+    "holdout_trades": 54,
+    "prev_holdout_pnl": -8.087297
+   },
+   "prospective_cur": -16.543942,
+   "prospective_new": -16.664573
+  }
+ ]
 }
