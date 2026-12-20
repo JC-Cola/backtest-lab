@@ -20,28 +20,28 @@
   "rejects": {
    "cold_market": 41,
    "creator_holds_gt_limit": 932,
-   "overextended": 287,
+   "overextended": 289,
    "risk:copycat token": 47,
    "risk:creator history of rugged tokens": 63,
    "rugcheck_error": 34,
    "rugcheck_incomplete": 60,
-   "top10_holders_gt_limit": 119
+   "top10_holders_gt_limit": 120
   },
   "skips": {
-   "curve_anomaly": 3169,
-   "duplicate_create": 51,
-   "mayhem_mode": 27199,
+   "curve_anomaly": 3193,
+   "duplicate_create": 52,
+   "mayhem_mode": 27439,
    "skip_cold_market": 41,
    "skip_low_sol": 118,
    "skip_too_late": 51
   },
   "counters": {
-   "candidates": 1985,
+   "candidates": 1988,
    "entries": 233,
    "exits": 233,
    "feed_late": 3,
    "rug_passed": 443,
-   "tokens_seen": 48395
+   "tokens_seen": 48746
   }
  },
  "internal": {
@@ -708,9 +708,156 @@
   [
    1797732784,
    0.87509
+  ],
+  [
+   1797732844,
+   0.87509
+  ],
+  [
+   1797732904,
+   0.87509
+  ],
+  [
+   1797732964,
+   0.87509
+  ],
+  [
+   1797733024,
+   0.87509
+  ],
+  [
+   1797733084,
+   0.87509
+  ],
+  [
+   1797733144,
+   0.87509
+  ],
+  [
+   1797733205,
+   0.87509
+  ],
+  [
+   1797733265,
+   0.87509
+  ],
+  [
+   1797733325,
+   0.87509
+  ],
+  [
+   1797733385,
+   0.87509
+  ],
+  [
+   1797733445,
+   0.87509
+  ],
+  [
+   1797733505,
+   0.87509
+  ],
+  [
+   1797733565,
+   0.87509
+  ],
+  [
+   1797733625,
+   0.87509
+  ],
+  [
+   1797733685,
+   0.87509
+  ],
+  [
+   1797733745,
+   0.87509
+  ],
+  [
+   1797733805,
+   0.87509
+  ],
+  [
+   1797733865,
+   0.87509
+  ],
+  [
+   1797733925,
+   0.87509
+  ],
+  [
+   1797733985,
+   0.87509
+  ],
+  [
+   1797734045,
+   0.87509
+  ],
+  [
+   1797734105,
+   0.87509
+  ],
+  [
+   1797734165,
+   0.87509
+  ],
+  [
+   1797734226,
+   0.87509
+  ],
+  [
+   1797734286,
+   0.87509
+  ],
+  [
+   1797734346,
+   0.87509
+  ],
+  [
+   1797734406,
+   0.87509
+  ],
+  [
+   1797734466,
+   0.87509
+  ],
+  [
+   1797734526,
+   0.87509
+  ],
+  [
+   1797734586,
+   0.87509
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "STEVE",
+   "mint": "76m1xzM2osoTsSLHV9gJz9NRHtwneG56iguEJerqpump",
+   "reason": "overextended",
+   "at": "2026-12-20T02:40:25Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": null
+  },
+  {
+   "kind": "reject",
+   "symbol": "GIFTMAS",
+   "mint": "qJ1ihdC2vUtLj6k8u3yW2ZHUdpSehKfTLTRPNvLpump",
+   "reason": "top10_holders_gt_limit",
+   "at": "2026-12-20T02:37:08Z",
+   "note": "skipped \u00b7 top10 held 31%",
+   "after_5m_pct": -55.6
+  },
+  {
+   "kind": "reject",
+   "symbol": "MOIRE",
+   "mint": "4Fjafc4NZYBKufqBRMt6jmwGAiRDJq27QJGoQkx9pump",
+   "reason": "overextended",
+   "at": "2026-12-20T02:18:33Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 0.2
+  },
   {
    "kind": "reject",
    "symbol": "NIKUMARU",
@@ -718,7 +865,7 @@
    "reason": "top10_holders_gt_limit",
    "at": "2026-12-20T02:12:01Z",
    "note": "skipped \u00b7 top10 held 44%",
-   "after_5m_pct": null
+   "after_5m_pct": -67.8
   },
   {
    "kind": "trade",
@@ -960,33 +1107,6 @@
    "at": "2026-12-20T00:46:39Z",
    "note": "skipped \u00b7 dev held 36%",
    "after_5m_pct": -55.9
-  },
-  {
-   "kind": "reject",
-   "symbol": "BUY",
-   "mint": "4NBujCkYo46Z1dru1KtHJcmLHL6PLyhnFeHofhNwpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-20T00:45:35Z",
-   "note": "skipped \u00b7 dev held 10%",
-   "after_5m_pct": -81.8
-  },
-  {
-   "kind": "reject",
-   "symbol": "BUY",
-   "mint": "AovQMjH96su82JBxQPJzrypi3ZAi255jCUqVpx8Gpump",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-20T00:44:49Z",
-   "note": "skipped \u00b7 dev held 8%",
-   "after_5m_pct": -85.5
-  },
-  {
-   "kind": "reject",
-   "symbol": "TikTok US",
-   "mint": "6L3oTrkNnoGgJH9w2T6mH4iR1k6jiqX3yDNZEKYEPzJJ",
-   "reason": "creator_holds_gt_limit",
-   "at": "2026-12-20T00:44:25Z",
-   "note": "skipped \u00b7 dev held 36%",
-   "after_5m_pct": -55.9
   }
  ],
  "xbuzz_daily": {
@@ -994,5 +1114,5 @@
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-20T02:14:04Z"
+ "updated_at": "2026-12-20T02:44:06Z"
 }
