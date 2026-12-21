@@ -21,7 +21,7 @@ import html
 import os
 import re
 import sys
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -36,11 +36,11 @@ from briefing_inputs import intraday_backtest, research_line, research_today, sa
 from news_gappers import fmt_vol
 from report import ACCOUNTS, MEM, NY, ROOT, START
 
-LABEL = {"intraday": "Intraday", "qlib": "qlib", "ta": "TradingAgents"}
+LABEL = {"intraday": "Intraday", "qlib": "qlib", "ta": "News trader"}
 # The backtest comparison is about one strategy inside the account, so it names it.
 BT_LABEL = {"intraday": "Intraday · Noise band"}
 # Shadow systems shown next to the intraday account when their snapshot file exists (graceful when missing).
-EXTRAS = [("qlib", MEM / "system_qlib.json"), ("ta", MEM / "system_ta.json")]
+EXTRAS = [("qlib", MEM / "system_qlib.json"), ("ta", MEM / "momentum_paper.json")]   # "ta": the ex-TradingAgents account, News momentum-1d since 2026-12-17
 KILL = {"intraday": 0.12}                      # agreed kill switch: drawdown from the account's peak
 DAILY_LIMIT = {"intraday": 0.03}               # agreed daily loss limit (intraday account only)
 FTMO_DAILY, FTMO_TOTAL = 0.05, 0.10            # FTMO reference limits
@@ -72,6 +72,8 @@ def snapshot_account(path, name=None):
     snap = R.read_json(path)
     if not isinstance(snap, dict) or not isinstance(snap.get("equity"), (int, float)):
         return None
+    if "started" in snap and "last_equity" not in snap:
+        snap = _momentum_snapshot(snap)
     pos = [{"symbol": str(p.get("symbol", "?")), "qty": float(p.get("qty") or 0), "pl": float(p.get("pl", p.get("unrealized_pl")) or 0),
             "avg_price": p.get("avg_price"), "price": p.get("price")} for p in snap.get("positions") or [] if isinstance(p, dict)]
     ak, today = R.ADJ_KEY.get(name, name), datetime.now(NY).date()   # manual corrections (config/adjustments.json), cumulative by date
@@ -83,6 +85,19 @@ def snapshot_account(path, name=None):
     le = snap.get("last_equity")
     return {"ok": True, "equity": float(snap["equity"]) + adj(today), "cash": snap.get("cash"), "last_equity": le + adj(today - timedelta(days=1)) if le else le,
             "positions": pos, "orders": [], "note": "", "calendar_equity": cal, "history": hist}
+
+
+def _momentum_snapshot(d):
+    """momentum_paper.json (News momentum-1d state) in the snapshot shape above: days since `started` only (before that the
+    account was TradingAgents); last_equity = the last calendar close before the latest run; history ALL = daily closes."""
+    since = str(d.get("started") or "")
+    asof = str((d.get("last_run") or {}).get("asof") or since)
+    cal = [c for c in d.get("calendar") or [] if isinstance(c, dict) and c.get("equity") is not None and str(c.get("date") or "") >= since]
+    before = [c for c in cal if str(c["date"]) < asof]
+    hist = [[int(datetime.combine(date.fromisoformat(c["date"]), time(16), NY).timestamp()), c["equity"]] for c in cal]
+    return {"equity": d["equity"], "cash": None, "positions": d.get("positions") or [],
+            "last_equity": before[-1]["equity"] if before else d.get("start_equity"),
+            "calendar": cal, "history": {"ALL": hist} if hist else None}
 
 
 def extra_accounts(extras=None):

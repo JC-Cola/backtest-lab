@@ -27,7 +27,7 @@ from report import NY   # noqa: E402
 W, H, DPI = 1080, 1350, 150
 BLUE, GREEN, RED, AMBER = "#2563EB", "#16A34A", "#DC2626", "#D97706"
 INK, GRAY, LINE, SOFT = "#111827", "#6B7280", "#E5E7EB", "#F3F4F6"
-LABEL = {"intraday": "Intraday", "qlib": "qlib", "ta": "TradingAgents"}
+LABEL = {"intraday": "Intraday", "qlib": "qlib", "ta": "News trader"}
 MX = 30                      # side margin (px)
 PILLS_MAX = 8                # pills / chips shown per row group before "+k more"
 GAUGE_BAR = 0.95             # score a research idea needs
