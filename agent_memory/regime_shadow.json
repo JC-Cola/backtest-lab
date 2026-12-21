@@ -1991,9 +1991,9 @@
  "kind": "regime-shadow",
  "go_live": "2026-12-17",
  "started": "2026-12-17",
- "asof": "2026-12-20",
+ "asof": "2026-12-21",
  "start_equity": 25000.0,
- "built": "2026-12-21T01:34:19+00:00",
+ "built": "2026-12-21T22:41:55+00:00",
  "execution": "decide on the close of bar t, fill at the open of bar t+1",
  "accounts": {
   "regime-etf": {
@@ -2014,17 +2014,17 @@
     "SPY": {
      "label": "free_fall",
      "raw": "free_fall",
-     "why": "free_fall: vol at 96th percentile, ADX 31, close 727.39 vs SMA50 739.63 / SMA200 731.55",
-     "asof": "2026-12-18"
+     "why": "free_fall: vol at 93rd percentile, ADX 29, close 731.48 vs SMA50 738.74 / SMA200 731.88",
+     "asof": "2026-12-21"
     },
     "QQQ": {
      "label": "free_fall",
-     "raw": "free_fall",
-     "why": "free_fall: vol at 96th percentile, ADX 22, close 677.90 vs SMA50 678.13 / SMA200 686.35",
-     "asof": "2026-12-18"
+     "raw": "nervous",
+     "why": "free_fall: vol at 92nd percentile, ADX 22, close 677.99 vs SMA50 675.51 / SMA200 685.56 (raw label today: nervous, 1 of 3 bars to switch)",
+     "asof": "2026-12-21"
     }
    },
-   "regime_line": "SPY free_fall: vol at 96th percentile, ADX 31, close 727.39 vs SMA50 739.63 / SMA200 731.55 | QQQ free_fall: vol at 96th percentile, ADX 22, close 677.90 vs SMA50 678.13 / SMA200 686.35",
+   "regime_line": "SPY free_fall: vol at 93rd percentile, ADX 29, close 731.48 vs SMA50 738.74 / SMA200 731.88 | QQQ free_fall: vol at 92nd percentile, ADX 22, close 677.99 vs SMA50 675.51 / SMA200 685.56 (raw label today: nervous, 1 of 3 bars to switch)",
    "positions": [],
    "calendar": [
     {
@@ -2035,6 +2035,12 @@
     },
     {
      "date": "2026-12-18",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25000.0
+    },
+    {
+     "date": "2026-12-21",
      "pl": 0.0,
      "pct": 0.0,
      "equity": 25000.0
@@ -2049,6 +2055,10 @@
      [
       1797627600,
       25000.0
+     ],
+     [
+      1797886800,
+      25000.0
      ]
     ],
     "1M": [
@@ -2058,6 +2068,10 @@
      ],
      [
       1797627600,
+      25000.0
+     ],
+     [
+      1797886800,
       25000.0
      ]
     ],
@@ -2069,15 +2083,19 @@
      [
       1797627600,
       25000.0
+     ],
+     [
+      1797886800,
+      25000.0
      ]
     ],
     "1D": [
      [
-      1797541200,
+      1797627600,
       25000.0
      ],
      [
-      1797627600,
+      1797886800,
       25000.0
      ]
     ]
@@ -2102,20 +2120,20 @@
    "reset_halt": false,
    "pending": {},
    "total_fees": 0.0,
-   "asof": "2026-12-18",
-   "generated": "2026-12-18T21:00:00+00:00",
+   "asof": "2026-12-21",
+   "generated": "2026-12-21T21:00:00+00:00",
    "_engine": {
     "cash": 25000.0,
     "peak": 25000.0,
     "prev_equity": 25000.0,
     "halted": false,
     "halt_reason": null,
-    "last_date": "2026-12-18",
+    "last_date": "2026-12-21",
     "pos": {},
     "pending": {},
     "last_px": {
-     "SPY": 727.39,
-     "QQQ": 677.9
+     "SPY": 731.48,
+     "QQQ": 677.99
     },
     "closed": [],
     "equity_hist": [
@@ -2126,20 +2144,24 @@
      [
       "2026-12-18",
       25000.0
+     ],
+     [
+      "2026-12-21",
+      25000.0
      ]
     ],
     "regime_days": {
      "SPY": {
-      "free_fall": 2
+      "free_fall": 3
      },
      "QQQ": {
-      "free_fall": 2
+      "free_fall": 3
      }
     },
     "fees": 0.0,
     "cost_mult": 1.0,
     "halted_days": 0,
-    "days": 2
+    "days": 3
    }
   },
   "regime-crypto": {
