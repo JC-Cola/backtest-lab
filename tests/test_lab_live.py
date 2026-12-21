@@ -148,3 +148,40 @@ def test_template_daily_wiring():
         assert f"select private.alpaca_daily('{acct}') as d" in t
     assert "300000" in t and "snapshot as of" in t and "doesn't reconcile" in t and "pcal-recon" in t
     assert "A.calendar" not in t and "base.calendar" not in t     # the calendar no longer reads the embedded series except via canonOf()
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_rebase_news_account_live():
+    """News momentum-1d ('ta'): live Alpaca dollars are rebased to the $25,000 start (D.mom_account.rebase.k); qty / prices stay real."""
+    import build_lab
+    snap = build_lab.slim_mom_account({"started": "2026-12-17", "start_equity": 20000.0, "equity": 21000.0,
+                                       "last_run": {"asof": "2026-12-18", "at": "2026-12-18T21:00:00+00:00"},
+                                       "calendar": [{"date": "2026-12-17", "equity": 20000.0}, {"date": "2026-12-18", "equity": 21000.0}],
+                                       "positions": [{"symbol": "APO", "qty": 10.0, "avg_price": 100.0, "price": 104.0, "value": 1040.0, "pl": 40.0}]})
+    live = {"at": "2026-12-19T15:00:00Z", "account": {"equity": "22000", "cash": "20000", "last_equity": "21000", "non_marginable_buying_power": "20000"},
+            "positions": [{"symbol": "APO", "qty": "10", "avg_entry_price": "100", "current_price": "200", "market_value": "2000", "unrealized_pl": "1000", "unrealized_plpc": "1"}],
+            "orders": [{"symbol": "APO", "side": "buy", "qty": "10", "status": "filled", "filled_avg_price": "100", "submitted_at": "2026-12-18T15:00:00Z", "id": "o1"}],
+            "history_1d": {"timestamp": [1766070000, 1766073600], "equity": [21500, 22000]},
+            "fills": [{"id": "f1", "transaction_time": "2026-12-18T15:00:00Z", "symbol": "SPY", "side": "buy", "qty": "1", "price": "100"},
+                      {"id": "f2", "transaction_time": "2026-12-18T16:00:00Z", "symbol": "SPY", "side": "sell", "qty": "1", "price": "180"}]}
+    code = ("const k = IN.snap.rebase.k, o = mapLive(rebaseAcct(IN.snap, 1 / k), IN.live, Date.parse('2026-12-19T15:00:00Z'));"
+            "console.log(JSON.stringify({A: rebaseAcct(o.A, k), back: rebaseAcct(rebaseAcct(IN.snap, 1 / k), k)}));")
+    out = _js_run(code, {"snap": snap, "live": live})
+    A = out["A"]
+    assert A["start_equity"] == pytest.approx(25000) and A["equity"] == pytest.approx(27500) and A["last_equity"] == pytest.approx(26250)
+    assert A["cash"] == pytest.approx(25000)
+    p = A["positions"][0]
+    assert p["value"] == pytest.approx(2500) and p["pl"] == pytest.approx(1250) and p["qty"] == 10 and p["price"] == 200 and p["avg_price"] == 100
+    assert A["orders"][0]["qty"] == 10 and A["orders"][0]["price"] == 100                       # orders unchanged
+    assert [e for _, e in A["history"]["1D"]] == pytest.approx([26875, 27500])
+    bh = A["balance_history"]
+    assert bh["start_balance"] == pytest.approx(25000) and bh["equity"] == pytest.approx(27500) and bh["available"] == pytest.approx(25000)
+    r = bh["rows"][0]
+    assert r["balance_before"] == pytest.approx(25000) and r["balance_after"] == pytest.approx(25100) and r["realized_pnl"] == pytest.approx(100)
+    assert out["back"]["equity"] == pytest.approx(snap["equity"]) and out["back"]["calendar"][1]["equity"] == pytest.approx(26250)
+
+
+def test_template_rebase_wiring():
+    t = TPL.read_text()
+    assert 'a.snap === "mom_account"' in t and "rebase" in t and "mapLive(rebaseAcct(SNAP[key] || BLANK, 1 / k)" in t
+    assert "out.A = rebaseAcct(out.A, k)" in t and "b.eq * rk" in t and "dl.eq * rk" in t

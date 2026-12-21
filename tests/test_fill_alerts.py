@@ -94,3 +94,17 @@ def test_cap_of_20():
     out, st = fa.process([("intraday", "Intraday", fills)], st0, lambda t: sent.append(t) or True)
     assert len(sent) == 21 and sent[-1].startswith("+10 more fills")
     assert st["intraday"]["id"] == fills[-1]["id"]
+
+
+def test_news_trader_balance_rebased_to_25k(tmp_path):
+    """News trader ('ta'): the balance restarts at $25,000 on `started` (TradingAgents-era P&L left out), P&L x k; qty / prices real."""
+    def G(day, t, sym, side, qty, px):
+        _n[0] += 1
+        return {"id": f"{_n[0]:04d}", "time": f"2026-12-{day}T{t}Z", "symbol": sym, "side": side, "qty": qty, "price": px}
+    fills = [G(10, "15:00:00", "AAA", "buy", 10, 100), G(11, "15:00:00", "AAA", "sell", 10, 90),     # TradingAgents era: -$100
+             G(18, "15:00:00", "SPY", "buy", 10, 100), G(18, "19:00:00", "SPY", "sell", 10, 108)]    # News trader: +$80 real
+    m = [t for _, t in fa.build_messages("News trader", fills, {fills[-1]["id"]}, 25000, rebase=(1.25, "2026-12-17"))]
+    assert m[0].startswith("✅ News trader · CLOSE LONG SPY  +$100.00\n10 @ $108.00 (avg was $100.00)\nBalance $25,000.00 → $25,100.00")
+    st = tmp_path / "m.json"
+    st.write_text('{"started": "2026-12-17", "start_equity": 20000.0, "equity": 21000.0}')
+    assert fa.news_rebase(st) == (1.25, "2026-12-17") and fa.news_rebase(tmp_path / "missing.json") is None

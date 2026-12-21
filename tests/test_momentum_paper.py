@@ -168,12 +168,36 @@ def test_slim_mom_account():
         assert k in s                                                                     # the live-account shape the page reads
     assert s["generated"] == "2026-12-18T21:51:48+00:00" and s["since"] == "2026-12-17" and s["mode"] == "paper"
     assert [c["date"] for c in s["calendar"]] == ["2026-12-17", "2026-12-18"]               # the TradingAgents-era days are dropped
-    assert s["last_equity"] == 23245.82 and s["cash"] == round(23345.82 - 516.0, 2)          # previous close; equity - market value
-    assert [p[1] for p in s["history"]["ALL"]] == [23245.82, 23345.82] and s["history"]["1D"] == s["history"]["ALL"][-2:]
+    k = 25000.0 / 23245.82                                                                   # rebased to a $25,000 start
+    assert s["start_equity"] == 25000.0 and s["equity"] == pytest.approx(23345.82 * k)
+    assert s["last_equity"] == pytest.approx(25000.0) and s["cash"] == round((23345.82 - 516.0) * k, 2)   # previous close; equity - market value
+    assert [p[1] for p in s["history"]["ALL"]] == pytest.approx([25000.0, 23345.82 * k]) and s["history"]["1D"] == s["history"]["ALL"][-2:]
     assert len(s["orders"]) == 60 and s["orders"][0] == {"date": "2026-12-18", "symbol": "APO", "side": "sell", "qty": 13.0, "status": "accepted",
                                                          "price": None, "purpose": "close"}   # newest first
     assert s["skips"] == [{"date": "2026-12-18", "symbol": "XYZ", "reason": "0 shares"}]      # the last run's skips only
     bh = s["balance_history"]
-    assert bh["rows"] == [] and bh["start_balance"] == 23245.82 and bh["unrealized"] == 16.0 and bh["realized"] == 84.0 and bh["available"] == s["cash"]
+    assert bh["rows"] == [] and bh["start_balance"] == 25000.0 and bh["unrealized"] == round(16.0 * k, 2) and bh["available"] == s["cash"]
+    assert bh["realized"] == pytest.approx(84.0 * k, abs=0.01)
     first = build_lab.slim_mom_account({**d, "equity": 23245.82, "last_run": {"asof": "2026-12-17", "at": "x"}, "calendar": cal[:3], "positions": []})
-    assert first["last_equity"] == 23245.82 and first["balance_history"]["realized"] == 0.0   # the first night: nothing gained yet
+    assert first["last_equity"] == 25000.0 and first["balance_history"]["realized"] == 0.0   # the first night: nothing gained yet
+
+
+def test_slim_mom_account_rebased_to_25k():
+    """Dollar figures as if the account had started from $25,000 (k = 25000 / start_equity); % unchanged, share qty / prices real."""
+    import build_lab
+    d = {"started": "2026-12-17", "start_equity": 20000.0, "equity": 21000.0, "last_run": {"asof": "2026-12-18", "at": "2026-12-18T21:00:00+00:00"},
+         "calendar": [{"date": "2026-12-17", "pl": 0.0, "pct": 0.0, "equity": 20000.0}, {"date": "2026-12-18", "pl": 1000.0, "pct": 5.0, "equity": 21000.0}],
+         "positions": [{"symbol": "APO", "qty": 10.0, "avg_price": 100.0, "price": 104.0, "value": 1040.0, "pl": 40.0, "pl_pct": 0.04}],
+         "orders": [{"date": "2026-12-18", "symbol": "APO", "side": "buy", "qty": 10.0, "status": "filled"}]}
+    s = build_lab.slim_mom_account(d)
+    assert s["rebase"] == {"k": 1.25, "real_start": 20000.0}
+    assert s["start_equity"] == 25000.0 and s["equity"] == 26250.0 and s["last_equity"] == 25000.0
+    assert s["cash"] == round(26250.0 - 1300.0, 2)
+    assert [c["equity"] for c in s["calendar"]] == [25000.0, 26250.0] and s["calendar"][1]["pl"] == 1250.0 and s["calendar"][1]["pct"] == 5.0
+    assert [p[1] for p in s["history"]["ALL"]] == [25000.0, 26250.0]
+    p = s["positions"][0]
+    assert p["value"] == 1300.0 and p["pl"] == 50.0 and p["qty"] == 10.0 and p["price"] == 104.0 and p["avg_price"] == 100.0 and p["pl_pct"] == 0.04
+    assert s["orders"][0]["qty"] == 10.0
+    bh = s["balance_history"]
+    assert bh["start_balance"] == 25000.0 and bh["equity"] == 26250.0 and bh["unrealized"] == 50.0 and bh["realized"] == 1200.0
+    assert (s["equity"] / s["start_equity"] - 1) == pytest.approx(21000.0 / 20000.0 - 1)

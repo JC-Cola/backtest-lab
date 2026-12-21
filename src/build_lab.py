@@ -422,6 +422,9 @@ def _ny_close_epoch(day):
     return int(datetime.combine(datetime.fromisoformat(day).date(), time(16), ZoneInfo("America/New_York")).astimezone(timezone.utc).timestamp())
 
 
+NEWS_BASE = 25000.0   # the News momentum-1d account (Alpaca 'ta') is shown as if it had started from $25,000
+
+
 def slim_ta(d):
     """TradingAgents (agent_memory/system_ta.json). A SHADOW since 2026-12-16 (no orders). In "shadow" mode the top level is the simulated
     ledger, but the old paper account's orders / order tags / intraday history / last_equity are still in the file: they are dropped here and
@@ -455,21 +458,25 @@ def slim_mom_account(d, max_orders=60):
     if not isinstance(d, dict) or d.get("equity") is None:
         return None
     since = str(d.get("started") or "")
-    equity = float(d["equity"])
-    start = float(d.get("start_equity") or equity)
+    # Every dollar figure is rebased to a NEWS_BASE start (the owner: "what it would be at if we started from 25,000"), not the equity
+    # TradingAgents left: k = NEWS_BASE / start_equity. Percentages are unchanged by construction; share qty and prices stay real.
+    real_start = float(d.get("start_equity") or d["equity"])
+    k = NEWS_BASE / real_start if real_start else 1.0
+    equity = float(d["equity"]) * k
+    start = NEWS_BASE
     lr = d.get("last_run") or {}
     asof = str(lr.get("asof") or since)
-    cal = [{"date": c["date"], "pl": c.get("pl"), "pct": c.get("pct"), "equity": c["equity"]} for c in d.get("calendar") or []
-           if isinstance(c, dict) and c.get("equity") is not None and str(c.get("date") or "") >= since]
+    cal = [{"date": c["date"], "pl": c["pl"] * k if c.get("pl") is not None else None, "pct": c.get("pct"), "equity": c["equity"] * k}
+           for c in d.get("calendar") or [] if isinstance(c, dict) and c.get("equity") is not None and str(c.get("date") or "") >= since]
     before = [c for c in cal if c["date"] < asof]
-    pos = [p for p in d.get("positions") or [] if isinstance(p, dict)]
+    pos = [{**p, **{f: p[f] * k for f in ("pl", "value") if isinstance(p.get(f), (int, float))}} for p in d.get("positions") or [] if isinstance(p, dict)]
     unreal = round(sum(p.get("pl") or 0 for p in pos), 2)
     cash = round(equity - sum(p.get("value") or 0 for p in pos), 2)
     hist = [[_ny_close_epoch(c["date"]), c["equity"]] for c in cal]
     orders = [{"date": o.get("date"), "symbol": o.get("symbol"), "side": o.get("side"), "qty": o.get("qty"), "status": o.get("status"),
                "price": None, "purpose": o.get("purpose")} for o in (d.get("orders") or [])[-max_orders:][::-1] if isinstance(o, dict)]
     return {"label": d.get("label"), "since": since, "mode": "paper", "source": "momentum_paper.json",
-            "generated": lr.get("at") or (since + "T21:00:00+00:00"), "last_run": lr,
+            "generated": lr.get("at") or (since + "T21:00:00+00:00"), "last_run": lr, "rebase": {"k": k, "real_start": real_start},
             "start_equity": start, "equity": equity, "cash": cash, "last_equity": before[-1]["equity"] if before else start,
             "positions": pos, "orders": orders, "skips": [s for s in d.get("skips") or [] if isinstance(s, dict) and s.get("date") == asof][:20],
             "calendar": cal, "history": {"ALL": hist, "1M": hist[-23:], "1W": hist[-6:], "1D": hist[-2:]},

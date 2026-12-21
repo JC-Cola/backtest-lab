@@ -1227,8 +1227,9 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
   function canonOf(a) {  // the canonical daily series of one ACC entry: live Alpaca daily closes when fetched, else the embedded snapshot (offline fallback)
     const A = D[a.snap]; if (!A) return null;
     const dl = a.key && DAILY[a.key], keep = b => !a.since || b.date >= a.since;  // `since`: the account's days before it got its current system are left out
-    if (dl) { const bars = barsFromHistory(dl.h).filter(keep).map(b => b.eq > 0 ? Object.assign(b, { eq: r2(b.eq + adjCum(a.key, b.date)) }) : b);  // raw Alpaca closes + corrections
-      const eqNow = A.live ? A.equity : (dl.eq > 0 ? r2(dl.eq + adjCum(a.key, nyDate(Date.now()))) : dl.eq);  // A.equity is already adjusted
+    if (dl) { const rk = RBK[a.key] || 1;  // raw Alpaca dollars x the account's rebase factor (News momentum-1d: $25,000 start), then the (rebased) corrections
+      const bars = barsFromHistory(dl.h).filter(keep).map(b => b.eq > 0 ? Object.assign(b, { eq: r2(b.eq * rk + adjCum(a.key, b.date)) }) : b);  // raw Alpaca closes + corrections
+      const eqNow = A.live ? A.equity : (dl.eq > 0 ? r2(dl.eq * rk + adjCum(a.key, nyDate(Date.now()))) : dl.eq);  // A.equity is already adjusted (and rebased)
       const S = canonSeries(bars, { equityNow: eqNow, nowMs: Date.now(), start: (a.since ? A.start_equity : dl.base) || A.start_equity });
       S.source = "live"; S.asOf = dl.at; S.fetched = dl.fetched; return S; }
     const B = a.key ? (EMB[a.key] || A) : A, cal = barsFromCalendar(B.calendar).filter(keep);
@@ -1740,13 +1741,30 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     const total = r2(ds.reduce((s, c) => s + c.pl, 0)), from = ds[0].prev, to = ds[ds.length - 1].equity;
     return { total, from, to, n: ds.length, ok: Math.abs(total - (to - from)) <= 1 };
   }
+  // Dollar rebase (News momentum-1d, Alpaca 'ta'): shown as if it had started from $25,000, not from the equity TradingAgents left;
+  // f = D.mom_account.rebase.k (build_lab.slim_mom_account) or its inverse. Every dollar figure x f; percentages are unchanged by construction,
+  // and share quantities and prices (orders, fills, positions' avg / current price) stay real.
+  function rebaseAcct(A, f) {
+    if (!A || !(f > 0) || f === 1) return A;
+    const sc = (o, ks) => { const q = Object.assign({}, o); for (const k of ks) { const x = num(o[k]); if (x != null) q[k] = x * f; } return q; };
+    const B = sc(A, ["start_equity", "equity", "cash", "last_equity"]);
+    if (Array.isArray(A.positions)) B.positions = A.positions.map(p => sc(p, ["value", "pl", "unrealized_pl"]));
+    const { calendar: cal0 } = A;  // the embedded daily rows (the calendar itself still reads only via canonOf())
+    if (Array.isArray(cal0)) B.calendar = cal0.map(c => sc(c, ["equity", "pl"]));
+    if (A.history) { B.history = {}; for (const k of Object.keys(A.history)) B.history[k] = Array.isArray(A.history[k]) ? A.history[k].map(([t, e]) => [t, num(e) == null ? e : e * f]) : A.history[k]; }
+    if (A.balance_history) { B.balance_history = sc(A.balance_history, ["start_balance", "realized", "equity", "unrealized", "available", "margin"]);
+      if (Array.isArray(A.balance_history.rows)) B.balance_history.rows = A.balance_history.rows.map(r => sc(r, ["balance_before", "balance_after", "realized_pnl"])); }
+    return B;
+  }
   // LIVE-PURE-END
   const RAWSNAP = Object.fromEntries(ACC.map(a => [a.snap, D[a.snap]]));  // untouched snapshots: live mapping always starts from these
   // ---- Manual corrections (config/adjustments.json, embedded as D.adjustments): Alpaca paper bookkeeping errors, fixed in OUR displays only.
   // A correction adds usd to its date's P&L and to every balance/equity on or after that date. adjAcct() is the ONE place an account object is adjusted:
   // it returns a copy flagged _adj (so it can never apply twice); the RAW snapshot stays in SNAP and every live/mapped account is adjusted on its way into D.
+  const RBK = Object.fromEntries(ACC.filter(a => a.key).map(a => { const r = a.snap === "mom_account" && RAWSNAP[a.snap] && RAWSNAP[a.snap].rebase;
+    return [a.key, (r && num(r.k) > 0) ? num(r.k) : 1]; }));  // dollar rebase factor per live account: News momentum-1d's $25,000 start (rebaseAcct), 1 for the others
   const ADJS = Array.isArray(D.adjustments) ? D.adjustments : [];
-  const adjFor = key => ADJS.filter(a => a.account === key);
+  const adjFor = key => ADJS.filter(a => a.account === key).map(a => RBK[key] && RBK[key] !== 1 ? Object.assign({}, a, { usd: a.usd * RBK[key] }) : a);  // real dollars, rebased like the account
   const adjCum = (key, ds) => r2(adjFor(key).reduce((s, a) => String(a.date) <= ds ? s + a.usd : s, 0));
   const adjDay = (key, ds) => r2(adjFor(key).filter(a => a.date === ds).reduce((s, a) => s + a.usd, 0));
   const adjDayBefore = ds => new Date(Date.parse(ds + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
@@ -1811,7 +1829,9 @@ table.yy { width: 100%; min-width: 520px; border-collapse: collapse; font: 0.74r
     let d = (liveRows(res)[0] || {}).d;
     if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) { d = null; } }
     if (!d || typeof d !== "object") { LIVE[key] = Object.assign({}, LIVE[key], { status: "err", msg: "bad reply" }); liveBadge(); return; }
-    const out = mapLive(SNAP[key] || BLANK, d, Date.now());
+    const k = RBK[key] || 1;  // News momentum-1d: map in real dollars (the raw Alpaca row) on the un-rebased snapshot, then rebase the result
+    const out = mapLive(rebaseAcct(SNAP[key] || BLANK, 1 / k), d, Date.now());
+    if (!out.error) out.A = rebaseAcct(out.A, k);
     if (out.error) {
       const setup = /keys? not set/i.test(out.error);
       LIVE[key] = Object.assign({}, LIVE[key], { status: setup ? "setup" : "err", msg: out.error.slice(0, 60) });

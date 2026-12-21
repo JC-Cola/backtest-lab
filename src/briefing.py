@@ -41,6 +41,7 @@ LABEL = {"intraday": "Intraday", "qlib": "qlib", "ta": "News trader"}
 BT_LABEL = {"intraday": "Intraday · Noise band"}
 # Shadow systems shown next to the intraday account when their snapshot file exists (graceful when missing).
 EXTRAS = [("qlib", MEM / "system_qlib.json"), ("ta", MEM / "momentum_paper.json")]   # "ta": the ex-TradingAgents account, News momentum-1d since 2026-12-17
+NEWS_BASE = 25000.0                            # the News trader ('ta') is shown as if it had started from $25,000 (not the equity TradingAgents left)
 KILL = {"intraday": 0.12}                      # agreed kill switch: drawdown from the account's peak
 DAILY_LIMIT = {"intraday": 0.03}               # agreed daily loss limit (intraday account only)
 FTMO_DAILY, FTMO_TOTAL = 0.05, 0.10            # FTMO reference limits
@@ -77,7 +78,8 @@ def snapshot_account(path, name=None):
     pos = [{"symbol": str(p.get("symbol", "?")), "qty": float(p.get("qty") or 0), "pl": float(p.get("pl", p.get("unrealized_pl")) or 0),
             "avg_price": p.get("avg_price"), "price": p.get("price")} for p in snap.get("positions") or [] if isinstance(p, dict)]
     ak, today = R.ADJ_KEY.get(name, name), datetime.now(NY).date()   # manual corrections (config/adjustments.json), cumulative by date
-    adj = lambda d: adjustments.cum_on(ak, str(d)) if ak else 0
+    k = snap.get("rebase_k") or 1.0                                   # News trader: dollar corrections rebased like the rest
+    adj = lambda d: adjustments.cum_on(ak, str(d)) * k if ak else 0
     cal = [c["equity"] + adj(c.get("date")) for c in snap.get("calendar") or [] if isinstance(c, dict) and c.get("equity")]
     hist = snap.get("history")
     if adj(today) and isinstance(hist, dict):
@@ -93,10 +95,17 @@ def _momentum_snapshot(d):
     since = str(d.get("started") or "")
     asof = str((d.get("last_run") or {}).get("asof") or since)
     cal = [c for c in d.get("calendar") or [] if isinstance(c, dict) and c.get("equity") is not None and str(c.get("date") or "") >= since]
-    before = [c for c in cal if str(c["date"]) < asof]
     hist = [[int(datetime.combine(date.fromisoformat(c["date"]), time(16), NY).timestamp()), c["equity"]] for c in cal]
-    return {"equity": d["equity"], "cash": None, "positions": d.get("positions") or [],
-            "last_equity": before[-1]["equity"] if before else d.get("start_equity"),
+    # Dollar figures rebased to a NEWS_BASE start: k = NEWS_BASE / start_equity (percentages unchanged; share qty and prices stay real).
+    start = float(d.get("start_equity") or d["equity"])
+    k = NEWS_BASE / start if start else 1.0
+    cal = [{**c, "equity": c["equity"] * k, **({"pl": c["pl"] * k} if c.get("pl") is not None else {})} for c in cal]
+    before = [c for c in cal if str(c["date"]) < asof]
+    hist = [[t, e * k] for t, e in hist]
+    pos = [{**p, **{f: p[f] * k for f in ("pl", "unrealized_pl", "value") if isinstance(p.get(f), (int, float))}}
+           for p in d.get("positions") or [] if isinstance(p, dict)]
+    return {"equity": d["equity"] * k, "cash": None, "positions": pos, "rebase_k": k,
+            "last_equity": before[-1]["equity"] if before else NEWS_BASE,
             "calendar": cal, "history": {"ALL": hist} if hist else None}
 
 

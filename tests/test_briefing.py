@@ -267,3 +267,22 @@ def test_snapshot_account_applies_corrections(tmp_path, monkeypatch):
     q = bf.snapshot_account(b, "qlib")
     assert q["equity"] == 25300.0 and q["last_equity"] == 25200.0 and q["calendar_equity"] == [25000.0, 25150.0]
     assert bf.snapshot_account(b, "ta")["equity"] == 25200.0
+
+
+def test_momentum_snapshot_rebased_to_25k(tmp_path, monkeypatch):
+    """The News trader ('ta') is shown as if it had started from $25,000, not the equity TradingAgents left (k = 25000 / start_equity)."""
+    monkeypatch.setattr(bf.adjustments, "PATH", tmp_path / "no_adjustments.json")
+    m = tmp_path / "momentum_paper.json"
+    m.write_text(json.dumps({"started": "2026-12-17", "start_equity": 20000.0, "equity": 21000.0, "last_run": {"asof": "2026-12-18"},
+                             "calendar": [{"date": "2026-12-16", "pl": 1.0, "equity": 19999.0}, {"date": "2026-12-17", "pl": 0.0, "equity": 20000.0},
+                                          {"date": "2026-12-18", "pl": 1000.0, "equity": 21000.0}],
+                             "positions": [{"symbol": "APO", "qty": 10.0, "avg_price": 100.0, "price": 104.0, "value": 1040.0, "pl": 40.0}]}))
+    a = bf.snapshot_account(m, "ta")
+    assert a["equity"] == pytest.approx(26250.0) and a["last_equity"] == pytest.approx(25000.0)        # 21000 x 1.25; previous close 20000 x 1.25
+    assert a["calendar_equity"] == pytest.approx([25000.0, 26250.0])                                     # TradingAgents-era day dropped
+    assert [e for _, e in a["history"]["ALL"]] == pytest.approx([25000.0, 26250.0])
+    p = a["positions"][0]
+    assert p["pl"] == pytest.approx(50.0) and p["qty"] == 10.0 and p["price"] == 104.0 and p["avg_price"] == 100.0   # qty / prices stay real
+    m.write_text(json.dumps({"started": "2026-12-17", "start_equity": 20000.0, "equity": 20000.0, "calendar": []}))   # the first night
+    first = bf.snapshot_account(m, "ta")
+    assert first["equity"] == pytest.approx(25000.0) and first["last_equity"] == pytest.approx(25000.0)

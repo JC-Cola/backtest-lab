@@ -30,6 +30,20 @@ ACCOUNTS = [("intraday", "Intraday", "ALPACA_INTRADAY_API_KEY", "ALPACA_INTRADAY
             ("ta", "News trader", "ALPACA_TA_API_KEY", "ALPACA_TA_SECRET_KEY"),
             ("dts", "qlib", "ALPACA_DTS_API_KEY", "ALPACA_DTS_SECRET_KEY")]
 EPS = 1e-9
+# The News trader ('ta', ex-TradingAgents) is shown as if it had started from $25,000 on `started` (agent_memory/momentum_paper.json),
+# not from the balance TradingAgents left: its alert balances and P&L are rebased (share quantities and prices stay real).
+NEWS_BASE = 25000.0
+MOMENTUM = STATE.parent / "momentum_paper.json"
+
+
+def news_rebase(path=MOMENTUM):
+    """(k, started) for the News trader: k = NEWS_BASE / start_equity of momentum_paper.json; None when the file is missing/unusable."""
+    try:
+        d = json.loads(Path(path).read_text())
+        start, since = float(d["start_equity"]), str(d["started"])
+        return (NEWS_BASE / start, since) if start > 0 and since else None
+    except Exception:
+        return None
 
 
 def _key(f):
@@ -83,11 +97,20 @@ def strategy_name(label, order_id, symbol, cids, registry):
     return strategies.label(strategies.match(registry, cids.get(str(order_id)) if order_id else None, symbol))
 
 
-def build_messages(label, all_fills, new_ids, start_balance=START_EQUITY, cids=None):
+def build_messages(label, all_fills, new_ids, start_balance=START_EQUITY, cids=None, rebase=None):
     """[(last_fill, text)] oldest first for the fills whose id is in `new_ids`; all_fills = the whole history.
-    cids ({order_id: client_order_id}) lets the Intraday account name the strategy behind each fill."""
+    cids ({order_id: client_order_id}) lets the Intraday account name the strategy behind each fill.
+    rebase = (k, since "YYYY-MM-DD"): balances shown as NEWS_BASE + k x (balance - the balance at the start of `since`, New York date),
+    realized P&L x k (the News trader); share quantities, prices and notionals stay real."""
     registry = strategies.load_registry() if cids is not None else []
     fills = sorted(all_fills, key=_key)
+    k, b_since = 1.0, None
+    if rebase:
+        k, since = rebase
+        pre = [f for f in fills if _dt(f["time"]).astimezone(NY).date().isoformat() < since]
+        rows0 = ledger_from_fills(pre, start_balance)["rows"]
+        b_since = rows0[0]["balance_after"] if rows0 else start_balance
+    shown = (lambda b: NEWS_BASE + k * (b - b_since)) if rebase else (lambda b: b)
     pos, out, i = {}, [], 0
     for g in group_fills(fills):
         start, i = i, i + len(g)
@@ -119,8 +142,8 @@ def build_messages(label, all_fills, new_ids, start_balance=START_EQUITY, cids=N
             before = ledger_from_fills([f for f in fills[:start]], start_balance)["rows"]
             after = ledger_from_fills([f for f in fills[:i]], start_balance)["rows"]
             rows = after[:len(after) - len(before)]
-            pnl = sum(r["realized_pnl"] for r in rows)
-            b0, b1 = rows[-1]["balance_before"], rows[0]["balance_after"]
+            pnl = sum(r["realized_pnl"] for r in rows) * k
+            b0, b1 = shown(rows[-1]["balance_before"]), shown(rows[0]["balance_after"])
             held = "SHORT" if q < 0 else "LONG"
             flip = abs(signed) > abs(q) + EPS
             kind = "CLOSE" if abs(nq) < EPS else ("FLIP" if flip else "REDUCE")
@@ -180,7 +203,7 @@ def process(accounts, state, send, init=False, dry=False, cap=MAX_MESSAGES):
             fresh = [f for f in fills if _dt(f["time"]).astimezone(NY).date() == day]
         if not fresh:
             continue
-        msgs = build_messages(label, fills, {str(f["id"]) for f in fresh}, cids=cids)
+        msgs = build_messages(label, fills, {str(f["id"]) for f in fresh}, cids=cids, rebase=news_rebase() if name == "ta" else None)
         for i, (last, text) in enumerate(msgs):
             if budget == 0:
                 rest = len(msgs) - i
