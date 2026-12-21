@@ -1,75 +1,75 @@
 {
- "generated": "2026-12-18T21:47:26Z",
+ "generated": "2026-12-21T21:47:21Z",
  "benchmark": "SPY",
  "min_days": 5,
  "accounts": {
   "intraday": {
    "name": "Intraday",
-   "days": 32,
+   "days": 33,
    "start": "2026-11-04",
-   "end": "2026-12-18",
+   "end": "2026-12-21",
    "ok": true,
    "note": "",
    "metrics": {
-    "cagr": 0.5741040881189672,
-    "sharpe": 4.403860805463545,
-    "sortino": 13.713693460129273,
+    "cagr": 0.552365058099223,
+    "sharpe": 4.332157158258464,
+    "sortino": 13.499481804692785,
     "max_dd": -0.010119487767203172,
     "win_days": 0.5263157894736842,
     "best_day": 0.029031217405588672,
     "worst_day": -0.010119487767203172,
-    "vol": 0.10429545930248083,
-    "beta": -0.10988862312174753
+    "vol": 0.10277215446662025,
+    "beta": -0.10882109054361791
    },
    "tearsheet": "reports/cards/intraday.html"
   },
   "qlib": {
    "name": "qlib",
-   "days": 23,
+   "days": 24,
    "start": "2026-11-16",
-   "end": "2026-12-17",
+   "end": "2026-12-18",
    "ok": true,
    "note": "",
    "metrics": {
-    "cagr": 0.0032611003292917218,
-    "sharpe": 0.20095448508371783,
-    "sortino": 0.3199085602866787,
+    "cagr": 0.13953351001244108,
+    "sharpe": 0.5170249438682225,
+    "sortino": 0.826561619519277,
     "max_dd": -0.1010743999999999,
-    "win_days": 0.391304347826087,
+    "win_days": 0.4166666666666667,
     "best_day": 0.06695237069675164,
     "worst_day": -0.05505918405018129,
-    "vol": 0.4065548057289263,
-    "beta": 1.203647993549638
+    "vol": 0.3996805163745666,
+    "beta": 1.188466635787953
    },
    "tearsheet": "reports/cards/qlib.html"
   },
   "ta": {
    "name": "TradingAgents",
-   "days": 27,
+   "days": 28,
    "start": "2026-11-10",
-   "end": "2026-12-17",
+   "end": "2026-12-18",
    "ok": true,
    "note": "",
    "metrics": {
-    "cagr": 0.2175584995848041,
-    "sharpe": 0.7106249551969672,
-    "sortino": 1.1629420167937639,
+    "cagr": 0.33019585115060957,
+    "sharpe": 0.9610991932398305,
+    "sortino": 1.5767874436209226,
     "max_dd": -0.0900174012495839,
-    "win_days": 0.48148148148148145,
+    "win_days": 0.5,
     "best_day": 0.06472795576737167,
     "worst_day": -0.04322804449660589,
-    "vol": 0.3680222970468202,
-    "beta": 1.0850928441715622
+    "vol": 0.36229666073282296,
+    "beta": 1.06904520176107
    },
    "tearsheet": "reports/cards/ta.html"
   },
   "momentum": {
    "name": "News momentum-1d",
-   "days": 0,
-   "start": null,
-   "end": null,
+   "days": 1,
+   "start": "2026-12-18",
+   "end": "2026-12-18",
    "ok": false,
-   "note": "not enough history yet (0 days)",
+   "note": "not enough history yet (1 day)",
    "metrics": null,
    "tearsheet": null
   },
@@ -89,7 +89,7 @@
     "best_day": 0.127948,
     "worst_day": -0.083851,
     "vol": 0.23976575714376924,
-    "beta": 1.22171886323674
+    "beta": 1.2217183090152235
    },
    "tearsheet": "reports/cards/qlib_bt.html"
   }
