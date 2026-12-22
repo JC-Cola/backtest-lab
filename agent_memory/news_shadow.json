@@ -10752,6 +10752,100 @@
     "confidence": 0.5,
     "rationale": "The cause of the move is unidentified, and the base rates are mixed and from small samples (54% hit rate at 1 day, 38% at 5 days with a positive mean), so neither continuation nor reversal has a clear edge."
    }
+  },
+  {
+   "id": "SNPS|2026-12-22",
+   "symbol": "SNPS",
+   "date": "2026-12-22",
+   "ret": -0.106763,
+   "vol": 0.036199,
+   "mult": 2.949,
+   "headlines": [
+    "Synopsys Shares Decline Following Passage of Export Controls Modernization Act"
+   ],
+   "relvol": 1.652,
+   "gap": -0.017543,
+   "spy_ret": -0.004005,
+   "beta": 1.598,
+   "abn": -0.100365,
+   "abn_mult": 2.77,
+   "score": 0.1658,
+   "rec_delta": -0.008,
+   "rec_score": 1.226,
+   "surprise_pct": 4.56,
+   "surprise_period": "2026-09-30",
+   "review": {
+    "status": "ok",
+    "catalyst": "legal_regulatory",
+    "company_specific": true,
+    "is_new": true,
+    "sentiment": -1,
+    "bull": "Continuation: a 10% market-adjusted drop at 2.9x normal volatility, mostly sold after a modest -1.8% gap on 1.65x volume, suggests sustained repricing of export-restriction risk that may take several sessions for institutions and analysts to digest.",
+    "bear": "Reversal: the only evidence is one headline with no detail on the Act's actual effect on Synopsys, so the selling may overshoot, and a consensus score of 1.23 and a +4.6% EPS surprise could bring in dip buyers.",
+    "direction": "unclear",
+    "confidence": 0.5,
+    "rationale": "The move is clearly stock-specific, but one thin headline doesn't establish the Act's financial impact or legislative status, and volume is only moderately elevated, so neither continuation nor reversal clearly leads."
+   },
+   "learned": null,
+   "review_mem": {
+    "status": "ok",
+    "catalyst": "legal_regulatory",
+    "company_specific": true,
+    "is_new": true,
+    "sentiment": -1,
+    "bull": "Case for the decline continuing: a -10% move beyond beta on 1.65x volume, mostly sold during the session after only a -1.8% gap, is tied to export-control legislation that could keep prompting de-risking and estimate cuts. Past big down legal/regulatory moves followed through at 1 day in 8 of 10 cas",
+    "bear": "Case for a reversal: a 2.9x-volatility drop on a single headline may overprice a law whose practical effect depends on implementation, while consensus stays positive and the last EPS report beat. The 5-day base rate is a coin flip (50% hit rate).",
+    "direction": "unclear",
+    "confidence": 0.5,
+    "rationale": "The 1-day base rate leans toward continuation, but it rests on only 10 events and shrinks to about +1%, the 5-day edge is nil, and a single thin headline doesn't clearly justify or size a -10% move."
+   }
+  },
+  {
+   "id": "GILD|2026-12-22",
+   "symbol": "GILD",
+   "date": "2026-12-22",
+   "ret": 0.037713,
+   "vol": 0.018723,
+   "mult": 2.014,
+   "headlines": [
+    "Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myeloma"
+   ],
+   "relvol": 1.451,
+   "gap": 0.031963,
+   "spy_ret": -0.004005,
+   "beta": 0.3,
+   "abn": 0.038914,
+   "abn_mult": 2.08,
+   "score": 0.05646,
+   "rec_delta": 0.025,
+   "rec_score": 1.108,
+   "surprise_pct": 14.35,
+   "surprise_period": "2026-09-30",
+   "review": {
+    "status": "ok",
+    "catalyst": "legal_regulatory",
+    "company_specific": true,
+    "is_new": true,
+    "sentiment": 1,
+    "bull": "A new FDA accelerated approval in multiple myeloma is company-specific news, and the 3.9% move beyond the market-explained part came on 1.45x volume against a falling SPY. A recent +14.3% EPS surprise and a moderately positive consensus could support follow-through.",
+    "bear": "FDA decisions are usually scheduled and partly anticipated, and accelerated approval carries confirmatory-trial conditions. Most of the move was in the opening gap (+3.2% of +3.8%) on only moderately elevated volume, leaving room to give some back.",
+    "direction": "unclear",
+    "confidence": 0.5,
+    "rationale": "The news is real and specific, but possible prior anticipation and a 2-sigma gap-driven move with modest volume give no clear lean toward either continuation or reversal over 1 to 5 days."
+   },
+   "learned": null,
+   "review_mem": {
+    "status": "ok",
+    "catalyst": "legal_regulatory",
+    "company_specific": true,
+    "is_new": true,
+    "sentiment": 1,
+    "bull": "A new FDA accelerated approval in multiple myeloma is company-specific news, and the +3.9% move beyond beta on 1.45x volume, against a falling market, could keep drifting as analysts add the product to their models. The recent +14.3% EPS surprise gives supportive background.",
+    "bear": "Approval decisions are usually anticipated, and most of the move was the +3.2% opening gap, so a sell-the-news fade is plausible. Volume of 1.45x is only moderate, and accelerated approval remains conditional on confirmatory evidence.",
+    "direction": "unclear",
+    "confidence": 0.5,
+    "rationale": "The news explains the move, but the base rates are small-sample (n=11), shrink to about +0.9% at 1 day and +0.3% at 5 days, and mostly reflect follow-through after down moves, so they don't clearly favour either continuation or reversal for"
+   }
   }
  ],
  "trades": [
@@ -23600,12 +23694,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 54.22,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 56.245,
+   "pnl_pct": -3.8348
   },
   {
    "id": "BMY|2026-12-14|reversal|1d",
@@ -23628,12 +23722,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 54.22,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 56.245,
+   "pnl_pct": 3.6348
   },
   {
    "id": "PFG|2026-12-14|momentum|1d",
@@ -23656,12 +23750,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 94.58,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 97.015,
+   "pnl_pct": 2.4745
   },
   {
    "id": "PFG|2026-12-14|reversal|1d",
@@ -23684,12 +23778,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 94.58,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 97.015,
+   "pnl_pct": -2.6745
   },
   {
    "id": "PFG|2026-12-14|learned|5d",
@@ -23698,12 +23792,12 @@
    "rule": "learned",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 94.58,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null,
+   "exit_date": "2026-12-22",
+   "exit_px": 97.015,
+   "pnl_pct": -2.6745,
    "cell": {
     "cell": "analyst_rating",
     "src": "catalyst",
@@ -23733,12 +23827,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 38.165,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 36.34,
+   "pnl_pct": 4.6819
   },
   {
    "id": "CMG|2026-12-14|reversal|1d",
@@ -23761,12 +23855,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 38.165,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 36.34,
+   "pnl_pct": -4.8819
   },
   {
    "id": "BA|2026-12-14|momentum|1d",
@@ -23789,12 +23883,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 151.59,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 160.375,
+   "pnl_pct": -5.8952
   },
   {
    "id": "BA|2026-12-14|reversal|1d",
@@ -23817,12 +23911,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 151.59,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 160.375,
+   "pnl_pct": 5.6952
   },
   {
    "id": "INCY|2026-12-14|momentum|1d",
@@ -23845,12 +23939,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 122.89,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 117.2,
+   "pnl_pct": -4.7302
   },
   {
    "id": "INCY|2026-12-14|reversal|1d",
@@ -23873,12 +23967,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 122.89,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 117.2,
+   "pnl_pct": 4.5302
   },
   {
    "id": "AFL|2026-12-14|momentum|1d",
@@ -23901,12 +23995,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 111.785,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 115.48,
+   "pnl_pct": -3.4055
   },
   {
    "id": "AFL|2026-12-14|reversal|1d",
@@ -23929,12 +24023,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 111.785,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 115.48,
+   "pnl_pct": 3.2055
   },
   {
    "id": "PEP|2026-12-14|momentum|1d",
@@ -23957,12 +24051,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 139.11,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 138.88,
+   "pnl_pct": -0.2653
   },
   {
    "id": "PEP|2026-12-14|reversal|1d",
@@ -23985,12 +24079,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 139.11,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 138.88,
+   "pnl_pct": 0.0653
   },
   {
    "id": "GILD|2026-12-14|momentum|1d",
@@ -24013,12 +24107,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 159.66,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 160.625,
+   "pnl_pct": -0.7044
   },
   {
    "id": "GILD|2026-12-14|reversal|1d",
@@ -24041,12 +24135,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 159.66,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 160.625,
+   "pnl_pct": 0.5044
   },
   {
    "id": "JPM|2026-12-14|momentum|1d",
@@ -24069,12 +24163,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 292.3,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 306.6,
+   "pnl_pct": -4.9922
   },
   {
    "id": "JPM|2026-12-14|reversal|1d",
@@ -24097,12 +24191,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-15",
    "entry_px": 292.3,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 306.6,
+   "pnl_pct": 4.7922
   },
   {
    "id": "ORCL|2026-12-15|momentum|1d",
@@ -26687,12 +26781,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 246.54,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 243.19,
+   "pnl_pct": -1.4588
   },
   {
    "id": "DRI|2026-12-18|momentum|5d",
@@ -26715,12 +26809,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 246.54,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 243.19,
+   "pnl_pct": 1.2588
   },
   {
    "id": "DRI|2026-12-18|reversal|5d",
@@ -26743,12 +26837,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 31.43,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 32.37,
+   "pnl_pct": -3.0908
   },
   {
    "id": "NKE|2026-12-18|momentum|5d",
@@ -26771,12 +26865,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 31.43,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 32.37,
+   "pnl_pct": 2.8908
   },
   {
    "id": "NKE|2026-12-18|reversal|5d",
@@ -26799,12 +26893,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 31.19,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 31.02,
+   "pnl_pct": -0.645
   },
   {
    "id": "CCL|2026-12-18|momentum|5d",
@@ -26827,12 +26921,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 31.19,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 31.02,
+   "pnl_pct": 0.445
   },
   {
    "id": "CCL|2026-12-18|reversal|5d",
@@ -26855,12 +26949,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 164.23,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 169.315,
+   "pnl_pct": 2.9963
   },
   {
    "id": "TMUS|2026-12-18|momentum|5d",
@@ -26883,12 +26977,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 164.23,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 169.315,
+   "pnl_pct": -3.1963
   },
   {
    "id": "TMUS|2026-12-18|reversal|5d",
@@ -26911,12 +27005,12 @@
    "rule": "learned",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 164.23,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null,
+   "exit_date": "2026-12-22",
+   "exit_px": 169.315,
+   "pnl_pct": 2.9963,
    "cell": {
     "cell": "analyst_rating|up",
     "src": "pair",
@@ -26932,12 +27026,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 26.565,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 26.62,
+   "pnl_pct": 0.107
   },
   {
    "id": "CMCSA|2026-12-18|momentum|5d",
@@ -26960,12 +27054,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 26.565,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 26.62,
+   "pnl_pct": -0.307
   },
   {
    "id": "CMCSA|2026-12-18|reversal|5d",
@@ -26988,12 +27082,12 @@
    "rule": "learned",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 26.565,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null,
+   "exit_date": "2026-12-22",
+   "exit_px": 26.62,
+   "pnl_pct": 0.107,
    "cell": {
     "cell": "analyst_rating|up",
     "src": "pair",
@@ -27009,12 +27103,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 268.02,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 266.63,
+   "pnl_pct": -0.6186
   },
   {
    "id": "NUE|2026-12-18|momentum|5d",
@@ -27037,12 +27131,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 268.02,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 266.63,
+   "pnl_pct": 0.4186
   },
   {
    "id": "NUE|2026-12-18|reversal|5d",
@@ -27065,12 +27159,12 @@
    "rule": "learned",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 268.02,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null,
+   "exit_date": "2026-12-22",
+   "exit_px": 266.63,
+   "pnl_pct": -0.6186,
    "cell": {
     "cell": "analyst_rating|up",
     "src": "pair",
@@ -27086,12 +27180,12 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 336.47,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 345.01,
+   "pnl_pct": 2.4381
   },
   {
    "id": "AAPL|2026-12-18|momentum|5d",
@@ -27114,12 +27208,12 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-21",
    "entry_px": 336.47,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-22",
+   "exit_px": 345.01,
+   "pnl_pct": -2.6381
   },
   {
    "id": "AAPL|2026-12-18|reversal|5d",
@@ -27142,9 +27236,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 65.03,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -27156,9 +27250,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 65.03,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -27170,9 +27264,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 65.03,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -27184,9 +27278,9 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 65.03,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -27198,9 +27292,9 @@
    "rule": "momentum",
    "hold": 1,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 12.525,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -27212,9 +27306,9 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 12.525,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -27226,9 +27320,9 @@
    "rule": "reversal",
    "hold": 1,
    "side": "short",
-   "status": "pending",
-   "entry_date": null,
-   "entry_px": null,
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 12.525,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
@@ -27237,6 +27331,118 @@
    "id": "F|2026-12-21|reversal|5d",
    "symbol": "F",
    "signal_date": "2026-12-21",
+   "rule": "reversal",
+   "hold": 5,
+   "side": "short",
+   "status": "open",
+   "entry_date": "2026-12-22",
+   "entry_px": 12.525,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "SNPS|2026-12-22|momentum|1d",
+   "symbol": "SNPS",
+   "signal_date": "2026-12-22",
+   "rule": "momentum",
+   "hold": 1,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "SNPS|2026-12-22|momentum|5d",
+   "symbol": "SNPS",
+   "signal_date": "2026-12-22",
+   "rule": "momentum",
+   "hold": 5,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "SNPS|2026-12-22|reversal|1d",
+   "symbol": "SNPS",
+   "signal_date": "2026-12-22",
+   "rule": "reversal",
+   "hold": 1,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "SNPS|2026-12-22|reversal|5d",
+   "symbol": "SNPS",
+   "signal_date": "2026-12-22",
+   "rule": "reversal",
+   "hold": 5,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "GILD|2026-12-22|momentum|1d",
+   "symbol": "GILD",
+   "signal_date": "2026-12-22",
+   "rule": "momentum",
+   "hold": 1,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "GILD|2026-12-22|momentum|5d",
+   "symbol": "GILD",
+   "signal_date": "2026-12-22",
+   "rule": "momentum",
+   "hold": 5,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "GILD|2026-12-22|reversal|1d",
+   "symbol": "GILD",
+   "signal_date": "2026-12-22",
+   "rule": "reversal",
+   "hold": 1,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "GILD|2026-12-22|reversal|5d",
+   "symbol": "GILD",
+   "signal_date": "2026-12-22",
    "rule": "reversal",
    "hold": 5,
    "side": "short",

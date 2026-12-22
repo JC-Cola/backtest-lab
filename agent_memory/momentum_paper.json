@@ -2,12 +2,12 @@
  "label": "momentum-1d · real paper orders (Alpaca paper, ex-TradingAgents account)",
  "started": "2026-12-17",
  "start_equity": 23245.82,
- "equity": 23364.93,
+ "equity": 23413.54,
  "last_run": {
-  "asof": "2026-12-21",
-  "at": "2026-12-21T21:50:41+00:00",
+  "asof": "2026-12-22",
+  "at": "2026-12-22T21:51:24+00:00",
   "cancelled": 0,
-  "n_orders": 9,
+  "n_orders": 4,
   "n_skips": 0
  },
  "orders": [
@@ -378,6 +378,38 @@
    "qty": 20.0,
    "purpose": "close",
    "status": "accepted"
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "F",
+   "side": "sell",
+   "qty": 374.0,
+   "purpose": "close",
+   "status": "accepted"
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "FOX",
+   "side": "sell",
+   "qty": 72.0,
+   "purpose": "close",
+   "status": "accepted"
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "GILD",
+   "side": "buy",
+   "qty": 28.0,
+   "purpose": "open",
+   "status": "accepted"
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "SNPS",
+   "side": "sell",
+   "qty": 11.0,
+   "purpose": "open",
+   "status": "accepted"
   }
  ],
  "skips": [],
@@ -552,74 +584,35 @@
   },
   {
    "date": "2026-12-21",
-   "pl": -110.89,
-   "pct": -0.472,
-   "equity": 23364.93
+   "pl": -127.97,
+   "pct": -0.55,
+   "equity": 23347.85
+  },
+  {
+   "date": "2026-12-22",
+   "pl": 65.69,
+   "pct": 0.281,
+   "equity": 23413.54
   }
  ],
  "positions": [
   {
-   "symbol": "AAPL",
-   "qty": 9.0,
-   "avg_price": 339.481111,
-   "price": 342.06,
-   "value": 3078.54,
-   "pl": 23.210001,
-   "pl_pct": 0.0076
+   "symbol": "F",
+   "qty": 374.0,
+   "avg_price": 12.417647,
+   "price": 12.53,
+   "value": 4686.22,
+   "pl": 42.020022,
+   "pl_pct": 0.00905
   },
   {
-   "symbol": "CCL",
-   "qty": 107.0,
-   "avg_price": 31.455888,
-   "price": 31.1,
-   "value": 3327.7,
-   "pl": -38.080016,
-   "pl_pct": -0.01131
-  },
-  {
-   "symbol": "CMCSA",
-   "qty": 125.0,
-   "avg_price": 26.64472,
-   "price": 26.3,
-   "value": 3287.5,
-   "pl": -43.09,
-   "pl_pct": -0.01294
-  },
-  {
-   "symbol": "DRI",
-   "qty": 13.0,
-   "avg_price": 249.446154,
-   "price": 241.8,
-   "value": 3143.4,
-   "pl": -99.400002,
-   "pl_pct": -0.03065
-  },
-  {
-   "symbol": "NKE",
-   "qty": -105.0,
-   "avg_price": 31.523238,
-   "price": 32.33,
-   "value": -3394.65,
-   "pl": -84.71001,
-   "pl_pct": -0.02559
-  },
-  {
-   "symbol": "NUE",
-   "qty": 12.0,
-   "avg_price": 269.553333,
-   "price": 265.7,
-   "value": 3188.4,
-   "pl": -46.239996,
-   "pl_pct": -0.0143
-  },
-  {
-   "symbol": "TMUS",
-   "qty": 20.0,
-   "avg_price": 166.751001,
-   "price": 168.55,
-   "value": 3371.0,
-   "pl": 35.97998,
-   "pl_pct": 0.01079
+   "symbol": "FOX",
+   "qty": 72.0,
+   "avg_price": 65.424167,
+   "price": 65.38,
+   "value": 4707.36,
+   "pl": -3.180024,
+   "pl_pct": -0.00068
   }
  ]
 }

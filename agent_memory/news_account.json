@@ -1,7 +1,7 @@
 {
  "label": "shadow · simulated $25k, no orders",
  "started": "2026-11-12",
- "asof": "2026-12-21",
+ "asof": "2026-12-22",
  "start_equity": 25000.0,
  "starts": {
   "momentum-1d": "2026-11-12",
@@ -9,7 +9,7 @@
   "learned": "2026-12-09",
   "llm_mem-5d": "2026-12-09"
  },
- "built": "2026-12-21T21:50:34+00:00",
+ "built": "2026-12-22T21:51:17+00:00",
  "accounts": {
   "momentum-1d": {
    "variant": "momentum-1d",
@@ -18,82 +18,32 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 26551.38,
-   "last_equity": 26503.67,
-   "cash": 7737.88,
-   "invested": 26619.68,
-   "realized": 1682.33,
-   "unrealized": -130.95,
+   "equity": 26699.22,
+   "last_equity": 26551.38,
+   "cash": 16046.17,
+   "invested": 10653.04,
+   "realized": 1672.04,
+   "unrealized": 27.18,
    "positions": [
     {
-     "symbol": "AAPL",
+     "symbol": "F",
      "side": "long",
-     "notional": 3786.24,
-     "entry_px": 336.47,
-     "price": 341.92,
-     "value": 3847.57,
-     "pl": 59.43,
-     "pl_pct": 1.57
+     "notional": 5310.28,
+     "entry_px": 12.525,
+     "price": 12.54,
+     "value": 5316.64,
+     "pl": 3.7,
+     "pl_pct": 0.07
     },
     {
-     "symbol": "CCL",
+     "symbol": "FOX",
      "side": "long",
-     "notional": 3786.24,
-     "entry_px": 31.19,
-     "price": 31.11,
-     "value": 3776.53,
-     "pl": -11.6,
-     "pl_pct": -0.306
-    },
-    {
-     "symbol": "CMCSA",
-     "side": "long",
-     "notional": 3786.24,
-     "entry_px": 26.565,
-     "price": 26.24,
-     "value": 3739.92,
-     "pl": -48.21,
-     "pl_pct": -1.273
-    },
-    {
-     "symbol": "DRI",
-     "side": "long",
-     "notional": 3786.24,
-     "entry_px": 246.54,
-     "price": 241.73,
-     "value": 3712.37,
-     "pl": -75.76,
-     "pl_pct": -2.001
-    },
-    {
-     "symbol": "NKE",
-     "side": "short",
-     "notional": 3786.24,
-     "entry_px": 31.43,
-     "price": 32.4,
-     "value": 3903.09,
-     "pl": -118.74,
-     "pl_pct": -3.136
-    },
-    {
-     "symbol": "NUE",
-     "side": "long",
-     "notional": 3786.24,
-     "entry_px": 268.02,
-     "price": 265.74,
-     "value": 3754.03,
-     "pl": -34.1,
-     "pl_pct": -0.901
-    },
-    {
-     "symbol": "TMUS",
-     "side": "long",
-     "notional": 3786.24,
-     "entry_px": 164.23,
-     "price": 168.565,
-     "value": 3886.18,
-     "pl": 98.05,
-     "pl_pct": 2.59
+     "notional": 5310.28,
+     "entry_px": 65.03,
+     "price": 65.35,
+     "value": 5336.41,
+     "pl": 23.48,
+     "pl_pct": 0.442
     }
    ],
    "calendar": [
@@ -258,6 +208,12 @@
      "pl": 47.71,
      "pct": 0.18,
      "equity": 26551.38
+    },
+    {
+     "date": "2026-12-22",
+     "pl": 147.84,
+     "pct": 0.56,
+     "equity": 26699.22
     }
    ],
    "history": {
@@ -373,13 +329,13 @@
      [
       1797886800,
       26551.38
+     ],
+     [
+      1797973200,
+      26699.22
      ]
     ],
     "1M": [
-     [
-      1795035600,
-      25377.7
-     ],
      [
       1795122000,
       25886.41
@@ -467,13 +423,13 @@
      [
       1797886800,
       26551.38
+     ],
+     [
+      1797973200,
+      26699.22
      ]
     ],
     "1W": [
-     [
-      1797282000,
-      25741.61
-     ],
      [
       1797368400,
       26058.33
@@ -493,21 +449,74 @@
      [
       1797886800,
       26551.38
+     ],
+     [
+      1797973200,
+      26699.22
      ]
     ],
     "1D": [
      [
-      1797627600,
-      26503.67
-     ],
-     [
       1797886800,
       26551.38
+     ],
+     [
+      1797973200,
+      26699.22
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-22 09:30:00",
+      "balance_before": 26558.64,
+      "balance_after": 26672.09,
+      "realized_pnl": 113.45,
+      "action": "Close long position for symbol TMUS at price 169.315 (entered 2026-12-21 at 164.23, $3,786)"
+     },
+     {
+      "time": "2026-12-22 09:30:00",
+      "balance_before": 26582.06,
+      "balance_after": 26558.64,
+      "realized_pnl": -23.42,
+      "action": "Close long position for symbol NUE at price 266.63 (entered 2026-12-21 at 268.02, $3,786)"
+     },
+     {
+      "time": "2026-12-22 09:30:00",
+      "balance_before": 26699.08,
+      "balance_after": 26582.06,
+      "realized_pnl": -117.02,
+      "action": "Close short position for symbol NKE at price 32.37 (entered 2026-12-21 at 31.43, $3,786)"
+     },
+     {
+      "time": "2026-12-22 09:30:00",
+      "balance_before": 26754.31,
+      "balance_after": 26699.08,
+      "realized_pnl": -55.23,
+      "action": "Close long position for symbol DRI at price 243.19 (entered 2026-12-21 at 246.54, $3,786)"
+     },
+     {
+      "time": "2026-12-22 09:30:00",
+      "balance_before": 26750.26,
+      "balance_after": 26754.31,
+      "realized_pnl": 4.05,
+      "action": "Close long position for symbol CMCSA at price 26.62 (entered 2026-12-21 at 26.565, $3,786)"
+     },
+     {
+      "time": "2026-12-22 09:30:00",
+      "balance_before": 26774.68,
+      "balance_after": 26750.26,
+      "realized_pnl": -24.42,
+      "action": "Close long position for symbol CCL at price 31.02 (entered 2026-12-21 at 31.19, $3,786)"
+     },
+     {
+      "time": "2026-12-22 09:30:00",
+      "balance_before": 26682.37,
+      "balance_after": 26774.68,
+      "realized_pnl": 92.31,
+      "action": "Close long position for symbol AAPL at price 345.01 (entered 2026-12-21 at 336.47, $3,786)"
+     },
      {
       "time": "2026-12-21 09:30:00",
       "balance_before": 26669.13,
@@ -2329,34 +2338,70 @@
       "action": "Close short position for symbol DVA at price 175.48 (entered 2026-11-13 at 174.96, $3,125)"
      }
     ],
-    "realized": 1682.33,
-    "unrealized": -130.95,
-    "equity": 26551.38,
-    "available": 7737.88,
-    "margin": 26619.68,
+    "realized": 1672.04,
+    "unrealized": 27.18,
+    "equity": 26699.22,
+    "available": 16046.17,
+    "margin": 10653.04,
     "start_balance": 25000.0
    },
-   "n_trades": 267,
-   "n_closed": 260,
-   "n_open": 7,
-   "win_rate": 0.5692,
+   "n_trades": 269,
+   "n_closed": 267,
+   "n_open": 2,
+   "win_rate": 0.5655,
    "trades": [
+    {
+     "id": "F|2026-12-21|momentum|1d",
+     "symbol": "F",
+     "side": "long",
+     "hold": 1,
+     "cell": null,
+     "status": "open",
+     "signal_date": "2026-12-21",
+     "entry_date": "2026-12-22",
+     "entry_px": 12.525,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 12.54,
+     "notional": 5310.28,
+     "pl": 3.7,
+     "pct": 0.07,
+     "headline": "1776 Off-Road Launches 2027 Ford Vehicle Modification Range"
+    },
+    {
+     "id": "FOX|2026-12-21|momentum|1d",
+     "symbol": "FOX",
+     "side": "long",
+     "hold": 1,
+     "cell": null,
+     "status": "open",
+     "signal_date": "2026-12-21",
+     "entry_date": "2026-12-22",
+     "entry_px": 65.03,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 65.35,
+     "notional": 5310.28,
+     "pl": 23.48,
+     "pct": 0.442,
+     "headline": "Update on Attorneys' Fees in Fox Corporation Stockholder Litigation"
+    },
     {
      "id": "TMUS|2026-12-18|momentum|1d",
      "symbol": "TMUS",
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-18",
      "entry_date": "2026-12-21",
      "entry_px": 164.23,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 168.565,
+     "exit_date": "2026-12-22",
+     "exit_px": 169.315,
+     "last_px": 169.315,
      "notional": 3786.24,
-     "pl": 98.05,
-     "pct": 2.59,
+     "pl": 113.45,
+     "pct": 2.996,
      "headline": "Goldman Sachs Adjusts Price Target on T-Mobile US"
     },
     {
@@ -2365,16 +2410,16 @@
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-18",
      "entry_date": "2026-12-21",
      "entry_px": 268.02,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 265.74,
+     "exit_date": "2026-12-22",
+     "exit_px": 266.63,
+     "last_px": 266.63,
      "notional": 3786.24,
-     "pl": -34.1,
-     "pct": -0.901,
+     "pl": -23.42,
+     "pct": -0.619,
      "headline": "Goldman Sachs Maintains Buy Rating and Raises Price Target for Nucor"
     },
     {
@@ -2383,16 +2428,16 @@
      "side": "short",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-18",
      "entry_date": "2026-12-21",
      "entry_px": 31.43,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 32.4,
+     "exit_date": "2026-12-22",
+     "exit_px": 32.37,
+     "last_px": 32.37,
      "notional": 3786.24,
-     "pl": -118.74,
-     "pct": -3.136,
+     "pl": -117.02,
+     "pct": -3.091,
      "headline": "Nike Implements Hiring Freeze and Travel Reductions for Fiscal Second Half"
     },
     {
@@ -2401,16 +2446,16 @@
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-18",
      "entry_date": "2026-12-21",
      "entry_px": 246.54,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 241.73,
+     "exit_date": "2026-12-22",
+     "exit_px": 243.19,
+     "last_px": 243.19,
      "notional": 3786.24,
-     "pl": -75.76,
-     "pct": -2.001,
+     "pl": -55.23,
+     "pct": -1.459,
      "headline": "Darden Restaurants Reports Fiscal 2027 Second Quarter Financial Results"
     },
     {
@@ -2419,16 +2464,16 @@
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-18",
      "entry_date": "2026-12-21",
      "entry_px": 26.565,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 26.24,
+     "exit_date": "2026-12-22",
+     "exit_px": 26.62,
+     "last_px": 26.62,
      "notional": 3786.24,
-     "pl": -48.21,
-     "pct": -1.273,
+     "pl": 4.05,
+     "pct": 0.107,
      "headline": "Goldman Sachs Adjusts Price Target on Comcast to $27 From $23"
     },
     {
@@ -2437,16 +2482,16 @@
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-18",
      "entry_date": "2026-12-21",
      "entry_px": 31.19,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 31.11,
+     "exit_date": "2026-12-22",
+     "exit_px": 31.02,
+     "last_px": 31.02,
      "notional": 3786.24,
-     "pl": -11.6,
-     "pct": -0.306,
+     "pl": -24.42,
+     "pct": -0.645,
      "headline": "Carnival Corporation Announces Executive Leadership Transitions"
     },
     {
@@ -2455,16 +2500,16 @@
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-18",
      "entry_date": "2026-12-21",
      "entry_px": 336.47,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 341.92,
+     "exit_date": "2026-12-22",
+     "exit_px": 345.01,
+     "last_px": 345.01,
      "notional": 3786.24,
-     "pl": 59.43,
-     "pct": 1.57,
+     "pl": 92.31,
+     "pct": 2.438,
      "headline": "Apple Inc. Legal Proceedings Regarding iOS 26 Leaks"
     },
     {
@@ -7148,7 +7193,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-12-21T21:00:00+00:00"
+   "generated": "2026-12-22T21:00:00+00:00"
   },
   "llm-5d": {
    "variant": "llm-5d",
@@ -7157,22 +7202,22 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 25755.3,
-   "last_equity": 25732.44,
+   "equity": 25622.61,
+   "last_equity": 25755.3,
    "cash": 20330.99,
-   "invested": 5424.31,
+   "invested": 5291.63,
    "realized": 355.72,
-   "unrealized": 399.57,
+   "unrealized": 266.89,
    "positions": [
     {
      "symbol": "ORCL",
      "side": "long",
      "notional": 5022.23,
      "entry_px": 112.04,
-     "price": 121.01,
-     "value": 5424.31,
-     "pl": 399.57,
-     "pl_pct": 7.956
+     "price": 118.05,
+     "value": 5291.63,
+     "pl": 266.89,
+     "pl_pct": 5.314
     }
    ],
    "calendar": [
@@ -7337,6 +7382,12 @@
      "pl": 22.86,
      "pct": 0.09,
      "equity": 25755.3
+    },
+    {
+     "date": "2026-12-22",
+     "pl": -132.69,
+     "pct": -0.52,
+     "equity": 25622.61
     }
    ],
    "history": {
@@ -7452,13 +7503,13 @@
      [
       1797886800,
       25755.3
+     ],
+     [
+      1797973200,
+      25622.61
      ]
     ],
     "1M": [
-     [
-      1795035600,
-      25566.24
-     ],
      [
       1795122000,
       26327.42
@@ -7546,13 +7597,13 @@
      [
       1797886800,
       25755.3
+     ],
+     [
+      1797973200,
+      25622.61
      ]
     ],
     "1W": [
-     [
-      1797282000,
-      25092.28
-     ],
      [
       1797368400,
       25111.13
@@ -7572,16 +7623,20 @@
      [
       1797886800,
       25755.3
+     ],
+     [
+      1797973200,
+      25622.61
      ]
     ],
     "1D": [
      [
-      1797627600,
-      25732.44
-     ],
-     [
       1797886800,
       25755.3
+     ],
+     [
+      1797973200,
+      25622.61
      ]
     ]
    },
@@ -7806,10 +7861,10 @@
      }
     ],
     "realized": 355.72,
-    "unrealized": 399.57,
-    "equity": 25755.3,
+    "unrealized": 266.89,
+    "equity": 25622.61,
     "available": 20330.99,
-    "margin": 5424.31,
+    "margin": 5291.63,
     "start_balance": 25000.0
    },
    "n_trades": 32,
@@ -7829,10 +7884,10 @@
      "entry_px": 112.04,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 121.01,
+     "last_px": 118.05,
      "notional": 5022.23,
-     "pl": 399.57,
-     "pct": 7.956,
+     "pl": 266.89,
+     "pct": 5.314,
      "headline": "Oracle Launches New Purchasing Model for AI and Cloud Portfolio"
     },
     {
@@ -8394,7 +8449,7 @@
      "headline": "CD&R and GTCR End Pursuit of Global Payments"
     }
    ],
-   "generated": "2026-12-21T21:00:00+00:00"
+   "generated": "2026-12-22T21:00:00+00:00"
   },
   "llm_mem-5d": {
    "variant": "llm_mem-5d",
@@ -8464,6 +8519,12 @@
      "pl": 0.0,
      "pct": 0.0,
      "equity": 25156.34
+    },
+    {
+     "date": "2026-12-22",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25156.34
     }
    ],
    "history": {
@@ -8507,6 +8568,10 @@
      [
       1797886800,
       25156.34
+     ],
+     [
+      1797973200,
+      25156.34
      ]
     ],
     "1M": [
@@ -8549,13 +8614,13 @@
      [
       1797886800,
       25156.34
+     ],
+     [
+      1797973200,
+      25156.34
      ]
     ],
     "1W": [
-     [
-      1797282000,
-      25065.6
-     ],
      [
       1797368400,
       25048.28
@@ -8575,15 +8640,19 @@
      [
       1797886800,
       25156.34
+     ],
+     [
+      1797973200,
+      25156.34
      ]
     ],
     "1D": [
      [
-      1797627600,
+      1797886800,
       25156.34
      ],
      [
-      1797886800,
+      1797973200,
       25156.34
      ]
     ]
@@ -8729,7 +8798,7 @@
      "headline": "Adobe Reports AI-Referral Conversion Performance for Black Friday"
     }
    ],
-   "generated": "2026-12-21T21:00:00+00:00"
+   "generated": "2026-12-22T21:00:00+00:00"
   }
  },
  "retired": {
