@@ -1864,7 +1864,7 @@ The 5-day alpha of -1.9% shows a modest lag against the broader market, though t
 
 <!-- ENTRY_END -->
 
-[2026-12-11 | SPY | Underweight | pending]
+[2026-12-11 | SPY | Underweight | +5.2% | +0.0% | 5d | resolved:2026-12-21]
 
 DECISION:
 **Rating**: Underweight
@@ -1877,9 +1877,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The five-day raw return of plus 5.2 percent with zero alpha shows the defensive underweight call failed immediately as the market bounced, though this five-day window is far too short to judge a multi-month structural thesis. This sharp counter-trend rally undercuts the technical breakdown argument by proving that oversold conditions near an RSI of 37 can trigger aggressive mean-reversion before moving average reclaim occurs. Future analyses must incorporate short-term exhaustion indicators alongside moving average breaks to avoid fighting reflexive bounces in high-ATR regimes.
+
 <!-- ENTRY_END -->
 
-[2026-12-11 | QQQ | Underweight | pending]
+[2026-12-11 | QQQ | Underweight | +7.5% | +2.3% | 5d | resolved:2026-12-21]
 
 DECISION:
 **Rating**: Underweight
@@ -1892,9 +1895,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 2.3% and raw return of plus 7.5% directly contradict the immediate Underweight call, though this 5-day window is far too short to judge a 3 to 6 month structural thesis. This sharp counter-trend bounce undercuts the near-term bearish timing by underestimating the market's capacity for aggressive mean-reversion rallies despite severe macro headwinds. Future analyses must incorporate short-term oversold exhaustion indicators to avoid fighting powerful reflexive bounces within broader downtrends.
+
 <!-- ENTRY_END -->
 
-[2026-12-11 | NVDA | Hold | pending]
+[2026-12-11 | NVDA | Hold | +14.4% | +9.2% | 5d | resolved:2026-12-21]
 
 DECISION:
 **Rating**: Hold
@@ -1907,9 +1913,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +9.2% demonstrates a strong positive return that validates the aggressive valuation entry, though the 5-day window remains far too short to judge a 3-to-6-month thesis. This rapid rebound undercuts our conservative insistence on waiting for a moving average break, proving that waiting for confirmation can forfeit significant early gains during oversold bounces. Future analyses must incorporate a scaled-entry mechanism for extreme RSI levels rather than enforcing a blanket ban on catching falling knives.
+
 <!-- ENTRY_END -->
 
-[2026-12-11 | HBAN | Underweight | pending]
+[2026-12-11 | HBAN | Underweight | +5.2% | -0.0% | 5d | resolved:2026-12-21]
 
 DECISION:
 **Rating**: Underweight
@@ -1922,9 +1931,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The five-day return of plus 5.2% yielded zero alpha against the broader market, though this short window is far too brief to judge a three-to-six month thesis. This bounce directly challenges our immediate technical breakdown concerns by showing that the oversold RSI at 17.94 did indeed precede a sharp relief rally rather than continued freefall. Future analyses must better weigh the exhaustion potential of extreme momentum readings alongside cybersecurity overhangs rather than treating high-volume washes as purely toxic.
+
 <!-- ENTRY_END -->
 
-[2026-12-11 | SHOP | Overweight | pending]
+[2026-12-11 | SHOP | Overweight | +5.7% | +0.5% | 5d | resolved:2026-12-21]
 
 DECISION:
 **Rating**: Overweight
@@ -1936,6 +1948,9 @@ DECISION:
 **Price Target**: 185.0
 
 **Time Horizon**: 3-6 months
+
+REFLECTION:
+The 5-day alpha of plus 0.5 percent on a 5.7 percent raw gain validates the immediate directional momentum, though this 1-week window is far too short to judge the broader 3-to-6-month thesis. This initial positive return supports the decision to scale in rather than wait for a pullback, as the breakout momentum held despite overextended technical indicators. A key lesson for future analyses is that scaling in effectively mitigates entry risk during high-valuation breakouts, but trailing stops must be actively managed to protect against sudden mean-reversion in high P/E growth stocks.
 
 <!-- ENTRY_END -->
 
@@ -2384,6 +2399,81 @@ DECISION:
 **Investment Thesis**: The investment thesis is anchored in the significant imbalance between speculative bull-case catalysts and verified, systemic fundamental risks. While the bull argument relies on future legislative protection and cheap valuation multiples, these are currently overwhelmed by a 447% debt-to-equity ratio, massive negative free cash flow exceeding $6 billion, and ongoing operational friction from recall liabilities. Technically, the stock is approaching the 200 SMA resistance at $12.79, identifying an optimal window for profit-taking rather than an entry point for aggressive long positions. The decision to move to Underweight is a defensive measure to mitigate exposure to a high-beta asset during a period of cash-burning restructuring. We will pivot back to a more constructive stance only if the company demonstrates tangible improvement in free cash flow or sustains a definitive breakout above the $12.79 resistance level.
 
 **Price Target**: 12.79
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-22 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position size. Avoid adding exposure until SPY decisively reclaims both the 200-day SMA (732.17) and 50-day SMA (737.81) on high volume to confirm the structural trend. Monitor the 12.64 ATR for volatility management rather than chasing the current momentum.
+
+**Investment Thesis**: The evidence remains split between a structural breakdown and a strong reflexive bounce. The aggressive bull case relies on positive MACD histogram expansion and RSI recovery, but the conservative caution regarding SPY trading below its major 50-day and 200-day moving averages remains structurally valid. With the MACD line still deeply negative at -4.99, current strength appears to be a relief rally vulnerable to rejection at overhead resistance levels. A Hold is the most prudent stance to avoid bull traps while allowing for dynamic scaling only if the index proves it can sustain levels above 740.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-22 | QQQ | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current QQQ exposure levels without adding new capital until the index clears resistance. Prioritize capital preservation while monitoring the $674.00 (50-day SMA) and $685.88 (200-day SMA) levels as the primary triggers for a transition to an Overweight stance. No immediate action is required as the current consolidation provides too much contradictory signal for high-conviction positioning.
+
+**Investment Thesis**: The decision to remain neutral is anchored in the persistent conflict between positive technical momentum and significant macroeconomic headwinds. The aggressive case for a breakout is supported by a positive MACD histogram of 5.51, favorable volatility compression (ATR of $16.93), and the index holding above the 10 EMA and Bollinger middle band. However, these technical indicators are neutralized by the conservative reality that QQQ remains trapped below both the 50-day ($674.00) and 200-day ($685.88) moving averages, coupled with the fundamental overhang of zero projected rate cuts in 2026 and ongoing regulatory pressures on semiconductor holdings. The lack of a clear directional consensus among the analysts confirms that the index is in a base-building phase; premature entry risks being caught in whipsaw volatility, while aggressive liquidation risks missing the potential V-shaped recovery. This Hold thesis will be upgraded to Overweight only upon a volume-backed, sustained reclamation of the 200-day SMA.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-22 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a standard position in NVDA to capture significant fundamental value dislocation. Scale into the entry near current levels to mitigate volatility, keeping the position size moderate rather than aggressive, and enforce a stop-loss at $115 to protect against structural breakdown.
+
+**Investment Thesis**: The fundamental case for NVDA is overwhelmingly compelling, with a forward P/E of 8.12x and PEG ratio of 0.16 indicating a market disconnect that creates an elite entry point. While the conservative analyst correctly identifies macro headwinds and structural technical weakness below major moving averages, the aggressive analyst's point regarding the 'irrational pricing' of $77B in free cash flow and a 117% ROE outweighs the caution of waiting for perfect technical conditions. Following past performance reflections, we acknowledge that previous 'Hold' decisions due to technical filters caused us to miss rapid relief rallies, but we moderate the aggressive 1.5x proposal to a standard allocation to account for the high $9.06 ATR. This thesis is invalidated if the price drops below the $115 support level, signaling that the technical downtrend has structurally overridden the fundamental value floor.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-22 | SNPS | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate an Overweight position in SNPS with a 0.5% to 1.0% portfolio allocation. Mitigate high ATR volatility ($21.88) by scaling in; purchase one-third of the target allocation at current levels to capture fundamental value, while laddering limit orders toward the $390 support level to average down against potential technical slippage.
+
+**Investment Thesis**: The investment thesis is built on a strong divergence between short-term technical disruption and superior long-term fundamentals. While the aggressive analyst's case ignores technical damage and the conservative analyst's case risks inaction, the neutral analyst's framework provides the optimal risk-adjusted strategy. Synopsys maintains a formidable moat in infrastructure software with a forward P/E of ~17.95, high gross margins (83.4%), and strong free cash flow ($3.47B). The 10.7% pullback is viewed as a valuation reset rather than a permanent loss of competitive advantage. We prioritize the structural demand for AI-driven custom silicon over recent, sentiment-driven volatility. We will monitor the position closely; a sustained break below the $378.22 support level would invalidate the thesis and necessitate an exit to preserve capital.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-22 | GILD | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a position using a staggered entry strategy to navigate technical headwinds. Deploy 50% of the target allocation at current levels (~$161) to capture valuation support, holding the remainder for a potential test of the 200-day moving average ($142.69). Limit total sizing to a standard 1.0x equity allocation to manage risks associated with high debt-to-equity ratios.
+
+**Investment Thesis**: The investment case is anchored by the structural growth catalyst provided by the FDA's accelerated approval of Zenddmya, which strengthens GILD's oncology pipeline against established competition. This bullish fundamental outlook, supported by over $10.68 billion in free cash flow and an attractive forward P/E of 15.95x, provides a margin of safety near the 10-day EMA. While technical analysts noted a negative MACD and the stock trading below its 50-day SMA, these are viewed as manageable consolidation rather than a breakdown of the primary trend. The decision to limit sizing to a 1.0x allocation, rather than the aggressive 1.5x, addresses the conservative concerns regarding the company's high debt-to-equity profile while still allowing participation in the projected upside towards the $200 level.
+
+**Price Target**: 200.0
 
 **Time Horizon**: 3-6 months
 

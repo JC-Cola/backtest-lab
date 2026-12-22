@@ -1971,6 +1971,86 @@
    "rationale": "dropped off tonight's watchlist: position closed at the next open",
    "horizon": null,
    "source": "rotation"
+  },
+  {
+   "id": "2026-12-22|SPY",
+   "date": "2026-12-22",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position size. Avoid adding exposure until SPY decisively reclaims both the 200-day SMA (732.17) and 50-day SMA (737.81) on high volume to confirm the structural trend. Monitor the 12.64 ATR for volatility management rather than chasing the current momentum.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-22|QQQ",
+   "date": "2026-12-22",
+   "symbol": "QQQ",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current QQQ exposure levels without adding new capital until the index clears resistance. Prioritize capital preservation while monitoring the $674.00 (50-day SMA) and $685.88 (200-day SMA) levels as the primary triggers for a transition to an Overweight stance. No immediate action is required as the current consolidation provides too much contradictory signal for high-conviction positioning.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-22|NVDA",
+   "date": "2026-12-22",
+   "symbol": "NVDA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a standard position in NVDA to capture significant fundamental value dislocation. Scale into the entry near current levels to mitigate volatility, keeping the position size moderate rather than aggressive, and enforce a stop-loss at $115 to protect against structural breakdown.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-22|SNPS",
+   "date": "2026-12-22",
+   "symbol": "SNPS",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate an Overweight position in SNPS with a 0.5% to 1.0% portfolio allocation. Mitigate high ATR volatility ($21.88) by scaling in; purchase one-third of the target allocation at current levels to capture fundamental value, while laddering limit orders toward the $390 support level to average down against potential technical slippage.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-22|GILD",
+   "date": "2026-12-22",
+   "symbol": "GILD",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a position using a staggered entry strategy to navigate technical headwinds. Deploy 50% of the target allocation at current levels (~$161) to capture valuation support, holding the remainder for a potential test of the 200-day moving average ($142.69). Limit total sizing to a standard 1.0x equity allocation to manage risks associated with high debt-to-equity ratios.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-22|DRI",
+   "date": "2026-12-22",
+   "symbol": "DRI",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-22|HOOD",
+   "date": "2026-12-22",
+   "symbol": "HOOD",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-22|NKE",
+   "date": "2026-12-22",
+   "symbol": "NKE",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
   }
  ],
  "runs": [
@@ -2325,50 +2405,75 @@
    },
    "calls": 90,
    "seconds": 462
+  },
+  {
+   "date": "2026-12-22",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Hold",
+    "NVDA": "Overweight",
+    "SNPS": "Overweight",
+    "GILD": "Overweight"
+   },
+   "calls": 89,
+   "seconds": 501
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-21"
+  "last_ok": "2026-12-22"
  },
  "shadow": {
-  "equity": 25770.66,
+  "equity": 25665.36,
   "positions": [
    {
     "symbol": "DRI",
     "side": "long",
     "qty": 10.467,
     "avg_price": 246.5893,
-    "price": 241.73,
-    "value": 2530.19,
-    "pl": -50.86,
-    "pl_pct": -0.01971,
+    "price": 243.61,
+    "value": 2549.87,
+    "pl": -31.18,
+    "pl_pct": -0.01208,
     "entry_date": "2026-12-21",
     "rating": "Overweight",
     "rationale": "Initiate a long position in DRI at a 0.5x standard allocation to participate in emerging digital revenue growth while mitigating volatility risk. Target tactical entries in the $237-$238 range, using a stop loss at $227.00 to protect against downside mean-reversion."
    },
    {
-    "symbol": "HOOD",
+    "symbol": "F",
+    "side": "short",
+    "qty": -205.7538,
+    "avg_price": 12.5225,
+    "price": 12.54,
+    "value": -2580.15,
+    "pl": -3.6,
+    "pl_pct": -0.0014,
+    "entry_date": "2026-12-22",
+    "rating": "Underweight",
+    "rationale": "Reduce current holdings by 25-30% as the stock tests technical resistance near $12.50-$12.79. Prioritize capital preservation to avoid potential value trap risks while maintaining limited exposure for long-term macro catalysts."
+   },
+   {
+    "symbol": "FOX",
     "side": "long",
-    "qty": 35.9998,
-    "avg_price": 70.9392,
-    "price": 75.05,
-    "value": 2701.78,
-    "pl": 147.99,
-    "pl_pct": 0.05795,
-    "entry_date": "2026-12-18",
+    "qty": 39.6289,
+    "avg_price": 65.043,
+    "price": 65.35,
+    "value": 2589.75,
+    "pl": 12.17,
+    "pl_pct": 0.00472,
+    "entry_date": "2026-12-22",
     "rating": "Overweight",
-    "rationale": "Initiate a long position at 2.5% of the portfolio to balance fundamental value against elevated technical volatility. Scale into the remaining 2.5% only upon a confirmed breakout above the 50-day moving average ($81.88). Utilize a stop-loss at $67.88 to protect against the significant downside risks associated with the stock's current sub-trend positioning."
+    "rationale": "Initiate a 0.75x position in FOX at current levels to capture structural trend strength while maintaining dry powder. Avoid chasing immediate breakouts above the $65.10 upper Bollinger Band; instead, use limit orders to accumulate toward the 10-day EMA support at $62.13 to improve your cost basis and risk-reward profile."
    },
    {
     "symbol": "NKE",
     "side": "short",
     "qty": -82.104,
     "avg_price": 31.4237,
-    "price": 32.4,
-    "value": -2660.17,
-    "pl": -80.16,
-    "pl_pct": -0.03107,
+    "price": 32.61,
+    "value": -2677.41,
+    "pl": -97.4,
+    "pl_pct": -0.03775,
     "entry_date": "2026-12-21",
     "rating": "Underweight",
     "rationale": "Reduce existing exposure by 25% immediately to manage capital risk during the current structural downturn. Establish a stop-loss at 34.50 to provide room for potential mean reversion while preventing further capital erosion. Maintain this underweight posture until NKE demonstrates tangible stabilization in revenue and recovers key moving averages."
@@ -2378,10 +2483,10 @@
     "side": "long",
     "qty": 19.5908,
     "avg_price": 130.7161,
-    "price": 141.45,
-    "value": 2771.12,
-    "pl": 210.28,
-    "pl_pct": 0.08212,
+    "price": 134.91,
+    "value": 2642.99,
+    "pl": 82.16,
+    "pl_pct": 0.03208,
     "entry_date": "2026-12-08",
     "rating": "Overweight",
     "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -2391,10 +2496,10 @@
     "side": "short",
     "qty": -3.9464,
     "avg_price": 633.6632,
-    "price": 677.97,
-    "value": -2675.54,
-    "pl": -174.85,
-    "pl_pct": -0.06992,
+    "price": 669.155,
+    "value": -2640.75,
+    "pl": -140.06,
+    "pl_pct": -0.05601,
     "entry_date": "2026-12-11",
     "rating": "Underweight",
     "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -2404,10 +2509,10 @@
     "side": "short",
     "qty": -3.4864,
     "avg_price": 707.4885,
-    "price": 731.55,
-    "value": -2550.48,
-    "pl": -83.89,
-    "pl_pct": -0.03401,
+    "price": 728.62,
+    "value": -2540.26,
+    "pl": -73.67,
+    "pl_pct": -0.02987,
     "entry_date": "2026-12-14",
     "rating": "Underweight",
     "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
@@ -2415,40 +2520,40 @@
   ],
   "pending": [
    {
-    "symbol": "F",
-    "signal_date": "2026-12-21",
-    "rating": "Underweight",
-    "target": -0.1
+    "symbol": "DRI",
+    "signal_date": "2026-12-22",
+    "rating": "Exit",
+    "target": 0.0
    },
    {
-    "symbol": "FOX",
-    "signal_date": "2026-12-21",
+    "symbol": "GILD",
+    "signal_date": "2026-12-22",
     "rating": "Overweight",
     "target": 0.1
    },
    {
     "symbol": "HOOD",
-    "signal_date": "2026-12-21",
+    "signal_date": "2026-12-22",
     "rating": "Exit",
     "target": 0.0
    },
    {
-    "symbol": "JBL",
-    "signal_date": "2026-12-21",
+    "symbol": "NKE",
+    "signal_date": "2026-12-22",
     "rating": "Exit",
     "target": 0.0
    },
    {
     "symbol": "NVDA",
-    "signal_date": "2026-12-21",
+    "signal_date": "2026-12-22",
     "rating": "Overweight",
     "target": 0.1
    },
    {
-    "symbol": "TRMB",
-    "signal_date": "2026-12-21",
-    "rating": "Exit",
-    "target": 0.0
+    "symbol": "SNPS",
+    "signal_date": "2026-12-22",
+    "rating": "Overweight",
+    "target": 0.1
    }
   ],
   "trades": [
@@ -3291,6 +3396,21 @@
     "rationale": "Initiate an overweight position on TRMB given the combination of robust free cash flow, significant buybacks, and a pivot toward a higher-margin software model. Enter near $55.00 with a stop-loss at $51.30 to manage volatility, sizing the position at 1.5x standard allocation to capitalize on the structural value realization.",
     "exit_reason": "exit",
     "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "HOOD",
+    "side": "long",
+    "qty": 35.9998,
+    "entry_date": "2026-12-18",
+    "entry_px": 70.9392,
+    "exit_date": "2026-12-22",
+    "exit_px": 74.1502,
+    "pnl": 115.07,
+    "pnl_pct": 4.506,
+    "rating": "Overweight",
+    "rationale": "Initiate a long position at 2.5% of the portfolio to balance fundamental value against elevated technical volatility. Scale into the remaining 2.5% only upon a confirmed breakout above the 50-day moving average ($81.88). Utilize a stop-loss at $67.88 to protect against the significant downside risks associated with the stock's current sub-trend positioning.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
    }
   ],
   "calendar": [
@@ -3467,16 +3587,22 @@
     "pl": -34.61,
     "pct": -0.134,
     "equity": 25770.66
+   },
+   {
+    "date": "2026-12-22",
+    "pl": -105.3,
+    "pct": -0.409,
+    "equity": 25665.36
    }
   ],
   "stats": {
-   "total_pct": 3.083,
+   "total_pct": 2.661,
    "max_dd_pct": -9.002,
-   "sharpe": 0.912,
-   "trades": 56,
-   "win_rate": 0.411,
-   "days": 29,
-   "equity": 25770.66
+   "sharpe": 0.798,
+   "trades": 57,
+   "win_rate": 0.421,
+   "days": 30,
+   "equity": 25665.36
   }
  },
  "orders_log": [
@@ -4204,10 +4330,10 @@
    "status": "accepted"
   }
  ],
- "generated": "2026-12-21T22:39:21+00:00",
+ "generated": "2026-12-22T22:40:03+00:00",
  "start_equity": 25000.0,
- "equity": 25770.66,
- "cash": 25653.75,
+ "equity": 25665.36,
+ "cash": 28321.33,
  "last_equity": 23118.33,
  "positions": [
   {
@@ -4215,36 +4341,49 @@
    "side": "long",
    "qty": 10.467,
    "avg_price": 246.5893,
-   "price": 241.73,
-   "value": 2530.19,
-   "pl": -50.86,
-   "pl_pct": -0.01971,
+   "price": 243.61,
+   "value": 2549.87,
+   "pl": -31.18,
+   "pl_pct": -0.01208,
    "entry_date": "2026-12-21",
    "rating": "Overweight",
    "rationale": "Initiate a long position in DRI at a 0.5x standard allocation to participate in emerging digital revenue growth while mitigating volatility risk. Target tactical entries in the $237-$238 range, using a stop loss at $227.00 to protect against downside mean-reversion."
   },
   {
-   "symbol": "HOOD",
+   "symbol": "F",
+   "side": "short",
+   "qty": -205.7538,
+   "avg_price": 12.5225,
+   "price": 12.54,
+   "value": -2580.15,
+   "pl": -3.6,
+   "pl_pct": -0.0014,
+   "entry_date": "2026-12-22",
+   "rating": "Underweight",
+   "rationale": "Reduce current holdings by 25-30% as the stock tests technical resistance near $12.50-$12.79. Prioritize capital preservation to avoid potential value trap risks while maintaining limited exposure for long-term macro catalysts."
+  },
+  {
+   "symbol": "FOX",
    "side": "long",
-   "qty": 35.9998,
-   "avg_price": 70.9392,
-   "price": 75.05,
-   "value": 2701.78,
-   "pl": 147.99,
-   "pl_pct": 0.05795,
-   "entry_date": "2026-12-18",
+   "qty": 39.6289,
+   "avg_price": 65.043,
+   "price": 65.35,
+   "value": 2589.75,
+   "pl": 12.17,
+   "pl_pct": 0.00472,
+   "entry_date": "2026-12-22",
    "rating": "Overweight",
-   "rationale": "Initiate a long position at 2.5% of the portfolio to balance fundamental value against elevated technical volatility. Scale into the remaining 2.5% only upon a confirmed breakout above the 50-day moving average ($81.88). Utilize a stop-loss at $67.88 to protect against the significant downside risks associated with the stock's current sub-trend positioning."
+   "rationale": "Initiate a 0.75x position in FOX at current levels to capture structural trend strength while maintaining dry powder. Avoid chasing immediate breakouts above the $65.10 upper Bollinger Band; instead, use limit orders to accumulate toward the 10-day EMA support at $62.13 to improve your cost basis and risk-reward profile."
   },
   {
    "symbol": "NKE",
    "side": "short",
    "qty": -82.104,
    "avg_price": 31.4237,
-   "price": 32.4,
-   "value": -2660.17,
-   "pl": -80.16,
-   "pl_pct": -0.03107,
+   "price": 32.61,
+   "value": -2677.41,
+   "pl": -97.4,
+   "pl_pct": -0.03775,
    "entry_date": "2026-12-21",
    "rating": "Underweight",
    "rationale": "Reduce existing exposure by 25% immediately to manage capital risk during the current structural downturn. Establish a stop-loss at 34.50 to provide room for potential mean reversion while preventing further capital erosion. Maintain this underweight posture until NKE demonstrates tangible stabilization in revenue and recovers key moving averages."
@@ -4254,10 +4393,10 @@
    "side": "long",
    "qty": 19.5908,
    "avg_price": 130.7161,
-   "price": 141.45,
-   "value": 2771.12,
-   "pl": 210.28,
-   "pl_pct": 0.08212,
+   "price": 134.91,
+   "value": 2642.99,
+   "pl": 82.16,
+   "pl_pct": 0.03208,
    "entry_date": "2026-12-08",
    "rating": "Overweight",
    "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -4267,10 +4406,10 @@
    "side": "short",
    "qty": -3.9464,
    "avg_price": 633.6632,
-   "price": 677.97,
-   "value": -2675.54,
-   "pl": -174.85,
-   "pl_pct": -0.06992,
+   "price": 669.155,
+   "value": -2640.75,
+   "pl": -140.06,
+   "pl_pct": -0.05601,
    "entry_date": "2026-12-11",
    "rating": "Underweight",
    "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -4280,10 +4419,10 @@
    "side": "short",
    "qty": -3.4864,
    "avg_price": 707.4885,
-   "price": 731.55,
-   "value": -2550.48,
-   "pl": -83.89,
-   "pl_pct": -0.03401,
+   "price": 728.62,
+   "value": -2540.26,
+   "pl": -73.67,
+   "pl_pct": -0.02987,
    "entry_date": "2026-12-14",
    "rating": "Underweight",
    "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility."
@@ -4615,6 +4754,12 @@
    "pl": -34.61,
    "pct": -0.134,
    "equity": 25770.66
+  },
+  {
+   "date": "2026-12-22",
+   "pl": -105.3,
+   "pct": -0.409,
+   "equity": 25665.36
   }
  ],
  "history": {
@@ -6510,6 +6655,13 @@
  "balance_history": {
   "rows": [
    {
+    "time": "2026-12-22 09:30:00",
+    "balance_before": 25803.67,
+    "balance_after": 25918.74,
+    "realized_pnl": 115.07,
+    "action": "Close long position for symbol HOOD at price 74.1502 for 35.9998 units. Position AVG Price was 70.9392"
+   },
+   {
     "time": "2026-12-21 09:30:00",
     "balance_before": 25749.81,
     "balance_after": 25803.67,
@@ -6902,9 +7054,9 @@
     "action": "Close short position for symbol NVDA at price 151.0202 for 14.3703 units. Position AVG Price was 173.9352"
    }
   ],
-  "realized": 803.67,
-  "unrealized": -31.49,
-  "equity": 25770.66,
+  "realized": 918.74,
+  "unrealized": -251.58,
+  "equity": 25665.36,
   "start_balance": 25000.0
  },
  "mode": "shadow",
@@ -7748,44 +7900,59 @@
    "rationale": "Initiate an overweight position on TRMB given the combination of robust free cash flow, significant buybacks, and a pivot toward a higher-margin software model. Enter near $55.00 with a stop-loss at $51.30 to manage volatility, sizing the position at 1.5x standard allocation to capitalize on the structural value realization.",
    "exit_reason": "exit",
    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "HOOD",
+   "side": "long",
+   "qty": 35.9998,
+   "entry_date": "2026-12-18",
+   "entry_px": 70.9392,
+   "exit_date": "2026-12-22",
+   "exit_px": 74.1502,
+   "pnl": 115.07,
+   "pnl_pct": 4.506,
+   "rating": "Overweight",
+   "rationale": "Initiate a long position at 2.5% of the portfolio to balance fundamental value against elevated technical volatility. Scale into the remaining 2.5% only upon a confirmed breakout above the 50-day moving average ($81.88). Utilize a stop-loss at $67.88 to protect against the significant downside risks associated with the stock's current sub-trend positioning.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   }
  ],
  "pending": [
   {
-   "symbol": "F",
-   "signal_date": "2026-12-21",
-   "rating": "Underweight",
-   "target": -0.1
+   "symbol": "DRI",
+   "signal_date": "2026-12-22",
+   "rating": "Exit",
+   "target": 0.0
   },
   {
-   "symbol": "FOX",
-   "signal_date": "2026-12-21",
+   "symbol": "GILD",
+   "signal_date": "2026-12-22",
    "rating": "Overweight",
    "target": 0.1
   },
   {
    "symbol": "HOOD",
-   "signal_date": "2026-12-21",
+   "signal_date": "2026-12-22",
    "rating": "Exit",
    "target": 0.0
   },
   {
-   "symbol": "JBL",
-   "signal_date": "2026-12-21",
+   "symbol": "NKE",
+   "signal_date": "2026-12-22",
    "rating": "Exit",
    "target": 0.0
   },
   {
    "symbol": "NVDA",
-   "signal_date": "2026-12-21",
+   "signal_date": "2026-12-22",
    "rating": "Overweight",
    "target": 0.1
   },
   {
-   "symbol": "TRMB",
-   "signal_date": "2026-12-21",
-   "rating": "Exit",
-   "target": 0.0
+   "symbol": "SNPS",
+   "signal_date": "2026-12-22",
+   "rating": "Overweight",
+   "target": 0.1
   }
  ],
  "plans": {
@@ -8748,12 +8915,12 @@
  ],
  "earnings_skips": [],
  "stats": {
-  "total_pct": 3.083,
+  "total_pct": 2.661,
   "max_dd_pct": -9.002,
-  "sharpe": 0.912,
-  "trades": 56,
-  "win_rate": 0.411,
-  "days": 29,
-  "equity": 25770.66
+  "sharpe": 0.798,
+  "trades": 57,
+  "win_rate": 0.421,
+  "days": 30,
+  "equity": 25665.36
  }
 }
