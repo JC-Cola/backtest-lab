@@ -19,7 +19,7 @@
   "equity_peak": 17.407412,
   "rejects": {
    "cold_market": 41,
-   "creator_holds_gt_limit": 1484,
+   "creator_holds_gt_limit": 1486,
    "overextended": 464,
    "risk:copycat token": 117,
    "risk:creator history of rugged tokens": 206,
@@ -28,21 +28,21 @@
    "top10_holders_gt_limit": 156
   },
   "skips": {
-   "curve_anomaly": 4464,
-   "duplicate_create": 82,
-   "mayhem_mode": 45950,
+   "curve_anomaly": 4474,
+   "duplicate_create": 83,
+   "mayhem_mode": 46183,
    "skip_cold_market": 41,
    "skip_low_sol": 118,
    "skip_no_cash": 397,
    "skip_too_late": 51
   },
   "counters": {
-   "candidates": 3366,
+   "candidates": 3368,
    "entries": 237,
    "exits": 237,
    "feed_late": 3,
    "rug_passed": 844,
-   "tokens_seen": 81273
+   "tokens_seen": 81618
   }
  },
  "internal": {
@@ -845,9 +845,147 @@
   [
    1797908786,
    0.830283
+  ],
+  [
+   1797908846,
+   0.830283
+  ],
+  [
+   1797908906,
+   0.830283
+  ],
+  [
+   1797908967,
+   0.830283
+  ],
+  [
+   1797909027,
+   0.830283
+  ],
+  [
+   1797909087,
+   0.830283
+  ],
+  [
+   1797909147,
+   0.830283
+  ],
+  [
+   1797909207,
+   0.830283
+  ],
+  [
+   1797909267,
+   0.830283
+  ],
+  [
+   1797909327,
+   0.830283
+  ],
+  [
+   1797909387,
+   0.830283
+  ],
+  [
+   1797909447,
+   0.830283
+  ],
+  [
+   1797909507,
+   0.830283
+  ],
+  [
+   1797909567,
+   0.830283
+  ],
+  [
+   1797909627,
+   0.830283
+  ],
+  [
+   1797909687,
+   0.830283
+  ],
+  [
+   1797909747,
+   0.830283
+  ],
+  [
+   1797909808,
+   0.830283
+  ],
+  [
+   1797909868,
+   0.830283
+  ],
+  [
+   1797909928,
+   0.830283
+  ],
+  [
+   1797909988,
+   0.830283
+  ],
+  [
+   1797910048,
+   0.830283
+  ],
+  [
+   1797910108,
+   0.830283
+  ],
+  [
+   1797910168,
+   0.830283
+  ],
+  [
+   1797910228,
+   0.830283
+  ],
+  [
+   1797910288,
+   0.830283
+  ],
+  [
+   1797910348,
+   0.830283
+  ],
+  [
+   1797910408,
+   0.830283
+  ],
+  [
+   1797910468,
+   0.830283
+  ],
+  [
+   1797910528,
+   0.830283
+  ],
+  [
+   1797910588,
+   0.830283
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "DAYRATE",
+   "mint": "2D4CeJc38KHrQxxN5Wz2Xe149HrdpqA5QY4LuwPYpump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-22T03:16:40Z",
+   "note": "skipped \u00b7 dev held 0.4%",
+   "after_5m_pct": -60.3
+  },
+  {
+   "kind": "reject",
+   "symbol": "PUPE",
+   "mint": "DfVjbVzYerro8yt3GbYqt1V85QpYPL1zcwonS1eypump",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-22T03:11:38Z",
+   "note": "skipped \u00b7 dev held 2%",
+   "after_5m_pct": 100.9
+  },
   {
    "kind": "reject",
    "symbol": "Cascade",
@@ -855,7 +993,7 @@
    "reason": "overextended",
    "at": "2026-12-22T03:05:47Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": null
+   "after_5m_pct": -36.5
   },
   {
    "kind": "reject",
@@ -864,7 +1002,7 @@
    "reason": "overextended",
    "at": "2026-12-22T03:03:25Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": null
+   "after_5m_pct": -40.4
   },
   {
    "kind": "reject",
@@ -873,7 +1011,7 @@
    "reason": "creator_holds_gt_limit",
    "at": "2026-12-22T03:03:10Z",
    "note": "skipped \u00b7 dev held 43%",
-   "after_5m_pct": null
+   "after_5m_pct": -63.7
   },
   {
    "kind": "reject",
@@ -1099,24 +1237,6 @@
    "at": "2026-12-22T02:07:46Z",
    "note": "skipped \u00b7 already past the max multiple",
    "after_5m_pct": -92.3
-  },
-  {
-   "kind": "reject",
-   "symbol": "PumpYear",
-   "mint": "6WdhWsTfJpcjTUfWhwxbSKiY8Jg2RyVFHaVwacjvpump",
-   "reason": "risk:creator history of rugged tokens",
-   "at": "2026-12-22T02:05:36Z",
-   "note": "skipped \u00b7 creator history of rugged tokens",
-   "after_5m_pct": 9.1
-  },
-  {
-   "kind": "reject",
-   "symbol": "WCR",
-   "mint": "8xUNwYsgx8BvpWAgYw3NrU4MJke4Gw7fCS4mKaM7pump",
-   "reason": "overextended",
-   "at": "2026-12-22T02:03:05Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": -3.4
   }
  ],
  "xbuzz_daily": {
@@ -1124,5 +1244,5 @@
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-22T03:07:26Z"
+ "updated_at": "2026-12-22T03:37:08Z"
 }
