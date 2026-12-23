@@ -2479,3 +2479,48 @@ DECISION:
 
 <!-- ENTRY_END -->
 
+[2026-12-23 | SPY | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment.
+
+**Investment Thesis**: The investment thesis shifts to Overweight based on the confluence of positive technical momentum indicators—specifically an expanding MACD histogram of +3.68 and a constructive RSI of 55.20—which suggest underlying strength despite the index trading between its moving averages. While the Conservative analyst's focus on macro headwinds and high volatility remains valid, the Neutral analyst's proposal to scale into support at $732.20 provides a superior risk-reward profile than a total 'Hold', allowing participation in potential year-end upside without the binary risk of waiting for a breakout above $737.92. This position will be invalidated if SPY sustains a close below the $732.20 support floor, which would necessitate an immediate pivot to Underweight to mitigate further technical deterioration.
+
+**Price Target**: 748.84
+
+**Time Horizon**: 1-3 months
+
+<!-- ENTRY_END -->
+
+[2026-12-23 | QQQ | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain existing position size without adding new exposure while the index remains compressed between the 50-day SMA ($674.16) and 200-day SMA ($685.93). Utilize a stop-loss near the 10-day EMA ($659.73) to hedge against the high $17.09 ATR. We will re-evaluate for a potential add if the index confirms a decisive, volume-backed breakout above the 200-day SMA resistance.
+
+**Investment Thesis**: The decision to Hold is rooted in the structural uncertainty of a market trapped between conflicting technical signals and macroeconomic headwinds. While the aggressive case highlights positive momentum via an expanding MACD (+6.02) and healthy RSI (56.24), these indicators are currently negated by the strong overhead resistance of the 200-day SMA ($685.93) and a challenging macro environment defined by sticky PCE inflation and a 99.65% probability of zero rate cuts in 2026. Given the high ATR, attempting to front-run a breakout risks significant whipsaw losses, as seen in previous analyses where premature defensive actions or aggressive entries led to poor risk-adjusted returns. We maintain this defensive posture to avoid locking in losses during consolidation until clear price discovery above $685.93 or a supportive test of the $674.16 level occurs.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-23 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a long position at a standard allocation to capture the technical stabilization above the 10 EMA, rejecting the aggressive 1.5x sizing proposed. Execute a staggered entry strategy with limit buys to navigate the high ATR of $9.08 and maintain a strict stop-loss at $120.00. This approach balances exposure to the identified fundamental valuation floor while mitigating the high-beta drawdown risks observed in prior trade failures.
+
+**Investment Thesis**: The investment case is anchored in the significant valuation dislocation, characterized by a forward P/E of 8.47 and 62.54% profit margins, which indicate the market has excessively priced in a 'peak earnings' scenario. We adopt the Neutral analyst's framework to validate this entry by prioritizing technical stabilization (price above the 10 EMA and middle Bollinger Band) while respecting the high volatility and structural risk noted by the Conservative analyst (S&P credit downgrade, ATR $9.08). Previous lessons reinforce that full-sized, aggressive entries into NVDA during downtrends lead to immediate alpha failure; therefore, standard sizing is required to manage the high beta (2.32). The thesis remains valid above $120.00; a breach of this level suggests that institutional distribution and macro-headwinds have structurally superseded the fundamental value floor.
+
+**Price Target**: 161.96
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
