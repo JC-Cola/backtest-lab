@@ -1,7 +1,7 @@
 {
  "label": "shadow · simulated $25k, no orders",
  "started": "2026-11-12",
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "start_equity": 25000.0,
  "starts": {
   "momentum-1d": "2026-11-12",
@@ -9,7 +9,7 @@
   "learned": "2026-12-09",
   "llm_mem-5d": "2026-12-09"
  },
- "built": "2026-12-22T21:51:17+00:00",
+ "built": "2026-12-23T21:51:11+00:00",
  "accounts": {
   "momentum-1d": {
    "variant": "momentum-1d",
@@ -18,32 +18,32 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 26699.22,
-   "last_equity": 26551.38,
-   "cash": 16046.17,
-   "invested": 10653.04,
-   "realized": 1672.04,
-   "unrealized": 27.18,
+   "equity": 26711.23,
+   "last_equity": 26699.22,
+   "cash": 26735.49,
+   "invested": 10717.48,
+   "realized": 1740.83,
+   "unrealized": -29.6,
    "positions": [
     {
-     "symbol": "F",
+     "symbol": "GILD",
      "side": "long",
-     "notional": 5310.28,
-     "entry_px": 12.525,
-     "price": 12.54,
-     "value": 5316.64,
-     "pl": 3.7,
-     "pl_pct": 0.07
+     "notional": 5339.84,
+     "entry_px": 161.765,
+     "price": 161.97,
+     "value": 5346.61,
+     "pl": 4.1,
+     "pl_pct": 0.077
     },
     {
-     "symbol": "FOX",
-     "side": "long",
-     "notional": 5310.28,
-     "entry_px": 65.03,
-     "price": 65.35,
-     "value": 5336.41,
-     "pl": 23.48,
-     "pl_pct": 0.442
+     "symbol": "SNPS",
+     "side": "short",
+     "notional": 5339.84,
+     "entry_px": 419.96,
+     "price": 422.4,
+     "value": 5370.87,
+     "pl": -33.69,
+     "pl_pct": -0.631
     }
    ],
    "calendar": [
@@ -214,6 +214,12 @@
      "pl": 147.84,
      "pct": 0.56,
      "equity": 26699.22
+    },
+    {
+     "date": "2026-12-23",
+     "pl": 12.01,
+     "pct": 0.04,
+     "equity": 26711.23
     }
    ],
    "history": {
@@ -333,13 +339,13 @@
      [
       1797973200,
       26699.22
+     ],
+     [
+      1798059600,
+      26711.23
      ]
     ],
     "1M": [
-     [
-      1795122000,
-      25886.41
-     ],
      [
       1795208400,
       26169.32
@@ -427,13 +433,13 @@
      [
       1797973200,
       26699.22
+     ],
+     [
+      1798059600,
+      26711.23
      ]
     ],
     "1W": [
-     [
-      1797368400,
-      26058.33
-     ],
      [
       1797454800,
       25948.85
@@ -453,21 +459,39 @@
      [
       1797973200,
       26699.22
+     ],
+     [
+      1798059600,
+      26711.23
      ]
     ],
     "1D": [
      [
-      1797886800,
-      26551.38
-     ],
-     [
       1797973200,
       26699.22
+     ],
+     [
+      1798059600,
+      26711.23
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-23 09:30:00",
+      "balance_before": 26718.63,
+      "balance_after": 26740.88,
+      "realized_pnl": 22.25,
+      "action": "Close long position for symbol F at price 12.59 (entered 2026-12-22 at 12.525, $5,310)"
+     },
+     {
+      "time": "2026-12-23 09:30:00",
+      "balance_before": 26672.09,
+      "balance_after": 26718.63,
+      "realized_pnl": 46.54,
+      "action": "Close long position for symbol FOX at price 65.665 (entered 2026-12-22 at 65.03, $5,310)"
+     },
      {
       "time": "2026-12-22 09:30:00",
       "balance_before": 26558.64,
@@ -2338,34 +2362,70 @@
       "action": "Close short position for symbol DVA at price 175.48 (entered 2026-11-13 at 174.96, $3,125)"
      }
     ],
-    "realized": 1672.04,
-    "unrealized": 27.18,
-    "equity": 26699.22,
-    "available": 16046.17,
-    "margin": 10653.04,
+    "realized": 1740.83,
+    "unrealized": -29.6,
+    "equity": 26711.23,
+    "available": 26735.49,
+    "margin": 10717.48,
     "start_balance": 25000.0
    },
-   "n_trades": 269,
-   "n_closed": 267,
+   "n_trades": 271,
+   "n_closed": 269,
    "n_open": 2,
-   "win_rate": 0.5655,
+   "win_rate": 0.5688,
    "trades": [
+    {
+     "id": "SNPS|2026-12-22|momentum|1d",
+     "symbol": "SNPS",
+     "side": "short",
+     "hold": 1,
+     "cell": null,
+     "status": "open",
+     "signal_date": "2026-12-22",
+     "entry_date": "2026-12-23",
+     "entry_px": 419.96,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 422.4,
+     "notional": 5339.84,
+     "pl": -33.69,
+     "pct": -0.631,
+     "headline": "Synopsys Shares Decline Following Passage of Export Controls Modernization Act"
+    },
+    {
+     "id": "GILD|2026-12-22|momentum|1d",
+     "symbol": "GILD",
+     "side": "long",
+     "hold": 1,
+     "cell": null,
+     "status": "open",
+     "signal_date": "2026-12-22",
+     "entry_date": "2026-12-23",
+     "entry_px": 161.765,
+     "exit_date": null,
+     "exit_px": null,
+     "last_px": 161.97,
+     "notional": 5339.84,
+     "pl": 4.1,
+     "pct": 0.077,
+     "headline": "Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myeloma"
+    },
     {
      "id": "F|2026-12-21|momentum|1d",
      "symbol": "F",
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-21",
      "entry_date": "2026-12-22",
      "entry_px": 12.525,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 12.54,
+     "exit_date": "2026-12-23",
+     "exit_px": 12.59,
+     "last_px": 12.59,
      "notional": 5310.28,
-     "pl": 3.7,
-     "pct": 0.07,
+     "pl": 22.25,
+     "pct": 0.419,
      "headline": "1776 Off-Road Launches 2027 Ford Vehicle Modification Range"
     },
     {
@@ -2374,16 +2434,16 @@
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-21",
      "entry_date": "2026-12-22",
      "entry_px": 65.03,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 65.35,
+     "exit_date": "2026-12-23",
+     "exit_px": 65.665,
+     "last_px": 65.665,
      "notional": 5310.28,
-     "pl": 23.48,
-     "pct": 0.442,
+     "pl": 46.54,
+     "pct": 0.876,
      "headline": "Update on Attorneys' Fees in Fox Corporation Stockholder Litigation"
     },
     {
@@ -7193,7 +7253,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-12-22T21:00:00+00:00"
+   "generated": "2026-12-23T21:00:00+00:00"
   },
   "llm-5d": {
    "variant": "llm-5d",
@@ -7202,24 +7262,13 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 25622.61,
-   "last_equity": 25755.3,
-   "cash": 20330.99,
-   "invested": 5291.63,
-   "realized": 355.72,
-   "unrealized": 266.89,
-   "positions": [
-    {
-     "symbol": "ORCL",
-     "side": "long",
-     "notional": 5022.23,
-     "entry_px": 112.04,
-     "price": 118.05,
-     "value": 5291.63,
-     "pl": 266.89,
-     "pl_pct": 5.314
-    }
-   ],
+   "equity": 25560.48,
+   "last_equity": 25622.61,
+   "cash": 25560.48,
+   "invested": 0.0,
+   "realized": 560.48,
+   "unrealized": 0.0,
+   "positions": [],
    "calendar": [
     {
      "date": "2026-11-12",
@@ -7388,6 +7437,12 @@
      "pl": -132.69,
      "pct": -0.52,
      "equity": 25622.61
+    },
+    {
+     "date": "2026-12-23",
+     "pl": -62.13,
+     "pct": -0.24,
+     "equity": 25560.48
     }
    ],
    "history": {
@@ -7507,13 +7562,13 @@
      [
       1797973200,
       25622.61
+     ],
+     [
+      1798059600,
+      25560.48
      ]
     ],
     "1M": [
-     [
-      1795122000,
-      26327.42
-     ],
      [
       1795208400,
       26386.2
@@ -7601,13 +7656,13 @@
      [
       1797973200,
       25622.61
+     ],
+     [
+      1798059600,
+      25560.48
      ]
     ],
     "1W": [
-     [
-      1797368400,
-      25111.13
-     ],
      [
       1797454800,
       25170.42
@@ -7627,21 +7682,32 @@
      [
       1797973200,
       25622.61
+     ],
+     [
+      1798059600,
+      25560.48
      ]
     ],
     "1D": [
      [
-      1797886800,
-      25755.3
-     ],
-     [
       1797973200,
       25622.61
+     ],
+     [
+      1798059600,
+      25560.48
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-23 09:30:00",
+      "balance_before": 25355.71,
+      "balance_after": 25560.47,
+      "realized_pnl": 204.76,
+      "action": "Close long position for symbol ORCL at price 116.72 (entered 2026-12-16 at 112.04, $5,022)"
+     },
      {
       "time": "2026-12-17 09:30:00",
       "balance_before": 25181.44,
@@ -7860,17 +7926,17 @@
       "action": "Close short position for symbol GPN at price 83.55 (entered 2026-11-13 at 88.22, $1,667)"
      }
     ],
-    "realized": 355.72,
-    "unrealized": 266.89,
-    "equity": 25622.61,
-    "available": 20330.99,
-    "margin": 5291.63,
+    "realized": 560.48,
+    "unrealized": 0.0,
+    "equity": 25560.48,
+    "available": 25560.48,
+    "margin": 0.0,
     "start_balance": 25000.0
    },
    "n_trades": 32,
-   "n_closed": 31,
-   "n_open": 1,
-   "win_rate": 0.6129,
+   "n_closed": 32,
+   "n_open": 0,
+   "win_rate": 0.625,
    "trades": [
     {
      "id": "ORCL|2026-12-15|llm|5d",
@@ -7878,16 +7944,16 @@
      "side": "long",
      "hold": 5,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-15",
      "entry_date": "2026-12-16",
      "entry_px": 112.04,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 118.05,
+     "exit_date": "2026-12-23",
+     "exit_px": 116.72,
+     "last_px": 116.72,
      "notional": 5022.23,
-     "pl": 266.89,
-     "pct": 5.314,
+     "pl": 204.76,
+     "pct": 4.077,
      "headline": "Oracle Launches New Purchasing Model for AI and Cloud Portfolio"
     },
     {
@@ -8449,7 +8515,7 @@
      "headline": "CD&R and GTCR End Pursuit of Global Payments"
     }
    ],
-   "generated": "2026-12-22T21:00:00+00:00"
+   "generated": "2026-12-23T21:00:00+00:00"
   },
   "llm_mem-5d": {
    "variant": "llm_mem-5d",
@@ -8525,6 +8591,12 @@
      "pl": 0.0,
      "pct": 0.0,
      "equity": 25156.34
+    },
+    {
+     "date": "2026-12-23",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25156.34
     }
    ],
    "history": {
@@ -8572,6 +8644,10 @@
      [
       1797973200,
       25156.34
+     ],
+     [
+      1798059600,
+      25156.34
      ]
     ],
     "1M": [
@@ -8618,13 +8694,13 @@
      [
       1797973200,
       25156.34
+     ],
+     [
+      1798059600,
+      25156.34
      ]
     ],
     "1W": [
-     [
-      1797368400,
-      25048.28
-     ],
      [
       1797454800,
       25128.3
@@ -8644,15 +8720,19 @@
      [
       1797973200,
       25156.34
+     ],
+     [
+      1798059600,
+      25156.34
      ]
     ],
     "1D": [
      [
-      1797886800,
+      1797973200,
       25156.34
      ],
      [
-      1797973200,
+      1798059600,
       25156.34
      ]
     ]
@@ -8798,7 +8878,7 @@
      "headline": "Adobe Reports AI-Referral Conversion Performance for Black Friday"
     }
    ],
-   "generated": "2026-12-22T21:00:00+00:00"
+   "generated": "2026-12-23T21:00:00+00:00"
   }
  },
  "retired": {

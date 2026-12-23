@@ -2,12 +2,12 @@
  "label": "momentum-1d · real paper orders (Alpaca paper, ex-TradingAgents account)",
  "started": "2026-12-17",
  "start_equity": 23245.82,
- "equity": 23413.54,
+ "equity": 23383.83,
  "last_run": {
-  "asof": "2026-12-22",
-  "at": "2026-12-22T21:51:24+00:00",
+  "asof": "2026-12-23",
+  "at": "2026-12-23T21:51:25+00:00",
   "cancelled": 0,
-  "n_orders": 4,
+  "n_orders": 2,
   "n_skips": 0
  },
  "orders": [
@@ -410,6 +410,22 @@
    "qty": 11.0,
    "purpose": "open",
    "status": "accepted"
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "GILD",
+   "side": "sell",
+   "qty": 28.0,
+   "purpose": "close",
+   "status": "accepted"
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "SNPS",
+   "side": "buy",
+   "qty": 11.0,
+   "purpose": "close",
+   "status": "accepted"
   }
  ],
  "skips": [],
@@ -590,29 +606,35 @@
   },
   {
    "date": "2026-12-22",
-   "pl": 65.69,
-   "pct": 0.281,
-   "equity": 23413.54
+   "pl": 60.82,
+   "pct": 0.26,
+   "equity": 23408.67
+  },
+  {
+   "date": "2026-12-23",
+   "pl": -24.84,
+   "pct": -0.106,
+   "equity": 23383.83
   }
  ],
  "positions": [
   {
-   "symbol": "F",
-   "qty": 374.0,
-   "avg_price": 12.417647,
-   "price": 12.53,
-   "value": 4686.22,
-   "pl": 42.020022,
-   "pl_pct": 0.00905
+   "symbol": "GILD",
+   "qty": 28.0,
+   "avg_price": 162.026429,
+   "price": 161.5314,
+   "value": 4522.8792,
+   "pl": -13.860812,
+   "pl_pct": -0.00306
   },
   {
-   "symbol": "FOX",
-   "qty": 72.0,
-   "avg_price": 65.424167,
-   "price": 65.38,
-   "value": 4707.36,
-   "pl": -3.180024,
-   "pl_pct": -0.00068
+   "symbol": "SNPS",
+   "qty": -11.0,
+   "avg_price": 419.46,
+   "price": 423.5,
+   "value": -4658.5,
+   "pl": -44.44,
+   "pl_pct": -0.00963
   }
  ]
 }
