@@ -1991,9 +1991,9 @@
  "kind": "regime-shadow",
  "go_live": "2026-12-17",
  "started": "2026-12-17",
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "start_equity": 25000.0,
- "built": "2026-12-23T02:56:21+00:00",
+ "built": "2026-12-23T22:41:17+00:00",
  "execution": "decide on the close of bar t, fill at the open of bar t+1",
  "accounts": {
   "regime-etf": {
@@ -2014,17 +2014,17 @@
     "SPY": {
      "label": "free_fall",
      "raw": "nervous",
-     "why": "free_fall: vol at 88th percentile, ADX 28, close 728.70 vs SMA50 737.81 / SMA200 732.17 (raw label today: nervous, 1 of 3 bars to switch)",
-     "asof": "2026-12-22"
+     "why": "free_fall: vol at 88th percentile, ADX 26, close 734.44 vs SMA50 736.99 / SMA200 732.49 (raw label today: nervous, 2 of 3 bars to switch)",
+     "asof": "2026-12-23"
     },
     "QQQ": {
-     "label": "free_fall",
+     "label": "nervous",
      "raw": "nervous",
-     "why": "free_fall: vol at 83rd percentile, ADX 20, close 669.19 vs SMA50 674.00 / SMA200 685.88 (raw label today: nervous, 2 of 3 bars to switch)",
-     "asof": "2026-12-22"
+     "why": "nervous: vol at 81st percentile, ADX 20",
+     "asof": "2026-12-23"
     }
    },
-   "regime_line": "SPY free_fall: vol at 88th percentile, ADX 28, close 728.70 vs SMA50 737.81 / SMA200 732.17 (raw label today: nervous, 1 of 3 bars to switch) | QQQ free_fall: vol at 83rd percentile, ADX 20, close 669.19 vs SMA50 674.00 / SMA200 685.88 (raw label today: nervous, 2 of 3 bars to switch)",
+   "regime_line": "SPY free_fall: vol at 88th percentile, ADX 26, close 734.44 vs SMA50 736.99 / SMA200 732.49 (raw label today: nervous, 2 of 3 bars to switch) | QQQ nervous: vol at 81st percentile, ADX 20",
    "positions": [],
    "calendar": [
     {
@@ -2050,6 +2050,12 @@
      "pl": 0.0,
      "pct": 0.0,
      "equity": 25000.0
+    },
+    {
+     "date": "2026-12-23",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25000.0
     }
    ],
    "history": {
@@ -2069,6 +2075,10 @@
      [
       1797973200,
       25000.0
+     ],
+     [
+      1798059600,
+      25000.0
      ]
     ],
     "1M": [
@@ -2086,6 +2096,10 @@
      ],
      [
       1797973200,
+      25000.0
+     ],
+     [
+      1798059600,
       25000.0
      ]
     ],
@@ -2105,15 +2119,19 @@
      [
       1797973200,
       25000.0
+     ],
+     [
+      1798059600,
+      25000.0
      ]
     ],
     "1D": [
      [
-      1797886800,
+      1797973200,
       25000.0
      ],
      [
-      1797973200,
+      1798059600,
       25000.0
      ]
     ]
@@ -2138,20 +2156,20 @@
    "reset_halt": false,
    "pending": {},
    "total_fees": 0.0,
-   "asof": "2026-12-22",
-   "generated": "2026-12-22T21:00:00+00:00",
+   "asof": "2026-12-23",
+   "generated": "2026-12-23T21:00:00+00:00",
    "_engine": {
     "cash": 25000.0,
     "peak": 25000.0,
     "prev_equity": 25000.0,
     "halted": false,
     "halt_reason": null,
-    "last_date": "2026-12-22",
+    "last_date": "2026-12-23",
     "pos": {},
     "pending": {},
     "last_px": {
-     "SPY": 728.7,
-     "QQQ": 669.19
+     "SPY": 734.44,
+     "QQQ": 677.26
     },
     "closed": [],
     "equity_hist": [
@@ -2170,20 +2188,25 @@
      [
       "2026-12-22",
       25000.0
+     ],
+     [
+      "2026-12-23",
+      25000.0
      ]
     ],
     "regime_days": {
      "SPY": {
-      "free_fall": 4
+      "free_fall": 5
      },
      "QQQ": {
-      "free_fall": 4
+      "free_fall": 4,
+      "nervous": 1
      }
     },
     "fees": 0.0,
     "cost_mult": 1.0,
     "halted_days": 0,
-    "days": 4
+    "days": 5
    }
   },
   "regime-crypto": {
