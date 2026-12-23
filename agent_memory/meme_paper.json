@@ -19,8 +19,8 @@
   "equity_peak": 17.407412,
   "rejects": {
    "cold_market": 41,
-   "creator_holds_gt_limit": 1816,
-   "overextended": 570,
+   "creator_holds_gt_limit": 1817,
+   "overextended": 571,
    "risk:copycat token": 144,
    "risk:creator history of rugged tokens": 279,
    "rugcheck_error": 50,
@@ -28,21 +28,21 @@
    "top10_holders_gt_limit": 207
   },
   "skips": {
-   "curve_anomaly": 5364,
+   "curve_anomaly": 5385,
    "duplicate_create": 197,
-   "mayhem_mode": 57070,
+   "mayhem_mode": 57282,
    "skip_cold_market": 41,
    "skip_low_sol": 118,
    "skip_no_cash": 619,
    "skip_too_late": 51
   },
   "counters": {
-   "candidates": 4193,
+   "candidates": 4195,
    "entries": 237,
    "exits": 237,
    "feed_late": 7,
    "rug_passed": 1066,
-   "tokens_seen": 100576
+   "tokens_seen": 100919
   }
  },
  "internal": {
@@ -845,9 +845,147 @@
   [
    1798009579,
    0.830283
+  ],
+  [
+   1798009639,
+   0.830283
+  ],
+  [
+   1798009700,
+   0.830283
+  ],
+  [
+   1798009760,
+   0.830283
+  ],
+  [
+   1798009820,
+   0.830283
+  ],
+  [
+   1798009880,
+   0.830283
+  ],
+  [
+   1798009940,
+   0.830283
+  ],
+  [
+   1798010000,
+   0.830283
+  ],
+  [
+   1798010060,
+   0.830283
+  ],
+  [
+   1798010120,
+   0.830283
+  ],
+  [
+   1798010180,
+   0.830283
+  ],
+  [
+   1798010240,
+   0.830283
+  ],
+  [
+   1798010300,
+   0.830283
+  ],
+  [
+   1798010360,
+   0.830283
+  ],
+  [
+   1798010420,
+   0.830283
+  ],
+  [
+   1798010480,
+   0.830283
+  ],
+  [
+   1798010540,
+   0.830283
+  ],
+  [
+   1798010600,
+   0.830283
+  ],
+  [
+   1798010660,
+   0.830283
+  ],
+  [
+   1798010721,
+   0.830283
+  ],
+  [
+   1798010781,
+   0.830283
+  ],
+  [
+   1798010841,
+   0.830283
+  ],
+  [
+   1798010901,
+   0.830283
+  ],
+  [
+   1798010961,
+   0.830283
+  ],
+  [
+   1798011021,
+   0.830283
+  ],
+  [
+   1798011081,
+   0.830283
+  ],
+  [
+   1798011141,
+   0.830283
+  ],
+  [
+   1798011201,
+   0.830283
+  ],
+  [
+   1798011261,
+   0.830283
+  ],
+  [
+   1798011321,
+   0.830283
+  ],
+  [
+   1798011381,
+   0.830283
   ]
  ],
  "recent": [
+  {
+   "kind": "reject",
+   "symbol": "Grinch",
+   "mint": "9E2PeL6Gzo2JD9XGwmSuWcSHoe3fgkRPWcW2FYKNvC9i",
+   "reason": "creator_holds_gt_limit",
+   "at": "2026-12-23T07:08:07Z",
+   "note": "skipped \u00b7 dev held 43%",
+   "after_5m_pct": -63.9
+  },
+  {
+   "kind": "reject",
+   "symbol": "DOB",
+   "mint": "5wsmcfAusSDVXjUvdPj1oPukzKi6FcSg34FDDwFDnWcv",
+   "reason": "overextended",
+   "at": "2026-12-23T07:07:51Z",
+   "note": "skipped \u00b7 already past the max multiple",
+   "after_5m_pct": 0.9
+  },
   {
    "kind": "reject",
    "symbol": "RUNNER",
@@ -855,7 +993,7 @@
    "reason": "skip_no_cash",
    "at": "2026-12-23T07:06:39Z",
    "note": "skipped \u00b7 not enough cash",
-   "after_5m_pct": null
+   "after_5m_pct": -60.9
   },
   {
    "kind": "reject",
@@ -864,7 +1002,7 @@
    "reason": "overextended",
    "at": "2026-12-23T07:04:57Z",
    "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": null
+   "after_5m_pct": -92.0
   },
   {
    "kind": "reject",
@@ -873,7 +1011,7 @@
    "reason": "top10_holders_gt_limit",
    "at": "2026-12-23T07:03:39Z",
    "note": "skipped \u00b7 top10 held 31%",
-   "after_5m_pct": null
+   "after_5m_pct": -59.6
   },
   {
    "kind": "reject",
@@ -1099,24 +1237,6 @@
    "at": "2026-12-23T06:12:16Z",
    "note": "skipped \u00b7 not enough cash",
    "after_5m_pct": -64.9
-  },
-  {
-   "kind": "reject",
-   "symbol": "BILLION",
-   "mint": "7KuMxxbYurUSqP14SuSn37LJhDTgFs5yRJVFxXpwpump",
-   "reason": "overextended",
-   "at": "2026-12-23T06:05:07Z",
-   "note": "skipped \u00b7 already past the max multiple",
-   "after_5m_pct": 84.3
-  },
-  {
-   "kind": "reject",
-   "symbol": "Monke",
-   "mint": "DShZKfAdfx754FYtZegJN7JxY4ikgzbEQbJeVDKGpump",
-   "reason": "top10_holders_gt_limit",
-   "at": "2026-12-23T06:02:42Z",
-   "note": "skipped \u00b7 top10 held 31%",
-   "after_5m_pct": -67.3
   }
  ],
  "xbuzz_daily": {
@@ -1124,5 +1244,5 @@
  },
  "positions": {},
  "started_at": "2026-12-17T13:52:04Z",
- "updated_at": "2026-12-23T07:07:19Z"
+ "updated_at": "2026-12-23T07:37:04Z"
 }
