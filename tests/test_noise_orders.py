@@ -348,3 +348,32 @@ def test_unreadable_risk_file_stops_the_noise_band_and_is_left_alone(env, text):
     assert tr.sent == [("SPY", -18)] and ln.RISK.read_text() == text
     ln.rearm(tr, at(11, 2))                                    # re-arming writes a fresh file
     assert not ln.risk_unreadable()
+
+
+# ---------- half days ----------
+def test_half_day_flattens_before_the_early_close(env):
+    day = datetime(2026, 12, 24, 9, 0, tzinfo=NY)
+    pts = ln.early_close_points(ln.schedule(day), datetime(2026, 12, 24, 13, 0, tzinfo=NY))
+    assert [f"{p:%H:%M}" for p in pts] == ["10:00", "11:00", "12:00", "12:30"]
+    st = {"SPY": {"date": "2026-12-24", "qty": 18, "done": ["12:00"], "moc": False}}
+    acts = ln.plan_once(datetime(2026, 12, 24, 12, 31, 30, tzinfo=NY), pts, st, {"SPY": 18})
+    assert [a["kind"] for a in acts] == ["flatten_market"]
+    st["SPY"].update(qty=0, moc=True)                          # the 12:56 retry does nothing once flat
+    assert ln.plan_once(datetime(2026, 12, 24, 12, 56, 30, tzinfo=NY), pts, st, {}) == []
+
+
+def test_normal_day_schedule_is_unchanged(env):
+    assert ln.early_close_points(PTS, datetime(2026, 11, 3, 16, 0, tzinfo=NY)) == PTS
+    assert ln.early_close_points(PTS, None) == PTS
+    assert ln.early_close_points(PTS, datetime(2026, 11, 4, 13, 0, tzinfo=NY)) == PTS   # another day's close
+
+
+def test_main_uses_the_exchange_close(env, monkeypatch):
+    seen = []
+    clock = NS(is_open=True, next_close=datetime.now(NY).replace(hour=13, minute=0, second=0, microsecond=0))
+    monkeypatch.setattr(ln, "clients", lambda: (NS(get_clock=lambda: clock), None))
+    monkeypatch.setattr(ln, "risk_step", lambda tr, now, pts: seen.append(pts) or (False, []))
+    monkeypatch.setattr(ln, "snapshot", lambda tr: None)
+    monkeypatch.setattr("sys.argv", ["live_noise.py", "--once"])
+    ln.main()
+    assert f"{seen[0][-1]:%H:%M}" == "12:30"

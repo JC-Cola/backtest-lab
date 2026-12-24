@@ -4,7 +4,8 @@ name: intraday
 # Checks: runs at :01 and :31 past the hour, 13:01-20:31 UTC on weekdays (covers 10:00-15:00 New York in EST and EDT),
 # dispatched by Supabase pg_cron (job bl-intraday); GitHub's own cron dropped runs.
 # Market close: NO market-on-close orders (Alpaca paper let them expire). The run at 15:56 New York closes the position
-# with a plain market order; its cron is '56 19,20 * * 1-5' UTC (the one that falls at 14:56 NY is a harmless no-op).
+# with a plain market order; its cron is '56 16,17,19,20 * * 1-5' UTC (runs that fall at another hour are harmless no-ops).
+# Half days (13:00 close, read from Alpaca's clock): the 12:31 New York run closes the position and the 12:56 run is the retry.
 # noise_shadow.py --once: simulated ewm_h10 / ewm_h3 / live_sim tracks (no orders), state in agent_memory/noise_shadow.{json,csv}.
 # Risk limits (live_noise.py): daily loss stop 3%, drawdown kill switch 12% from peak; state in agent_memory/noise_risk.json.
 # The kill switch also closes the crypto positions on this account (crypto_mom_paper.yml obeys it too); the daily stop does not.

@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 import noise_orders
-from noise_data import LOOKBACK, NY, history_bands, pd_ffill, today_bars
+from noise_data import LOOKBACK, NY, early_close_points, history_bands, pd_ffill, today_bars
 from noise_orders import wait_for_fills
 from noise_risk import DAILY_STOP, KILL_DD, START_EQUITY, kill_fields, kill_text, peak_from, risk_action, unreadable
 
@@ -422,11 +422,12 @@ def main():
     if a.rearm:
         rearm(trading, datetime.now(NY))
         return
-    if not trading.get_clock().is_open:
+    clock = trading.get_clock()
+    if not clock.is_open:
         print("market is closed; nothing to do")
         return
     now = datetime.now(NY)
-    pts = schedule(now)
+    pts = early_close_points(schedule(now), getattr(clock, "next_close", None))
     if a.once:
         proceed, failed = risk_step(trading, now, pts)
         if not proceed:
