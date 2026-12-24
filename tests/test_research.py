@@ -120,6 +120,7 @@ def test_research_main_with_fake_loops(tmp_path, monkeypatch):
     monkeypatch.setattr(research.live, "put", lambda run=None, ideas=(): puts.append((run, list(ideas))) or True)
     monkeypatch.setattr(research.candidates, "update", lambda *a, **k: {})
     monkeypatch.setattr(claude_cli, "binary", lambda: None)
+    monkeypatch.setattr(research, "EVO_MAX_S", 300)              # evolution is paused in production (2026-12-23)
     spec = {"market": "SPY", "entry": [{"feature": "ibs", "op": "<", "q": 10}], "filter": None, "exit": {"type": "hold", "n": 1}}
     kinds = []
 
@@ -145,6 +146,19 @@ def test_research_main_with_fake_loops(tmp_path, monkeypatch):
     rows = [r for _, ids in puts for r in ids]
     assert {r["account"] for r in rows} == {"intraday"} and rows[-1]["stage"] == 1 and rows[-1]["source"] == "Evolution"
     assert all(r["run_id"] == puts[0][0]["run_id"] for r in rows)
+
+
+def test_evolution_is_paused_but_paper_rounds_run(tmp_path, monkeypatch):
+    kinds = []
+    monkeypatch.setattr(research.live, "put", lambda run=None, ideas=(): True)
+    monkeypatch.setattr(research.candidates, "update", lambda *a, **k: {})
+    monkeypatch.setattr(research.proposer_health, "alert_if_needed", lambda send: None)
+    monkeypatch.setattr(claude_cli, "binary", lambda: "/bin/claude")
+    monkeypatch.setattr(research, "last_ts", lambda root, kind: None)          # both Claude rounds are due
+    monkeypatch.setattr(research.iloop, "run", lambda **kw: kinds.append(kw["proposer"]))
+    assert research.EVO_MAX_S == 0
+    assert research.main(20, mem_base=tmp_path) == 0
+    assert kinds == ["web", "claude"]                                          # then it stops: no random ideas
 
 
 def test_workflow_and_page():

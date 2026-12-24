@@ -31,7 +31,7 @@ from iagent import spec as IS
 
 CLAUDE_EVERY, WEB_EVERY = 2 * 3600, 25 * 60   # seconds between Claude / web rounds, per agent (web: 6 h until 2026-12-01, 2 h then 1 h until 2026-12-10; now every 30-min run)
 WEB_IDEAS = 20   # ideas per web (paper) round (8 until 2026-12-10)
-EVO_MAX_S = 5 * 60    # (2026-12-10, owner) evolution gets at most 5 min of each run: paper-sourced ideas should be about half of what is tested
+EVO_MAX_S = 0    # (2026-12-23, owner) random evolution is PAUSED: about 300,000 ideas, none passed. Paper and Claude rounds go on. 5 * 60 turns it back on
 LABEL = {"evolution": "Evolution", "claude": "Claude", "web": "Web research"}
 KEEP_S, BEAT_S, BATCH_S, BACKOFF_S = 120, 20, 2, 30
 AGENTS = ["intraday"]   # which self-learning agents run; ["intraday", "long-term"] restores the long-term one

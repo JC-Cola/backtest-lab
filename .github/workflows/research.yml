@@ -1,6 +1,6 @@
 name: research
 # Research that never stops: every 30 minutes the self-learning agents (intraday + long-term) test new ideas from the
-# evolution proposer (max 5 min per run), from Claude (lessons files, every 2 h) and from Claude's web research (every run, i.e. every 30 min). What is being
+# evolution proposer (PAUSED 2026-12-23, see EVO_MAX_S in src/research.py), from Claude (lessons files, every 2 h) and from Claude's web research (every run, i.e. every 30 min). What is being
 # tested right now streams to the Supabase live table (live page). Never trades; separate concurrency group from trading.
 # Timer: Supabase pg_cron (job bl-research) dispatches this workflow; GitHub's own cron dropped runs.
 on:
