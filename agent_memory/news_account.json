@@ -1,7 +1,7 @@
 {
  "label": "shadow · simulated $25k, no orders",
  "started": "2026-11-12",
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "start_equity": 25000.0,
  "starts": {
   "momentum-1d": "2026-11-12",
@@ -9,7 +9,7 @@
   "learned": "2026-12-09",
   "llm_mem-5d": "2026-12-09"
  },
- "built": "2026-12-23T21:51:11+00:00",
+ "built": "2026-12-24T21:51:46+00:00",
  "accounts": {
   "momentum-1d": {
    "variant": "momentum-1d",
@@ -18,34 +18,13 @@
    "label": "shadow · simulated $25k, no orders",
    "mode": "shadow",
    "start_equity": 25000.0,
-   "equity": 26711.23,
-   "last_equity": 26699.22,
-   "cash": 26735.49,
-   "invested": 10717.48,
-   "realized": 1740.83,
-   "unrealized": -29.6,
-   "positions": [
-    {
-     "symbol": "GILD",
-     "side": "long",
-     "notional": 5339.84,
-     "entry_px": 161.765,
-     "price": 161.97,
-     "value": 5346.61,
-     "pl": 4.1,
-     "pl_pct": 0.077
-    },
-    {
-     "symbol": "SNPS",
-     "side": "short",
-     "notional": 5339.84,
-     "entry_px": 419.96,
-     "price": 422.4,
-     "value": 5370.87,
-     "pl": -33.69,
-     "pl_pct": -0.631
-    }
-   ],
+   "equity": 26739.98,
+   "last_equity": 26711.23,
+   "cash": 26739.98,
+   "invested": 0.0,
+   "realized": 1739.98,
+   "unrealized": 0.0,
+   "positions": [],
    "calendar": [
     {
      "date": "2026-11-12",
@@ -220,6 +199,12 @@
      "pl": 12.01,
      "pct": 0.04,
      "equity": 26711.23
+    },
+    {
+     "date": "2026-12-24",
+     "pl": 28.75,
+     "pct": 0.11,
+     "equity": 26739.98
     }
    ],
    "history": {
@@ -343,13 +328,13 @@
      [
       1798059600,
       26711.23
+     ],
+     [
+      1798146000,
+      26739.98
      ]
     ],
     "1M": [
-     [
-      1795208400,
-      26169.32
-     ],
      [
       1795467600,
       26557.79
@@ -437,13 +422,13 @@
      [
       1798059600,
       26711.23
+     ],
+     [
+      1798146000,
+      26739.98
      ]
     ],
     "1W": [
-     [
-      1797454800,
-      25948.85
-     ],
      [
       1797541200,
       26252.64
@@ -463,21 +448,39 @@
      [
       1798059600,
       26711.23
+     ],
+     [
+      1798146000,
+      26739.98
      ]
     ],
     "1D": [
      [
-      1797973200,
-      26699.22
-     ],
-     [
       1798059600,
       26711.23
+     ],
+     [
+      1798146000,
+      26739.98
      ]
     ]
    },
    "balance_history": {
     "rows": [
+     {
+      "time": "2026-12-24 09:30:00",
+      "balance_before": 26768.38,
+      "balance_after": 26740.03,
+      "realized_pnl": -28.35,
+      "action": "Close short position for symbol SNPS at price 421.77 (entered 2026-12-23 at 419.96, $5,340)"
+     },
+     {
+      "time": "2026-12-24 09:30:00",
+      "balance_before": 26740.88,
+      "balance_after": 26768.38,
+      "realized_pnl": 27.5,
+      "action": "Close long position for symbol GILD at price 162.76 (entered 2026-12-23 at 161.765, $5,340)"
+     },
      {
       "time": "2026-12-23 09:30:00",
       "balance_before": 26718.63,
@@ -2362,17 +2365,17 @@
       "action": "Close short position for symbol DVA at price 175.48 (entered 2026-11-13 at 174.96, $3,125)"
      }
     ],
-    "realized": 1740.83,
-    "unrealized": -29.6,
-    "equity": 26711.23,
-    "available": 26735.49,
-    "margin": 10717.48,
+    "realized": 1739.98,
+    "unrealized": 0.0,
+    "equity": 26739.98,
+    "available": 26739.98,
+    "margin": 0.0,
     "start_balance": 25000.0
    },
    "n_trades": 271,
-   "n_closed": 269,
-   "n_open": 2,
-   "win_rate": 0.5688,
+   "n_closed": 271,
+   "n_open": 0,
+   "win_rate": 0.5683,
    "trades": [
     {
      "id": "SNPS|2026-12-22|momentum|1d",
@@ -2380,16 +2383,16 @@
      "side": "short",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-22",
      "entry_date": "2026-12-23",
      "entry_px": 419.96,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 422.4,
+     "exit_date": "2026-12-24",
+     "exit_px": 421.77,
+     "last_px": 421.77,
      "notional": 5339.84,
-     "pl": -33.69,
-     "pct": -0.631,
+     "pl": -28.35,
+     "pct": -0.531,
      "headline": "Synopsys Shares Decline Following Passage of Export Controls Modernization Act"
     },
     {
@@ -2398,16 +2401,16 @@
      "side": "long",
      "hold": 1,
      "cell": null,
-     "status": "open",
+     "status": "closed",
      "signal_date": "2026-12-22",
      "entry_date": "2026-12-23",
      "entry_px": 161.765,
-     "exit_date": null,
-     "exit_px": null,
-     "last_px": 161.97,
+     "exit_date": "2026-12-24",
+     "exit_px": 162.76,
+     "last_px": 162.76,
      "notional": 5339.84,
-     "pl": 4.1,
-     "pct": 0.077,
+     "pl": 27.5,
+     "pct": 0.515,
      "headline": "Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myeloma"
     },
     {
@@ -7253,7 +7256,7 @@
      "headline": "Dialysis Giants DaVita and Fresenius Blocking Competition In Washington, Lawsuit Accuses"
     }
    ],
-   "generated": "2026-12-23T21:00:00+00:00"
+   "generated": "2026-12-24T21:00:00+00:00"
   },
   "llm-5d": {
    "variant": "llm-5d",
@@ -7263,7 +7266,7 @@
    "mode": "shadow",
    "start_equity": 25000.0,
    "equity": 25560.48,
-   "last_equity": 25622.61,
+   "last_equity": 25560.48,
    "cash": 25560.48,
    "invested": 0.0,
    "realized": 560.48,
@@ -7443,6 +7446,12 @@
      "pl": -62.13,
      "pct": -0.24,
      "equity": 25560.48
+    },
+    {
+     "date": "2026-12-24",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25560.48
     }
    ],
    "history": {
@@ -7566,13 +7575,13 @@
      [
       1798059600,
       25560.48
+     ],
+     [
+      1798146000,
+      25560.48
      ]
     ],
     "1M": [
-     [
-      1795208400,
-      26386.2
-     ],
      [
       1795467600,
       26126.61
@@ -7660,13 +7669,13 @@
      [
       1798059600,
       25560.48
+     ],
+     [
+      1798146000,
+      25560.48
      ]
     ],
     "1W": [
-     [
-      1797454800,
-      25170.42
-     ],
      [
       1797541200,
       25713.61
@@ -7686,15 +7695,19 @@
      [
       1798059600,
       25560.48
+     ],
+     [
+      1798146000,
+      25560.48
      ]
     ],
     "1D": [
      [
-      1797973200,
-      25622.61
+      1798059600,
+      25560.48
      ],
      [
-      1798059600,
+      1798146000,
       25560.48
      ]
     ]
@@ -8515,7 +8528,7 @@
      "headline": "CD&R and GTCR End Pursuit of Global Payments"
     }
    ],
-   "generated": "2026-12-23T21:00:00+00:00"
+   "generated": "2026-12-24T21:00:00+00:00"
   },
   "llm_mem-5d": {
    "variant": "llm_mem-5d",
@@ -8597,6 +8610,12 @@
      "pl": 0.0,
      "pct": 0.0,
      "equity": 25156.34
+    },
+    {
+     "date": "2026-12-24",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25156.34
     }
    ],
    "history": {
@@ -8648,6 +8667,10 @@
      [
       1798059600,
       25156.34
+     ],
+     [
+      1798146000,
+      25156.34
      ]
     ],
     "1M": [
@@ -8698,13 +8721,13 @@
      [
       1798059600,
       25156.34
+     ],
+     [
+      1798146000,
+      25156.34
      ]
     ],
     "1W": [
-     [
-      1797454800,
-      25128.3
-     ],
      [
       1797541200,
       25156.34
@@ -8724,15 +8747,19 @@
      [
       1798059600,
       25156.34
+     ],
+     [
+      1798146000,
+      25156.34
      ]
     ],
     "1D": [
      [
-      1797973200,
+      1798059600,
       25156.34
      ],
      [
-      1798059600,
+      1798146000,
       25156.34
      ]
     ]
@@ -8878,7 +8905,7 @@
      "headline": "Adobe Reports AI-Referral Conversion Performance for Black Friday"
     }
    ],
-   "generated": "2026-12-23T21:00:00+00:00"
+   "generated": "2026-12-24T21:00:00+00:00"
   }
  },
  "retired": {
