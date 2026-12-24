@@ -4,7 +4,7 @@
 //+------------------------------------------------------------------+
 // What it does
 //   Every PollSeconds it downloads ftmo_targets.json (written by src/ftmo_mirror.py from the Alpaca "Intraday" paper
-//   account: noise band SPY/QQQ + crypto momentum BTC/ETH/SOL) and sets one net position per symbol to
+//   account: noise band SPY/QQQ + crypto momentum) and sets one net position per symbol to
 //     volume = equity x SizeL x frac / (price x SYMBOL_TRADE_CONTRACT_SIZE)
 //   rounded toward zero to SYMBOL_VOLUME_STEP (0 below SYMBOL_VOLUME_MIN, capped at SYMBOL_VOLUME_MAX).
 //   A resize smaller than NoTradeBand x equity is skipped; entries, exits and flips always go.
@@ -12,6 +12,9 @@
 //   (PositionClose), reductions use PositionClosePartial, then it opens the new side. (Netting accounts: a reduction
 //   is an opposite deal, since CTrade::PositionClosePartial is hedging-only.)
 //   Only positions with this EA's magic number are managed; the guards close EVERY position on the account.
+// Symbols (FTMO US / OANDA): US500.sim, US100.sim, BTCUSD.sim. No ETH or SOL there, so the targets file omits them.
+//   Only symbols listed in the targets file are resized or closed by it; a position in any other symbol is left alone
+//   (the guards still close it).
 // Guards (values PROPOSED, need Josh's OK; FTMO server time = Prague, so the server day = FTMO's day):
 //   day start balance = balance at the first check of each server day (stored in terminal global variables).
 //   equity <= day start - DailyGuardPct% of InitialBalance -> close all, no entries until the next server day.
@@ -28,12 +31,11 @@
 //      text with this file (or copy it to MQL5\Experts via File > Open Data Folder). Compile (F7): 0 errors expected.
 //   2. MT5: Tools > Options > Expert Advisors > tick "Allow WebRequest for listed URL", add
 //      https://raw.githubusercontent.com
-//   3. Attach FtmoMirror to any one chart (e.g. US500.cash). Inputs: InitialBalance = FTMO account size (required),
+//   3. Attach FtmoMirror to any one chart (e.g. US500.sim). Inputs: InitialBalance = FTMO account size (required),
 //      DryRun = true, AllowReal = false. Turn on Algo Trading.
 //   4. Read Toolbox > Experts: every decision is printed. Set DryRun = false only after the dry run looks right and
 //      Josh has OK'd the guard values.
-//   Publishing the targets from the live jobs (calling ftmo_mirror.py after live_noise.py / crypto_mom_paper.py and
-//   committing the file) is a separate step that needs Josh's OK. Until then the file is stale and the EA trades nothing.
+//   The live jobs publish the targets file after each run (Josh's OK, 2026-12-18).
 #property copyright "backtest-lab"
 #property version   "1.01"
 

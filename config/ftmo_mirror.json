@@ -1,11 +1,9 @@
 {
   "_note": "FTMO mirror. src/ftmo_mirror.py publishes target fractions (before L) to agent_memory/ftmo_targets.json; mql5/FtmoMirror.mq5 applies them on MT5. The EA's inputs must match the values here. Guard values are PROPOSED and need Josh's OK.",
   "instruments": {
-    "SPY": "US500.cash",
-    "QQQ": "US100.cash",
-    "BTCUSD": "BTCUSD",
-    "ETHUSD": "ETHUSD",
-    "SOLUSD": "SOLUSD"
+    "SPY": "US500.sim",
+    "QQQ": "US100.sim",
+    "BTCUSD": "BTCUSD.sim"
   },
   "size_L": 3,
   "no_trade_band": 0.02,

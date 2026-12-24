@@ -3,12 +3,15 @@ live_noise.py, crypto momentum BTC/ETH/SOL from crypto_mom_paper.py) and publish
 the FTMO MT5 account, where the Expert Advisor mql5/FtmoMirror.mq5 applies them (size L = 3 from Study 35, the no-trade
 band and the guards all live in the EA). The strategy code is untouched: this only reads the Alpaca account.
 
+The account is FTMO US (OANDA): its symbols are US500.sim, US100.sim and BTCUSD.sim, and it lists no ETH or SOL. Alpaca
+ETH/SOL positions are therefore not mirrored: they are ignored with a note, like any other unmapped symbol.
+
     python src/ftmo_mirror.py            # write agent_memory/ftmo_targets.json
     python src/ftmo_mirror.py --dry-run  # print the targets, write nothing
 
 Output agent_memory/ftmo_targets.json:
     {"generated": "2026-12-18T15:00:05Z", "seq": 42, "source_equity": 25123.45,
-     "targets": {"US500.cash": 0.5, "US100.cash": -0.5, "BTCUSD": 0.1, "ETHUSD": 0.0, "SOLUSD": 0.0}}
+     "targets": {"US500.sim": 0.5, "US100.sim": -0.5, "BTCUSD.sim": 0.1}}
 frac = signed Alpaca market value / Alpaca equity, BEFORE the size L (the EA multiplies by SizeL). Every mapped symbol is
 always present (0.0 = flat). seq increases by one on every write; the EA ignores a file whose seq is not newer than the
 last one it applied, so an older copy served by a cache is never applied over a newer one. If the Alpaca read fails,
@@ -28,12 +31,11 @@ JOSH'S SETUP (MT5)
      folder), paste mql5/FtmoMirror.mq5, Compile (F7): it must report 0 errors (it was not compiled here).
   2. MT5: Tools > Options > Expert Advisors: tick "Allow WebRequest for listed URL" and add
      https://raw.githubusercontent.com
-  3. Attach FtmoMirror to any one chart (e.g. US500.cash M1). Inputs: InitialBalance = the FTMO account size (required),
+  3. Attach FtmoMirror to any one chart (e.g. US500.sim M1). Inputs: InitialBalance = the FTMO account size (required),
      leave DryRun = true, AllowReal = false. Turn on Algo Trading.
   4. Watch the Experts tab (Toolbox > Experts): each poll prints the targets, the volumes it would trade and the guard
      state. Only after that looks right and Josh OKs the guard values, set DryRun = false.
-  Publishing targets from the live jobs (calling this after live_noise.py and crypto_mom_paper.py in the workflows and
-  committing the file) is a SEPARATE step that needs Josh's OK; no workflow calls this yet.
+  intraday.yml and crypto_mom_paper.yml publish the targets after each run (Josh's OK, 2026-12-18).
 """
 from __future__ import annotations
 
@@ -47,7 +49,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "ftmo_mirror.json"
 TARGETS = ROOT / "agent_memory" / "ftmo_targets.json"
-DEFAULT_MAP = {"SPY": "US500.cash", "QQQ": "US100.cash", "BTCUSD": "BTCUSD", "ETHUSD": "ETHUSD", "SOLUSD": "SOLUSD"}
+DEFAULT_MAP = {"SPY": "US500.sim", "QQQ": "US100.sim", "BTCUSD": "BTCUSD.sim"}
 DIGITS = 6
 
 
