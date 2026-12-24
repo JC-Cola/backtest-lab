@@ -1993,7 +1993,7 @@
  "started": "2026-12-17",
  "asof": "2026-12-23",
  "start_equity": 25000.0,
- "built": "2026-12-23T22:41:17+00:00",
+ "built": "2026-12-24T02:56:29+00:00",
  "execution": "decide on the close of bar t, fill at the open of bar t+1",
  "accounts": {
   "regime-etf": {
@@ -2227,17 +2227,17 @@
     "BTC/USD": {
      "label": "free_fall",
      "raw": "free_fall",
-     "why": "free_fall: vol at 100th percentile, ADX 44, close 47973.40 vs SMA50 58362.43 / SMA200 68651.85",
-     "asof": "2026-12-22"
+     "why": "free_fall: vol at 95th percentile, ADX 42, close 47006.86 vs SMA50 57755.75 / SMA200 68582.64",
+     "asof": "2026-12-23"
     },
     "ETH/USD": {
      "label": "free_fall",
      "raw": "free_fall",
-     "why": "free_fall: vol at 100th percentile, ADX 35, close 1544.90 vs SMA50 1707.86 / SMA200 2036.61",
-     "asof": "2026-12-22"
+     "why": "free_fall: vol at 100th percentile, ADX 34, close 1524.40 vs SMA50 1692.92 / SMA200 2036.39",
+     "asof": "2026-12-23"
     }
    },
-   "regime_line": "BTC/USD free_fall: vol at 100th percentile, ADX 44, close 47973.40 vs SMA50 58362.43 / SMA200 68651.85 | ETH/USD free_fall: vol at 100th percentile, ADX 35, close 1544.90 vs SMA50 1707.86 / SMA200 2036.61",
+   "regime_line": "BTC/USD free_fall: vol at 95th percentile, ADX 42, close 47006.86 vs SMA50 57755.75 / SMA200 68582.64 | ETH/USD free_fall: vol at 100th percentile, ADX 34, close 1524.40 vs SMA50 1692.92 / SMA200 2036.39",
    "positions": [],
    "calendar": [
     {
@@ -2275,6 +2275,12 @@
      "pl": 0.0,
      "pct": 0.0,
      "equity": 25000.0
+    },
+    {
+     "date": "2026-12-23",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25000.0
     }
    ],
    "history": {
@@ -2302,6 +2308,10 @@
      [
       1797973200,
       25000.0
+     ],
+     [
+      1798059600,
+      25000.0
      ]
     ],
     "1M": [
@@ -2327,6 +2337,10 @@
      ],
      [
       1797973200,
+      25000.0
+     ],
+     [
+      1798059600,
       25000.0
      ]
     ],
@@ -2354,15 +2368,19 @@
      [
       1797973200,
       25000.0
+     ],
+     [
+      1798059600,
+      25000.0
      ]
     ],
     "1D": [
      [
-      1797886800,
+      1797973200,
       25000.0
      ],
      [
-      1797973200,
+      1798059600,
       25000.0
      ]
     ]
@@ -2387,20 +2405,20 @@
    "reset_halt": false,
    "pending": {},
    "total_fees": 0.0,
-   "asof": "2026-12-22",
-   "generated": "2026-12-22T21:00:00+00:00",
+   "asof": "2026-12-23",
+   "generated": "2026-12-23T21:00:00+00:00",
    "_engine": {
     "cash": 25000.0,
     "peak": 25000.0,
     "prev_equity": 25000.0,
     "halted": false,
     "halt_reason": null,
-    "last_date": "2026-12-22",
+    "last_date": "2026-12-23",
     "pos": {},
     "pending": {},
     "last_px": {
-     "BTC/USD": 47973.4,
-     "ETH/USD": 1544.9005
+     "BTC/USD": 47006.8575,
+     "ETH/USD": 1524.4
     },
     "closed": [],
     "equity_hist": [
@@ -2427,20 +2445,24 @@
      [
       "2026-12-22",
       25000.0
+     ],
+     [
+      "2026-12-23",
+      25000.0
      ]
     ],
     "regime_days": {
      "BTC/USD": {
-      "free_fall": 6
+      "free_fall": 7
      },
      "ETH/USD": {
-      "free_fall": 6
+      "free_fall": 7
      }
     },
     "fees": 0.0,
     "cost_mult": 1.0,
     "halted_days": 0,
-    "days": 6
+    "days": 7
    }
   }
  }
