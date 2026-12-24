@@ -112,7 +112,9 @@ def test_live_sim_reproduces_live_noise(tmp_path, monkeypatch):
         monkeypatch.setattr(L, "LOG", tmp_path / f"live_{p_override}.csv")
         monkeypatch.setattr(L, "state_path", lambda sym: tmp_path / f"st_{sym}.json")
         monkeypatch.setattr(L, "submit", lambda *a, **k: "oid")
-        trading = SimpleNamespace(get_account=lambda: SimpleNamespace(equity="25000"))
+        trading = SimpleNamespace(get_account=lambda: SimpleNamespace(equity="25000"), get_orders=lambda req: [],
+                                  get_all_positions=lambda: [])
+        monkeypatch.setattr(L, "alert", lambda text: None)   # the no-op submit above never fills
         (tmp_path / "st_SPY.json").unlink(missing_ok=True)
         L.act_check(trading, Client(), NOW, 0.5, "SPY", "10:00")
         live = list(csv.DictReader((tmp_path / f"live_{p_override}.csv").open()))[0]

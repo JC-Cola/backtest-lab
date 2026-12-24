@@ -71,7 +71,7 @@ class FakeTrading:
         return a
 
     def get_orders(self, req):
-        return [o for o in self.open if o.symbol in req.symbols]
+        return [o for o in self.open if req.symbols is None or o.symbol in req.symbols]
 
     def cancel_order_by_id(self, oid):
         self.cancelled.append(oid)

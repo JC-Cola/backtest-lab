@@ -1,5 +1,5 @@
 """Crypto momentum with real PAPER orders on the INTRADAY Alpaca paper account (keys ALPACA_INTRADAY_*), next to the noise band,
-because FTMO lists BTCUSD / ETHUSD / SOLUSD, so both can run on one funded account (Josh, 2026-12-17).
+so both can run on one funded account (Josh, 2026-12-17). FTMO US lists only BTC, so only BTC is mirrored there (ftmo_mirror.py).
 
     python crypto_mom_paper.py [--dry-run]
 
@@ -12,6 +12,9 @@ Runs once a day shortly after 00:00 UTC. A coin is traded only when its target m
 exits (saves churn; the backtest rebalanced daily). Market orders, time in force GTC. Buys use notional dollars, sells use
 quantity; an exit closes the whole position. Idempotent: client order ids are cmom-<day>-<coin>-<purpose>, so a re-run the same
 day re-sends nothing that was accepted.
+Kill switch: the 12% drawdown switch in agent_memory/noise_risk.json (live_noise.py) covers this book too. It is checked before
+planning (a new kill is persisted here); while killed every target is 0. An unreadable risk file means no buys. The 3% daily
+stop does not apply to crypto.
 Paper only: paper=True and the account number must start with "PA". Never raises into the workflow; errors are scrubbed and
 sent as one Telegram line. State: agent_memory/crypto_mom_paper.json (no secrets).
 """
@@ -25,6 +28,8 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import live_noise as L
 
 LABEL = "Crypto momentum · real paper orders (Alpaca paper, Intraday account)"
 KEY, SECRET = "ALPACA_INTRADAY_API_KEY", "ALPACA_INTRADAY_SECRET_KEY"
@@ -156,8 +161,39 @@ def send(client, orders, day):
     return rows
 
 
+def kill_state(equity, now, dry_run=False):
+    """"ok" | "killed" | "unreadable", from the shared risk file, with live_noise's thresholds (no last equity, so the daily stop
+    never applies; "halted" is ok here). Persists a new peak or a new kill (and alerts once) unless dry_run."""
+    if L.risk_unreadable():
+        return "unreadable"  # leave the file alone: it may hold the killed flag
+    rs = L.load_risk()
+    before = dict(rs)
+    if "peak" not in rs:
+        rs["peak"] = L.initial_peak(equity)
+    rs["peak"] = max(rs["peak"], equity)
+    act = L.risk_action(equity, None, rs["peak"], rs, now.date())
+    if act == "kill":
+        rs.update(L.kill_fields(now.astimezone(L.NY).strftime("%Y-%m-%d %H:%M:%S"), equity, rs["peak"]))
+    if not dry_run and rs != before:
+        try:
+            L.save_risk(rs)  # before the alert, as in live_noise.risk_step
+        except OSError as ex:
+            print(f"risk file not saved: {scrub(ex)}", file=sys.stderr)  # the exits below must still happen
+        if act == "kill":
+            L.alert(L.kill_text(equity, rs["peak"]))
+    return "killed" if act in ("kill", "killed") else "ok"
+
+
 def run(client, now, hourly_fn=fetch_hourly, dry_run=False):
-    hourly = hourly_fn(COINS, now)
+    equity = float(client.get_account().equity)
+    risk = kill_state(equity, now, dry_run)
+    try:
+        hourly = hourly_fn(COINS, now)
+    except Exception as ex:
+        if risk != "killed":
+            raise
+        print(f"price data failed ({type(ex).__name__}); exiting anyway", file=sys.stderr)
+        hourly = {}
     targets, notes, prices, day = {}, {}, {}, None
     for c in COINS:
         dc = daily_closes(hourly.get(c, []))
@@ -168,14 +204,19 @@ def run(client, now, hourly_fn=fetch_hourly, dry_run=False):
         closes = list(dc.values())
         prices[c] = closes[-1]
         targets[c], notes[c] = coin_weight(closes)
-    equity = float(client.get_account().equity)
+    if risk == "killed":
+        targets, notes = {c: 0.0 for c in COINS}, {c: "kill switch" for c in COINS}
     held_val, held_q, held_pl = positions(client)
     for c in held_val:
         prices.setdefault(c, held_val[c] / held_q[c] if held_q.get(c) else 0.0)
     plan = plan_orders(targets, held_val, held_q, equity, prices)
-    day = str(day)
+    if risk == "unreadable":
+        plan = [o for o in plan if o["side"] == "sell"]
+        notes = {c: f"{n}; risk file unreadable: no buys" for c, n in notes.items()}
+    day = str(day or (now - timedelta(days=1)).date())
     rows = [{"date": day, **o, "status": "planned"} for o in plan] if dry_run else send(client, plan, day)
-    return {"day": day, "equity": equity, "targets": targets, "notes": notes, "held": held_val, "held_pl": held_pl, "orders": rows}
+    return {"day": day, "equity": equity, "targets": targets, "notes": notes, "held": held_val, "held_pl": held_pl, "orders": rows,
+            "risk": risk}
 
 
 def update_state(prev, res, now):
@@ -194,7 +235,8 @@ def message(res):
     bad = len(res["orders"]) - len(ok)
     parts = [f"{o['side']} {o['coin']} " + (f"${o['notional']:,.0f}" if "notional" in o else f"{o['qty']:g}") for o in ok]
     tgt = ", ".join(f"{c.split('/')[0]} {w:.0%}" for c, w in res["targets"].items())
-    return (f"crypto momentum paper {res['day']}: targets {tgt}; " + (f"{len(ok)} orders ({'; '.join(parts)})" if ok else "no trades")
+    flag = {"killed": "KILL SWITCH, exiting all; ", "unreadable": "risk file unreadable, no buys; "}.get(res.get("risk"), "")
+    return (f"crypto momentum paper {res['day']}: {flag}targets {tgt}; " + (f"{len(ok)} orders ({'; '.join(parts)})" if ok else "no trades")
             + (f", {bad} failed" if bad else "") + f"; equity ${res['equity']:,.0f}")
 
 

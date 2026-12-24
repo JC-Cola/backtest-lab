@@ -1,9 +1,10 @@
 name: crypto_mom_paper
 # Crypto momentum (Study 28 sleeve cmom12) with real PAPER orders on the INTRADAY Alpaca paper account, next to the noise band
-# (FTMO lists BTCUSD / ETHUSD / SOLUSD, so both can run on one funded account). Daily just after the 00:00 UTC close, when the
+# (so both can run on one funded account; FTMO US lists only BTC). Daily just after the 00:00 UTC close, when the
 # noise band is flat. Idempotent: a re-run the same UTC day re-sends nothing already accepted. GitHub may delay or drop a
 # scheduled run; the next run catches up. Timer: Supabase pg_cron job bl-crypto-mom dispatches it at 00:15 UTC; the GitHub cron below
 # stays as a late backup (harmless: a second run the same day re-sends nothing).
+# Kill switch (agent_memory/noise_risk.json, shared with intraday.yml): while killed all coins are exited; re-arm via intraday.yml.
 on:
   workflow_dispatch:
     inputs:
@@ -51,9 +52,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          test -f agent_memory/crypto_mom_paper.json || exit 0
-          git add -- agent_memory/crypto_mom_paper.json
-          [ -e agent_memory/ftmo_targets.json ] && git add -- agent_memory/ftmo_targets.json
+          for f in agent_memory/crypto_mom_paper.json agent_memory/noise_risk.json agent_memory/ftmo_targets.json; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
           git diff --cached --quiet && exit 0
           git commit -q -m "Crypto momentum paper $(date -u +%F)"
           for i in 1 2 3; do

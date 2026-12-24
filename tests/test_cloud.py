@@ -91,10 +91,18 @@ class FakeTrading:
     def get_account(self):
         return self._A()
 
-    def get_order_by_id(self, oid):  # entry orders fill at once in the fake
-        class _O:
-            status = "OrderStatus.FILLED"
-        return _O()
+    held, open = {}, []  # account positions; orders fill at once in the fake (see the submit patch in `fake`)
+
+    def get_orders(self, req):
+        return [o for o in self.open if o.symbol in req.symbols]
+
+    def cancel_order_by_id(self, oid):
+        self.open = [o for o in self.open if o.id != oid]
+
+    def get_all_positions(self):
+        class P:
+            def __init__(s, sym, q): s.symbol, s.qty = sym, str(q)
+        return [P(s, q) for s, q in self.held.items() if q]
 
 
 @pytest.fixture
@@ -102,7 +110,13 @@ def fake(tmp_path, monkeypatch):
     sent = []
     monkeypatch.setattr(ln, "state_path", lambda sym: tmp_path / f"s_{sym}.json")
     monkeypatch.setattr(ln, "LOG", tmp_path / "noise_live.csv")
-    monkeypatch.setattr(ln, "submit", lambda tr, qty, tif, sym: sent.append((sym, qty, tif)) or f"id{len(sent)}")
+    monkeypatch.setattr(ln, "alert", lambda text: None)
+
+    def submit(tr, qty, tif, sym):
+        sent.append((sym, qty, tif))
+        tr.held = {**tr.held, sym: tr.held.get(sym, 0) + qty}
+        return f"id{len(sent)}"
+    monkeypatch.setattr(ln, "submit", submit)
     idx = pd.date_range("2026-11-03 09:30", periods=90, freq="min", tz=NY)
     px = np.linspace(100, 110, 90)
     bars = pd.DataFrame({"open": px, "high": px, "low": px, "close": px, "volume": 1000.0}, index=idx)
@@ -120,12 +134,14 @@ def test_last_check_sends_no_close_order(fake):
 
 def test_flatten_market_executor_and_no_double_close(fake):
     ln.save_state("SPY", st(["15:00"], qty=9))
-    ln.act_flatten(FakeTrading(), at(15, 56), "SPY", 9)
+    tr = FakeTrading()
+    tr.held = {"SPY": 9}
+    ln.act_flatten(tr, at(15, 56), "SPY")
     assert fake == [("SPY", -9, "day")]
     s = ln.load_state(DAY, "SPY")
     assert s["qty"] == 0 and s["moc"] is True
     assert plan(at(15, 57), {"SPY": s}, {"SPY": 0}) == []
-    ln.act_flatten(FakeTrading(), at(15, 57), "SPY", 9)  # repeat run: moc is set, nothing sent
+    ln.act_flatten(tr, at(15, 57), "SPY")  # repeat run: moc is set, nothing sent
     assert fake == [("SPY", -9, "day")]
 
 
@@ -133,7 +149,9 @@ def test_held_with_zero_state_flattens_held(fake):
     ln.save_state("QQQ", st(["15:00"], qty=0))
     acts = plan(at(15, 56), {"QQQ": ln.load_state(DAY, "QQQ")}, {"QQQ": -19})
     for x in acts:
-        ln.act_flatten(FakeTrading(), at(15, 56), x["sym"], x["qty"])
+        tr = FakeTrading()
+        tr.held = {"QQQ": -19}
+        ln.act_flatten(tr, at(15, 56), x["sym"])
     assert fake == [("QQQ", 19, "day")] and ln.load_state(DAY, "QQQ")["moc"] is True
 
 

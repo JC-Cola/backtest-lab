@@ -27,21 +27,22 @@ import os
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import numpy as np
+
+import noise_orders
+from noise_data import LOOKBACK, NY, history_bands, pd_ffill, today_bars
+from noise_orders import wait_for_fills
+from noise_risk import DAILY_STOP, KILL_DD, START_EQUITY, kill_fields, kill_text, peak_from, risk_action, unreadable
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG = ROOT / "agent_memory" / "noise_live.csv"
 SNAPSHOT = ROOT / "agent_memory" / "alpaca_intraday.json"
-NY = ZoneInfo("America/New_York")
-SYMBOLS, LOOKBACK = ["SPY", "QQQ"], 14
+SYMBOLS = ["SPY", "QQQ"]
 CHECKS = [(10, 0), (11, 0), (12, 0), (13, 0), (14, 0), (15, 0)]
 FLATTEN = (15, 55)  # plain market order for the close; the cloud run at ~15:56 acts on this point
 RISK = ROOT / "agent_memory" / "noise_risk.json"
-START_EQUITY = 25000.0
-DAILY_STOP = 0.03   # flatten and stop for the day when equity is this far below the previous close's equity
-KILL_DD = 0.12      # flatten and stop until --rearm when equity is this far below the account's peak equity
+FLAT_TIMEOUT = 15   # s; settle wait in the close-out path (worst case about 50 s per symbol, so 16:00 is not missed)
 FIELDS = ["time_ny", "symbol", "event", "price", "vwap", "upper", "lower", "decision", "qty_before", "qty_after", "order_id", "note"]
 
 
@@ -52,50 +53,6 @@ def clients():
     if not (k and s):
         raise SystemExit("ALPACA_INTRADAY_API_KEY / ALPACA_INTRADAY_SECRET_KEY not set (the intraday account's keys)")
     return TradingClient(k, s, paper=True), StockHistoricalDataClient(k, s)
-
-
-def history_bands(data_client, today, sym):
-    """sigma per minute from the last LOOKBACK complete sessions (full-market SIP, older than today)."""
-    from alpaca.data.enums import Adjustment, DataFeed
-    from alpaca.data.requests import StockBarsRequest
-    from alpaca.data.timeframe import TimeFrame
-    start = datetime.combine(today - timedelta(days=LOOKBACK * 2 + 10), datetime.min.time(), NY)
-    end = datetime.combine(today, datetime.min.time(), NY)
-    df = data_client.get_stock_bars(StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame.Minute, start=start,
-                                                     end=end, feed=DataFeed.SIP, adjustment=Adjustment.ALL)).df.droplevel(0)
-    df.index = df.index.tz_convert(NY)
-    t = df.index.hour * 60 + df.index.minute
-    df = df[(t >= 570) & (t < 960)]
-    days = sorted(set(df.index.date))[-LOOKBACK:]
-    moves, prev_close = [], None
-    for d in days:
-        x = df[df.index.date == d]
-        o = x.open.iloc[0]
-        m = ((x.index.hour * 60 + x.index.minute) - 570).values
-        row = np.full(390, np.nan)
-        row[m] = np.abs(x.close.values / o - 1)
-        moves.append(pd_ffill(row))
-        prev_close = x.close.iloc[-1]
-    return np.nanmean(np.array(moves), axis=0), prev_close, days[-1]
-
-
-def pd_ffill(a):
-    out = a.copy()
-    for i in range(1, len(out)):
-        if np.isnan(out[i]):
-            out[i] = out[i - 1]
-    return out
-
-
-def today_bars(data_client, now, sym):
-    from alpaca.data.enums import DataFeed
-    from alpaca.data.requests import StockBarsRequest
-    from alpaca.data.timeframe import TimeFrame
-    start = now.replace(hour=9, minute=30, second=0, microsecond=0)
-    df = data_client.get_stock_bars(StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame.Minute, start=start,
-                                                     end=now, feed=DataFeed.IEX)).df.droplevel(0)
-    df.index = df.index.tz_convert(NY)
-    return df[df.index < now.replace(second=0, microsecond=0)]  # completed bars only
 
 
 def state_path(sym):
@@ -122,7 +79,8 @@ def plan_once(now, pts, states, held):
     """Pure decision for one --once run: a list of actions {sym, kind, point[, qty]}.
     kind: safety (close a position left from an earlier day), check (act on a check point), flatten_market (close the
     day's position with a plain market order at the flatten point, before 16:00), mismatch (account and state disagree:
-    only logged, never traded). A check point is acted on once: the latest past point, only if not already in `done`.
+    only logged here; the state records what was last confirmed or sent, so every order is sized from the account's real
+    settled position, see settled_qty). A check point is acted on once: the latest past point, only if not already in `done`.
     State key `moc` means "closed for the day" (kept for compatibility with existing state files)."""
     past = [p for p in pts if p <= now]
     close = now.replace(hour=16, minute=0, second=0, microsecond=0)
@@ -182,36 +140,73 @@ def act_check(trading, data_client, now, fraction, sym, point=None):
     st = load_state(today, sym)
     equity = float(trading.get_account().equity)
     target = side * math.floor(equity * fraction / p)
-    delta = target - st["qty"]
+    held = settled_qty(trading, sym)  # raises before `done` is written, so the :31 run retries an unresolved symbol
+    if held != st["qty"]:
+        act_mismatch(now, sym, held, st["qty"], "the account's real position was used")
+    delta = target - held
     oid = submit(trading, delta, "day", sym) if delta else ""
     stamp = now.strftime("%Y-%m-%d %H:%M:%S")
     log({"time_ny": stamp, "symbol": sym, "event": "check", "price": round(p, 2), "vwap": round(vwap, 2),
          "upper": round(up, 2), "lower": round(dn, 2), "decision": {1: "long", -1: "short", 0: "flat"}[side],
-         "qty_before": st["qty"], "qty_after": target, "order_id": oid,
+         "qty_before": held, "qty_after": target, "order_id": oid,
          "note": f"bands from {LOOKBACK} sessions to {last_day}; prev close {prev_close:.2f}; open {o:.2f} (IEX)"})
     st["qty"] = target
     st["done"] = sorted(set(st["done"]) | {point or f"{now:%H:%M}"})
+    save_state(sym, st)  # first: nothing in the confirmation below may lose the check point
+    if delta:
+        try:
+            st["qty"] = settled_qty(trading, sym)
+            save_state(sym, st)
+            if st["qty"] != target:
+                not_filled(stamp, sym, target, st["qty"], f"wanted {target}, account holds {st['qty']}")
+        except Exception as e:
+            not_filled(stamp, sym, target, "", f"could not confirm the order: {e}")
+
+
+def not_filled(stamp, sym, want, got, why):
+    log({"time_ny": stamp, "symbol": sym, "event": "order not filled", "qty_before": want, "qty_after": got, "order_id": "", "note": why})
+    alert(f"\u26A0\uFE0F Intraday {sym}: order not filled ({why}).")
+
+
+def act_flatten(trading, now, sym):
+    """Close what the account really holds with a plain market (DAY) order. moc (closed for the day) is set only once the
+    account is flat; otherwise a later run before 16:00 retries. Open orders are resolved first: never a second close."""
+    st = load_state(now.date(), sym)
+    stamp = now.strftime("%Y-%m-%d %H:%M:%S")
+    row = {"time_ny": stamp, "symbol": sym, "event": "flatten at close", "qty_before": 0, "qty_after": 0}
+    if st["moc"]:
+        log(row | {"note": "already flat"})
+        return
+    try:
+        held = settled_qty(trading, sym, FLAT_TIMEOUT)
+    except Exception as e:
+        not_filled(stamp, sym, 0, st["qty"], f"close not sent: {e}")
+        raise
+    if not held:
+        log(row | {"note": "already flat"})
+    else:
+        oid = submit(trading, -held, "day", sym)
+        st["qty"] = held
+        save_state(sym, st)  # not closed until confirmed
+        log(row | {"qty_before": held, "order_id": oid, "note": "plain market order"})
+        try:  # wait only: a close still working is left in place (the next run resolves it before sending anything)
+            clear = noise_orders.wait_clear(trading, sym, FLAT_TIMEOUT + 5)
+            left = held_qty(trading).get(sym, 0)
+        except Exception as e:
+            print(f"{sym} close confirmation failed: {e}", flush=True)
+            clear, left = False, held
+        if left or not clear:
+            st["qty"] = left
+            save_state(sym, st)
+            not_filled(stamp, sym, 0, left, f"close not confirmed, account holds {left}")
+            return
+    st["qty"], st["moc"] = 0, True  # moc = closed for the day: a repeat run must not close twice
     save_state(sym, st)
 
 
-def act_flatten(trading, now, sym, qty=None):
-    """Close the day's position with a plain market (DAY) order. qty = shares held (default: the state's qty)."""
-    st = load_state(now.date(), sym)
-    stamp = now.strftime("%Y-%m-%d %H:%M:%S")
-    qty = st["qty"] if qty is None else qty
-    if qty and not st["moc"]:
-        oid = submit(trading, -qty, "day", sym)
-        log({"time_ny": stamp, "symbol": sym, "event": "flatten at close", "qty_before": qty, "qty_after": 0, "order_id": oid,
-             "note": "plain market order"})
-        st["qty"], st["moc"] = 0, True  # moc = closed for the day: a repeat run must not close twice
-        save_state(sym, st)
-    else:
-        log({"time_ny": stamp, "symbol": sym, "event": "flatten at close", "qty_before": 0, "qty_after": 0, "note": "already flat"})
-
-
-def act_mismatch(now, sym, held, state):
+def act_mismatch(now, sym, held, state, then="no trade"):
     log({"time_ny": now.strftime("%Y-%m-%d %H:%M:%S"), "symbol": sym, "event": "position mismatch", "qty_before": state,
-         "qty_after": held, "note": f"account holds {held}, state says {state}; no trade"})
+         "qty_after": held, "note": f"account holds {held}, state says {state}; {then}"})
 
 
 def held_qty(trading):
@@ -229,9 +224,15 @@ def cancel_open(trading, sym):
              "order_id": str(o.id), "note": "cancelled before a market close"})
 
 
+def settled_qty(trading, sym, timeout=30, every=2):
+    """The account's real whole-share position in `sym` once no order for it is open (see noise_orders.settle)."""
+    noise_orders.settle(trading, sym, cancel_open, timeout, every)
+    return held_qty(trading).get(sym, 0)
+
+
 def act_safety(trading, now, sym, qty):
     cancel_open(trading, sym)
-    held = held_qty(trading).get(sym, 0)  # a resting order may have filled meanwhile
+    held = settled_qty(trading, sym)  # a resting order may have filled meanwhile
     if not held:
         log({"time_ny": now.strftime("%Y-%m-%d %H:%M:%S"), "symbol": sym, "event": "safety flatten (left over from an earlier day)",
              "qty_before": qty, "qty_after": 0, "note": "already closed by its resting order"})
@@ -245,25 +246,7 @@ def act_safety(trading, now, sym, qty):
          "qty_before": qty, "qty_after": 0, "note": "market order"})
 
 
-# ---------- emergency loss limits (daily stop, drawdown kill switch) ----------
-def risk_action(equity, last_equity, peak, state, today):
-    """Pure risk decision: "ok" | "daily_stop" | "kill" | "halted" | "killed".
-    killed (persisted flag) and kill (equity <= peak x (1 - KILL_DD)) outrank everything; halted = a daily stop already
-    fired on `today` (state["date"]); daily_stop = equity <= last_equity x (1 - DAILY_STOP). A missing, zero or negative
-    equity / last_equity / peak disables the threshold that needs it (no false stop); persisted flags still apply."""
-    state = state or {}
-    pos = lambda x: isinstance(x, (int, float)) and math.isfinite(x) and x > 0
-    if state.get("killed"):
-        return "killed"
-    if pos(equity) and pos(peak) and equity <= peak * (1 - KILL_DD) + 1e-9:
-        return "kill"
-    if state.get("halted_day") and state.get("date") == str(today):
-        return "halted"
-    if pos(equity) and pos(last_equity) and equity <= last_equity * (1 - DAILY_STOP) + 1e-9:
-        return "daily_stop"
-    return "ok"
-
-
+# ---------- emergency loss limits (daily stop, drawdown kill switch; pure part in noise_risk.py) ----------
 def load_risk():
     try:
         r = json.loads(RISK.read_text())
@@ -272,21 +255,15 @@ def load_risk():
         return {}
 
 
+risk_unreadable = lambda: unreadable(RISK)
+
+
 def save_risk(r):
     RISK.write_text(json.dumps(r, indent=1, sort_keys=True))
 
 
 def initial_peak(equity):
-    """max(start equity, current equity, highest equity in the account snapshot's calendar/history if present)."""
-    vals = [START_EQUITY, equity or 0]
-    try:
-        d = json.loads(SNAPSHOT.read_text())
-        vals += [c.get("equity") for c in d.get("calendar") or [] if isinstance(c, dict)]
-        for series in (d.get("history") or {}).values():
-            vals += [pt[1] for pt in series if isinstance(pt, (list, tuple)) and len(pt) > 1]
-    except (OSError, ValueError, AttributeError):
-        pass
-    return max(v for v in vals if isinstance(v, (int, float)) and math.isfinite(v))
+    return peak_from(equity, SNAPSHOT)
 
 
 def alert(text):
@@ -299,7 +276,8 @@ def alert(text):
 
 def risk_flatten(trading, now, why):
     """Cancel open orders and close what the account really holds, per symbol. Returns the symbols that failed.
-    If an open order cannot be cancelled (already filling) the symbol is skipped this run: never risk a second close."""
+    If an open order cannot be cancelled (already filling) the symbol is skipped this run: never risk a second close.
+    A symbol not confirmed flat keeps moc False and counts as failed (the next run tries again)."""
     failed = []
     stamp = now.strftime("%Y-%m-%d %H:%M:%S")
     for sym in SYMBOLS:
@@ -314,6 +292,7 @@ def risk_flatten(trading, now, why):
                 except Exception as e:
                     in_flight = True
                     print(f"{sym} cancel {o.id} failed: {e}", flush=True)
+            in_flight = in_flight or not noise_orders.wait_clear(trading, sym, 10)  # a cancel takes a moment to apply
             held = held_qty(trading).get(sym, 0)
             if in_flight:
                 log({"time_ny": stamp, "symbol": sym, "event": "risk flatten", "qty_before": held, "note": "order in flight; retry next run"})
@@ -321,8 +300,16 @@ def risk_flatten(trading, now, why):
             oid = submit(trading, -held, "day", sym) if held else ""
             log({"time_ny": stamp, "symbol": sym, "event": "risk flatten", "qty_before": held, "qty_after": 0, "order_id": oid,
                  "note": f"{why}; market order" if held else f"{why}; already flat"})
+            left = 0
+            if held:
+                clear = noise_orders.wait_clear(trading, sym, FLAT_TIMEOUT)
+                left = held_qty(trading).get(sym, 0)
+                if left or not clear:
+                    failed.append(sym)
+                    log({"time_ny": stamp, "symbol": sym, "event": "order not filled", "qty_before": held, "qty_after": left,
+                         "note": f"{why}; not confirmed flat, retry next run"})
             st = load_state(now.date(), sym)
-            st["qty"], st["moc"] = 0, True
+            st["qty"], st["moc"] = left, sym not in failed
             save_state(sym, st)
         except Exception as e:
             print(f"{sym} risk flatten failed: {e}", flush=True)
@@ -330,10 +317,19 @@ def risk_flatten(trading, now, why):
     return failed
 
 
+def close_crypto(trading, stamp):
+    """The crypto momentum book shares this account. Only the KILL switch closes it: the 3% daily stop deliberately leaves
+    crypto alone (the FTMO study modelled it that way)."""
+    return noise_orders.close_crypto(trading, lambda sym, event, **row: log({"time_ny": stamp, "symbol": sym, "event": event, **row}))
+
+
 def risk_step(trading, now, pts):
     """Run before planning. Returns (proceed, failed): proceed False = no checks/entries this run (positions are
     flattened here if the limits fired or leftovers exist)."""
     today = now.date()
+    if risk_unreadable():  # it may hold the killed flag: no entries, leave the file alone; the failed run sends an alert
+        failed = risk_flatten(trading, now, "risk file unreadable") if held_qty(trading) else []
+        return False, failed + ["noise_risk.json unreadable (fix it or run with rearm)"]
     rs = load_risk()
     try:
         acct = trading.get_account()
@@ -354,24 +350,28 @@ def risk_step(trading, now, pts):
         kill = act == "kill"
         why = "kill switch" if kill else "daily loss stop"
         failed = risk_flatten(trading, now, why)
+        if kill:
+            failed += close_crypto(trading, stamp)
         ref = rs["peak"] if kill else last
         pct = (equity / ref - 1) * 100
         base = {"time": stamp, "equity": round(equity, 2)}
         if kill:
-            rs.update(killed=True, kill_time=stamp, kill_equity=round(equity, 2), kill_peak=round(rs["peak"], 2))
+            rs.update(kill_fields(stamp, equity, rs["peak"]))
         else:
             past = [p for p in pts if p <= now]
             rs.update(halt_logged=f"{past[-1]:%H:%M}" if past else "", date=str(today), halted_day=True, reason=why, last_equity=round(last, 2), **base)
         save_risk(rs)  # before the alert: a crash must not make the next run alert again
         log({"time_ny": stamp, "symbol": ",".join(SYMBOLS), "event": why, "note": f"equity {equity:.2f} vs {'peak' if kill else 'last equity'} {ref:.2f} ({pct:+.1f}%)"})
         if kill:
-            alert(f"\U0001F6D1 Intraday KILL SWITCH: \u2212{abs(pct):.1f}% from peak (${equity:,.0f} vs peak ${ref:,.0f}). Trading stopped until restarted.")
+            alert(kill_text(equity, ref))
         else:
             alert(f"\U0001F6D1 Intraday daily loss stop: \u2212{abs(pct):.1f}% today (${equity:,.0f} vs ${last:,.0f}). Positions closed; trading resumes tomorrow.")
         return False, failed
     if act in ("halted", "killed"):
         if held_qty(trading):  # positions must never be stranded, whatever the state
             failed = risk_flatten(trading, now, "leftover position while " + ("halted" if act == "halted" else "killed"))
+        if act == "killed":
+            failed += close_crypto(trading, stamp)
         if act == "halted":
             past = [p for p in pts if p <= now]
             label = f"{past[-1]:%H:%M}" if past else ""
@@ -391,25 +391,6 @@ def rearm(trading, now):
     rs["peak"] = equity
     save_risk(rs)
     log({"time_ny": now.strftime("%Y-%m-%d %H:%M:%S"), "event": "rearm", "note": f"kill switch cleared; peak reset to {equity:.2f}"})
-
-
-def wait_for_fills(trading, timeout=90, every=5):
-    """After the closing orders: wait (at most `timeout` s) until no SPY/QQQ order is still open, so the page snapshot
-    shows the account flat instead of the closes as 'new'. Read-only; never raises (the snapshot is taken either way)."""
-    from alpaca.trading.enums import QueryOrderStatus
-    from alpaca.trading.requests import GetOrdersRequest
-    end = time.time() + timeout
-    while True:
-        try:
-            if not [o for o in trading.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN)) if o.symbol in SYMBOLS]:
-                return True
-        except Exception as e:
-            print(f"fill wait failed: {e}", flush=True)
-            return False
-        if time.time() >= end:
-            print("closing orders still open after the wait; snapshot taken anyway", flush=True)
-            return False
-        time.sleep(every)
 
 
 def snapshot(trading):
@@ -456,8 +437,11 @@ def main():
         states = {sym: load_state(now.date(), sym) for sym in SYMBOLS}
         held = held_qty(trading)
         acts = plan_once(now, pts, states, held)
+        checking = {act["sym"] for act in acts if act["kind"] == "check"}  # act_check logs its own mismatch
         for act in acts:
             sym = act["sym"]
+            if act["kind"] == "mismatch" and sym in checking:
+                continue
             try:  # one symbol failing must not stop the other one
                 if act["kind"] == "safety":
                     act_safety(trading, now, sym, held[sym])
@@ -466,7 +450,7 @@ def main():
                 elif act["kind"] == "mismatch":
                     act_mismatch(now, sym, act["held"], act["state"])
                 else:
-                    act_flatten(trading, now, sym, act["qty"])
+                    act_flatten(trading, now, sym)
             except Exception as e:
                 print(f"{sym} {act['kind']} failed: {e}", flush=True)
                 failed.append(sym)
@@ -496,13 +480,19 @@ def main():
         if i == len(pts) - 1:  # same rule as --once: close what the account really holds, market order, before 16:00
             states = {sym: load_state(now.date(), sym) for sym in SYMBOLS}
             for act in plan_once(now, pts, states, held_qty(trading)):
-                if act["kind"] == "flatten_market":
-                    act_flatten(trading, now, act["sym"], act["qty"])
-                elif act["kind"] == "mismatch":
-                    act_mismatch(now, act["sym"], act["held"], act["state"])
+                try:
+                    if act["kind"] == "flatten_market":
+                        act_flatten(trading, now, act["sym"])
+                    elif act["kind"] == "mismatch":
+                        act_mismatch(now, act["sym"], act["held"], act["state"])
+                except Exception as e:
+                    print(f"{act['sym']} {act['kind']} failed: {e}", flush=True)
         else:
             for sym in SYMBOLS:
-                act_check(trading, data_client, now, a.fraction, sym, f"{p:%H:%M}")
+                try:
+                    act_check(trading, data_client, now, a.fraction, sym, f"{p:%H:%M}")
+                except Exception as e:
+                    print(f"{sym} check failed: {e}", flush=True)
 
 
 if __name__ == "__main__":

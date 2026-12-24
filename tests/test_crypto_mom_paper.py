@@ -7,6 +7,14 @@ import pytest
 import crypto_mom_paper as C
 
 
+@pytest.fixture(autouse=True)
+def risk_files(tmp_path, monkeypatch):
+    """run() reads and writes the shared risk file: never the real one."""
+    monkeypatch.setattr(C.L, "RISK", tmp_path / "noise_risk.json")
+    monkeypatch.setattr(C.L, "SNAPSHOT", tmp_path / "snap.json")
+    monkeypatch.setattr(C.L, "alert", lambda text: None)
+
+
 def hourly_series(daily, start=datetime(2026, 9, 1, tzinfo=timezone.utc)):
     """One bar per hour; every hour of day i closes at daily[i]."""
     return [(start + timedelta(days=i, hours=h), px) for i, px in enumerate(daily) for h in range(24)]
