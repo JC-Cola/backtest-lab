@@ -89,7 +89,7 @@ def test_main_reads_real_alpaca_objects(tmp_path):
 def test_dry_run_writes_nothing(tmp_path, capsys):
     path = tmp_path / "t.json"
     assert M.main(["--dry-run"], alpaca_factory=lambda: alpaca(("SPY", 12_500, "long")), targets_path=path, now=NOW) == 0
-    assert not path.exists() and "US500.sim +0.500 (x3 = +1.500)" in capsys.readouterr().out
+    assert not path.exists() and "US500.sim +0.500 (x1.5 = +0.750)" in capsys.readouterr().out
 
 
 def test_failures_publish_nothing_and_keep_previous(tmp_path):
@@ -106,7 +106,7 @@ def test_failures_publish_nothing_and_keep_previous(tmp_path):
 
 
 def test_shipped_config():
-    assert CFG["size_L"] == 3 and CFG["no_trade_band"] == 0.02
+    assert CFG["size_L"] == 1.5 and CFG["no_trade_band"] == 0.02
     assert CFG["instruments"] == M.DEFAULT_MAP
     assert CFG["guard"]["daily_guard_pct_of_initial"] == 4.0 and CFG["guard"]["overall_guard_pct_of_initial"] == 9.0
     assert "PROPOSED" in CFG["guard"]["_status"]

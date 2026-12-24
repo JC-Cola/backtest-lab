@@ -63,7 +63,7 @@ def load_config(path=CONFIG):
     except FileNotFoundError:
         cfg = {}
     cfg.setdefault("instruments", dict(DEFAULT_MAP))
-    cfg.setdefault("size_L", 3)
+    cfg.setdefault("size_L", 1.5)
     cfg.setdefault("no_trade_band", 0.02)
     return cfg
 

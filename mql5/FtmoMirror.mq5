@@ -42,7 +42,7 @@
 #include <Trade\Trade.mqh>
 
 input string TargetsURL        = "https://raw.githubusercontent.com/JC-Cola/backtest-lab/main/agent_memory/ftmo_targets.json";
-input double SizeL             = 3.0;      // book size L (Study 35)
+input double SizeL             = 1.5;      // book size L (Study 38; was 3)
 input double NoTradeBand       = 0.02;     // skip a resize smaller than this share of equity
 input double DailyGuardPct     = 4.0;      // PROPOSED: % of InitialBalance below the day start balance
 input double OverallGuardPct   = 9.0;      // PROPOSED: stop at InitialBalance x (1 - this/100)
