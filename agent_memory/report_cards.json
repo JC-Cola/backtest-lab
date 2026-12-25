@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T21:47:26Z",
+ "generated": "2026-12-25T21:47:10Z",
  "benchmark": "SPY",
  "min_days": 5,
  "accounts": {
@@ -25,53 +25,63 @@
   },
   "qlib": {
    "name": "qlib",
-   "days": 27,
+   "days": 28,
    "start": "2026-11-16",
-   "end": "2026-12-23",
+   "end": "2026-12-24",
    "ok": true,
    "note": "",
    "metrics": {
-    "cagr": 0.11865429799575411,
-    "sharpe": 0.4779000066378668,
-    "sortino": 0.7622024550260346,
+    "cagr": 0.16070424287037977,
+    "sharpe": 0.5803554361344193,
+    "sortino": 0.92542477442043,
     "max_dd": -0.1010743999999999,
-    "win_days": 0.4074074074074074,
+    "win_days": 0.42857142857142855,
     "best_day": 0.06695237069675164,
     "worst_day": -0.05505918405018129,
-    "vol": 0.37629470009086224,
-    "beta": 1.1708119923813984
+    "vol": 0.36944068957507425,
+    "beta": 1.1642498988559096
    },
    "tearsheet": "reports/cards/qlib.html"
   },
   "ta": {
    "name": "TradingAgents",
-   "days": 31,
+   "days": 32,
    "start": "2026-11-10",
-   "end": "2026-12-23",
+   "end": "2026-12-24",
    "ok": true,
    "note": "",
    "metrics": {
-    "cagr": 0.2619405213092687,
-    "sharpe": 0.8413169779095696,
-    "sortino": 1.3772470721549646,
+    "cagr": 0.27977520638230535,
+    "sharpe": 0.8914355579371,
+    "sortino": 1.4586543254650417,
     "max_dd": -0.0900174012495839,
-    "win_days": 0.4838709677419355,
+    "win_days": 0.5,
     "best_day": 0.06472795576737167,
     "worst_day": -0.04322804449660589,
-    "vol": 0.3441515099389126,
-    "beta": 1.0536292259283413
+    "vol": 0.33858347907302094,
+    "beta": 1.0462338637029427
    },
    "tearsheet": "reports/cards/ta.html"
   },
   "momentum": {
    "name": "News momentum-1d",
-   "days": 4,
+   "days": 5,
    "start": "2026-12-18",
-   "end": "2026-12-23",
-   "ok": false,
-   "note": "not enough history yet (4 days)",
-   "metrics": null,
-   "tearsheet": null
+   "end": "2026-12-24",
+   "ok": true,
+   "note": "",
+   "metrics": {
+    "cagr": 0.4543509855917014,
+    "sharpe": 4.285746778393326,
+    "sortino": 9.765853262907543,
+    "max_dd": -0.0054511407908223175,
+    "win_days": 0.6,
+    "best_day": 0.009896858609914405,
+    "worst_day": -0.0054511407908223175,
+    "vol": 0.0881853510692896,
+    "beta": 0.3386234931342252
+   },
+   "tearsheet": "reports/cards/momentum.html"
   },
   "qlib_bt": {
    "name": "qlib backtest",
@@ -89,7 +99,7 @@
     "best_day": 0.127948,
     "worst_day": -0.083851,
     "vol": 0.23976575714376924,
-    "beta": 1.2217187167838384
+    "beta": 1.2217188636156042
    },
    "tearsheet": "reports/cards/qlib_bt.html"
   }
