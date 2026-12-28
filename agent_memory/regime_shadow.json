@@ -1991,9 +1991,9 @@
  "kind": "regime-shadow",
  "go_live": "2026-12-17",
  "started": "2026-12-17",
- "asof": "2026-12-27",
+ "asof": "2026-12-28",
  "start_equity": 25000.0,
- "built": "2026-12-28T02:24:29+00:00",
+ "built": "2026-12-28T22:41:40+00:00",
  "execution": "decide on the close of bar t, fill at the open of bar t+1",
  "accounts": {
   "regime-etf": {
@@ -2014,17 +2014,17 @@
     "SPY": {
      "label": "nervous",
      "raw": "nervous",
-     "why": "nervous: vol at 88th percentile, ADX 24",
-     "asof": "2026-12-24"
+     "why": "nervous: vol at 87th percentile, ADX 23",
+     "asof": "2026-12-28"
     },
     "QQQ": {
      "label": "nervous",
      "raw": "nervous",
-     "why": "nervous: vol at 80th percentile, ADX 20",
-     "asof": "2026-12-24"
+     "why": "nervous: vol at 78th percentile, ADX 19",
+     "asof": "2026-12-28"
     }
    },
-   "regime_line": "SPY nervous: vol at 88th percentile, ADX 24 | QQQ nervous: vol at 80th percentile, ADX 20",
+   "regime_line": "SPY nervous: vol at 87th percentile, ADX 23 | QQQ nervous: vol at 78th percentile, ADX 19",
    "positions": [],
    "calendar": [
     {
@@ -2062,6 +2062,12 @@
      "pl": 0.0,
      "pct": 0.0,
      "equity": 25000.0
+    },
+    {
+     "date": "2026-12-28",
+     "pl": 0.0,
+     "pct": 0.0,
+     "equity": 25000.0
     }
    ],
    "history": {
@@ -2089,6 +2095,10 @@
      [
       1798146000,
       25000.0
+     ],
+     [
+      1798491600,
+      25000.0
      ]
     ],
     "1M": [
@@ -2114,6 +2124,10 @@
      ],
      [
       1798146000,
+      25000.0
+     ],
+     [
+      1798491600,
       25000.0
      ]
     ],
@@ -2141,15 +2155,19 @@
      [
       1798146000,
       25000.0
+     ],
+     [
+      1798491600,
+      25000.0
      ]
     ],
     "1D": [
      [
-      1798059600,
+      1798146000,
       25000.0
      ],
      [
-      1798146000,
+      1798491600,
       25000.0
      ]
     ]
@@ -2174,20 +2192,20 @@
    "reset_halt": false,
    "pending": {},
    "total_fees": 0.0,
-   "asof": "2026-12-24",
-   "generated": "2026-12-24T21:00:00+00:00",
+   "asof": "2026-12-28",
+   "generated": "2026-12-28T21:00:00+00:00",
    "_engine": {
     "cash": 25000.0,
     "peak": 25000.0,
     "prev_equity": 25000.0,
     "halted": false,
     "halt_reason": null,
-    "last_date": "2026-12-24",
+    "last_date": "2026-12-28",
     "pos": {},
     "pending": {},
     "last_px": {
-     "SPY": 740.23,
-     "QQQ": 680.84
+     "SPY": 738.58,
+     "QQQ": 678.67
     },
     "closed": [],
     "equity_hist": [
@@ -2214,22 +2232,26 @@
      [
       "2026-12-24",
       25000.0
+     ],
+     [
+      "2026-12-28",
+      25000.0
      ]
     ],
     "regime_days": {
      "SPY": {
       "free_fall": 5,
-      "nervous": 1
+      "nervous": 2
      },
      "QQQ": {
       "free_fall": 4,
-      "nervous": 2
+      "nervous": 3
      }
     },
     "fees": 0.0,
     "cost_mult": 1.0,
     "halted_days": 0,
-    "days": 6
+    "days": 7
    }
   },
   "regime-crypto": {
