@@ -2191,6 +2191,56 @@
    "rationale": "dropped off tonight's watchlist: position closed at the next open",
    "horizon": null,
    "source": "rotation"
+  },
+  {
+   "id": "2026-12-28|SPY",
+   "date": "2026-12-28",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current SPY exposure at existing levels without deploying fresh capital. Respect the high $11.39 ATR by maintaining a firm stop-loss below the 200-day SMA ($733.25) to mitigate sudden volatility risk while participating in the current technical uptrend.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-28|QQQ",
+   "date": "2026-12-28",
+   "symbol": "QQQ",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain a neutral position and avoid adding to exposure at this juncture. Use the current range between the 50-day SMA ($670.80) and 200-day SMA ($687.05) as a consolidation zone. Do not initiate new entries until a daily close above $687.05 signals a clear trend break or a pullback near the $670 level allows for better risk-adjusted accumulation.",
+   "horizon": "1-3 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-28|NVDA",
+   "date": "2026-12-28",
+   "symbol": "NVDA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate an Overweight position to capture valuation dislocation while respecting volatility. Deploy 2.5% of the portfolio as an initial tranche at current levels, reserving the remainder for potential strength above the 50-day SMA ($165.52). Set a wide stop-loss at $121.00 to account for high ATR and regulatory noise.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-28|GILD",
+   "date": "2026-12-28",
+   "symbol": "GILD",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
+  },
+  {
+   "id": "2026-12-28|SNPS",
+   "date": "2026-12-28",
+   "symbol": "SNPS",
+   "rating": "Exit",
+   "target": 0.0,
+   "rationale": "dropped off tonight's watchlist: position closed at the next open",
+   "horizon": null,
+   "source": "rotation"
   }
  ],
  "runs": [
@@ -2577,37 +2627,34 @@
    },
    "calls": 61,
    "seconds": 295
+  },
+  {
+   "date": "2026-12-28",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Hold",
+    "NVDA": "Overweight"
+   },
+   "calls": 55,
+   "seconds": 540
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-24"
+  "last_ok": "2026-12-28"
  },
  "shadow": {
-  "equity": 25795.52,
+  "equity": 25774.09,
   "positions": [
-   {
-    "symbol": "GILD",
-    "side": "long",
-    "qty": 15.8658,
-    "avg_price": 161.7974,
-    "price": 163.39,
-    "value": 2592.31,
-    "pl": 25.27,
-    "pl_pct": 0.00984,
-    "entry_date": "2026-12-23",
-    "rating": "Overweight",
-    "rationale": "Initiate a position using a staggered entry strategy to navigate technical headwinds. Deploy 50% of the target allocation at current levels (~$161) to capture valuation support, holding the remainder for a potential test of the 200-day moving average ($142.69). Limit total sizing to a standard 1.0x equity allocation to manage risks associated with high debt-to-equity ratios."
-   },
    {
     "symbol": "NVDA",
     "side": "long",
     "qty": 19.5908,
     "avg_price": 130.7161,
-    "price": 141.85,
-    "value": 2778.95,
-    "pl": 218.12,
-    "pl_pct": 0.08518,
+    "price": 141.855,
+    "value": 2779.05,
+    "pl": 218.22,
+    "pl_pct": 0.08521,
     "entry_date": "2026-12-08",
     "rating": "Overweight",
     "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -2617,36 +2664,23 @@
     "side": "short",
     "qty": -3.9464,
     "avg_price": 633.6632,
-    "price": 680.77,
-    "value": -2686.59,
-    "pl": -185.9,
-    "pl_pct": -0.07434,
+    "price": 678.66,
+    "value": -2678.26,
+    "pl": -177.58,
+    "pl_pct": -0.07101,
     "entry_date": "2026-12-11",
     "rating": "Underweight",
     "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
-   },
-   {
-    "symbol": "SNPS",
-    "side": "long",
-    "qty": 6.1114,
-    "avg_price": 420.044,
-    "price": 425.39,
-    "value": 2599.73,
-    "pl": 32.67,
-    "pl_pct": 0.01273,
-    "entry_date": "2026-12-23",
-    "rating": "Overweight",
-    "rationale": "Initiate an Overweight position in SNPS with a 0.5% to 1.0% portfolio allocation. Mitigate high ATR volatility ($21.88) by scaling in; purchase one-third of the target allocation at current levels to capture fundamental value, while laddering limit orders toward the $390 support level to average down against potential technical slippage."
    },
    {
     "symbol": "SPY",
     "side": "long",
     "qty": 3.4922,
     "avg_price": 736.8123,
-    "price": 740.08,
-    "value": 2584.51,
-    "pl": 11.41,
-    "pl_pct": 0.00443,
+    "price": 738.63,
+    "value": 2579.44,
+    "pl": 6.35,
+    "pl_pct": 0.00247,
     "entry_date": "2026-12-24",
     "rating": "Overweight",
     "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -2654,32 +2688,20 @@
   ],
   "pending": [
    {
-    "symbol": "F",
-    "signal_date": "2026-12-24",
-    "rating": "Exit",
-    "target": 0.0
-   },
-   {
-    "symbol": "FOX",
-    "signal_date": "2026-12-24",
-    "rating": "Exit",
-    "target": 0.0
-   },
-   {
     "symbol": "GILD",
-    "signal_date": "2026-12-24",
+    "signal_date": "2026-12-28",
     "rating": "Exit",
     "target": 0.0
    },
    {
     "symbol": "NVDA",
-    "signal_date": "2026-12-24",
+    "signal_date": "2026-12-28",
     "rating": "Overweight",
     "target": 0.1
    },
    {
     "symbol": "SNPS",
-    "signal_date": "2026-12-24",
+    "signal_date": "2026-12-28",
     "rating": "Exit",
     "target": 0.0
    }
@@ -3614,6 +3636,36 @@
     "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility.",
     "exit_reason": "re-decided",
     "exit_rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
+   },
+   {
+    "symbol": "GILD",
+    "side": "long",
+    "qty": 15.8658,
+    "entry_date": "2026-12-23",
+    "entry_px": 161.7974,
+    "exit_date": "2026-12-28",
+    "exit_px": 163.2873,
+    "pnl": 23.12,
+    "pnl_pct": 0.901,
+    "rating": "Overweight",
+    "rationale": "Initiate a position using a staggered entry strategy to navigate technical headwinds. Deploy 50% of the target allocation at current levels (~$161) to capture valuation support, holding the remainder for a potential test of the 200-day moving average ($142.69). Limit total sizing to a standard 1.0x equity allocation to manage risks associated with high debt-to-equity ratios.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+   },
+   {
+    "symbol": "SNPS",
+    "side": "long",
+    "qty": 6.1114,
+    "entry_date": "2026-12-23",
+    "entry_px": 420.044,
+    "exit_date": "2026-12-28",
+    "exit_px": 421.6856,
+    "pnl": 9.52,
+    "pnl_pct": 0.371,
+    "rating": "Overweight",
+    "rationale": "Initiate an Overweight position in SNPS with a 0.5% to 1.0% portfolio allocation. Mitigate high ATR volatility ($21.88) by scaling in; purchase one-third of the target allocation at current levels to capture fundamental value, while laddering limit orders toward the $390 support level to average down against potential technical slippage.",
+    "exit_reason": "exit",
+    "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
    }
   ],
   "calendar": [
@@ -3808,16 +3860,22 @@
     "pl": 69.69,
     "pct": 0.271,
     "equity": 25795.52
+   },
+   {
+    "date": "2026-12-28",
+    "pl": -21.42,
+    "pct": -0.083,
+    "equity": 25774.09
    }
   ],
   "stats": {
-   "total_pct": 3.182,
+   "total_pct": 3.096,
    "max_dd_pct": -9.002,
-   "sharpe": 0.891,
-   "trades": 62,
-   "win_rate": 0.403,
-   "days": 32,
-   "equity": 25795.52
+   "sharpe": 0.859,
+   "trades": 64,
+   "win_rate": 0.422,
+   "days": 33,
+   "equity": 25774.09
   }
  },
  "orders_log": [
@@ -4545,34 +4603,21 @@
    "status": "accepted"
   }
  ],
- "generated": "2026-12-24T22:36:31+00:00",
+ "generated": "2026-12-28T22:40:33+00:00",
  "start_equity": 25000.0,
- "equity": 25795.52,
- "cash": 17926.6,
+ "equity": 25774.09,
+ "cash": 23093.86,
  "last_equity": 23118.33,
  "positions": [
-  {
-   "symbol": "GILD",
-   "side": "long",
-   "qty": 15.8658,
-   "avg_price": 161.7974,
-   "price": 163.39,
-   "value": 2592.31,
-   "pl": 25.27,
-   "pl_pct": 0.00984,
-   "entry_date": "2026-12-23",
-   "rating": "Overweight",
-   "rationale": "Initiate a position using a staggered entry strategy to navigate technical headwinds. Deploy 50% of the target allocation at current levels (~$161) to capture valuation support, holding the remainder for a potential test of the 200-day moving average ($142.69). Limit total sizing to a standard 1.0x equity allocation to manage risks associated with high debt-to-equity ratios."
-  },
   {
    "symbol": "NVDA",
    "side": "long",
    "qty": 19.5908,
    "avg_price": 130.7161,
-   "price": 141.85,
-   "value": 2778.95,
-   "pl": 218.12,
-   "pl_pct": 0.08518,
+   "price": 141.855,
+   "value": 2779.05,
+   "pl": 218.22,
+   "pl_pct": 0.08521,
    "entry_date": "2026-12-08",
    "rating": "Overweight",
    "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -4582,36 +4627,23 @@
    "side": "short",
    "qty": -3.9464,
    "avg_price": 633.6632,
-   "price": 680.77,
-   "value": -2686.59,
-   "pl": -185.9,
-   "pl_pct": -0.07434,
+   "price": 678.66,
+   "value": -2678.26,
+   "pl": -177.58,
+   "pl_pct": -0.07101,
    "entry_date": "2026-12-11",
    "rating": "Underweight",
    "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
-  },
-  {
-   "symbol": "SNPS",
-   "side": "long",
-   "qty": 6.1114,
-   "avg_price": 420.044,
-   "price": 425.39,
-   "value": 2599.73,
-   "pl": 32.67,
-   "pl_pct": 0.01273,
-   "entry_date": "2026-12-23",
-   "rating": "Overweight",
-   "rationale": "Initiate an Overweight position in SNPS with a 0.5% to 1.0% portfolio allocation. Mitigate high ATR volatility ($21.88) by scaling in; purchase one-third of the target allocation at current levels to capture fundamental value, while laddering limit orders toward the $390 support level to average down against potential technical slippage."
   },
   {
    "symbol": "SPY",
    "side": "long",
    "qty": 3.4922,
    "avg_price": 736.8123,
-   "price": 740.08,
-   "value": 2584.51,
-   "pl": 11.41,
-   "pl_pct": 0.00443,
+   "price": 738.63,
+   "value": 2579.44,
+   "pl": 6.35,
+   "pl_pct": 0.00247,
    "entry_date": "2026-12-24",
    "rating": "Overweight",
    "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -4961,6 +4993,12 @@
    "pl": 69.69,
    "pct": 0.271,
    "equity": 25795.52
+  },
+  {
+   "date": "2026-12-28",
+   "pl": -21.42,
+   "pct": -0.083,
+   "equity": 25774.09
   }
  ],
  "history": {
@@ -6856,6 +6894,20 @@
  "balance_history": {
   "rows": [
    {
+    "time": "2026-12-28 09:30:00",
+    "balance_before": 25718.35,
+    "balance_after": 25727.87,
+    "realized_pnl": 9.52,
+    "action": "Close long position for symbol SNPS at price 421.6856 for 6.1114 units. Position AVG Price was 420.044"
+   },
+   {
+    "time": "2026-12-28 09:30:00",
+    "balance_before": 25695.22,
+    "balance_after": 25718.35,
+    "realized_pnl": 23.12,
+    "action": "Close long position for symbol GILD at price 163.2873 for 15.8658 units. Position AVG Price was 161.7974"
+   },
+   {
     "time": "2026-12-24 09:30:00",
     "balance_before": 25797.96,
     "balance_after": 25695.22,
@@ -7290,9 +7342,9 @@
     "action": "Close short position for symbol NVDA at price 151.0202 for 14.3703 units. Position AVG Price was 173.9352"
    }
   ],
-  "realized": 695.22,
-  "unrealized": 101.57,
-  "equity": 25795.52,
+  "realized": 727.87,
+  "unrealized": 46.99,
+  "equity": 25774.09,
   "start_balance": 25000.0
  },
  "mode": "shadow",
@@ -8226,36 +8278,54 @@
    "rationale": "Reduce current SPY exposure by 25-30% to preserve capital in response to the confirmed technical breakdown below major moving averages. Suspend all new long entries until price action reclaims the 10 EMA ($720.27) and maintain strict stop-losses to mitigate risks from elevated $12.96 ATR volatility.",
    "exit_reason": "re-decided",
    "exit_rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
+  },
+  {
+   "symbol": "GILD",
+   "side": "long",
+   "qty": 15.8658,
+   "entry_date": "2026-12-23",
+   "entry_px": 161.7974,
+   "exit_date": "2026-12-28",
+   "exit_px": 163.2873,
+   "pnl": 23.12,
+   "pnl_pct": 0.901,
+   "rating": "Overweight",
+   "rationale": "Initiate a position using a staggered entry strategy to navigate technical headwinds. Deploy 50% of the target allocation at current levels (~$161) to capture valuation support, holding the remainder for a potential test of the 200-day moving average ($142.69). Limit total sizing to a standard 1.0x equity allocation to manage risks associated with high debt-to-equity ratios.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
+  },
+  {
+   "symbol": "SNPS",
+   "side": "long",
+   "qty": 6.1114,
+   "entry_date": "2026-12-23",
+   "entry_px": 420.044,
+   "exit_date": "2026-12-28",
+   "exit_px": 421.6856,
+   "pnl": 9.52,
+   "pnl_pct": 0.371,
+   "rating": "Overweight",
+   "rationale": "Initiate an Overweight position in SNPS with a 0.5% to 1.0% portfolio allocation. Mitigate high ATR volatility ($21.88) by scaling in; purchase one-third of the target allocation at current levels to capture fundamental value, while laddering limit orders toward the $390 support level to average down against potential technical slippage.",
+   "exit_reason": "exit",
+   "exit_rationale": "dropped off tonight's watchlist: position closed at the next open"
   }
  ],
  "pending": [
   {
-   "symbol": "F",
-   "signal_date": "2026-12-24",
-   "rating": "Exit",
-   "target": 0.0
-  },
-  {
-   "symbol": "FOX",
-   "signal_date": "2026-12-24",
-   "rating": "Exit",
-   "target": 0.0
-  },
-  {
    "symbol": "GILD",
-   "signal_date": "2026-12-24",
+   "signal_date": "2026-12-28",
    "rating": "Exit",
    "target": 0.0
   },
   {
    "symbol": "NVDA",
-   "signal_date": "2026-12-24",
+   "signal_date": "2026-12-28",
    "rating": "Overweight",
    "target": 0.1
   },
   {
    "symbol": "SNPS",
-   "signal_date": "2026-12-24",
+   "signal_date": "2026-12-28",
    "rating": "Exit",
    "target": 0.0
   }
@@ -9220,12 +9290,12 @@
  ],
  "earnings_skips": [],
  "stats": {
-  "total_pct": 3.182,
+  "total_pct": 3.096,
   "max_dd_pct": -9.002,
-  "sharpe": 0.891,
-  "trades": 62,
-  "win_rate": 0.403,
-  "days": 32,
-  "equity": 25795.52
+  "sharpe": 0.859,
+  "trades": 64,
+  "win_rate": 0.422,
+  "days": 33,
+  "equity": 25774.09
  }
 }
