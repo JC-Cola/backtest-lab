@@ -155,7 +155,7 @@ def main():
     idx = days[s0:]
     net, a, b, na, nb = (pd.Series(x, index=idx) for x in strategy(P, ent, ex, is_del, s0))
     net2 = pd.Series(strategy(P, ent, ex, is_del, s0, 2.0)[0], index=idx)
-    spy = B.prices()["SPY"].pct_change().reindex(idx)
+    spy = B.prices()["SPY"].dropna().pct_change().reindex(idx)
     res["main"] = B.summarize(net) | {"sharpe_2x": B.sharpe(net2), "sharpe_gross": B.sharpe(a - b),
                                       "per_year": {str(y): B.sharpe(v) for y, v in net.groupby(idx.year)}}
     res["legs_gross"] = {"deletions": B.summarize(a), "additions": B.summarize(b), "spy": B.summarize(spy),

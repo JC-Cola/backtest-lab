@@ -1,0 +1,112 @@
+{
+  "generated": "2026-12-28T21:39:10",
+  "window": [
+    "2016-01-04",
+    "2020-12-31"
+  ],
+  "events": {
+    "deletions": 57,
+    "additions": 119
+  },
+  "missing_share_deletions": 0.0,
+  "missing": [
+    "EVHC"
+  ],
+  "stopped_early": {},
+  "main": {
+    "sharpe": -0.111,
+    "monthly_sharpe": -0.097,
+    "ann_ret_pct": -3.53,
+    "ann_vol_pct": 31.66,
+    "max_dd_pct": -66.34,
+    "start": "2016-01-04",
+    "days": 1259,
+    "sharpe_2x": -0.155,
+    "sharpe_gross": -0.068,
+    "per_year": {
+      "2016": 0.478,
+      "2017": -1.126,
+      "2018": -0.322,
+      "2019": -0.468,
+      "2020": 0.009
+    }
+  },
+  "legs_gross": {
+    "deletions": {
+      "sharpe": 0.344,
+      "monthly_sharpe": 0.343,
+      "ann_ret_pct": 13.74,
+      "ann_vol_pct": 39.98,
+      "max_dd_pct": -67.51,
+      "start": "2016-01-04",
+      "days": 1259
+    },
+    "additions": {
+      "sharpe": 0.721,
+      "monthly_sharpe": 0.819,
+      "ann_ret_pct": 15.88,
+      "ann_vol_pct": 22.03,
+      "max_dd_pct": -35.42,
+      "start": "2016-01-04",
+      "days": 1259
+    },
+    "spy": {
+      "sharpe": 0.841,
+      "monthly_sharpe": 1.008,
+      "ann_ret_pct": 15.87,
+      "ann_vol_pct": 18.87,
+      "max_dd_pct": -33.72,
+      "start": "2016-01-04",
+      "days": 1259
+    },
+    "deletions_minus_spy_sharpe": -0.069,
+    "spy_minus_additions_sharpe": -0.002,
+    "names_long_min_median": [
+      0,
+      9.0
+    ],
+    "names_short_min_median": [
+      0,
+      20.0
+    ]
+  },
+  "event_12m": {
+    "deletions": {
+      "n": 38,
+      "mean_pct": -5.1,
+      "median_pct": -4.7
+    },
+    "additions": {
+      "n": 88,
+      "mean_pct": 14.2,
+      "median_pct": 11.4
+    }
+  },
+  "random_p": 0.5275,
+  "random_median": -0.087,
+  "corr": {
+    "tsmom": -0.12,
+    "vix": 0.17,
+    "tom": 0.05,
+    "fomc": 0.05,
+    "cmom12": 0.05,
+    "carry12": -0.0,
+    "strev": 0.28,
+    "bab": -0.54,
+    "noise": -0.01,
+    "del500": 1.0
+  },
+  "books": {
+    "frozen 9": {
+      "sharpe": 1.851,
+      "monthly_sharpe": 1.447,
+      "del500_weight_share": 0.0
+    },
+    "frozen 9 + del500": {
+      "sharpe": 1.851,
+      "monthly_sharpe": 1.447,
+      "del500_weight_share": 0.0
+    }
+  },
+  "passes": false
+}
