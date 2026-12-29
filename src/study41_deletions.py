@@ -64,6 +64,8 @@ def load():
     P = np.full((len(days), len(e)), np.nan)
     for i, s in raw.items():
         P[:, i] = s.reindex(days).values
+    # EVHC passed to a different company (AmSurg/Envision merger) on its entry day, a false +210% move: blanked before any result
+    P[:, (e["ticker"] == "EVHC") & (e["leg"] == "addition")] = np.nan
     s0 = days.searchsorted(pd.Timestamp(START))
     ent = np.maximum(days.searchsorted(e["date"].values) - 1, s0)  # last session before the effective date (2015 events: the first Alpaca close)
     ex = np.array([days.searchsorted(d + pd.DateOffset(months=12)) - 1 for d in e["date"]])  # last session held
