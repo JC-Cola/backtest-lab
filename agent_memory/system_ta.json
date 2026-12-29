@@ -2241,6 +2241,36 @@
    "rationale": "dropped off tonight's watchlist: position closed at the next open",
    "horizon": null,
    "source": "rotation"
+  },
+  {
+   "id": "2026-12-29|SPY",
+   "date": "2026-12-29",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current exposure to SPY without adding or trimming. Focus on price action around the $754.46 resistance and $733.66 support levels, utilizing a volatility-adjusted stop-loss at $714.53 to manage the $10.87 ATR.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-29|QQQ",
+   "date": "2026-12-29",
+   "symbol": "QQQ",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position sizing while the index remains trapped in a range between the 50 SMA support ($670.13) and the 200 SMA resistance ($687.47). Avoid tight stop-loss placement near the 50 SMA to prevent premature exit due to high volatility (ATR >$14). Reassess the stance only upon a decisive breakout above $687.47 or a failure of the $670.13 support level.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-29|NVDA",
+   "date": "2026-12-29",
+   "symbol": "NVDA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a standard 1.0x position at the current $140.11 consolidation level to capture valuation upside while avoiding the excessive risk of an oversized 1.5x allocation. Maintain a strict stop-loss at $124.15 to mitigate exposure to persistent technical headwinds and institutional distribution.",
+   "horizon": "3-6 months",
+   "source": "ta"
   }
  ],
  "runs": [
@@ -2637,24 +2667,34 @@
    },
    "calls": 55,
    "seconds": 540
+  },
+  {
+   "date": "2026-12-29",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Hold",
+    "NVDA": "Overweight"
+   },
+   "calls": 58,
+   "seconds": 564
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-28"
+  "last_ok": "2026-12-29"
  },
  "shadow": {
-  "equity": 25774.09,
+  "equity": 25747.32,
   "positions": [
    {
     "symbol": "NVDA",
     "side": "long",
     "qty": 19.5908,
     "avg_price": 130.7161,
-    "price": 141.855,
-    "value": 2779.05,
-    "pl": 218.22,
-    "pl_pct": 0.08521,
+    "price": 140.12,
+    "value": 2745.06,
+    "pl": 184.23,
+    "pl_pct": 0.07194,
     "entry_date": "2026-12-08",
     "rating": "Overweight",
     "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -2664,10 +2704,10 @@
     "side": "short",
     "qty": -3.9464,
     "avg_price": 633.6632,
-    "price": 678.66,
-    "value": -2678.26,
-    "pl": -177.58,
-    "pl_pct": -0.07101,
+    "price": 674.69,
+    "value": -2662.6,
+    "pl": -161.91,
+    "pl_pct": -0.06475,
     "entry_date": "2026-12-11",
     "rating": "Underweight",
     "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -2677,10 +2717,10 @@
     "side": "long",
     "qty": 3.4922,
     "avg_price": 736.8123,
-    "price": 738.63,
-    "value": 2579.44,
-    "pl": 6.35,
-    "pl_pct": 0.00247,
+    "price": 736.21,
+    "value": 2570.99,
+    "pl": -2.1,
+    "pl_pct": -0.00082,
     "entry_date": "2026-12-24",
     "rating": "Overweight",
     "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -2688,22 +2728,10 @@
   ],
   "pending": [
    {
-    "symbol": "GILD",
-    "signal_date": "2026-12-28",
-    "rating": "Exit",
-    "target": 0.0
-   },
-   {
     "symbol": "NVDA",
-    "signal_date": "2026-12-28",
+    "signal_date": "2026-12-29",
     "rating": "Overweight",
     "target": 0.1
-   },
-   {
-    "symbol": "SNPS",
-    "signal_date": "2026-12-28",
-    "rating": "Exit",
-    "target": 0.0
    }
   ],
   "trades": [
@@ -3866,16 +3894,22 @@
     "pl": -21.42,
     "pct": -0.083,
     "equity": 25774.09
+   },
+   {
+    "date": "2026-12-29",
+    "pl": -26.77,
+    "pct": -0.104,
+    "equity": 25747.32
    }
   ],
   "stats": {
-   "total_pct": 3.096,
+   "total_pct": 2.989,
    "max_dd_pct": -9.002,
-   "sharpe": 0.859,
+   "sharpe": 0.823,
    "trades": 64,
    "win_rate": 0.422,
-   "days": 33,
-   "equity": 25774.09
+   "days": 34,
+   "equity": 25747.32
   }
  },
  "orders_log": [
@@ -4603,9 +4637,9 @@
    "status": "accepted"
   }
  ],
- "generated": "2026-12-28T22:40:33+00:00",
+ "generated": "2026-12-29T22:41:32+00:00",
  "start_equity": 25000.0,
- "equity": 25774.09,
+ "equity": 25747.32,
  "cash": 23093.86,
  "last_equity": 23118.33,
  "positions": [
@@ -4614,10 +4648,10 @@
    "side": "long",
    "qty": 19.5908,
    "avg_price": 130.7161,
-   "price": 141.855,
-   "value": 2779.05,
-   "pl": 218.22,
-   "pl_pct": 0.08521,
+   "price": 140.12,
+   "value": 2745.06,
+   "pl": 184.23,
+   "pl_pct": 0.07194,
    "entry_date": "2026-12-08",
    "rating": "Overweight",
    "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -4627,10 +4661,10 @@
    "side": "short",
    "qty": -3.9464,
    "avg_price": 633.6632,
-   "price": 678.66,
-   "value": -2678.26,
-   "pl": -177.58,
-   "pl_pct": -0.07101,
+   "price": 674.69,
+   "value": -2662.6,
+   "pl": -161.91,
+   "pl_pct": -0.06475,
    "entry_date": "2026-12-11",
    "rating": "Underweight",
    "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -4640,10 +4674,10 @@
    "side": "long",
    "qty": 3.4922,
    "avg_price": 736.8123,
-   "price": 738.63,
-   "value": 2579.44,
-   "pl": 6.35,
-   "pl_pct": 0.00247,
+   "price": 736.21,
+   "value": 2570.99,
+   "pl": -2.1,
+   "pl_pct": -0.00082,
    "entry_date": "2026-12-24",
    "rating": "Overweight",
    "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -4999,6 +5033,12 @@
    "pl": -21.42,
    "pct": -0.083,
    "equity": 25774.09
+  },
+  {
+   "date": "2026-12-29",
+   "pl": -26.77,
+   "pct": -0.104,
+   "equity": 25747.32
   }
  ],
  "history": {
@@ -7343,8 +7383,8 @@
    }
   ],
   "realized": 727.87,
-  "unrealized": 46.99,
-  "equity": 25774.09,
+  "unrealized": 20.22,
+  "equity": 25747.32,
   "start_balance": 25000.0
  },
  "mode": "shadow",
@@ -8312,22 +8352,10 @@
  ],
  "pending": [
   {
-   "symbol": "GILD",
-   "signal_date": "2026-12-28",
-   "rating": "Exit",
-   "target": 0.0
-  },
-  {
    "symbol": "NVDA",
-   "signal_date": "2026-12-28",
+   "signal_date": "2026-12-29",
    "rating": "Overweight",
    "target": 0.1
-  },
-  {
-   "symbol": "SNPS",
-   "signal_date": "2026-12-28",
-   "rating": "Exit",
-   "target": 0.0
   }
  ],
  "plans": {
@@ -9290,12 +9318,12 @@
  ],
  "earnings_skips": [],
  "stats": {
-  "total_pct": 3.096,
+  "total_pct": 2.989,
   "max_dd_pct": -9.002,
-  "sharpe": 0.859,
+  "sharpe": 0.823,
   "trades": 64,
   "win_rate": 0.422,
-  "days": 33,
-  "equity": 25774.09
+  "days": 34,
+  "equity": 25747.32
  }
 }
