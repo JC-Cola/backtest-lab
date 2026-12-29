@@ -2,6 +2,7 @@
 
 Newest first. Day P/L of each paper account (intraday = the Intraday account, which holds the Noise band strategy and any later ones). The newest report is also latest.md.
 
+- [2026-12-29](2026-12-29.md): intraday $0.00, qlib -$98.89, ta $0.00
 - [2026-12-28](2026-12-28.md): intraday $0.00, qlib +$12.07, ta $0.00
 - [2026-12-25](2026-12-25.md): intraday $0.00, qlib $0.00, ta $0.00
 - [2026-12-24](2026-12-24.md): intraday $0.00, qlib +$132.18, ta +$11.36
