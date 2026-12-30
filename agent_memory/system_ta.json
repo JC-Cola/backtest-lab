@@ -2271,6 +2271,36 @@
    "rationale": "Initiate a standard 1.0x position at the current $140.11 consolidation level to capture valuation upside while avoiding the excessive risk of an oversized 1.5x allocation. Maintain a strict stop-loss at $124.15 to mitigate exposure to persistent technical headwinds and institutional distribution.",
    "horizon": "3-6 months",
    "source": "ta"
+  },
+  {
+   "id": "2026-12-30|SPY",
+   "date": "2026-12-30",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position size without deploying new capital. The market is caught in a tight consolidation zone, and the risk of a false breakout or breakdown remains high until price action decisively clears the 50-day SMA ($734.66) or fails at the volume-weighted support ($715.43).",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-30|QQQ",
+   "date": "2026-12-30",
+   "symbol": "QQQ",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current exposure with no new capital deployment while QQQ consolidates between the 50-day SMA ($669.18) and 200-day SMA ($687.83). Await a confirmed daily close above the 200-day resistance to initiate additions, or a breach of support to reduce risk.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-30|NVDA",
+   "date": "2026-12-30",
+   "symbol": "NVDA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a partial 2.5% position in NVDA to capture fundamental undervaluation, while withholding the remaining 2.5% to mitigate technical risk. Implement a firm stop-loss at $125.0 to manage potential downside as the stock consolidates below its 50-day and 200-day moving averages.",
+   "horizon": "3-6 months",
+   "source": "ta"
   }
  ],
  "runs": [
@@ -2677,24 +2707,34 @@
    },
    "calls": 58,
    "seconds": 564
+  },
+  {
+   "date": "2026-12-30",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Hold",
+    "NVDA": "Overweight"
+   },
+   "calls": 67,
+   "seconds": 340
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-29"
+  "last_ok": "2026-12-30"
  },
  "shadow": {
-  "equity": 25747.32,
+  "equity": 25675.65,
   "positions": [
    {
     "symbol": "NVDA",
     "side": "long",
     "qty": 19.5908,
     "avg_price": 130.7161,
-    "price": 140.12,
-    "value": 2745.06,
-    "pl": 184.23,
-    "pl_pct": 0.07194,
+    "price": 136.6,
+    "value": 2676.1,
+    "pl": 115.27,
+    "pl_pct": 0.04501,
     "entry_date": "2026-12-08",
     "rating": "Overweight",
     "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -2704,10 +2744,10 @@
     "side": "short",
     "qty": -3.9464,
     "avg_price": 633.6632,
-    "price": 674.69,
-    "value": -2662.6,
-    "pl": -161.91,
-    "pl_pct": -0.06475,
+    "price": 669.51,
+    "value": -2642.15,
+    "pl": -141.47,
+    "pl_pct": -0.05657,
     "entry_date": "2026-12-11",
     "rating": "Underweight",
     "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -2717,10 +2757,10 @@
     "side": "long",
     "qty": 3.4922,
     "avg_price": 736.8123,
-    "price": 736.21,
-    "value": 2570.99,
-    "pl": -2.1,
-    "pl_pct": -0.00082,
+    "price": 729.58,
+    "value": 2547.84,
+    "pl": -25.26,
+    "pl_pct": -0.00982,
     "entry_date": "2026-12-24",
     "rating": "Overweight",
     "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -2729,7 +2769,7 @@
   "pending": [
    {
     "symbol": "NVDA",
-    "signal_date": "2026-12-29",
+    "signal_date": "2026-12-30",
     "rating": "Overweight",
     "target": 0.1
    }
@@ -3900,16 +3940,22 @@
     "pl": -26.77,
     "pct": -0.104,
     "equity": 25747.32
+   },
+   {
+    "date": "2026-12-30",
+    "pl": -71.67,
+    "pct": -0.278,
+    "equity": 25675.65
    }
   ],
   "stats": {
-   "total_pct": 2.989,
+   "total_pct": 2.703,
    "max_dd_pct": -9.002,
-   "sharpe": 0.823,
+   "sharpe": 0.749,
    "trades": 64,
    "win_rate": 0.422,
-   "days": 34,
-   "equity": 25747.32
+   "days": 35,
+   "equity": 25675.65
   }
  },
  "orders_log": [
@@ -4637,9 +4683,9 @@
    "status": "accepted"
   }
  ],
- "generated": "2026-12-29T22:41:32+00:00",
+ "generated": "2026-12-30T22:37:32+00:00",
  "start_equity": 25000.0,
- "equity": 25747.32,
+ "equity": 25675.65,
  "cash": 23093.86,
  "last_equity": 23118.33,
  "positions": [
@@ -4648,10 +4694,10 @@
    "side": "long",
    "qty": 19.5908,
    "avg_price": 130.7161,
-   "price": 140.12,
-   "value": 2745.06,
-   "pl": 184.23,
-   "pl_pct": 0.07194,
+   "price": 136.6,
+   "value": 2676.1,
+   "pl": 115.27,
+   "pl_pct": 0.04501,
    "entry_date": "2026-12-08",
    "rating": "Overweight",
    "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -4661,10 +4707,10 @@
    "side": "short",
    "qty": -3.9464,
    "avg_price": 633.6632,
-   "price": 674.69,
-   "value": -2662.6,
-   "pl": -161.91,
-   "pl_pct": -0.06475,
+   "price": 669.51,
+   "value": -2642.15,
+   "pl": -141.47,
+   "pl_pct": -0.05657,
    "entry_date": "2026-12-11",
    "rating": "Underweight",
    "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -4674,10 +4720,10 @@
    "side": "long",
    "qty": 3.4922,
    "avg_price": 736.8123,
-   "price": 736.21,
-   "value": 2570.99,
-   "pl": -2.1,
-   "pl_pct": -0.00082,
+   "price": 729.58,
+   "value": 2547.84,
+   "pl": -25.26,
+   "pl_pct": -0.00982,
    "entry_date": "2026-12-24",
    "rating": "Overweight",
    "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -5039,6 +5085,12 @@
    "pl": -26.77,
    "pct": -0.104,
    "equity": 25747.32
+  },
+  {
+   "date": "2026-12-30",
+   "pl": -71.67,
+   "pct": -0.278,
+   "equity": 25675.65
   }
  ],
  "history": {
@@ -7383,8 +7435,8 @@
    }
   ],
   "realized": 727.87,
-  "unrealized": 20.22,
-  "equity": 25747.32,
+  "unrealized": -51.46,
+  "equity": 25675.65,
   "start_balance": 25000.0
  },
  "mode": "shadow",
@@ -8353,7 +8405,7 @@
  "pending": [
   {
    "symbol": "NVDA",
-   "signal_date": "2026-12-29",
+   "signal_date": "2026-12-30",
    "rating": "Overweight",
    "target": 0.1
   }
@@ -9318,12 +9370,12 @@
  ],
  "earnings_skips": [],
  "stats": {
-  "total_pct": 2.989,
+  "total_pct": 2.703,
   "max_dd_pct": -9.002,
-  "sharpe": 0.823,
+  "sharpe": 0.749,
   "trades": 64,
   "win_rate": 0.422,
-  "days": 34,
-  "equity": 25747.32
+  "days": 35,
+  "equity": 25675.65
  }
 }

@@ -2315,7 +2315,7 @@ The five-day alpha of minus zero point six percent on a plus zero point nine per
 
 <!-- ENTRY_END -->
 
-[2026-12-18 | SPY | Hold | pending]
+[2026-12-18 | SPY | Hold | +0.7% | +0.0% | 5d | resolved:2026-12-29]
 
 DECISION:
 **Rating**: Hold
@@ -2328,9 +2328,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of +0.0% reflects flat relative performance that validates the neutral stance, though this 5-day window is far too short to judge a multi-month horizon. This sideways price action directly supports the investment thesis of a market standoff constrained by overhead moving average resistance. Future analyses in high ATR environments should explicitly incorporate short-term consolidation expectations to avoid mistaking range-bound noise for structural trend changes.
+
 <!-- ENTRY_END -->
 
-[2026-12-18 | QQQ | Hold | pending]
+[2026-12-18 | QQQ | Hold | -0.5% | -1.1% | 5d | resolved:2026-12-29]
 
 DECISION:
 **Rating**: Hold
@@ -2343,9 +2346,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of minus 1.1 percent validates our neutral hold rating, though this five-day window is far too short to properly judge a multi-month thesis. This minor downward drift supports the conservative warning about institutional distribution and fading price action beneath overhead resistance rather than the bullish momentum indicators. For future setups, we must place greater weight on extreme ATR distribution signals when evaluating price action pinned near major moving averages.
+
 <!-- ENTRY_END -->
 
-[2026-12-18 | NVDA | Overweight | pending]
+[2026-12-18 | NVDA | Overweight | -0.9% | -1.6% | 5d | resolved:2026-12-29]
 
 DECISION:
 **Rating**: Overweight
@@ -2358,9 +2364,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The negative 1.6 percent alpha over the five-day window demonstrates immediate underperformance, though this timeframe is far too short to judge a multi-month valuation thesis. This initial drawdown directly supports the technical warning regarding institutional distribution phases and falling knives below key moving averages. Future analyses must strictly enforce waiting for a confirmed reclaim of the 50-day moving average before deploying capital, avoiding premature phased entries during high ATR corrections.
+
 <!-- ENTRY_END -->
 
-[2026-12-18 | DRI | Overweight | pending]
+[2026-12-18 | DRI | Overweight | +2.3% | +1.7% | 5d | resolved:2026-12-29]
 
 DECISION:
 **Rating**: Overweight
@@ -2373,9 +2382,12 @@ DECISION:
 
 **Time Horizon**: 3-6 months
 
+REFLECTION:
+The 5-day alpha of plus 1.7 percent confirms the immediate directional call, though this window is far too short to validate a 3 to 6 month secular thesis. This brief outperformance supports the tactical view that the Uber Eats partnership would generate near-term top-line momentum despite lingering cost pressures. A concrete lesson for future analyses is to explicitly decouple short-term tactical entry catalysts from long-term fundamental margin targets to better assess execution speed.
+
 <!-- ENTRY_END -->
 
-[2026-12-18 | NKE | Underweight | pending]
+[2026-12-18 | NKE | Underweight | +3.2% | +2.5% | 5d | resolved:2026-12-29]
 
 DECISION:
 **Rating**: Underweight
@@ -2387,6 +2399,9 @@ DECISION:
 **Price Target**: not provided
 
 **Time Horizon**: 12-24 months
+
+REFLECTION:
+The 5-day alpha of plus 2.5 percent against a bearish underweight call highlights that a multi-year structural thesis cannot be fairly judged over a single week of short-covering noise. This positive return temporarily undercuts our timing by fighting the oversold bounce we anticipated but chose to partially ride. Future analyses must incorporate stricter short-term technical exhaustion indicators to avoid trimming into the immediate aftermath of capitulation lows.
 
 <!-- ENTRY_END -->
 
@@ -2715,6 +2730,51 @@ DECISION:
 **Investment Thesis**: The investment thesis is driven by the stark disconnect between NVIDIA's massive free cash flow ($77B) and its compressed forward P/E (8.42), which suggests the market has overly discounted future AI-driven growth. While the conservative analysis correctly identifies structural technical weakness (trading below the 50 and 200 SMAs), historical performance confirms that entering high-beta assets at 1.5x sizing during downtrends consistently generates avoidable negative alpha. Therefore, a 1.0x allocation provides exposure to the valuation anomaly while respecting the high-beta risk (2.32) and the potential for short-term liquidity traps. This position is invalidated upon a sustained breakdown below the $124.15 support floor, signaling that fundamental valuation has failed to stem institutional distribution.
 
 **Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-30 | SPY | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current position size without deploying new capital. The market is caught in a tight consolidation zone, and the risk of a false breakout or breakdown remains high until price action decisively clears the 50-day SMA ($734.66) or fails at the volume-weighted support ($715.43).
+
+**Investment Thesis**: The decision to maintain a Hold rating is dictated by the persistent stalemate between short-term momentum and structural resistance. The Aggressive analyst correctly points to the bullish MACD crossover and volume-weighted support at $715.43 as signs of potential institutional accumulation, yet the Conservative analyst rightly highlights the gravity of the 50-day and 200-day SMA overhead resistance combined with macro headwinds (5% risk-free yields). The Neutral analyst's assessment remains the most actionable: the current volatility (ATR ~$10) makes unhedged capital deployment premature. We require a decisive close above $734.66 to validate the bull case and clear structural supply, or a breakdown below $715.43 to confirm that the current consolidation is distribution rather than accumulation. Until one of these boundaries is breached, the evidence is too balanced to justify altering the current risk profile.
+
+**Price Target**: not provided
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-30 | QQQ | Hold | pending]
+
+DECISION:
+**Rating**: Hold
+
+**Executive Summary**: Maintain current exposure with no new capital deployment while QQQ consolidates between the 50-day SMA ($669.18) and 200-day SMA ($687.83). Await a confirmed daily close above the 200-day resistance to initiate additions, or a breach of support to reduce risk.
+
+**Investment Thesis**: The investment thesis is anchored in the persistent technical deadlock where bullish momentum indicators, including a positive MACD crossover and a neutral RSI of 52.16, are neutralized by the index trading beneath the critical 200-day SMA of $687.83. While the aggressive analyst correctly identifies a 'coiling' volatility compression suggesting a potential breakout, the conservative analyst rightfully highlights macro headwinds and thin liquidity that make buying into overhead resistance statistically reckless. Given that previous attempts to front-run trend reversals in this instrument have resulted in capital erosion, we maintain our neutral stance to protect against whipsaw risk. We will reassess our rating only upon a decisive breakout above $687.83, confirming institutional conviction.
+
+**Price Target**: 687.83
+
+**Time Horizon**: 3-6 months
+
+<!-- ENTRY_END -->
+
+[2026-12-30 | NVDA | Overweight | pending]
+
+DECISION:
+**Rating**: Overweight
+
+**Executive Summary**: Initiate a partial 2.5% position in NVDA to capture fundamental undervaluation, while withholding the remaining 2.5% to mitigate technical risk. Implement a firm stop-loss at $125.0 to manage potential downside as the stock consolidates below its 50-day and 200-day moving averages.
+
+**Investment Thesis**: The investment thesis is centered on the stark disconnect between NVDA's current valuation—specifically a forward P/E of 8.21x and $77B in FCF—and its technical price action. While the conservative analyst rightly warns of structural resistance and persistent downtrends below the 50-day and 200-day SMAs, the aggressive analyst's assessment of fundamental mispricing is compelling, suggesting the market has priced in a degree of operational failure inconsistent with the company's $361B revenue scale and CUDA ecosystem moat. Following the neutral analyst's balanced approach, we adopt a split-tranche strategy: we allocate capital to capitalize on this valuation floor while maintaining a defensive posture, avoiding full-size deployment until the asset demonstrates structural stabilization above key moving averages. This thesis is invalidated if the price decisively breaks the $125.0 support level, confirming a failure of valuation-based support and a continuation of institutional distribution.
+
+**Price Target**: 150.0
 
 **Time Horizon**: 3-6 months
 
