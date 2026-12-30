@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-30 10:02",
- "built": "2026-12-30T15:02:52+00:00",
+ "asof": "2026-12-30 11:02",
+ "built": "2026-12-30T16:02:44+00:00",
  "cost_per_side": 0.0001,
  "fraction": 0.5,
  "intraday_account": {
-  "asof": "2026-12-30T15:02:50+00:00",
+  "asof": "2026-12-30T16:02:43+00:00",
   "equity": 26471.48,
   "start_equity": 25000.0
  },
@@ -93,21 +93,21 @@
    "last": {
     "QQQ": {
      "decision": "flat",
-     "lower": 671.2,
-     "price": 676.66,
+     "lower": 670.08,
+     "price": 672.82,
      "qty_after": 0,
-     "time_ny": "2026-12-30 10:02:52",
-     "upper": 679.85,
-     "vwap": 676.42
+     "time_ny": "2026-12-30 11:02:44",
+     "upper": 680.99,
+     "vwap": 675.1
     },
     "SPY": {
      "decision": "flat",
-     "lower": 734.04,
-     "price": 735.95,
+     "lower": 732.95,
+     "price": 733.49,
      "qty_after": 0,
-     "time_ny": "2026-12-30 10:02:52",
-     "upper": 738.6,
-     "vwap": 736.46
+     "time_ny": "2026-12-30 11:02:44",
+     "upper": 739.69,
+     "vwap": 735.27
     }
    },
    "position": {
@@ -121,17 +121,19 @@
     "QQQ": {
      "closed": false,
      "done": [
-      "10:00"
+      "10:00",
+      "11:00"
      ],
-     "last_px": 676.66,
+     "last_px": 672.82,
      "qty": 0
     },
     "SPY": {
      "closed": false,
      "done": [
-      "10:00"
+      "10:00",
+      "11:00"
      ],
-     "last_px": 735.95,
+     "last_px": 733.49,
      "qty": 0
     }
    },
@@ -445,7 +447,7 @@
    ]
   },
   "ewm_h3": {
-   "cash": 25379.839208999983,
+   "cash": 37847.92227599998,
    "daily": [
     [
      "2026-12-04",
@@ -517,54 +519,56 @@
     ],
     [
      "2026-12-30",
-     25379.84
+     25378.59
     ]
    ],
    "day": "2026-12-30",
-   "equity": 25379.839208999983,
+   "equity": 25378.59227599998,
    "last": {
     "QQQ": {
      "decision": "flat",
-     "lower": 671.51,
-     "price": 676.66,
+     "lower": 671.46,
+     "price": 672.82,
      "qty_after": 0,
-     "time_ny": "2026-12-30 10:02:52",
-     "upper": 679.55,
-     "vwap": 676.42
+     "time_ny": "2026-12-30 11:02:44",
+     "upper": 679.6,
+     "vwap": 675.1
     },
     "SPY": {
-     "decision": "flat",
-     "lower": 734.38,
-     "price": 735.95,
-     "qty_after": 0,
-     "time_ny": "2026-12-30 10:02:52",
-     "upper": 738.26,
-     "vwap": 736.46
+     "decision": "short",
+     "lower": 733.95,
+     "price": 733.49,
+     "qty_after": -17,
+     "time_ny": "2026-12-30 11:02:44",
+     "upper": 738.69,
+     "vwap": 735.27
     }
    },
    "position": {
     "QQQ": 0,
-    "SPY": 0
+    "SPY": -17
    },
-   "return": 0.015193568359999299,
+   "return": 0.015143691039999352,
    "start_equity": 25000.0,
    "started": "2026-12-04",
    "syms": {
     "QQQ": {
      "closed": false,
      "done": [
-      "10:00"
+      "10:00",
+      "11:00"
      ],
-     "last_px": 676.66,
+     "last_px": 672.82,
      "qty": 0
     },
     "SPY": {
      "closed": false,
      "done": [
-      "10:00"
+      "10:00",
+      "11:00"
      ],
-     "last_px": 735.95,
-     "qty": 0
+     "last_px": 733.49,
+     "qty": -17
     }
    },
    "trades": [
@@ -855,6 +859,15 @@
      "shares": -18,
      "symbol": "QQQ",
      "time": "2026-12-18 15:57:18"
+    },
+    {
+     "fill": 733.4167,
+     "kind": "check",
+     "price": 733.49,
+     "qty_after": -17,
+     "shares": -17,
+     "symbol": "SPY",
+     "time": "2026-12-30 11:02:44"
     }
    ]
   },
@@ -939,21 +952,21 @@
    "last": {
     "QQQ": {
      "decision": "flat",
-     "lower": 670.66,
-     "price": 676.66,
+     "lower": 670.0,
+     "price": 672.82,
      "qty_after": 0,
-     "time_ny": "2026-12-30 10:02:52",
-     "upper": 680.4,
-     "vwap": 676.42
+     "time_ny": "2026-12-30 11:02:44",
+     "upper": 681.06,
+     "vwap": 675.1
     },
     "SPY": {
      "decision": "flat",
-     "lower": 733.86,
-     "price": 735.95,
+     "lower": 732.79,
+     "price": 733.49,
      "qty_after": 0,
-     "time_ny": "2026-12-30 10:02:52",
-     "upper": 738.78,
-     "vwap": 736.46
+     "time_ny": "2026-12-30 11:02:44",
+     "upper": 739.85,
+     "vwap": 735.27
     }
    },
    "position": {
@@ -967,17 +980,19 @@
     "QQQ": {
      "closed": false,
      "done": [
-      "10:00"
+      "10:00",
+      "11:00"
      ],
-     "last_px": 676.66,
+     "last_px": 672.82,
      "qty": 0
     },
     "SPY": {
      "closed": false,
      "done": [
-      "10:00"
+      "10:00",
+      "11:00"
      ],
-     "last_px": 735.95,
+     "last_px": 733.49,
      "qty": 0
     }
    },
