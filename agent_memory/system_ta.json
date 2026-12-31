@@ -2301,6 +2301,46 @@
    "rationale": "Initiate a partial 2.5% position in NVDA to capture fundamental undervaluation, while withholding the remaining 2.5% to mitigate technical risk. Implement a firm stop-loss at $125.0 to manage potential downside as the stock consolidates below its 50-day and 200-day moving averages.",
    "horizon": "3-6 months",
    "source": "ta"
+  },
+  {
+   "id": "2026-12-31|SPY",
+   "date": "2026-12-31",
+   "symbol": "SPY",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain the current neutral position with no changes to exposure. Prioritize capital preservation while awaiting a clear resolution of the current trading range between the $720.61 Bollinger midline support and the $734.50 overhead moving average cluster. Avoid new capital deployment until price action confirms a sustained breakout or breakdown.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-31|QQQ",
+   "date": "2026-12-31",
+   "symbol": "QQQ",
+   "rating": "Hold",
+   "target": null,
+   "rationale": "Maintain current position size in QQQ. The index is currently range-bound and exhibiting conflicting technical signals, necessitating a neutral stance. Avoid adding exposure until the index confirms a decisive, volume-backed close above the 50-day SMA ($668.10).",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-31|NVDA",
+   "date": "2026-12-31",
+   "symbol": "NVDA",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate a partial position in NVDA with 2.5% of the portfolio at current levels near $134.85 to capture the valuation anomaly while mitigating technical risk. Reserve additional capital for deployment upon a confirmed reclaim of the 10-day EMA at $137.42, maintaining a strict stop-loss near the lower Bollinger Band support of $119.14.",
+   "horizon": "3-6 months",
+   "source": "ta"
+  },
+  {
+   "id": "2026-12-31|FCX",
+   "date": "2026-12-31",
+   "symbol": "FCX",
+   "rating": "Overweight",
+   "target": 0.1,
+   "rationale": "Initiate an Overweight position in FCX to capture the structural tailwind from new U.S. copper tariffs and significant 2027 volume growth. Scale into the position by purchasing 0.5% of the portfolio at current levels (56.30), reserving an additional 0.5% to add on pullbacks toward the 50-day SMA near 55.47. Utilize an ATR-based stop loss at 51.82 to manage downside risk while maintaining a medium-to-long term horizon.",
+   "horizon": "6-12 months",
+   "source": "ta"
   }
  ],
  "runs": [
@@ -2717,24 +2757,35 @@
    },
    "calls": 67,
    "seconds": 340
+  },
+  {
+   "date": "2026-12-31",
+   "tickers": {
+    "SPY": "Hold",
+    "QQQ": "Hold",
+    "NVDA": "Overweight",
+    "FCX": "Overweight"
+   },
+   "calls": 74,
+   "seconds": 349
   }
  ],
  "health": {
   "status": "ok",
-  "last_ok": "2026-12-30"
+  "last_ok": "2026-12-31"
  },
  "shadow": {
-  "equity": 25675.65,
+  "equity": 25645.08,
   "positions": [
    {
     "symbol": "NVDA",
     "side": "long",
     "qty": 19.5908,
     "avg_price": 130.7161,
-    "price": 136.6,
-    "value": 2676.1,
-    "pl": 115.27,
-    "pl_pct": 0.04501,
+    "price": 134.77,
+    "value": 2640.25,
+    "pl": 79.42,
+    "pl_pct": 0.03101,
     "entry_date": "2026-12-08",
     "rating": "Overweight",
     "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -2744,10 +2795,10 @@
     "side": "short",
     "qty": -3.9464,
     "avg_price": 633.6632,
-    "price": 669.51,
-    "value": -2642.15,
-    "pl": -141.47,
-    "pl_pct": -0.05657,
+    "price": 662.41,
+    "value": -2614.13,
+    "pl": -113.45,
+    "pl_pct": -0.04537,
     "entry_date": "2026-12-11",
     "rating": "Underweight",
     "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -2757,10 +2808,10 @@
     "side": "long",
     "qty": 3.4922,
     "avg_price": 736.8123,
-    "price": 729.58,
-    "value": 2547.84,
-    "pl": -25.26,
-    "pl_pct": -0.00982,
+    "price": 723.07,
+    "value": 2525.11,
+    "pl": -47.99,
+    "pl_pct": -0.01865,
     "entry_date": "2026-12-24",
     "rating": "Overweight",
     "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -2768,8 +2819,14 @@
   ],
   "pending": [
    {
+    "symbol": "FCX",
+    "signal_date": "2026-12-31",
+    "rating": "Overweight",
+    "target": 0.1
+   },
+   {
     "symbol": "NVDA",
-    "signal_date": "2026-12-30",
+    "signal_date": "2026-12-31",
     "rating": "Overweight",
     "target": 0.1
    }
@@ -3946,16 +4003,22 @@
     "pl": -71.67,
     "pct": -0.278,
     "equity": 25675.65
+   },
+   {
+    "date": "2026-12-31",
+    "pl": -30.57,
+    "pct": -0.119,
+    "equity": 25645.08
    }
   ],
   "stats": {
-   "total_pct": 2.703,
+   "total_pct": 2.58,
    "max_dd_pct": -9.002,
-   "sharpe": 0.749,
+   "sharpe": 0.713,
    "trades": 64,
    "win_rate": 0.422,
-   "days": 35,
-   "equity": 25675.65
+   "days": 36,
+   "equity": 25645.08
   }
  },
  "orders_log": [
@@ -4683,9 +4746,9 @@
    "status": "accepted"
   }
  ],
- "generated": "2026-12-30T22:37:32+00:00",
+ "generated": "2026-12-31T22:37:34+00:00",
  "start_equity": 25000.0,
- "equity": 25675.65,
+ "equity": 25645.08,
  "cash": 23093.86,
  "last_equity": 23118.33,
  "positions": [
@@ -4694,10 +4757,10 @@
    "side": "long",
    "qty": 19.5908,
    "avg_price": 130.7161,
-   "price": 136.6,
-   "value": 2676.1,
-   "pl": 115.27,
-   "pl_pct": 0.04501,
+   "price": 134.77,
+   "value": 2640.25,
+   "pl": 79.42,
+   "pl_pct": 0.03101,
    "entry_date": "2026-12-08",
    "rating": "Overweight",
    "rationale": "Initiate a long position in NVDA with a conservative, tiered entry strategy rather than a full 5% allocation. Deploy an initial 2.5% tranche at current levels near $130.87 to capture valuation dislocation, while reserving the remaining capital to scale in only upon a reclaimed 50-day SMA or a confirmed technical bottom."
@@ -4707,10 +4770,10 @@
    "side": "short",
    "qty": -3.9464,
    "avg_price": 633.6632,
-   "price": 669.51,
-   "value": -2642.15,
-   "pl": -141.47,
-   "pl_pct": -0.05657,
+   "price": 662.41,
+   "value": -2614.13,
+   "pl": -113.45,
+   "pl_pct": -0.04537,
    "entry_date": "2026-12-11",
    "rating": "Underweight",
    "rationale": "Adopt a defensive posture by reducing QQQ exposure by 20-25% to mitigate downside risk from the ongoing structural breakdown. Cease attempts to 'buy the dip' until the index confirms a reclamation of the 50-day SMA, currently at $690.73, while using the high $17.93 ATR to manage volatility on remaining positions."
@@ -4720,10 +4783,10 @@
    "side": "long",
    "qty": 3.4922,
    "avg_price": 736.8123,
-   "price": 729.58,
-   "value": 2547.84,
-   "pl": -25.26,
-   "pl_pct": -0.00982,
+   "price": 723.07,
+   "value": 2525.11,
+   "pl": -47.99,
+   "pl_pct": -0.01865,
    "entry_date": "2026-12-24",
    "rating": "Overweight",
    "rationale": "Initiate a gradual, tactical increase in SPY exposure by scaling in near the $732.20 support level. This strategy prioritizes capturing bullish momentum signaled by technical indicators while utilizing tight risk management to navigate the high $12.70 ATR environment."
@@ -5091,6 +5154,12 @@
    "pl": -71.67,
    "pct": -0.278,
    "equity": 25675.65
+  },
+  {
+   "date": "2026-12-31",
+   "pl": -30.57,
+   "pct": -0.119,
+   "equity": 25645.08
   }
  ],
  "history": {
@@ -7435,8 +7504,8 @@
    }
   ],
   "realized": 727.87,
-  "unrealized": -51.46,
-  "equity": 25675.65,
+  "unrealized": -82.02,
+  "equity": 25645.08,
   "start_balance": 25000.0
  },
  "mode": "shadow",
@@ -8404,8 +8473,14 @@
  ],
  "pending": [
   {
+   "symbol": "FCX",
+   "signal_date": "2026-12-31",
+   "rating": "Overweight",
+   "target": 0.1
+  },
+  {
    "symbol": "NVDA",
-   "signal_date": "2026-12-30",
+   "signal_date": "2026-12-31",
    "rating": "Overweight",
    "target": 0.1
   }
@@ -9370,12 +9445,12 @@
  ],
  "earnings_skips": [],
  "stats": {
-  "total_pct": 2.703,
+  "total_pct": 2.58,
   "max_dd_pct": -9.002,
-  "sharpe": 0.749,
+  "sharpe": 0.713,
   "trades": 64,
   "win_rate": 0.422,
-  "days": 35,
-  "equity": 25675.65
+  "days": 36,
+  "equity": 25645.08
  }
 }
