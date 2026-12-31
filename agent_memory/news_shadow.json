@@ -10846,6 +10846,61 @@
     "confidence": 0.5,
     "rationale": "The news explains the move, but the base rates are small-sample (n=11), shrink to about +0.9% at 1 day and +0.3% at 5 days, and mostly reflect follow-through after down moves, so they don't clearly favour either continuation or reversal for"
    }
+  },
+  {
+   "id": "FCX|2026-12-31",
+   "symbol": "FCX",
+   "date": "2026-12-31",
+   "ret": 0.125062,
+   "vol": 0.031554,
+   "mult": 3.963,
+   "headlines": [
+    "President Trump Announces 15% Tariff on Refined Copper Imports"
+   ],
+   "relvol": 3.573,
+   "gap": 0.113466,
+   "spy_ret": -0.008923,
+   "beta": 1.862,
+   "abn": 0.141673,
+   "abn_mult": 4.49,
+   "score": 0.5062,
+   "rec_delta": 0.0,
+   "rec_score": 0.867,
+   "surprise_pct": 8.16,
+   "surprise_period": "2026-09-30",
+   "review": {
+    "status": "ok",
+    "catalyst": "macro_sector",
+    "company_specific": false,
+    "is_new": true,
+    "sentiment": 1,
+    "bull": "A newly announced 15% tariff on refined copper is a real policy change, and the +14.2% beta-adjusted move on 3.6x volume, against a falling market, shows heavy repricing that could draw follow-through buying as analysts revise estimates.",
+    "bear": "A 4-sigma move that was mostly an opening gap (+11.3%) may already price the tariff, and it could unwind if the details, exemptions or copper price response disappoint.",
+    "direction": "unclear",
+    "confidence": 0.5,
+    "rationale": "The headline is new and plausibly explains the move, but it is a sector-wide policy shock mostly priced at the open, and the facts given don't clearly favour either follow-through or a meaningful giveback, though the size of the spike leave"
+   },
+   "learned": {
+    "rule": "reversal",
+    "hold": 1,
+    "n": 16,
+    "mean": -0.032021,
+    "shrunk": -0.0125358,
+    "cell": "macro_sector|up",
+    "src": "pair"
+   },
+   "review_mem": {
+    "status": "ok",
+    "catalyst": "macro_sector",
+    "company_specific": false,
+    "is_new": true,
+    "sentiment": 1,
+    "bull": "A newly announced 15% tariff on refined copper imports plausibly improves the pricing backdrop for FCX. A 4-sigma gap on 3.6x volume, against a falling market, suggests heavy repricing demand that may not be finished in one session.",
+    "bear": "The stock moved 14.2% beyond what beta explains on a sector policy headline, mostly in the opening gap, which may overprice the earnings benefit. Past big up moves on macro or sector news followed through only 12% of the time after one day (n=16).",
+    "direction": "reverse",
+    "confidence": 0.56,
+    "rationale": "The oversized gap and a weak one-day base rate favour some giveback, but conviction is low: the sample is small, the five-day record is near a coin flip (44% follow-through), and the tariff news appears genuinely new."
+   }
   }
  ],
  "trades": [
@@ -27362,12 +27417,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-23",
    "entry_px": 419.96,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-31",
+   "exit_px": 409.81,
+   "pnl_pct": 2.3169
   },
   {
    "id": "SNPS|2026-12-22|reversal|1d",
@@ -27390,12 +27445,12 @@
    "rule": "reversal",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-23",
    "entry_px": 419.96,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-31",
+   "exit_px": 409.81,
+   "pnl_pct": -2.5169
   },
   {
    "id": "GILD|2026-12-22|momentum|1d",
@@ -27418,12 +27473,12 @@
    "rule": "momentum",
    "hold": 5,
    "side": "long",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-23",
    "entry_px": 161.765,
-   "exit_date": null,
-   "exit_px": null,
-   "pnl_pct": null
+   "exit_date": "2026-12-31",
+   "exit_px": 164.645,
+   "pnl_pct": 1.6804
   },
   {
    "id": "GILD|2026-12-22|reversal|1d",
@@ -27446,9 +27501,100 @@
    "rule": "reversal",
    "hold": 5,
    "side": "short",
-   "status": "open",
+   "status": "closed",
    "entry_date": "2026-12-23",
    "entry_px": 161.765,
+   "exit_date": "2026-12-31",
+   "exit_px": 164.645,
+   "pnl_pct": -1.8804
+  },
+  {
+   "id": "FCX|2026-12-31|momentum|1d",
+   "symbol": "FCX",
+   "signal_date": "2026-12-31",
+   "rule": "momentum",
+   "hold": 1,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "FCX|2026-12-31|momentum|5d",
+   "symbol": "FCX",
+   "signal_date": "2026-12-31",
+   "rule": "momentum",
+   "hold": 5,
+   "side": "long",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "FCX|2026-12-31|reversal|1d",
+   "symbol": "FCX",
+   "signal_date": "2026-12-31",
+   "rule": "reversal",
+   "hold": 1,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "FCX|2026-12-31|reversal|5d",
+   "symbol": "FCX",
+   "signal_date": "2026-12-31",
+   "rule": "reversal",
+   "hold": 5,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null
+  },
+  {
+   "id": "FCX|2026-12-31|learned|1d",
+   "symbol": "FCX",
+   "signal_date": "2026-12-31",
+   "rule": "learned",
+   "hold": 1,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
+   "exit_date": null,
+   "exit_px": null,
+   "pnl_pct": null,
+   "cell": {
+    "cell": "macro_sector|up",
+    "src": "pair",
+    "n": 16,
+    "shrunk": -0.0125358,
+    "mean": -0.032021
+   }
+  },
+  {
+   "id": "FCX|2026-12-31|llm_mem|5d",
+   "symbol": "FCX",
+   "signal_date": "2026-12-31",
+   "rule": "llm_mem",
+   "hold": 5,
+   "side": "short",
+   "status": "pending",
+   "entry_date": null,
+   "entry_px": null,
    "exit_date": null,
    "exit_px": null,
    "pnl_pct": null
