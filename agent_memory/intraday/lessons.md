@@ -1,6 +1,6 @@
 # What the intraday agent has learned so far
 
-Updated 2026-12-31. 330838 trials in total: 325262 scored, 5576 rejected, 8 sent to the held-out test, 0 passed it.
+Updated 2027-01-01. 330849 trials in total: 325273 scored, 5576 rejected, 9 sent to the held-out test, 0 passed it.
 
 ## Most robust ideas on the search years (all 3 folds positive, median fold Sharpe, 2x costs; deflated reward is shown for information only)
 
@@ -20,7 +20,7 @@ Updated 2026-12-31. 330838 trials in total: 325262 scored, 5576 rejected, 8 sent
 - gap: 1.81
 - prev_day_ibs: 1.48
 - consol_30: 1.46
-- rvol_30: 1.36
+- rvol_30: 1.35
 - range_pos: 1.34
 - range_5d: 1.26
 - ret_30: 1.21
@@ -48,21 +48,23 @@ Updated 2026-12-31. 330838 trials in total: 325262 scored, 5576 rejected, 8 sent
 - fail (q=1.00) SPY at 11:00: long when gap > p85 and rv_5d > p25 and vol_ratio < p95; hold 240 min
 - fail (q=1.00) SPY at 11:00: long when gap > p85 and prev_day_ibs < p99 and range_pos > p20; hold 240 min
 - fail (q=1.00) SPY at 11:00: long when gap > p85 and prev_day_ibs < p99 and vol_ratio < p95; hold 240 min
-- fail (q=0.64) QQQ at 10:00: long when prev_day_ibs < p20; hold to the close; stop 100 bp
+- fail (q=0.61) QQQ at 10:00: long when prev_day_ibs < p20; hold to the close; stop 100 bp
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and range_5d > p55 and rvol_30 < p99; hold 120 min; stop 200 bp
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and noise_z < p94 and range_5d > p55; hold 120 min; stop 200 bp, target 3R
 - fail (q=1.00) SPY at 11:00: long when gap > p80 and range_5d > p55 and vol_ratio < p94; hold 120 min; stop 200 bp, target 4R
 - fail (q=1.00) PLTR at 13:30: short when consol_30 > p5; hold to the close; stop 100 bp
+- fail (q=0.51) BE at 13:00: short when consol_30 < p80 and gap > p60 and rvol_30 < p80; hold to the close; stop 200 bp, target 2R
 
 ## Last session
 
-1 rounds x 8 ideas with the claude proposer in 25s. Best deflated reward went from 0.001 to 0.001. Held-out shots this session: 0 (5 of 5 this month). Strategies passing the held-out test (BH across all 8 shots ever): 0. Claude CLI cost this session: $0.11.
+1 rounds x 20 ideas with the web proposer in 172s. Best deflated reward went from 0.001 to 0.001. Held-out shots this session: 1 (1 of 5 this month). Strategies passing the held-out test (BH across all 9 shots ever): 0. Claude CLI cost this session: $0.91.
 
 ## Held-out budget
 
-5 of 5 held-out shots spent in 2026-12; 8 spent ever. Pacing: at most 1 shot per 6 days (next shot allowed: next month). Family rule: no shot may share market + side + time + primary (first) entry feature with a failed tested shot, so swapping a second filter does not make a new idea. Each shot goes to the most robust untested, non-duplicate idea; a pass needs BH significance across all shots ever and beating the live noise band at 2x costs. The deflated Sharpe is informational (27k+ trials keep it near 0).
+1 of 5 held-out shots spent in 2027-01; 9 spent ever. Pacing: at most 1 shot per 6 days (next shot allowed: 2027-01-07 00:05 UTC). Family rule: no shot may share market + side + time + primary (first) entry feature with a failed tested shot, so swapping a second filter does not make a new idea. Each shot goes to the most robust untested, non-duplicate idea; a pass needs BH significance across all shots ever and beating the live noise band at 2x costs. The deflated Sharpe is informational (27k+ trials keep it near 0).
 
 Blocked families:
 - blocked until 2027-05-30: SPY long at minute 90, primary feature gap
 - blocked until 2027-05-30: PLTR short at minute 240, primary feature consol_30
 - blocked until 2027-06-05: QQQ long at minute 30, primary feature prev_day_ibs
+- blocked until 2027-06-30: BE short at minute 210, primary feature consol_30
