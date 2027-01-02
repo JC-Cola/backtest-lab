@@ -1991,9 +1991,9 @@
  "kind": "regime-shadow",
  "go_live": "2026-12-17",
  "started": "2026-12-17",
- "asof": "2026-12-31",
+ "asof": "2027-01-01",
  "start_equity": 25000.0,
- "built": "2027-01-01T03:15:46+00:00",
+ "built": "2027-01-02T02:56:33+00:00",
  "execution": "decide on the close of bar t, fill at the open of bar t+1",
  "accounts": {
   "regime-etf": {
@@ -2316,41 +2316,41 @@
    "mode": "shadow",
    "started": "2026-12-17",
    "start_equity": 25000.0,
-   "equity": 24948.73,
-   "last_equity": 24951.22,
+   "equity": 24988.94,
+   "last_equity": 24948.73,
    "cash": 26248.75,
-   "invested": 1300.02,
+   "invested": 1259.81,
    "realized": 0,
-   "unrealized": -51.27,
+   "unrealized": -11.06,
    "regime": {
     "BTC/USD": {
      "label": "nervous",
      "raw": "nervous",
-     "why": "nervous: vol at 87th percentile, ADX 26",
-     "asof": "2026-12-31"
+     "why": "nervous: vol at 89th percentile, ADX 25",
+     "asof": "2027-01-01"
     },
     "ETH/USD": {
      "label": "calm",
      "raw": "ranging",
-     "why": "calm: vol at 62nd percentile, ADX 23 (raw label today: ranging, 1 of 3 bars to switch)",
-     "asof": "2026-12-31"
+     "why": "calm: vol at 66th percentile, ADX 22 (raw label today: ranging, 2 of 3 bars to switch)",
+     "asof": "2027-01-01"
     }
    },
-   "regime_line": "BTC/USD nervous: vol at 87th percentile, ADX 26 | ETH/USD calm: vol at 62nd percentile, ADX 23 (raw label today: ranging, 1 of 3 bars to switch)",
+   "regime_line": "BTC/USD nervous: vol at 89th percentile, ADX 25 | ETH/USD calm: vol at 66th percentile, ADX 22 (raw label today: ranging, 2 of 3 bars to switch)",
    "positions": [
     {
      "symbol": "ETH/USD",
      "side": "short",
      "notional": 1248.75,
      "entry_px": 1534.6034,
-     "price": 1597.614,
-     "value": -1300.02,
-     "pl": -51.27,
-     "pl_pct": -4.106,
+     "price": 1548.2,
+     "value": -1259.81,
+     "pl": -11.06,
+     "pl_pct": -0.886,
      "shares": -0.813728,
      "stop": 1750.9696,
      "regime": "trending",
-     "bars": 2
+     "bars": 3
     }
    ],
    "calendar": [
@@ -2443,6 +2443,12 @@
      "pl": -2.49,
      "pct": -0.01,
      "equity": 24948.73
+    },
+    {
+     "date": "2027-01-01",
+     "pl": 40.21,
+     "pct": 0.16,
+     "equity": 24988.94
     }
    ],
    "history": {
@@ -2506,6 +2512,10 @@
      [
       1798750800,
       24948.73
+     ],
+     [
+      1798837200,
+      24988.94
      ]
     ],
     "1M": [
@@ -2568,13 +2578,13 @@
      [
       1798750800,
       24948.73
+     ],
+     [
+      1798837200,
+      24988.94
      ]
     ],
     "1W": [
-     [
-      1798232400,
-      25000.0
-     ],
      [
       1798318800,
       25000.0
@@ -2598,26 +2608,30 @@
      [
       1798750800,
       24948.73
+     ],
+     [
+      1798837200,
+      24988.94
      ]
     ],
     "1D": [
      [
-      1798664400,
-      24951.22
-     ],
-     [
       1798750800,
       24948.73
+     ],
+     [
+      1798837200,
+      24988.94
      ]
     ]
    },
    "balance_history": {
     "rows": [],
     "realized": 0,
-    "unrealized": -51.27,
-    "equity": 24948.73,
+    "unrealized": -11.06,
+    "equity": 24988.94,
     "available": 26248.75,
-    "margin": 1300.02,
+    "margin": 1259.81,
     "start_balance": 25000.0
    },
    "n_trades": 1,
@@ -2634,10 +2648,10 @@
      "entry_px": 1534.6034,
      "exit_date": null,
      "exit_px": null,
-     "last_px": 1597.614,
+     "last_px": 1548.2,
      "notional": 1248.75,
-     "pl": -51.27,
-     "pct": -4.106,
+     "pl": -11.06,
+     "pct": -0.886,
      "headline": "trending · stop 1750.97"
     }
    ],
@@ -2647,15 +2661,15 @@
    "reset_halt": false,
    "pending": {},
    "total_fees": 1.25,
-   "asof": "2026-12-31",
-   "generated": "2026-12-31T21:00:00+00:00",
+   "asof": "2027-01-01",
+   "generated": "2027-01-01T21:00:00+00:00",
    "_engine": {
     "cash": 26248.75,
     "peak": 25000.0,
-    "prev_equity": 24948.726466981025,
+    "prev_equity": 24988.936031281664,
     "halted": false,
     "halt_reason": null,
-    "last_date": "2026-12-31",
+    "last_date": "2027-01-01",
     "pos": {
      "ETH/USD": {
       "qty": -0.8137281802857097,
@@ -2666,14 +2680,14 @@
       "best": 1534.6033605,
       "mode": "trending",
       "regime": "trending",
-      "bars": 2,
+      "bars": 3,
       "trail": true
      }
     },
     "pending": {},
     "last_px": {
-     "BTC/USD": 49316.7,
-     "ETH/USD": 1597.614
+     "BTC/USD": 47315.5,
+     "ETH/USD": 1548.2
     },
     "closed": [],
     "equity_hist": [
@@ -2736,22 +2750,26 @@
      [
       "2026-12-31",
       24948.73
+     ],
+     [
+      "2027-01-01",
+      24988.94
      ]
     ],
     "regime_days": {
      "BTC/USD": {
       "free_fall": 14,
-      "nervous": 1
+      "nervous": 2
      },
      "ETH/USD": {
       "free_fall": 11,
-      "calm": 4
+      "calm": 5
      }
     },
     "fees": 1.25,
     "cost_mult": 1.0,
     "halted_days": 0,
-    "days": 15
+    "days": 16
    }
   }
  }
